@@ -1319,6 +1319,20 @@ function dexPlateFig(){
   return s+tx(210,214,14,"ampicillin + X-gal",{f:"#5A544A",w:700})+'</svg>';
 }
 var DEXT={
+ pcr:{name:"PCR",steps:[
+  {t:"Two primers choose the stretch",say:"The station copies a whole DNA. A real PCR copies one stretch: two <b>primers</b>, short single strands about 20 bases long, pair with the template at the two edges of the target, and DNA polymerase can only start from a primer. In Lab 9 each food goes into two tubes. One holds primers for the <b>plant check</b>, a Photosystem II gene every plant carries, and gives a band about 455 bases long. The other holds primers for the <b>GMO check</b>, a stretch of a promoter placed in many genetically modified crops, and gives a band about 200 bases long.",
+   q:{type:"mc",ask:"A food's DNA holds billions of bases. What decides which stretch the PCR copies?",opts:["The two primers, which pair only at the edges of the target","The temperature of the thermocycler","Taq polymerase, which recognizes the gene it should copy"],right:0,
+   hint:"The polymerase copies anything it can start on. What gives it a place to start?",ok:"Right. Change the primers and the same food, enzyme and machine copy a different stretch."}},
+  {t:"Three temperatures, forty times",say:"Your thermocycler runs the Lab 9 program 40 times over: <b>94 &deg;C</b> for 1 minute to part the strands, <b>59 &deg;C</b> for 1 minute, and <b>72 &deg;C</b> for 2 minutes, when Taq polymerase adds nucleotides to the 3&prime; end of each primer. Taq comes from <i>Thermus aquaticus</i>, a bacterium from a hot spring in Yellowstone, so it survives every trip to 94 &deg;C and one dose lasts the whole run.",
+   q:{type:"mc",ask:"The machine holds at 59 &deg;C. What is happening in the tube?",opts:["The primers base-pair with the single-stranded template at the edges of the target","The hydrogen bonds between the two strands break","Taq polymerase builds most of the new strand"],right:0,
+   hint:"94 &deg;C parts the strands and 72 &deg;C is Taq's working temperature. What has to happen in between?",ok:"Right. Cooling to 59 &deg;C lets the short primers find their matches; that step is called annealing."}},
+  {t:"The band-length copies take over",say:"In cycle 1 each new strand starts at a primer but runs on past the far edge of the target, because nothing tells Taq to stop. Copies exactly the length of the band first appear in cycle 3, two of the eight. From then on they double and the long ones barely grow: after <i>n</i> cycles, one starting DNA gives 2<sup><i>n</i></sup> &minus; 2<i>n</i> copies of exactly the target length.",
+   q:{type:"num",ask:"How many exact-length copies after 10 cycles, from one starting DNA?",unit:"copies",ans:1004,lo:1004,hi:1004,
+   hint:"2<sup>10</sup> = 1,024, and 2 &times; 10 = 20.",ok:"1,004 of 1,024. By cycle 40 the long strands are a vanishing fraction, which is why the gel shows one sharp band of one length."}},
+  {t:"Controls make the gel readable",say:"Two foods in Lab 9 are controls. Cornmeal is the positive control: it should give both bands. Certified non-GM oatmeal is the negative control: it should give the plant band and nothing in the GMO lane. A control is chosen because you already know its answer, so it tests the run itself.",
+   q:{type:"mc",ask:"Your certified non-GM oatmeal shows a band about 200 bases long in the GMO-check lane. What is the most likely explanation?",opts:["Contamination: DNA from another tube got in, so the run needs a repeat","The oatmeal is genetically modified after all","The plant-check primers copied the wrong gene"],right:0,
+   hint:"The oatmeal was certified before it reached your bench. What could have changed inside your tube?",ok:"Right. When a negative control lights up, every lane in that run is in doubt: fresh tips, a fresh tube, run it again. After your gel, <a href=\"../pcr-band-to-food-family-tree.html\" target=\"_blank\" rel=\"noopener\">From a PCR Band to a Family Tree of Our Foods</a> takes your two bands into BLAST."}}
+ ]},
  gel:{name:"Crime Lab",steps:[
   {t:"Same charge per base pair",say:"Every nucleotide carries one phosphate with a negative charge, so a DNA piece has about the same charge for each base pair along its length. Long and short pieces feel the same pull per base pair toward the positive end. The agarose does the sorting: a mesh of sugar polymer that a short piece slips through faster than a long one.",
    q:{type:"mc",ask:"Two pieces, 300 bp and 1,000 bp, run for 30 minutes. Which runs farther, and why?",opts:["The 300 bp piece: it gets through the agarose mesh more easily.","The 1,000 bp piece: it carries more negative charge, so it is pulled harder.","Both run the same distance, since the charge per base pair is the same."],right:0,
@@ -1469,8 +1483,8 @@ function teacherKey(){
 /* start */
 function dePage(){var de=S.level==="de",bk=document.querySelector(".sop-back"),ey=document.querySelector(".sop-eyebrow");
   if(bk){bk.setAttribute("href",de?"../classroom-tools.html#de":"../classroom-tools.html");bk.innerHTML=de?"&larr; Biology Classroom Tools: DE list":"&larr; Biology Classroom Tools";}
-  var fc=document.getElementById("footcourse");if(fc)fc.innerHTML=de?"Biology I &middot; Unit 4 &middot; SOL BIO.5e &middot; DE Biology 101 (NVCC BIO 101) &middot; Units 13&ndash;14":"Biology I &middot; Unit 4 &middot; SOL BIO.5e";
-  if(ey)ey.innerHTML=de?"Bio Tool #39 &middot; DE Bio 101 &middot; Units 13&ndash;14 &middot; Interactive &middot; nothing submitted":"Bio Tool #39 &middot; Unit 4 &middot; Interactive &middot; nothing submitted";}
+  var fc=document.getElementById("footcourse");if(fc)fc.innerHTML=de?"Biology I &middot; Unit 4 &middot; SOL BIO.5e &middot; DE Biology 101 (NVCC BIO 101) &middot; Units 13&ndash;14 &middot; Lab 9":"Biology I &middot; Unit 4 &middot; SOL BIO.5e";
+  if(ey)ey.innerHTML=de?"Bio Tool #39 &middot; DE Bio 101 &middot; Units 13&ndash;14 and Lab 9 &middot; Interactive &middot; nothing submitted":"Bio Tool #39 &middot; Unit 4 &middot; Interactive &middot; nothing submitted";}
 dePage();
 paintLevel();
 if(!TEACHER)document.getElementById("levelsw").classList.add("hidden"); /* students stay on the level their link sets */
