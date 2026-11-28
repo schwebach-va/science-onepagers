@@ -1519,7 +1519,7 @@ const BRSKEY = (function () {
   function html(o) {
     o = o || {};
     const rows = o.only ? o.only.map(id => ROWS.find(r => r.id === id)).filter(Boolean) : ROWS;
-    let h = '<table class="tbl key"><thead><tr><th>Gene</th><th>Alleles</th><th>Genotype → what it shows</th><th>Pattern</th></tr></thead><tbody>';
+    let h = '<table class="tbl key"><thead><tr><th>Gene</th><th>Alleles</th><th>Genotype → what it shows (phenotype)</th><th>Pattern</th></tr></thead><tbody>';
     rows.forEach(function (r) {
       const al = r.alleles.map(a => '<b>' + esc(a[0]) + '</b> ' + esc(a[1])).join('<br>') + (r.newAlleles ? '<br><span class="small muted">New in babies, from a double six: ' + r.newAlleles.map(a => '<b>' + esc(a[0]) + '</b> ' + esc(a[1])).join(', ') + '</span>' : '');
       const g = r.daughters ? '<span class="kh">Daughters (XX)</span>' + gt(r.daughters) + '<span class="kh">Sons (XY)</span>' + gt(r.sons) : gt(r.g);
@@ -1731,21 +1731,21 @@ const BRSKEY = (function () {
   const MEI_TEXT = {
     mother: [
       'Inside one cell of the mother. Her fifteen pairs of chromosomes are long and loose.',
-      'Before meiosis, she copies every chromosome. Each one is now two identical copies joined at the centromere.',
-      'Each chromosome finds its partner, the other member of its pair.',
+      'Before meiosis, she copies every chromosome. Each one is now two identical copies joined at the centromere. The two copies are sister chromatids.',
+      'Each chromosome finds its partner, the other member of its pair. The two partners are homologous chromosomes.',
       'The pairs line up across the middle. For each pair the die picks which member goes up: 1 to 3 the copy she got from her mother, 4 to 6 the copy she got from her father.',
-      'First division: the two members of each pair pull apart. Each new cell gets one of every pair.',
-      'Second division: the two identical copies pull apart. Four cells, each with fifteen chromosomes, one from each pair.',
-      'One egg keeps the chromosomes the dice picked. The other three cells are small polar bodies that break down.'
+      'First division: the two members of each pair pull apart. Each new cell gets one of every pair. That is segregation.',
+      'Second division: the two identical copies pull apart. Four cells, each with fifteen chromosomes, one from each pair. Each cell is haploid: n = 15.',
+      'One egg keeps the chromosomes the dice picked. An egg is a gamete. The other three cells are small polar bodies that break down.'
     ],
     father: [
       'Inside one cell of the father. His fifteen pairs of chromosomes are long and loose. His sex pair is one X and one Y.',
-      'Before meiosis, he copies every chromosome. Each one is now two identical copies joined at the centromere.',
-      'Each chromosome finds its partner, the other member of its pair.',
+      'Before meiosis, he copies every chromosome. Each one is now two identical copies joined at the centromere. The two copies are sister chromatids.',
+      'Each chromosome finds its partner, the other member of its pair. In the numbered pairs, the two partners are homologous chromosomes.',
       'The pairs line up across the middle. For each pair the die picks which member goes up: 1 to 3 the copy he got from his mother, 4 to 6 the copy he got from his father. On the sex pair, that is his X or his Y.',
-      'First division: the two members of each pair pull apart. Each new cell gets one of every pair.',
-      'Second division: the two identical copies pull apart. Four cells, each with fifteen chromosomes, one from each pair.',
-      'Four sperm. Two carry the chromosomes the dice picked, and the lit one will reach the egg.'
+      'First division: the two members of each pair pull apart. Each new cell gets one of every pair. That is segregation.',
+      'Second division: the two identical copies pull apart. Four cells, each with fifteen chromosomes, one from each pair. Each cell is haploid: n = 15.',
+      'Four sperm, and each one is a gamete. Two carry the chromosomes the dice picked, and the lit one will reach the egg.'
     ]
   };
   const MEI_DUR = [2.2, 2.6, 2.8, 3.2, 2.6, 2.6, 2.6];
@@ -1925,8 +1925,8 @@ const BRSKEY = (function () {
       'The egg holds fifteen chromosomes from the mother, one from each of her pairs.',
       'A sperm from the father swims to the egg. It holds fifteen chromosomes too. In real red-backed salamanders the egg meets the sperm inside the mother’s body.',
       'The head of the sperm enters the egg, and its chromosomes come with it.',
-      'The two sets move together into one cell, the first cell of the baby.',
-      'Fifteen pairs, thirty chromosomes. Every pair has one chromosome from the egg and one from the sperm. ' + (baby.sex === 'XX' ? 'The sex pair is an X from the mother and an X from the father: a daughter.' : 'The sex pair is an X from the mother and a Y from the father: a son.') +
+      'The two sets move together into one cell, the first cell of the baby. That cell is the zygote.',
+      'Fifteen pairs, thirty chromosomes. The zygote is diploid: 2n = 30. Every pair has one chromosome from the egg and one from the sperm. ' + (baby.sex === 'XX' ? 'The sex pair is an X from the mother and an X from the father: a daughter.' : 'The sex pair is an X from the mother and a Y from the father: a son.') +
         (baby.crossings.length ? ' A chromosome with two patterns is a mixed strand, from crossing over.' : '')
     ];
   }
@@ -2141,7 +2141,7 @@ const BRSKEY = (function () {
     const gen = LEVEL === 'general';
     if (id === 'c1') {
       return { tag: 'Check 1 of 4', q: 'A salamander body cell has 15 pairs of chromosomes, 30 in all. Which describes the chromosomes in the egg the mother just made?', opts: [
-        { t: 'One chromosome from each of the 15 pairs, 15 in all', ok: true, fb: 'Right. Meiosis splits every pair, so the egg carries one of each: 15 chromosomes.' },
+        { t: 'One chromosome from each of the 15 pairs, 15 in all', ok: true, fb: 'Right. Meiosis splits every pair, so the egg carries one of each: 15 chromosomes. A cell with one of each pair is haploid.' },
         { t: 'Both chromosomes of each pair, 30 in all', fb: 'Both members of a pair stay together only in body cells. In the first division the partners pull apart. Look again at step 5 of the egg scene.' },
         { t: 'Half of every chromosome, from all 15 pairs', fb: 'Each chromosome goes in whole, even where partners traded ends. The die picks a whole chromosome; nothing is cut in half. Look again at step 4 of the egg scene, where each die sends one member of its pair up.' },
         gen ? null : { t: 'Only the chromosomes she got from her own mother', fb: 'Each pair gets its own roll. In step 4 some pairs sent her mother’s copy (solid) and some sent her father’s copy (banded).' }
@@ -2157,7 +2157,7 @@ const BRSKEY = (function () {
     }
     if (id === 'c2') {
       return { tag: 'Check 2 of 4', q: 'Your four babies have the same two parents, yet they are not alike. What is the best explanation?', opts: [
-        { t: 'Each egg and each sperm got its own mix of one chromosome from each pair, and a different egg met a different sperm each time.', ok: true, fb: 'Right. Fifteen rolls in each parent mean a new mix in every egg and every sperm, and crossing over mixes chromosomes 2, 4 and the X even more.' },
+        { t: 'Each egg and each sperm got its own mix of one chromosome from each pair, and a different egg met a different sperm each time.', ok: true, fb: 'Right. Fifteen rolls in each parent mean a new mix in every egg and every sperm. That is independent assortment. Crossing over mixes chromosomes 2, 4 and the X even more.' },
         { t: 'Each baby’s genes changed as it grew.', fb: 'A baby’s alleles are set when the egg and the sperm meet, and they do not change as it grows. Look at the four egg codes: each one is a different set of rolls.' },
         { t: 'The first babies take after the mother and the later ones take after the father.', fb: 'Every baby gets fifteen chromosomes from each parent. In the family table, every row has one allele from the mother and one from the father.' },
         gen ? null : { t: 'A mutation happened in every egg.', fb: 'A new mutation is rare: about one egg in eighteen gets a new power. Most of the difference between your babies comes from which member of each pair went in.' }
@@ -2500,7 +2500,7 @@ const BRSKEY = (function () {
     if (breed) h += '<p class="note"><b>The Breeding Program pair.</b> Zoos and wildlife programs choose which two animals mate. These two were matched on purpose: each carries one broken copy of the ember gene, marked e*. Egg 1’s rolls come from the program’s record. Read them and watch which chromosomes go in.</p>';
     else if (e === 0 && pad) h += '<p class="lede">Roll a real die for each chromosome pair, first for the mother and then for the father. Write each roll on your Family Field Sheet and tap the number you rolled.</p>';
     else h += '<p class="lede">' + (e === 0 ? 'Tap Roll for each chromosome pair, first for the mother and then for the father.' : 'The page rolls egg ' + (e + 1) + '. Tap Roll for one pair at a time, or roll the rest at once.') + '</p>';
-    h += '<p class="say">Each pair gets its own roll. <b>1, 2 or 3</b> sends the copy that parent got from its own mother (solid). <b>4, 5 or 6</b> sends the copy from its father (banded). The chosen chromosome lights up and drops into the egg or the sperm.</p>' +
+    h += '<p class="say">Each pair gets its own roll. One pair’s roll does not change another pair’s roll. That is independent assortment. <b>1, 2 or 3</b> sends the copy that parent got from its own mother (solid). <b>4, 5 or 6</b> sends the copy from its father (banded). The chosen chromosome lights up and drops into the egg or the sperm.</p>' +
       '<p class="say small">On chromosomes 2 and 4, and on the mother’s X, partners can trade ends first: crossing over. The page decides that by chance, the way it happens in a cell. A yellow ✕ marks a trade, and a mixed chromosome drops with its partner’s tip. The egg and sperm scenes show the whole story.</p>';
     if (E.code && !E.rolls) h += '<p class="note">This egg came back from its egg code, ' + E.code + '. The code keeps which copy each roll sent, not the numbers on the dice.</p>';
     ['mother', 'father'].forEach(function (who) {
@@ -2678,7 +2678,7 @@ const BRSKEY = (function () {
   }
   function doneHtml(D) {
     const f = D.f, res = id => { const s = f.mc[id]; return !s ? '' : s.restored ? 'brought back' : s.done && s.tries === 0 ? 'right on the first try' : s.done ? 'right on the second try' : 'shown'; };
-    let h = '<section class="block"><h2>Your family is complete</h2><p class="say shot">Keep these codes on your Family Field Sheet. Take a screenshot now: press the top button and volume up together (on an iPad with a Home button, the top button and Home). The two keeper codes and four egg codes bring the whole family back on any iPad.</p><div class="cards">';
+    let h = '<section class="block"><h2>Your family is complete</h2><p class="say shot">Keep these codes on your Family Field Sheet. Take a screenshot now: press the top button and volume up together (on an iPad with a Home button, the top button and Home). The two keeper codes and four egg codes bring the whole family back on any iPad.</p><p class="say">Every cell of each baby came from its zygote by mitosis. <a class="small" href="cell-division-patch.html">Mitosis and meiosis side by side: Cell Division, Bio Tool #33</a></p><div class="cards">';
     D.babies.forEach((b, i) => { h += '<div class="kid"><b>Egg ' + (i + 1) + '</b><span class="eggcode" style="font-size:1.15rem">' + b.egg + '</span><span>' + kidW(b) + ', ' + F.traitWord(b, 'COL') + ', ' + F.traitWord(b, 'STR') + '</span>' + (b.newPower.length ? '<span class="ok">new power: ' + esc(b.newPower[0].toLabel) + '</span>' : '') + (b.albino ? '<span class="ok">albino</span>' : '') + '<a class="see3d small" href="' + esc(link3d(b)) + '">See it in 3D</a><a class="seek small" href="' + esc(linkKaryo(b)) + '">Karyotype card</a></div>'; });
     h += '</div><table class="tbl"><tbody>' + ['c1', 'c2', 'c3', 'c4'].map(id => '<tr><td>Check ' + id.slice(1) + '</td><td>' + res(id) + '</td></tr>').join('') +
       [0, 1, 2, 3].map(e => { const s = predScore(D, e); return '<tr><td>Egg ' + (e + 1) + ' predictions</td><td>' + s.first + ' of ' + s.n + ' right on the first try</td></tr>'; }).join('') + '</tbody></table>' +
