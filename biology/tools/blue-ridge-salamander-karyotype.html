@@ -1875,20 +1875,20 @@ const BRSF = (function (BRS) {
   function parts() {
     const b = OPEN.baby, K = OPEN.K, gen = LEVEL === 'general', girl = b.sex === 'XX', P = [];
     P.push({ id: 'count', q: 'Count the pairs on the card. How many pairs of chromosomes does this hatchling have, and how many chromosomes in all?', opts: [
-      { k: '15-30', t: '15 pairs, 30 chromosomes', ok: true, fb: 'Right. Fourteen numbered pairs and the sex pair make 15 pairs. That is 30 chromosomes: 15 that came in the egg and 15 that came in the sperm.' },
-      { k: '14-28', t: '14 pairs, 28 chromosomes', fb: 'The last pair has no number, and it still counts. The sex pair is a pair like the others: one chromosome from the egg and one from the sperm. Count again, with the last pair.' },
+      { k: '15-30', t: '15 pairs, 30 chromosomes', ok: true, fb: 'Right. Fourteen numbered pairs and the last pair make 15 pairs. That is 30 chromosomes: 15 that came in the egg and 15 that came in the sperm.' },
+      { k: '14-28', t: '14 pairs, 28 chromosomes', fb: 'The last pair has no number, and it still counts. It is a pair like the others: one chromosome from the egg and one from the sperm. Count again, with the last pair.' },
       { k: '15', t: '15 chromosomes in all', fb: 'Fifteen is the count in one egg or one sperm. This cell has both sets, so every chromosome on the card has a partner. Count the pairs, then count the chromosomes.' },
       gen ? null : { k: '30-60', t: '30 pairs, 60 chromosomes', fb: 'Each pair is two chromosomes, an orange one and a blue one. Thirty is the number of chromosomes, not the number of pairs.' }
     ].filter(Boolean) });
     P.push({ id: 'sexpair', q: 'Which pair on the card is the sex pair?', opts: [
       { k: 'last', t: 'The last pair, set apart after pair 14', ok: true, fb: 'Right. The numbered pairs run from the longest to the shortest, and the sex pair is set apart at the end.' },
-      { k: 'one', t: 'Pair 1, the longest pair', fb: 'Pair 1 is the longest pair, and it looks the same in a daughter and a son. The sex pair is the one pair that can differ between them. Look at the end of the second row.' },
-      { k: 'nine', t: 'Pair 9, which carries the ember gene', fb: 'The ember gene on pair 9 decides ember color. A daughter and a son both have two copies of chromosome 9. Look at the end of the second row.' },
-      gen ? null : { k: 'every', t: 'Every pair, because each has one chromosome from the mother and one from the father', fb: 'Every pair does have one chromosome from each parent, in a daughter and in a son alike. Only one pair decides which of the two a hatchling is. Look at the end of the second row.' }
+      { k: 'one', t: 'Pair 1, the longest pair', fb: 'Pair 1 is the longest pair, and it looks the same in a daughter and a son. The sex pair is the one pair that can differ between them. Watch step 5 again.' },
+      { k: 'nine', t: 'Pair 9, which carries the ember gene', fb: 'The ember gene on pair 9 is needed for ember color to show. A daughter and a son both have two copies of chromosome 9. Watch step 5 again.' },
+      gen ? null : { k: 'every', t: 'Every pair, because each has one chromosome from the mother and one from the father', fb: 'Every pair does have one chromosome from each parent, in a daughter and in a son alike. Only one pair decides which of the two a hatchling is. Watch step 5 again.' }
     ].filter(Boolean) });
     P.push({ id: 'sex', q: 'Look at the two chromosomes of the sex pair. What do they show?', opts: [
       { k: 'XX', t: 'Two X chromosomes, the same length: a daughter', ok: girl, fb: girl ? 'Right. One X came in the egg and one X came in the sperm. A father’s X goes to every daughter.' : 'Compare the two lengths. The blue chromosome of this sex pair is about half as long as the orange one, so it is a Y, not a second X.' },
-      { k: 'XY', t: 'An X and a shorter Y: a son', ok: !girl, fb: girl ? 'Compare the two lengths. Both chromosomes of this sex pair are the same length, so both are X. A Y is about half as long as an X.' : 'Right. The X came in the egg and the shorter Y came in the sperm. A father’s X goes to no son.' },
+      { k: 'XY', t: 'An X and a shorter Y: a son', ok: !girl, fb: girl ? 'Compare the two lengths. Both chromosomes of this sex pair are the same length, so both are X. A Y is about half as long as an X.' : 'Right. The X came in the egg and the shorter Y came in the sperm. No son gets his father’s X.' },
       gen ? null : { k: 'YY', t: 'Two Y chromosomes: a son', fb: 'An egg always carries an X, so no hatchling has two Y chromosomes. Look at the orange chromosome of the sex pair: it came in the egg, and it is an X.' },
       { k: 'none', t: 'A karyotype cannot show whether a hatchling is a daughter or a son', fb: 'It can. The sex pair is two X chromosomes in a daughter and an X with a shorter Y in a son. Compare the lengths of the two chromosomes in the last pair.' }
     ].filter(Boolean) });
@@ -1959,7 +1959,7 @@ const BRSF = (function (BRS) {
     p.chromosomes.forEach(function (kc, k) {
       const hue = k ? 'dad' : 'mom', lead = '<b>' + (k ? 'Blue, from the sperm' : 'Orange, from the egg') + '</b>';
       if (kc.cross && chk.showMixed) {
-        h += '<span>' + swatch(hue, kc.parentCopy === 1) + swatch(hue, kc.cross.tipCopy === 1) + '<span>' + lead + ': a mixed strand. Down to the yellow trade point it is ' + copyWord(kc, sexKnown) + '. Past the trade point it is ' + copyWord({ from: kc.from, chr: kc.chr === 'Y' ? 'Y' : 'n', parentCopy: kc.cross.tipCopy }, true) + '.</span></span>';
+        h += '<span>' + swatch(hue, kc.parentCopy === 1) + swatch(hue, kc.cross.tipCopy === 1) + '<span>' + lead + ': a mixed strand. From its top to the yellow trade point it is ' + copyWord(kc, sexKnown) + '. Below the trade point it is ' + copyWord({ from: kc.from, chr: kc.chr === 'Y' ? 'Y' : 'n', parentCopy: kc.cross.tipCopy }, true) + '.</span></span>';
       } else if (kc.cross) {
         h += '<span>' + swatch(hue, kc.parentCopy === 1) + '<span>' + lead + '.</span></span>';
       } else {
@@ -1968,14 +1968,14 @@ const BRSF = (function (BRS) {
     });
     h += '</div></div>';
     const genes = p.chromosomes[0].loci;
-    if (!genes.length) h += '<p class="say">None of the sixteen genes we follow is on this chromosome. It still has a partner, and it still came one from each parent.</p>';
+    if (!genes.length) h += '<p class="say">None of the sixteen genes we follow is on this chromosome. The pair still has one chromosome from each parent.</p>';
     else {
       h += '<div class="scroll"><table class="tbl"><thead><tr><th>Gene</th><th>From the mother (egg)</th><th>From the father (sperm)</th><th>Genotype</th><th>It shows</th></tr></thead><tbody>';
       genes.forEach(function (lo) {
         const fa = p.chromosomes[1].loci.find(x => x.gene === lo.gene), gid = lo.gene;
         const cell = x => gid === 'EMB' ? (x.allele === 'changed' ? '<span class="a">' + (x.broken ? 'e*' : 'e') + '</span> ' + esc(x.label) : esc(x.label)) : '<span class="a">' + esc(x.allele) + '</span> ' + esc(x.label) + (x.isNew ? ' <span class="ok">(new)</span>' : '');
         let geno, shows;
-        if (gid === 'EMB') { geno = b.albino ? 'two broken copies' : b.carrier ? 'one broken copy' : ''; shows = b.albino ? 'albino: pale body, pink eyes, no ember color' : b.carrier ? 'ember color shows; a carrier' : 'ember color shows'; }
+        if (gid === 'EMB') { geno = b.albino ? 'two broken copies' : b.carrier ? 'one broken copy' : ''; shows = b.albino ? 'albino: pale body, pink eyes, no ember color' : b.carrier ? 'ember color shows; carries one broken copy' : 'ember color shows'; }
         else { geno = F.entry(b, gid).genotype; shows = F.traitWord(b, gid); }
         h += '<tr' + (lo.isNew || (fa && fa.isNew) ? ' class="hi"' : '') + '><td>' + SHORT[gid] + '</td><td class="m">' + cell(lo) + '</td><td class="d">' + (fa ? cell(fa) : (sexKnown ? 'none: the Y carries no copy' : 'none on this chromosome')) + '</td><td class="a">' + esc(geno) + '</td><td>' + esc(shows) + '</td></tr>';
       });
@@ -2040,7 +2040,7 @@ const BRSF = (function (BRS) {
     app.innerHTML = h;
   }
   const NOTES = '<details class="note"><summary><b>How is a real karyotype made?</b></summary>' +
-    '<p class="small">A real karyotype is a photograph. Cells are stopped while they divide, when the chromosomes are coiled tightest. The chromosomes are stained and photographed, and the pictures are sorted into pairs by length, by where the centromere sits and by the pattern of stained bands. By then the cell has copied every chromosome, so each one in the photograph is two joined copies. We draw one copy of each so the alleles are easy to read. A person has 23 pairs.</p>' +
+    '<p class="small">A real karyotype is a photograph. Cells are stopped while they divide, when the chromosomes are coiled tightest. The chromosomes are stained and photographed, and a person sorts the pictures into pairs by length, by where the centromere sits and by the pattern of stained bands. By then the cell has copied every chromosome, so each one in the photograph is two joined copies. We draw one copy of each so the alleles are easy to read. A person has 23 pairs.</p>' +
     '<p class="small">The bands on this card are not stain. A banded chromosome is the copy that parent got from its own father, and a solid one is the copy from its own mother, the same as on the Salamander Families page.</p></details>' +
     '<p class="small muted">A model choice: how long each chromosome is drawn, where its centromere sits and where each gene sits. Our salamanders have 15 pairs of chromosomes. Red-backed salamanders have 14.</p>';
   function legendHtml() {
