@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/bag-bench.html">
+<meta name="description" content="Bag Bench: grains that never sit still, molecules spreading out, and a dialysis bag that gains mass in water and loses it in corn syrup. Predict first, then watch. Pre-lab for DE Biology Lab 5, Diffusion and Osmosis.">
+<meta name="author" content="J. R. Schwebach">
+<meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
+<title>Bag Bench: Brownian movement, diffusion and osmosis in a dialysis bag | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--shell:#D2CCC0;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#3F7A55;--solid-soft:#E2EDE6;
+  --gold-soft:#FBF0DA;--gold-ink:#7A5212;--next:#B8E600;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:54rem;margin:0 auto;padding:.8rem 1rem 3rem}
+html.proj body{font-size:24px}
+html.proj .wrap{max-width:none}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.12;letter-spacing:-0.015em;margin:0}
+h2{font-family:var(--sans);font-weight:700;font-size:1.3rem;letter-spacing:-0.01em;margin:.2rem 0 .4rem}
+h3{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:.7rem 0 .3rem}
+p{margin:0 0 .7rem}
+a{color:var(--bond)}
+.fine{font-size:.86rem;color:var(--ink-soft);line-height:1.45}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .6rem}
+.sop-back{display:inline-block;margin:0 .9rem .1rem 0;font-family:var(--sans);font-size:.86rem;font-weight:600;color:var(--bond);text-decoration:none}
+.sop-eyebrow{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .15rem}
+.seg{display:inline-flex;border:1.5px solid var(--shell);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;font-family:var(--sans);font-size:.84rem;font-weight:700;padding:.5rem .75rem;min-height:44px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:#fff}
+.secbar{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:0 0 .7rem}
+.secbar a,.secbar span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:.3rem .25rem;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.86rem;font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none}
+.secbar a[aria-current="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.secbar span{color:var(--ink-soft);background:none;border-style:dashed;font-weight:600}
+.secbar small{font-weight:500;font-size:.72rem}
+.panel{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:.8rem .9rem 1rem}
+.stepline{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-family:var(--sans);margin-bottom:.4rem}
+.chip{font-size:.8rem;font-weight:700;padding:.2rem .55rem;border-radius:4px;background:var(--bond-soft);color:var(--bond);white-space:nowrap}
+.dots{display:inline-flex;gap:5px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--shell)}
+.dots i.on{background:var(--bond)}
+.say{font-family:var(--sans);font-weight:600;font-size:1.16rem;line-height:1.35;margin:0 0 .55rem;max-width:46rem}
+.say b{color:var(--bond)}
+.say.sm{font-size:1rem;font-weight:500}
+.stage{border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.stage svg{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto}
+html.proj .stage svg{max-height:62vh}
+.stage.wide{overflow-x:auto}
+.stage.wide svg{min-width:560px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.duo .stage{min-width:0}
+.ptitle{font-family:var(--sans);font-size:.86rem;font-weight:700;color:var(--ink-soft);padding:.3rem .55rem .1rem;margin:0}
+.fb{font-family:var(--sans);font-size:1.02rem;min-height:1.5rem;margin:.55rem 0 .2rem;line-height:1.4}
+.fb.ok{color:var(--solid)}
+.fb.no{color:var(--flag)}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;align-items:center}
+.btn{font-family:var(--sans);font-weight:700;font-size:1.02rem;min-height:52px;padding:.55rem 1.05rem;border-radius:8px;border:1.5px solid var(--shell);background:var(--card);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.act{background:var(--bond);border-color:var(--bond);color:#fff}
+.btn.act:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+.btn[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.btn.go{margin-left:auto;background:var(--next);border-color:#8FB300;color:#1D1A15;padding:.55rem 1.4rem}
+.btn.go:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+@keyframes ecpulse{from{box-shadow:0 0 0 0 rgba(184,230,0,.95)}to{box-shadow:0 0 0 9px rgba(184,230,0,0)}}
+.btn.nextup:not(:disabled){animation:ecpulse 1.1s ease-out infinite;outline:3px solid var(--next);outline-offset:1px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.choices.one{grid-template-columns:1fr}
+.choice{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:.5rem .75rem;border-radius:8px;border:2px solid var(--shell);background:var(--card);font-family:var(--sans);font-weight:600;font-size:1.05rem;line-height:1.25}
+.choices.one .choice{justify-content:flex-start;text-align:left}
+.choice.pick{border-color:var(--bond);background:var(--bond-soft)}
+.choice.right{border-color:var(--solid);background:var(--solid-soft)}
+.choice.wrong{border-color:var(--flag);background:var(--flag-soft);opacity:.75}
+.choice:disabled{cursor:default;color:inherit}
+.talk{border-left:5px solid var(--gold-ink);background:var(--gold-soft);padding:.5rem .7rem;border-radius:0 6px 6px 0;font-family:var(--sans);font-weight:600;margin:.6rem 0 .2rem}
+.note{border-left:5px solid var(--bond);background:var(--bond-soft);padding:.5rem .7rem;border-radius:0 6px 6px 0;font-size:.98rem;margin:.6rem 0 .2rem}
+.slider{width:100%;margin:.2rem 0 .1rem;accent-color:var(--bond);height:40px}
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem 1rem;margin-top:.5rem;font-family:var(--sans)}
+.ctl label{display:block;font-size:.92rem;font-weight:700}
+.ctl label span{font-weight:500;color:var(--ink-soft)}
+.stopsb{display:grid;gap:.3rem;margin:.1rem 0 .55rem}
+.stopsb button{min-height:48px;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.86rem;font-weight:700;line-height:1.1;color:var(--ink-soft);padding:.2rem .15rem}
+.stopsb button[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.stopsb button.nextup{outline:3px solid var(--next);outline-offset:1px;animation:ecpulse 1.1s ease-out infinite}
+.cap{font-family:var(--sans);font-size:1rem;font-weight:500;line-height:1.35;min-height:1.4rem;margin:.5rem 0 0}
+.ten{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:.5rem 0 0}
+.ten svg{width:30px;height:30px;flex:none}
+.pools{display:grid;gap:.3rem;margin:.6rem 0 0;font-family:var(--sans)}
+.pools.few{max-width:24rem}
+.pools.few .col{height:90px}
+.pool{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.pool .col{width:100%;height:120px;display:flex;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.pool .bar{width:100%;background:var(--bond);border-radius:4px 4px 0 0;transition:height .5s ease;min-height:2px}
+.pool.first .bar{background:#E8890C}
+.pool.last .bar{background:var(--gold-ink)}
+.pool b{font-size:.86rem;line-height:1.15;text-align:center;margin-top:.25rem;overflow-wrap:anywhere}
+.pool small{font-size:.86rem;color:var(--ink-soft)}
+.dtab{border-collapse:collapse;font-family:var(--sans);font-size:1rem;margin:.3rem 0;width:100%;max-width:26rem}
+.dtab th,.dtab td{border:1.5px solid var(--rule);padding:.3rem .5rem;text-align:center}
+.dtab th{background:var(--paper)}
+.links{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.45rem}
+.links li{border:1.5px solid var(--rule);border-radius:6px;padding:.45rem .6rem;font-size:.98rem;line-height:1.4}
+.links b{font-family:var(--sans)}
+.links .rc{font-family:var(--sans);font-size:.86rem;white-space:nowrap}
+.hist{margin:.3rem 0 0;padding-left:1.1rem;font-size:.98rem}
+.hist li{margin-bottom:.2rem}
+.sop-foot{margin-top:1.6rem;padding-top:.7rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.8rem;line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+#teacher{margin-top:1rem;background:var(--gold-soft);border:1.5px solid var(--gold-ink);border-radius:8px;padding:.8rem .9rem;font-size:.95rem}
+#teacher h2{margin-top:0}
+#teacher li{margin-bottom:.3rem}
+@media (max-width:700px){.duo{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.ctl{grid-template-columns:1fr}.secbar{grid-template-columns:repeat(3,1fr)}.secbar a,.secbar span{font-size:.8rem}.pool b{font-size:.74rem}.pool .col{height:90px}}
+html.proj .say{font-size:1.5rem}
+
+.stage canvas{max-height:60vh;object-fit:contain}
+.seg{flex-wrap:wrap}
+@media (max-width:700px){.stopsb{grid-template-columns:repeat(2,1fr)!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Bag Bench: Brownian movement, diffusion and osmosis in a dialysis bag">
+<meta property="og:description" content="Bag Bench: grains that never sit still, molecules spreading out, and a dialysis bag that gains mass in water and loses it in corn syrup. Predict first, then watch. Pre-lab for DE Biology Lab 5, Diffusion and Osmosis.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/bag-bench.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <a class="sop-back" id="backlink" href="../de-biology-101-resources.html#unit-5">&larr; DE Biology 101 Resources</a>
+      <p class="sop-eyebrow">Bio Tool #45 &middot; Membranes &middot; Interactive &middot; nothing submitted</p>
+      <h1>Bag Bench</h1>
+    </div>
+    <div class="seg" id="levelsw" role="group" aria-label="Level">
+      <button type="button" data-level="sol" aria-pressed="false">SOL Bio</button>
+      <button type="button" data-level="de" aria-pressed="false">DE Biology</button>
+    </div>
+  </div>
+  <nav class="secbar" id="secbar" aria-label="Sections"></nav>
+
+  <section class="panel"><div id="root"><noscript>JavaScript needs to be turned on for the bench to run.</noscript></div></section>
+
+  <div id="teacher" class="hidden"></div>
+
+  <footer class="sop-foot">Biology I and DE Biology 101 &middot; Membranes, diffusion and osmosis &middot; SOL BIO.3d &middot; Campbell Chapter 5, Concept 5.3 &middot; pre-lab for DE Biology Lab 5 &middot; nothing is saved or submitted. The masses come from a simple model of water and solute movement across dialysis tubing, not from measurements; real bags vary. Every figure is drawn in code. &copy; 2026 J. R. Schwebach &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &middot; <a href="../../index.html">scienceonepagers.org</a></footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* Bag Bench · Bio Tool #45 · (c) J. R. Schwebach, CC BY-NC 4.0. Every figure is drawn here in code.
+   Fixed colours and shapes in every section:
+     water = small pale-blue dot · Na+ = purple dot · Cl- = green dot · glucose = orange hexagon
+     sucrose / syrup sugars = gold double hexagon · starch = brown chain · PEG = grey coil
+     carmine grain = red blob · milk fat globule = cream circle
+     dialysis tubing = dashed teal line (the dashes are the holes) · phospholipid bilayer = solid double line
+   The numbers come from a small model (water follows the solute difference; each solute leaks at its own rate).
+   They show direction and shape, not a measurement. */
+const INK="#1D1A15",SOFT="#5A544A",BOND="#1F7A8C",BONDS="#DEEBEE",GOLD="#7A5212",GOLDS="#FBF0DA",FLAG="#B85042",FLAGS="#F7E9E6",SOLID="#3F7A55",SOLIDS="#E2EDE6",SHELL="#D2CCC0",RULE="#DDD8CE",SUB="#E8890C";
+const LEVELS={sol:{label:"SOL Bio",tabs:4},de:{label:"DE Biology",tabs:5}};
+const TABS=[
+ {id:"jiggle",name:"Never<br>still"},
+ {id:"spread",name:"Spreading<br>out"},
+ {id:"bag",name:"Bag in<br>water"},
+ {id:"syrup",name:"Bag in<br>syrup"},
+ {id:"cell",name:"A real<br>membrane",lock:"DE"}];
+let Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:()=>null};}
+const PROJ=Q.get("projector")==="1",TEACHER=Q.get("teacher")==="1";
+if(PROJ)document.documentElement.classList.add("proj");
+function remembered(){try{const v=localStorage.getItem("bb-level");return LEVELS[v]?v:null;}catch(e){return null;}}
+function remember(v){try{localStorage.setItem("bb-level",v);}catch(e){}}
+function freshAll(){const t={};TABS.forEach(x=>t[x.id]={i:0});return t;}
+const S={level:LEVELS[Q.get("level")]?Q.get("level"):(remembered()||"de"),tab:"jiggle",t:freshAll(),pick:{},ctl:{}};
+const root=document.getElementById("root");
+const $=s=>root.querySelector(s),$$=s=>root.querySelectorAll(s);
+const DE=()=>S.level==="de";
+const rnd=Math.random;
+function randn(){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v);}
+
+/* ---------- drawing the molecules ---------- */
+const TY={
+ water:{r:1.7,col:"#8DB8D6",lab:"water"},
+ na:{r:2.8,col:"#6B4E8C",lab:"Na⁺"},
+ cl:{r:2.8,col:SOLID,lab:"Cl⁻"},
+ glc:{r:4,col:SUB,lab:"glucose"},
+ sug:{r:4.6,col:"#C98A2E",lab:"sugar"},
+ starch:{r:10,col:GOLD,lab:"starch"},
+ peg:{r:10,col:"#4C5A56",lab:"PEG"},
+ grain:{r:3,col:"#B0213A",lab:"carmine grain"},
+ clump:{r:9,col:"#8E1A2F",lab:"carmine clump"},
+ fat:{r:5,col:"#F3E7C4",lab:"milk fat globule"}};
+function hex(c,x,y,r){c.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}c.closePath();}
+function drawP(c,p){const t=TY[p.t];c.save();
+ if(p.t==="glc"){hex(c,p.x,p.y,t.r);c.fillStyle=t.col;c.fill();}
+ else if(p.t==="sug"){hex(c,p.x-3,p.y,t.r*.72);c.fillStyle=t.col;c.fill();hex(c,p.x+3.2,p.y,t.r*.72);c.fill();}
+ else if(p.t==="starch"){c.fillStyle=t.col;for(let k=0;k<5;k++){hex(c,p.x+(k-2)*5.2*Math.cos(p.a||0),p.y+(k-2)*5.2*Math.sin(p.a||0)+(k%2?2:-2),3.2);c.fill();}}
+ else if(p.t==="peg"){c.strokeStyle=t.col;c.lineWidth=2.4;c.beginPath();for(let k=0;k<=24;k++){const a=k*.55+(p.a||0),rr=3+k*.3;c.lineTo(p.x+rr*Math.cos(a)*.8,p.y+rr*Math.sin(a)*.8);}c.stroke();}
+ else if(p.t==="clump"){c.fillStyle=t.col;for(let k=0;k<5;k++){c.beginPath();c.arc(p.x+Math.cos(k*1.3+(p.a||0))*4.5,p.y+Math.sin(k*1.3+(p.a||0))*4.5,4.6,0,7);c.fill();}}
+ else if(p.t==="fat"){c.beginPath();c.arc(p.x,p.y,p.r||t.r,0,7);c.fillStyle=t.col;c.fill();c.strokeStyle="#B9A56A";c.lineWidth=1;c.stroke();}
+ else{c.beginPath();c.arc(p.x,p.y,p.r||t.r,0,7);c.fillStyle=t.col;c.fill();}
+ c.restore();}
+function legend(c,x,y,keys){c.font="600 12px Archivo,Arial,sans-serif";c.textBaseline="middle";let xx=x;
+ keys.forEach(k=>{const sw=(k==="starch")?26:(k==="peg"||k==="clump")?20:(k==="sug")?16:12;
+  drawP(c,{t:k,x:xx+sw/2,y:y,a:0});c.fillStyle=SOFT;c.fillText(TY[k].lab,xx+sw+5,y);xx+=sw+5+c.measureText(TY[k].lab).width+14;});}
+/* ---------- canvas plumbing ---------- */
+let anim=null;
+function stopAnim(){if(anim){cancelAnimationFrame(anim.id);anim=null;}}
+function canvas(w,h){const cv=document.createElement("canvas");const d=Math.min(2,window.devicePixelRatio||1);
+ cv.width=w*d;cv.height=h*d;cv.style.width="100%";cv.style.height="auto";cv.style.display="block";cv.setAttribute("role","img");
+ const c=cv.getContext("2d");c.scale(d,d);return {cv,c,w,h};}
+function loop(fn){stopAnim();const a={id:0};anim=a;let last=performance.now();
+ const f=t=>{if(anim!==a)return;const dt=Math.min(50,t-last);last=t;fn(dt/16.7);a.id=requestAnimationFrame(f);};a.id=requestAnimationFrame(f);}
+
+/* ---------- 1 · Brownian movement ---------- */
+function eta(T){return 1.79/(1+0.0337*T+0.000221*T*T);} /* water viscosity, mPa·s, T in °C (fit) */
+function mountJiggle(host){
+ const G=canvas(640,300);host.appendChild(G.cv);G.cv.setAttribute("aria-label","Grains under the microscope shivering in water");
+ const P=[];
+ for(let k=0;k<9;k++)P.push({t:"grain",x:60+rnd()*520,y:40+rnd()*220,r:2.2+rnd()*1.4});
+ for(let k=0;k<3;k++)P.push({t:"clump",x:80+rnd()*480,y:60+rnd()*180,a:rnd()*6});
+ for(let k=0;k<7;k++)P.push({t:"fat",x:60+rnd()*520,y:40+rnd()*220,r:3+rnd()*3});
+ P.forEach(p=>{p.x0=p.x;p.y0=p.y;p.tr=[];});
+ const W=[];for(let k=0;k<420;k++)W.push({x:rnd()*640,y:rnd()*300});
+ loop(s=>{const c=G.c,T=S.ctl.temp,Tk=T+273;
+  c.fillStyle="#FBFAF6";c.fillRect(0,0,640,300);
+  c.save();c.beginPath();c.arc(320,150,148,0,7);c.restore();
+  if(S.ctl.water){c.fillStyle="#8DB8D6";W.forEach(w=>{w.x+=randn()*6*Math.sqrt(Tk/295);w.y+=randn()*6*Math.sqrt(Tk/295);if(w.x<0)w.x+=640;if(w.x>640)w.x-=640;if(w.y<0)w.y+=300;if(w.y>300)w.y-=300;c.fillRect(w.x,w.y,1.6,1.6);});}
+  const drift=S.ctl.drift?1.6:0;
+  P.forEach(p=>{const r=p.t==="clump"?9:(p.r||3);const sig=1.25*Math.sqrt((Tk/295)*(eta(22)/eta(T))*(3/r))*Math.sqrt(s);
+   p.x+=randn()*sig+drift*s;p.y+=randn()*sig+drift*.35*s;
+   if(!drift){p.x+=(p.x0-p.x)*.004;p.y+=(p.y0-p.y)*.004;}
+   if(p.x>650){p.x-=660;p.x0=p.x;p.tr=[];} if(p.y>310){p.y-=320;p.y0=p.y;p.tr=[];}
+   p.tr.push([p.x,p.y]);if(p.tr.length>40)p.tr.shift();
+   if(S.ctl.trail){c.strokeStyle="rgba(90,84,74,.35)";c.lineWidth=1;c.beginPath();p.tr.forEach(q=>c.lineTo(q[0],q[1]));c.stroke();}
+   drawP(c,p);});
+  c.fillStyle="rgba(29,26,21,.06)";c.fillRect(0,0,640,300);
+  c.font="700 13px Archivo,Arial,sans-serif";c.fillStyle=SOFT;c.textBaseline="top";
+  c.fillText("400× · "+T+" °C"+(S.ctl.drift?" · the slide is drifting":""),10,8);
+  legend(c,10,284,["grain","clump","fat"].concat(S.ctl.water?["water"]:[]));});
+}
+
+/* ---------- 2 · diffusion in a box ---------- */
+function mountSpread(host){
+ const G=canvas(640,300);host.appendChild(G.cv);G.cv.setAttribute("aria-label","Dye molecules spreading across a box once the divider lifts");
+ const big=S.ctl.size==="big";const n=big?40:110;const P=[];
+ for(let k=0;k<n;k++)P.push({t:big?"starch":"glc",x:10+rnd()*190,y:15+rnd()*230,a:rnd()*6});
+ const st={lifted:false,t:0,lr:0,rl:0,hist:[],cross:[]};S.spread=st;
+ loop(s=>{const c=G.c;c.fillStyle="#fff";c.fillRect(0,0,640,300);
+  const box={x:5,y:10,w:410,h:240},mid=box.x+box.w/2;
+  c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(box.x,box.y,box.w,box.h);
+  if(!st.lifted){c.strokeStyle=FLAG;c.lineWidth=4;c.beginPath();c.moveTo(mid,box.y);c.lineTo(mid,box.y+box.h);c.stroke();}
+  const sig=(big?1.1:3.2)*Math.sqrt(s);let L=0;
+  P.forEach(p=>{const ox=p.x;let nx=p.x+randn()*sig,ny=p.y+randn()*sig;
+   const r=big?12:5;
+   if(nx<box.x+r)nx=box.x+r;if(nx>box.x+box.w-r)nx=box.x+box.w-r;if(ny<box.y+r)ny=box.y+r;if(ny>box.y+box.h-r)ny=box.y+box.h-r;
+   if(!st.lifted&&((ox<mid)!==(nx<mid)))nx=ox;
+   if(st.lifted&&ox<mid&&nx>=mid){st.lr++;st.cross.push([st.t,1]);}
+   if(st.lifted&&ox>=mid&&nx<mid){st.rl++;st.cross.push([st.t,-1]);}
+   p.x=nx;p.y=ny;if(p.x<mid)L++;drawP(c,p);});
+  if(st.lifted){st.t+=s;if(Math.floor(st.t)%4===0)st.hist.push(L);if(st.hist.length>240)st.hist.shift();}
+  st.cross=st.cross.filter(q=>st.t-q[0]<120);
+  /* graph */
+  const gx=440,gy=20,gw=190,gh=150;c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.moveTo(gx,gy);c.lineTo(gx,gy+gh);c.lineTo(gx+gw,gy+gh);c.stroke();
+  c.font="700 12px Archivo,Arial,sans-serif";c.fillStyle=SOFT;c.textBaseline="top";c.fillText("molecules on the left",gx+4,gy-16);
+  c.setLineDash([4,4]);c.strokeStyle=SHELL;c.beginPath();c.moveTo(gx,gy+gh/2);c.lineTo(gx+gw,gy+gh/2);c.stroke();c.setLineDash([]);
+  c.fillText("half",gx+gw-28,gy+gh/2-15);
+  c.strokeStyle=big?GOLD:SUB;c.lineWidth=2.5;c.beginPath();st.hist.forEach((v,k)=>c.lineTo(gx+k*gw/240,gy+gh-gh*v/n));c.stroke();
+  c.fillStyle=INK;c.font="700 13px Archivo,Arial,sans-serif";
+  const a=st.cross.filter(q=>q[1]>0).length,b=st.cross.filter(q=>q[1]<0).length;
+  c.fillText("Crossing the middle, last few seconds:",gx-6,gy+gh+14);
+  c.font="600 13px Archivo,Arial,sans-serif";c.fillText("left → right  "+a,gx,gy+gh+34);c.fillText("right → left  "+b,gx,gy+gh+52);
+  c.fillStyle=SOFT;c.fillText(st.lifted?"":"Divider down",box.x+box.w/2+10,box.y+6);
+  legend(c,10,272,[big?"starch":"glc"]);});
+}
+
+/* ---------- 3–5 · the bag model ---------- */
+/* Concentrations in mOsm/L, volumes in mL, time in minutes.
+   Water: dV/dt = Lp · Σ σ·(C_in − C_out).  Solute k: dn/dt = −P·(C_in − C_out)  (n in mOsm·mL/1000, kept as C·V).
+   Tubing (12–14 kDa pores): ions fast, glucose slower, sugars slower still, starch and PEG never. */
+const MEM={
+ tubing:{lab:"Dialysis tubing",Lp:6e-4,k:{na:{P:1.0,s:.25},cl:{P:1.0,s:.25},glc:{P:.33,s:.6},sug:{P:.25,s:.8},starch:{P:0,s:1},peg:{P:0,s:1}}},
+ bilayer:{lab:"Plain phospholipid bilayer",Lp:.8e-4,k:{na:{P:0,s:1},cl:{P:0,s:1},glc:{P:0,s:1},sug:{P:0,s:1},starch:{P:0,s:1},peg:{P:0,s:1}}},
+ aqp:{lab:"Bilayer + aquaporins",Lp:6e-4,k:{na:{P:0,s:1},cl:{P:0,s:1},glc:{P:0,s:1},sug:{P:0,s:1},starch:{P:0,s:1},peg:{P:0,s:1}}},
+ glut:{lab:"Bilayer + aquaporins + glucose carriers",Lp:6e-4,k:{na:{P:0,s:1},cl:{P:0,s:1},glc:{P:.33,s:.6},sug:{P:0,s:1},starch:{P:0,s:1},peg:{P:0,s:1}}}};
+const STOCK={na:150,cl:150,glc:300,starch:8};
+const OUT={water:{lab:"plain water",c:{},V:125},
+ syrup:{lab:"corn syrup, 1 : 1 with water",c:{glc:450,sug:300},V:125,fixed:true},
+ sugar:{lab:"strong sugar water (backup)",c:{sug:700},V:125,fixed:true},
+ peg:{lab:"PEG 20,000 (the research-lab way)",c:{peg:350},V:125,fixed:true}};
+function newBag(mem,out){const V=20,n={};Object.keys(STOCK).forEach(k=>n[k]=STOCK[k]*V);
+ const o=OUT[out],no={};Object.keys(o.c).forEach(k=>no[k]=o.c[k]*o.V);
+ return {mem,out,V,V0:V,n,no,t:0,hist:[[0,20]]};}
+function cin(b,k){return (b.n[k]||0)/b.V;}function cout(b,k){return (b.no[k]||0)/OUT[b.out].V;}
+function stepBag(b,dt){const M=MEM[b.mem],O=OUT[b.out];let drive=0;
+ ["na","cl","glc","sug","starch","peg"].forEach(k=>{const d=cin(b,k)-cout(b,k),m=M.k[k];drive+=m.s*d;
+  const fl=m.P*d*dt;if(fl){b.n[k]=Math.max(0,(b.n[k]||0)-fl);if(!O.fixed)b.no[k]=(b.no[k]||0)+fl;}});
+ b.V=Math.max(4,Math.min(34,b.V+M.Lp*drive*dt*b.V0/20));b.t+=dt;}
+function massOf(b){return b.V;} /* 1 mL of solution ≈ 1 g; the solute share is small and nearly constant, so mass tracks volume */
+function runTo(b,tm){while(b.t<tm-1e-9){stepBag(b,.25);if(Math.abs(b.t%1)<.13)b.hist.push([b.t,massOf(b)]);}}
+
+function mountBag(host,opt){
+ const G=canvas(640,330);host.appendChild(G.cv);G.cv.setAttribute("aria-label","A dialysis bag in a beaker, with a balance reading and a mass graph");
+ const B=S.bag[opt.key];const cx=205,cy=170;
+ const ink=[];const keys=["na","cl","glc","starch"];
+ const PT={na:14,cl:14,glc:16,starch:4};
+ keys.forEach(k=>{for(let j=0;j<PT[k];j++)ink.push({t:k,in:true,u:rnd()*2-1,v:rnd()*2-1,a:rnd()*6});});
+ const outs=[];const O=OUT[B.out];Object.keys(O.c).forEach(k=>{for(let j=0;j<(k==="peg"?18:34);j++)outs.push({t:k,x:15+rnd()*375,y:40+rnd()*270,a:rnd()*6});});
+ ink.forEach(p=>{let r;do{p.u=rnd()*2-1;p.v=rnd()*2-1;r=p.u*p.u+p.v*p.v;}while(r>.8);});
+ loop(s=>{const c=G.c;c.clearRect(0,0,640,330);
+  if(opt.running&&opt.running()){const tgt=opt.until();if(B.t<tgt){runTo(B,Math.min(tgt,B.t+.6*s));if(B.t>=tgt-1e-6)opt.done&&opt.done();}}
+  /* beaker */
+  c.fillStyle=B.out==="water"?"#EEF6FA":(B.out==="peg"?"#EEF0EE":"#FBF1D8");c.fillRect(10,30,390,290);
+  c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(8,20);c.lineTo(8,322);c.lineTo(402,322);c.lineTo(402,20);c.stroke();
+  c.font="700 12px Archivo,Arial,sans-serif";c.fillStyle=SOFT;c.textBaseline="top";c.fillText("Beaker: "+OUT[B.out].lab,16,36);
+  /* bag size follows volume */
+  const f=Math.sqrt(B.V/20),a=120*f,b=78*f;
+  outs.forEach(p=>{p.x+=randn()*1.2*s;p.y+=randn()*1.2*s;if(p.x<16)p.x=16;if(p.x>394)p.x=394;if(p.y<52)p.y=52;if(p.y>316)p.y=316;
+   const d=((p.x-cx)/a)**2+((p.y-cy)/b)**2;if(d<1.15){const k=Math.sqrt(1.15/d);p.x=cx+(p.x-cx)*k;p.y=cy+(p.y-cy)*k;}drawP(c,p);});
+  /* which drawn solutes should be outside, from the model */
+  keys.forEach(k=>{const frac=1-(B.n[k]||0)/(STOCK[k]*20);const mine=ink.filter(p=>p.t===k);const wantOut=Math.round(frac*mine.length);
+   let nowOut=mine.filter(p=>!p.in).length;
+   for(const p of mine){if(nowOut>=wantOut)break;if(p.in){p.in=false;p.x=cx+p.u*a*1.15+(p.u>0?14:-14);p.y=cy+p.v*b*1.15;nowOut++;}}});
+  c.fillStyle=B.mem==="tubing"?"rgba(255,255,255,.7)":"rgba(244,235,248,.75)";c.beginPath();c.ellipse(cx,cy,a,b,0,0,7);c.fill();
+  ink.forEach(p=>{if(p.in){p.u+=randn()*.03*s;p.v+=randn()*.03*s;const r=p.u*p.u+p.v*p.v;if(r>.78){p.u*=.97;p.v*=.97;}p.x=cx+p.u*a;p.y=cy+p.v*b;}
+   else{p.x+=randn()*1.4*s;p.y+=randn()*1.4*s;if(p.x<16)p.x=16;if(p.x>394)p.x=394;if(p.y<52)p.y=52;if(p.y>316)p.y=316;
+    const d=((p.x-cx)/a)**2+((p.y-cy)/b)**2;if(d<1.1){const k=Math.sqrt(1.1/d);p.x=cx+(p.x-cx)*k;p.y=cy+(p.y-cy)*k;}}
+   drawP(c,p);});
+  /* membrane */
+  c.lineWidth=B.mem==="tubing"?3:5;c.strokeStyle=B.mem==="tubing"?BOND:"#6B4E8C";
+  if(B.mem==="tubing")c.setLineDash([9,5]);c.beginPath();c.ellipse(cx,cy,a,b,0,0,7);c.stroke();c.setLineDash([]);
+  if(B.mem!=="tubing"){c.lineWidth=1.5;c.strokeStyle="#fff";c.beginPath();c.ellipse(cx,cy,a,b,0,0,7);c.stroke();}
+  /* clamps */
+  c.fillStyle=INK;c.fillRect(cx-a-10,cy-6,12,12);c.fillRect(cx+a-2,cy-6,12,12);
+  /* water arrows */
+  const flow=B.hist.length>1?(B.hist[B.hist.length-1][1]-B.hist[Math.max(0,B.hist.length-3)][1]):0;
+  if(Math.abs(flow)>.03){const inw=flow>0;c.strokeStyle="#4F8DB8";c.fillStyle="#4F8DB8";c.lineWidth=3;
+   [[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy])=>{const x1=cx+dx*(a+(inw?40:6)),y1=cy+dy*(b+(inw?34:6)),x2=cx+dx*(a+(inw?6:40)),y2=cy+dy*(b+(inw?6:34));
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const an=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-9*Math.cos(an-.5),y2-9*Math.sin(an-.5));c.lineTo(x2-9*Math.cos(an+.5),y2-9*Math.sin(an+.5));c.closePath();c.fill();});
+   c.font="700 12px Archivo,Arial,sans-serif";c.fillStyle="#2F6E97";c.textBaseline="bottom";c.fillText(inw?"net water in":"net water out",cx+10,cy-b-(inw?22:12));c.textBaseline="top";}
+  /* balance and graph */
+  const m=massOf(B),pc=(m-20)/20*100;
+  c.fillStyle="#fff";c.fillRect(420,20,215,300);c.strokeStyle=RULE;c.lineWidth=1.5;c.strokeRect(420,20,215,300);
+  c.fillStyle=INK;c.font="700 13px Archivo,Arial,sans-serif";c.fillText("Balance",432,30);
+  c.font="700 26px Archivo,Arial,sans-serif";c.fillText(m.toFixed(1)+" g",432,48);
+  c.font="700 14px Archivo,Arial,sans-serif";c.fillStyle=pc>=0?SOLID:FLAG;c.fillText((pc>=0?"+":"")+pc.toFixed(1)+"%  since the start",432,80);
+  c.fillStyle=SOFT;c.font="600 12px Archivo,Arial,sans-serif";c.fillText(Math.round(B.t)+" min in the beaker",432,100);
+  const gx=440,gy=140,gw=180,gh=140,tmax=Math.max(40,opt.tmax||40),mlo=0,mhi=35;
+  c.strokeStyle=INK;c.lineWidth=1.3;c.beginPath();c.moveTo(gx,gy);c.lineTo(gx,gy+gh);c.lineTo(gx+gw,gy+gh);c.stroke();
+  c.setLineDash([3,4]);c.strokeStyle=SHELL;const y20=gy+gh-(20-mlo)/(mhi-mlo)*gh;c.beginPath();c.moveTo(gx,y20);c.lineTo(gx+gw,y20);c.stroke();c.setLineDash([]);
+  c.fillStyle=SOFT;c.font="600 11px Archivo,Arial,sans-serif";c.fillText("20 g",gx-30,y20-6);c.fillText("35",gx-18,gy-6);c.fillText("0",gx-12,gy+gh-6);
+  c.fillText("0",gx-3,gy+gh+5);c.fillText(tmax+" min",gx+gw-34,gy+gh+5);
+  (opt.ghost||[]).forEach(g=>{c.strokeStyle=g.col;c.lineWidth=1.6;c.setLineDash([5,4]);c.beginPath();g.h.forEach(q=>{if(q[0]<=tmax)c.lineTo(gx+q[0]/tmax*gw,gy+gh-(q[1]-mlo)/(mhi-mlo)*gh);});c.stroke();c.setLineDash([]);});
+  c.strokeStyle=B.out==="water"?BOND:FLAG;c.lineWidth=2.6;c.beginPath();B.hist.forEach(q=>{if(q[0]<=tmax)c.lineTo(gx+q[0]/tmax*gw,gy+gh-(Math.max(mlo,Math.min(mhi,q[1]))-mlo)/(mhi-mlo)*gh);});c.stroke();
+  c.fillStyle=SOFT;c.fillText("bag mass over time",gx+22,gy-24);
+  legend(c,16,300,[...new Set(["na","cl","glc","starch"].concat(Object.keys(OUT[B.out].c)))]);});
+}
+
+/* ---------- the test wells (bag in water) ---------- */
+function wellsSVG(B,shown){const o=k=>(B.no[k]||0)/OUT[B.out].V;
+ const res=[{lab:"Iodine",tests:"starch",pos:o("starch")>1,col:shown?(o("starch")>1?"#22223A":"#E7B54A"):"#F6F1E4",say:"amber: no starch"},
+  {lab:"Silver nitrate",tests:"chloride (Cl⁻)",pos:o("cl")>4,col:shown?(o("cl")>4?"#E9E9E4":"#F6F6F2"):"#F6F1E4",say:"white and cloudy: chloride"},
+  {lab:"Benedict's, heated",tests:"glucose",pos:o("glc")>4,col:shown?(o("glc")>4?"#D9822B":"#3F6FB5"):"#F6F1E4",say:"green to orange: glucose"}];
+ return `<svg viewBox="0 0 600 170" aria-label="Three wells testing the beaker water">${res.map((r,k)=>{const x=100+k*200;
+  return `<circle cx="${x}" cy="62" r="40" fill="${r.col}" stroke="${INK}" stroke-width="2"/>${shown&&r.lab==="Silver nitrate"&&r.pos?Array.from({length:22},(_,j)=>`<circle cx="${x-28+((j*37)%56)}" cy="${40+((j*23)%46)}" r="2.6" fill="#fff" stroke="#BFBFB8"/>`).join(""):""}
+  <text x="${x}" y="122" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="15" fill="${INK}">${r.lab}</text>
+  <text x="${x}" y="141" text-anchor="middle" font-family="Archivo,Arial" font-size="13" fill="${SOFT}">tests for ${r.tests}</text>
+  <text x="${x}" y="160" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="13" fill="${shown?(r.pos?SOLID:FLAG):SOFT}">${shown?(r.pos?"positive":"negative"):"not tested yet"}</text>`;}).join("")}</svg>`;}
+
+/* ---------- 5 · the onion cell ---------- */
+function onionSVG(state){/* state: water | salt | back */
+ const k=state==="salt"?.62:1;const cx=300,cy=110,w=420,h=150;const iw=(w-24)*k,ih=(h-24)*(state==="salt"?.74:1);
+ const rr=state==="salt"?40:12;
+ return `<svg viewBox="0 0 600 230" aria-label="A red onion cell, membrane and wall">
+ <rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="6" fill="${state==="salt"?"#F6EEF3":"#F3E6EE"}" stroke="#6C8A3E" stroke-width="8"/>
+ <rect x="${cx-iw/2}" y="${cy-ih/2}" width="${iw}" height="${ih}" rx="${rr}" fill="${state==="salt"?"#7C2E6E":"#B2508F"}" stroke="#4B1F48" stroke-width="2.5" style="transition:all 1.2s ease"/>
+ <circle cx="${cx-iw/2+30}" cy="${cy}" r="11" fill="#E9D7E3" stroke="#4B1F48" stroke-width="1.5" style="transition:all 1.2s ease"/>
+ <text x="${cx-w/2}" y="${cy+h/2+28}" font-family="Archivo,Arial" font-weight="700" font-size="14" fill="#6C8A3E">cell wall (stays put)</text>
+ <text x="${cx+w/2}" y="${cy+h/2+28}" text-anchor="end" font-family="Archivo,Arial" font-weight="700" font-size="14" fill="#4B1F48">membrane around the purple vacuole</text>
+ <text x="${cx}" y="22" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="15" fill="${INK}">${state==="water"?"Tap water":state==="salt"?"20% salt water, 5 minutes":"Fresh water wicked back under the cover slip"}</text>
+ ${state==="salt"?`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-family="Archivo,Arial" font-size="13" font-weight="700" fill="#fff">water left</text>`:""}
+ </svg>`;}
+
+/* ---------- the steps ---------- */
+function q(id,prompt,opts,right,why,opt){return Object.assign({id,prompt,opts,right,why},opt||{});}
+const STEPS={
+jiggle:()=>[
+ {id:"j1",say:"Put a speck of carmine in a drop of water and look at 400×. Every grain shivers in place, with nothing pushing it. Watch the small grains, the clumps, and the milk fat globules.",stage:"jiggle",
+  ctl:["temp","trail"],ask:q("j1","Which shivers the most?",["The smallest grains","The big clumps","They all shiver the same"],0,"Small grains get hit by fewer water molecules at once, so the hits don't cancel out. A clump is hit from every side at once, and the pushes mostly balance.",{pred:"Brownian: which shivers most"})},
+ {id:"j2",say:"Turn on <b>Show the water</b>. Water molecules are far too small to see, even at 400×, but they are there, moving fast.",stage:"jiggle",ctl:["water","temp"],
+  ask:q("j2","What moves the grains?",["Water molecules bumping them unevenly from all sides","The grains swim on their own","The microscope light pushes them along"],0,"Every grain is in a crowd of moving water molecules. At any instant a few more hit one side than the other, so the grain lurches. That uneven bumping is Brownian movement.")},
+ {id:"j3",say:"Now turn on <b>Slide drifting</b>. This is the usual reason the slide is hard to read: the water under the cover slip is flowing.",stage:"jiggle",ctl:["drift","trail"],
+  ask:q("j3","Every grain slides the same way together. Is that Brownian movement?",["No. That is the water flowing. Brownian movement goes every way at once.","Yes. It is faster Brownian movement."],0,"Brownian movement goes every which way, so neighbouring grains move independently. Grains that all slide together are being carried by a current. Use a smaller drop, wait a minute for it to settle, or seal the cover slip edges.")},
+ {id:"j4",say:"Compare <b>5 °C</b>, <b>22 °C</b> and <b>35 °C</b> (the slide after five minutes under the lamp).",stage:"jiggle",ctl:["temp","trail"],
+  ask:q("j4","Going from room temperature to under the lamp, the shivering…",["Gets a little faster, enough to notice side by side but not huge","Gets many times faster","Stops"],0,"Warmer water molecules move faster and the water gets less thick, so grains shiver more. From 22 °C to 35 °C the change is real but modest, about a fifth more. Compare a cold slide with a warm one side by side, rather than one slide before and after.")}],
+spread:()=>[
+ {id:"s1",say:"Glucose is crowded on the left. The divider is down. Make your prediction, then press <b>Lift the divider</b>.",stage:"spread",ctl:["lift"],
+  ask:q("s1","After the glucose has spread evenly, the molecules…",["Keep moving, and about as many cross each way","Stop moving, because they are spread out","All go back to the left"],0,"Molecules never stop moving. Once they are spread evenly, about as many cross left to right as right to left, so nothing changes overall. That balance is equilibrium. Watch the two crossing counters.",{pred:"After spreading, molecules"})},
+ {id:"s2",say:"Switch to <b>big molecules</b> (starch) and lift the divider again.",stage:"spread",ctl:["size","lift"],
+  ask:q("s2","Which spreads faster?",["Small glucose","Big starch","Both at the same speed"],0,"Small molecules shiver faster, just as the small grains did, so they spread faster. Nothing is spending energy here. Diffusion runs on the molecules' own motion, which is why it is called passive.")}],
+bag:()=>[
+ {id:"b1",say:"Lab 5, Bag A. The bag is dialysis tubing, a film with holes too small to see. It holds 20 g of stock: <b>salt (Na⁺ and Cl⁻), glucose and starch</b>. It goes into a beaker of plain water at the start of class and stays about 35 minutes.",stage:"bag",bag:"A",
+  ask:q("b1","Predict: after 35 minutes, the bag will…",["Gain mass","Lose mass","Stay the same"],0,"Water moves toward the side with more dissolved particles that can't easily cross. The inside starts with far more, so water comes in.",{pred:"Bag A in water, mass will",gate:true})},
+ {id:"b2",say:"Press <b>Soak 35 minutes</b>, then <b>Test the beaker water</b> with the three reagents you'll use on lab day.",stage:"bag",bag:"A",soak:35,wells:true,
+  ask:q("b2","Which ended up in the beaker water?",["Salt and glucose, but not starch","All three","Only starch","None of them"],0,"The holes in the tubing let small ions and glucose through, so silver nitrate and Benedict's turn positive. Starch is a chain of thousands of glucoses, far too big, so iodine stays amber.",{pred:"Bag A, found in the beaker"})},
+ {id:"b3",say:"Look at the mass graph and the arrows.",stage:"bag",bag:"A",soak:35,
+  ask:q("b3","Why did the bag gain mass?",["Water moved in, toward the side with more dissolved particles","Salt and glucose moved in from the beaker","The starch swelled up"],0,"Salt and glucose were leaving, not arriving, so they cannot explain the gain. Water came in by osmosis, pulled toward the more crowded solution inside."+(DE()?" Glucose leaves slowly, so its difference lasts through the 35 minutes and does most of the pulling. Given hours, only the starch would be left holding water in.":""))}],
+syrup:()=>[
+ {id:"y1",say:"Lab 5, Bag B. Same tubing, same 20 g of stock. This time the beaker holds <b>corn syrup mixed 1 : 1 with water</b>, far more crowded with sugar than the bag. If the syrup runs out, strong sugar water is the backup.",stage:"bag",bag:"B",outsel:true,
+  ask:q("y1","Predict: after 35 minutes, Bag B will…",["Lose mass","Gain mass","Stay the same"],0,"Now the beaker is the more crowded side. Water leaves the bag, toward the syrup.",{pred:"Bag B in corn syrup, mass will",gate:true})},
+ {id:"y2",say:"Press <b>Soak 35 minutes</b>, then <b>Keep going to 3 hours</b>. The faint dashed line is Bag A, for comparison.",stage:"bag",bag:"B",outsel:true,soak:35,more:180,
+  ask:q("y2","With corn syrup or sugar water outside, does the bag keep shrinking?",["No. It slows down, because sugar leaks in through the holes","Yes, at the same speed forever","It speeds up"],0,"Sugar molecules are small enough to creep through the holes slowly. As sugar builds up inside, the two sides get more alike and the water stops leaving so fast.")},
+ {id:"y3",say:"Switch the beaker to <b>PEG 20,000</b> and run it to 3 hours. PEG is a long, water-loving chain, much bigger than the holes.",stage:"bag",bag:"B",outsel:true,soak:35,more:180,
+  ask:q("y3","Why do research labs put a dialysis bag in PEG to concentrate a protein?",["PEG is too big to get in, so it keeps pulling water out","PEG pumps the water out with energy","PEG dissolves the tubing"],0,"A molecule too big for the holes can never even out across them, so the water keeps leaving and the protein left inside gets more concentrated. Corn syrup does the same job for a while, then sugar leaks in.")},
+ ...(DE()?[]:[{id:"card",card:true,say:"Your lab-day predictions. Copy them into <b>Part A</b> of your Lab 5 report, or take a screenshot."}])],
+cell:()=>[
+ {id:"c1",say:"Real cells are not wrapped in tubing. Run Bag A again with a different membrane each time: tubing, a <b>plain phospholipid bilayer</b>, the bilayer with <b>aquaporins</b> (water channels), then with <b>glucose carriers</b> added.",stage:"bag",bag:"C",memsel:true,soak:35,
+  ask:q("c1","With a plain bilayer, what still crosses?",["Water, slowly","Salt and glucose","Starch"],0,"The oily middle of the bilayer stops ions and polar glucose completely. Water still crosses, slowly. Aquaporins speed it up a lot without changing its direction. So a bare membrane holds in everything the tubing let out, and the bag swells more.")},
+ {id:"c2",say:"In the lab, glucose went straight through the tubing. Your red blood cells can't rely on holes.",stage:"bag",bag:"C",memsel:true,soak:35,
+  ask:q("c2","What lets glucose into a red blood cell?",["A carrier protein that changes shape, with no ATP (facilitated diffusion)","Holes in the bilayer, the same as tubing","A pump that always spends ATP"],0,"Glucose goes down its gradient through a carrier protein (GLUT1 in red blood cells). That is facilitated diffusion: a protein makes the path, and the gradient sets the direction. Tubing sorts only by size. A membrane sorts by chemistry and by which proteins it carries.")},
+ {id:"c3",say:"Back to Q2 Day 1, when you wrote a SAM question about an onion cell in salt water. On lab day you put red onion skin in 20% salt water and look at 100×.",stage:"onion",
+  ask:q("c3","Predict: in salt water, the red onion cell…",["The purple part shrinks away from the wall; the wall stays put","The whole cell bursts","The whole cell, wall and all, shrinks evenly"],0,"Water leaves by osmosis into the salty, crowded outside. The membrane and the purple vacuole shrink and pull away from the stiff wall. That is plasmolysis.",{pred:"Onion cell in salt water",gate:true})},
+ {id:"c4",say:"Now <b>wick fresh water</b> back under the cover slip: touch a paper towel to one edge and add a drop of water at the other.",stage:"onion",back:true,
+  ask:q("c4","The purple part fills the cell again. What does that tell you?",["Osmosis runs either way, set by which side is more crowded, and costs nothing","The cell pumped the water back in with ATP","The salt soaked into the wall"],0,"The cell spent no energy either way. Water simply moved toward whichever side had more dissolved particles. As long as the cell is alive and its membrane intact, the process reverses.")},
+ {id:"card",card:true,say:"Your lab-day predictions. Copy them into <b>Part A</b> of your Lab 5 report, or take a screenshot."}]};
+
+let SC=[];
+function build(){SC=STEPS[S.tab]();}
+
+/* ---------- state for bag runs ---------- */
+S.bag={};
+function resetBag(key){const tab=S.tab;
+ if(key==="A")S.bag.A=newBag("tubing","water");
+ if(key==="B")S.bag.B=newBag("tubing",S.ctl.out||"syrup");
+ if(key==="C")S.bag.C=newBag(S.ctl.mem||"tubing","water");}
+function ghostA(){const g=newBag("tubing","water");runTo(g,180);return g.hist;}
+let GHOST=null;
+
+/* ---------- render ---------- */
+function ctlHTML(names){const T=S.ctl;const b=(k,lab,on)=>`<button type="button" class="btn" data-c="${k}" aria-pressed="${on?"true":"false"}">${lab}</button>`;
+ let h="";names.forEach(n=>{
+  if(n==="temp")h+=`<div class="seg" role="group" aria-label="Temperature">${[5,22,35].map(t=>`<button type="button" data-temp="${t}" aria-pressed="${T.temp===t}">${t} °C</button>`).join("")}</div>`;
+  if(n==="water")h+=b("water","Show the water",T.water);
+  if(n==="drift")h+=b("drift","Slide drifting",T.drift);
+  if(n==="trail")h+=b("trail","Show paths",T.trail);
+  if(n==="lift")h+=`<button type="button" class="btn act" id="lift">Lift the divider</button><button type="button" class="btn" id="reset">Reset</button>`;
+  if(n==="size")h+=`<div class="seg" role="group" aria-label="Molecule size">${[["small","Small glucose"],["big","Big starch"]].map(([k,l])=>`<button type="button" data-size="${k}" aria-pressed="${(T.size||"small")===k}">${l}</button>`).join("")}</div>`;});
+ return h;}
+function render(){stopAnim();build();const st=S.t[S.tab];if(st.i>=SC.length)st.i=0;const s=SC[st.i];
+ const tabk=TABS.findIndex(t=>t.id===S.tab);
+ let h=`<div class="stepline"><span class="chip">${tabk+1} · ${TABS[tabk].name.replace("<br>"," ")}</span><span class="dots">${SC.map((x,k)=>`<i class="${k<=st.i?"on":""}"></i>`).join("")}</span></div>`;
+ h+=`<p class="say">${s.say}</p>`;
+ if(s.card){h+=cardHTML();}
+ else{
+  if(s.outsel)h+=`<div class="seg" role="group" aria-label="What is in the beaker" style="margin:.2rem 0 .5rem;flex-wrap:wrap">${["syrup","sugar","peg"].map(k=>`<button type="button" data-out="${k}" aria-pressed="${(S.ctl.out||"syrup")===k}">${k==="syrup"?"Corn syrup 1 : 1":k==="sugar"?"Sugar water (backup)":"PEG 20,000"}</button>`).join("")}</div>`;
+  if(s.memsel)h+=`<div class="stopsb" role="group" aria-label="Membrane" style="grid-template-columns:repeat(4,1fr)">${["tubing","bilayer","aqp","glut"].map(k=>`<button type="button" data-mem="${k}" aria-pressed="${(S.ctl.mem||"tubing")===k}">${MEM[k].lab}</button>`).join("")}</div>`;
+  h+=`<div class="stage" id="stage"></div>`;
+  if(s.ctl)h+=`<div class="btnrow">${ctlHTML(s.ctl)}</div>`;
+  if(s.bag){h+=`<div class="btnrow"><button type="button" class="btn act" id="soak">Soak 35 minutes</button>${s.more?`<button type="button" class="btn" id="more">Keep going to 3 hours</button>`:""}${s.wells?`<button type="button" class="btn" id="test">Test the beaker water</button>`:""}<button type="button" class="btn" id="redo">Start over</button></div>`;
+   if(s.wells)h+=`<div class="stage" id="wells" style="margin-top:.6rem"></div>`;}
+  if(s.stage==="onion")h+=`<div class="btnrow"><div class="seg" role="group" aria-label="Slide">${[["water","Tap water"],["salt","20% salt water"]].concat(s.back?[["back","Wick water back"]]:[]).map(([k,l])=>`<button type="button" data-onion="${k}" aria-pressed="${(S.ctl.onion||"water")===k}">${l}</button>`).join("")}</div></div>`;
+  if(s.ask){const a=s.ask,p=S.pick[a.id];
+   h+=`<p class="say sm" style="margin-top:.8rem"><b>${a.prompt}</b></p><div class="choices one">${a.opts.map((o,k)=>`<button type="button" class="choice ${p===undefined?"":(k===a.right?"right":(k===p?"wrong":""))}" data-pick="${k}" ${p!==undefined?"disabled":""}>${o}</button>`).join("")}</div>`;
+   h+=`<p class="fb ${p===undefined?"":(p===a.right?"ok":"no")}" id="fb">${p===undefined?"":(p===a.right?"Right. ":"Not this time. ")+a.why}</p>`;}}
+ const last=st.i===SC.length-1;const ready=!s.ask||S.pick[s.ask.id]!==undefined;
+ const nextTab=TABS[tabk+1]&&tabk+1<LEVELS[S.level].tabs?TABS[tabk+1]:null;
+ h+=`<div class="btnrow"><button type="button" class="btn" id="back" ${st.i===0?"disabled":""}>&larr; Back</button>`+
+  (last?(nextTab?`<a class="btn go nextup" href="#${nextTab.id}">Next: ${nextTab.name.replace("<br>"," ")} &rarr;</a>`:`<button type="button" class="btn go" id="again">Start again</button>`)
+   :`<button type="button" class="btn go ${ready?"nextup":""}" id="next" ${ready?"":"disabled"}>Next &rarr;</button>`)+`</div>`;
+ root.innerHTML=h;wire(s);}
+
+function wire(s){const st=S.t[S.tab];
+ $("#back").onclick=()=>go(st.i-1);const n=$("#next");if(n)n.onclick=()=>go(st.i+1);
+ const ag=$("#again");if(ag)ag.onclick=()=>{S.t=freshAll();S.pick={};location.hash="#jiggle";render();};
+ $$("[data-pick]").forEach(b=>b.onclick=()=>{S.pick[s.ask.id]=+b.dataset.pick;render();});
+ $$("[data-temp]").forEach(b=>b.onclick=()=>{S.ctl.temp=+b.dataset.temp;$$("[data-temp]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+ $$("[data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.c;S.ctl[k]=!S.ctl[k];b.setAttribute("aria-pressed",S.ctl[k]);});
+ $$("[data-size]").forEach(b=>b.onclick=()=>{S.ctl.size=b.dataset.size;render();});
+ $$("[data-out]").forEach(b=>b.onclick=()=>{S.ctl.out=b.dataset.out;resetBag("B");render();});
+ $$("[data-mem]").forEach(b=>b.onclick=()=>{S.ctl.mem=b.dataset.mem;resetBag("C");render();});
+ $$("[data-onion]").forEach(b=>b.onclick=()=>{S.ctl.onion=b.dataset.onion;$$("[data-onion]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#stage").innerHTML=onionSVG(S.ctl.onion);});
+ const stage=$("#stage");if(!stage)return;
+ if(s.stage==="jiggle")mountJiggle(stage);
+ if(s.stage==="spread"){mountSpread(stage);const L=$("#lift");L.onclick=()=>{S.spread.lifted=true;L.disabled=true;};$("#reset").onclick=()=>render();}
+ if(s.stage==="onion"){if(!S.ctl.onion)S.ctl.onion="water";stage.innerHTML=onionSVG(S.ctl.onion);}
+ if(s.bag){if(!S.bag[s.bag])resetBag(s.bag);const B=S.bag[s.bag];
+  const gate=s.ask&&s.ask.gate&&S.pick[s.ask.id]===undefined;
+  const R={run:false,until:B.t};
+  const opt={key:s.bag,running:()=>R.run,until:()=>R.until,tmax:(B.t>40||R.until>40)?180:40,done:()=>{R.run=false;},ghost:s.bag==="B"?[{col:BOND,h:GHOST||(GHOST=ghostA())}]:[]};
+  mountBag(stage,opt);
+  const so=$("#soak");so.disabled=gate||B.t>=35;if(gate)so.title="Make your prediction first";
+  so.onclick=()=>{R.until=35;R.run=true;so.disabled=true;};
+  const mo=$("#more");if(mo){mo.onclick=()=>{if(B.t<35)return;opt.tmax=180;R.until=180;R.run=true;mo.disabled=true;};}
+  $("#redo").onclick=()=>{resetBag(s.bag);render();};
+  const w=$("#wells");if(w){const t=$("#test");const paint=sh=>w.innerHTML=wellsSVG(B,sh);paint(S.ctl.tested&&B.t>=35);
+   t.onclick=()=>{if(B.t<35){w.innerHTML=wellsSVG(B,false)+`<p class="cap" style="padding:0 .6rem .5rem">Soak the bag first.</p>`;return;}S.ctl.tested=true;paint(true);};}}}
+
+function cardHTML(){const rows=[];TABS.slice(0,LEVELS[S.level].tabs).map(t=>STEPS[t.id]).forEach(f=>f().forEach(s=>{if(s.ask&&s.ask.pred){const p=S.pick[s.ask.id];rows.push([s.ask.pred,p===undefined?"— not answered yet —":s.ask.opts[p]]);}}));
+ return `<table class="dtab" style="max-width:none"><thead><tr><th style="text-align:left">Prediction</th><th style="text-align:left">Your answer</th><th>On lab day</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="text-align:left">${r[0]}</td><td style="text-align:left">${r[1]}</td><td style="color:var(--ink-soft)">see it, then fill in</td></tr>`).join("")}</tbody></table>
+ <div class="note">On lab day, half the groups run Bag A in water and half run Bag B in corn syrup. The class table puts both bags side by side.</div>`;}
+
+function go(i){const st=S.t[S.tab];if(i<0||i>=SC.length)return;st.i=i;render();try{root.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}
+function allowed(id){const k=TABS.findIndex(t=>t.id===id);return k>=0&&k<LEVELS[S.level].tabs;}
+function paint(){document.querySelectorAll("#levelsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===S.level?"true":"false"));
+ document.getElementById("secbar").innerHTML=TABS.map((t,k)=>k<LEVELS[S.level].tabs?`<a href="#${t.id}" aria-current="${t.id===S.tab}">${k+1} &middot; ${t.name}</a>`:`<span>${k+1} &middot; ${t.name}<small>${t.lock}</small></span>`).join("");
+ const bl=document.getElementById("backlink");
+ if(S.level==="de"){bl.href="../de-biology-101-resources.html#unit-5";bl.innerHTML="&larr; DE Biology 101 Resources";}else{bl.href="../classroom-tools.html";bl.innerHTML="&larr; Biology Classroom Tools";}}
+function show(){let h="";try{h=location.hash.replace("#","");}catch(e){}S.tab=allowed(h)?h:"jiggle";paint();render();}
+S.ctl={temp:22,water:false,drift:false,trail:false,size:"small",out:"syrup",mem:"tubing",onion:"water"};
+document.querySelectorAll("#levelsw button").forEach(b=>b.onclick=()=>{if(!LEVELS[b.dataset.level]||b.dataset.level===S.level)return;S.level=b.dataset.level;remember(S.level);
+ if(!allowed(S.tab)){S.tab="jiggle";try{history.replaceState(null,"","#jiggle");}catch(e){}}paint();render();});
+window.addEventListener("hashchange",show);show();
+
+if(TEACHER){const t=document.getElementById("teacher");t.classList.remove("hidden");
+ t.innerHTML=`<h2>Teacher key</h2><ul>
+ <li><b>Levels.</b> SOL Bio: sections 1 to 4 and the predictions card at the end of 4. DE Biology: all five; the card moves to the end of 5 and adds the onion prediction.</li>
+ <li><b>1 · Never still.</b> j1 smallest grains; j2 uneven water hits; j3 no, that is drift (current); j4 a little faster. The model scales shivering with √(T/η·r): 22 → 35 °C is about 1.2×, 5 → 35 °C about 1.6×. This is why "watch it warm up" is hard to see on one slide. Run two slides side by side.</li>
+ <li><b>2 · Spreading out.</b> s1 keeps moving, equal crossings (equilibrium); s2 small glucose.</li>
+ <li><b>3 · Bag in water.</b> b1 gain; b2 salt and glucose out, starch in (iodine negative, silver nitrate cloudy white, Benedict's green–orange); b3 water in by osmosis. Model: 20 g bag, about +3.4 g (+17%) at 35 min, still climbing slowly at 3 hours.</li>
+ <li><b>4 · Bag in syrup.</b> y1 lose; y2 slows because sugar leaks in (sugar water can turn back toward gain over hours); y3 PEG never crosses, so water keeps leaving. Model at 35 min: corn syrup 1 : 1 about −4 g (−20%), sugar water about −5 g, PEG about −3 g. By 3 hours the syrup and sugar bags level off near 12–14 g, while the PEG bag keeps falling until it is nearly empty.</li>
+ <li><b>5 · A real membrane (DE).</b> c1 water, slowly; c2 GLUT1 carrier, facilitated diffusion; c3 plasmolysis; c4 osmosis reverses, no ATP.</li>
+ <li><b>What is simplified.</b> Each dot stands for many molecules. The mass model treats the beaker as large and uses round-number permeabilities for 12–14 kDa tubing; real bags vary with tubing, clamping and blotting. The direction and the shape of each curve are the point, not the grams.</li></ul>`;}
+
+/* for the automated tests: the model only */
+window.BB={newBag,runTo,stepBag,massOf,MEM,OUT,STOCK,state:S,levels:LEVELS,tabs:TABS,steps:STEPS};
+})();
+</script>
+</body>
+</html>
