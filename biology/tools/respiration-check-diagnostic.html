@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Twenty-four questions across the eight stops of Campbell Chapter 7 - redox, the electron carriers, the four stages and their rooms, glycolysis, the citric acid cycle, the proton gradient, oxygen and the whole-glucose tally, and fermentation - each one answered with the reasoning and followed by something to count out on paper.">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/respiration-check-diagnostic.html">
+<meta name="author" content="J. R. Schwebach">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Respiration Check - The Eight Stops of Chapter 7">
+<meta property="og:description" content="Twenty-four questions across the eight stops of Campbell Chapter 7 - redox, the electron carriers, the four stages and their rooms, glycolysis, the citric acid cycle, the proton gradient, oxygen and the whole-glucose tally, and fermentation - each one answered with the reasoning and followed by something to count out on paper.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/respiration-check-diagnostic.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Respiration Check | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;
+  --card:#FFFFFF;
+  --ink:#1D1A15;
+  --ink-soft:#5A544A;
+  --bond:#1F7A8C;
+  --bond-soft:#DEEBEE;
+  --shell:#D2CCC0;
+  --rule:#DDD8CE;
+  --flag:#B85042;
+  --flag-soft:#F7E9E6;
+  --solid:#3F7A55;
+  --solid-soft:#E2EDE6;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15130F;
+    --card:#1D1A15;
+    --ink:#EDE9E1;
+    --ink-soft:#A8A198;
+    --bond:#6FC0CE;
+    --bond-soft:#172E33;
+    --shell:#423D34;
+    --rule:#332E27;
+    --flag:#E08A7C;
+    --flag-soft:#2E1E1A;
+    --solid:#7FC395;
+    --solid-soft:#18291E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15130F;--card:#1D1A15;--ink:#EDE9E1;--ink-soft:#A8A198;
+  --bond:#6FC0CE;--bond-soft:#172E33;--shell:#423D34;--rule:#332E27;
+  --flag:#E08A7C;--flag-soft:#2E1E1A;--solid:#7FC395;--solid-soft:#18291E;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:18px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:46rem;margin:0 auto;padding:2rem 1.15rem 5rem}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.75rem,5.5vw,2.5rem);
+  line-height:1.1;letter-spacing:-0.015em;margin:0 0 .75rem}
+h2{font-family:var(--sans);font-weight:600;font-size:1.2rem;letter-spacing:-0.01em;margin:2.5rem 0 .6rem}
+p{margin:0 0 1rem;max-width:36rem}
+.lede{font-size:1.06rem;color:var(--ink-soft)}
+.fine{font-size:.9rem;color:var(--ink-soft);line-height:1.45}
+.sop-back{display:inline-block;margin:0 0 .9rem;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--bond);text-decoration:none}
+.sop-back:hover{text-decoration:underline}
+.sop-eyebrow{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .35rem}
+.sop-foot{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.82rem;line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+
+/* ---- tile grid : one card per idea, coloured the way the board is coloured ---- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:1.6rem 0 1.8rem}
+@media (max-width:34rem){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:24rem){.grid{grid-template-columns:repeat(2,1fr)}}
+.tile{
+  position:relative;background:var(--card);border:1.5px solid var(--shell);
+  border-left:5px solid var(--accent,var(--shell));
+  border-radius:3px;padding:.7rem .6rem .6rem;min-height:6rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.tile .idx{font-family:var(--sans);font-size:.7rem;font-weight:600;color:var(--ink-soft)}
+.tile .sym{font-family:var(--sans);font-size:1.35rem;font-weight:700;line-height:1;margin:.2rem 0 .3rem;letter-spacing:-0.01em;color:var(--accent,var(--ink))}
+.tile .nm{font-family:var(--sans);font-size:.74rem;font-weight:500;color:var(--ink-soft);line-height:1.25}
+.tile.solid{background:var(--solid-soft);border-color:var(--solid)}
+.tile.mid{background:var(--bond-soft);border-color:var(--bond)}
+.tile.flag{background:var(--flag-soft);border-color:var(--flag);border-width:2.5px;border-left-width:5px}
+.tile .score{position:absolute;top:.55rem;right:.6rem;font-family:var(--sans);
+  font-size:.72rem;font-weight:700;color:var(--ink-soft)}
+
+/* ---- buttons ---- */
+button{font:inherit;cursor:pointer}
+.go{
+  font-family:var(--sans);font-weight:600;font-size:1rem;
+  background:var(--bond);color:var(--paper);border:none;border-radius:3px;
+  padding:.85rem 1.5rem;min-height:3rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#12100D}}
+:root[data-theme="dark"] .go{color:#12100D}
+.go:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--bond);outline-offset:2px}
+.ghost{background:none;border:1.5px solid var(--rule);color:var(--ink);
+  font-family:var(--sans);font-weight:600;font-size:.92rem;border-radius:3px;padding:.7rem 1.15rem;min-height:2.75rem}
+
+/* ---- question ---- */
+.bar{height:4px;background:var(--rule);border-radius:2px;overflow:hidden;margin-bottom:1rem}
+.bar i{display:block;height:100%;background:var(--bond);transition:width .25s}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--ink-soft);
+  border-bottom:1.5px solid var(--rule);padding-bottom:.5rem;margin-bottom:1.4rem}
+.q{font-size:1.2rem;line-height:1.45;margin:0 0 1.3rem;max-width:34rem}
+.opts{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.2rem}
+.opt{
+  text-align:left;background:var(--card);border:1.5px solid var(--rule);
+  border-radius:3px;padding:.85rem 1rem;min-height:3.1rem;color:var(--ink);
+  font-family:var(--serif);font-size:1rem;line-height:1.4;width:100%;
+}
+.opt:hover:not(:disabled){border-color:var(--bond)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:var(--solid);background:var(--solid-soft);font-weight:600}
+.opt.wrong{border-color:var(--flag);background:var(--flag-soft)}
+.why{background:var(--card);border:1.5px solid var(--rule);border-left:5px solid var(--bond);
+  border-radius:3px;padding:1rem 1.1rem;margin-bottom:1.2rem}
+.why .tag{display:block;font-family:var(--sans);font-size:.76rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.4rem}
+.why p{margin:0;font-size:1rem;line-height:1.5}
+
+/* ---- results ---- */
+.band{border-top:1.5px solid var(--rule);padding:1.1rem 0 .3rem}
+.band.flag{border-top-color:var(--flag);border-top-width:2.5px}
+.band h3{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:0 0 .2rem}
+.band .verdict{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink-soft);margin:0 0 .7rem}
+.do{background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:.9rem 1rem}
+.do h4{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .4rem}
+.do p{margin:0;font-size:1rem;line-height:1.5}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="sop-back" href="../de-biology-101-resources.html#unit-7">&larr; DE Biology 101 Resources</a>
+<p class="sop-eyebrow">Bio Tool #42 &middot; DE Bio 101 Unit 7 &middot; Campbell Chapter 7</p>
+
+
+<!-- ========== INTRO ========== -->
+<section id="intro">
+  <h1>Respiration Check</h1>
+  <p class="lede">Chapter 7 follows one glucose molecule until its carbons leave as carbon dioxide and its electrons end up on oxygen. Twenty-four questions sort out which of the eight stops along that route you already know. About twenty minutes.</p>
+  <p class="fine">Nothing is submitted. No score leaves this iPad and I never see it. Answer honestly and the result is worth something.</p>
+
+  <div class="grid" id="introGrid"></div>
+
+  <p class="fine" style="margin-bottom:1.6rem">Three questions on each stop, in the order glucose meets them. The carriers get a tile of their own because the empty carrier, not the loaded one, keeps every pathway moving, and it is where most people get stuck.</p>
+  <button class="go" id="start">Start the check</button>
+</section>
+
+<!-- ========== QUESTION ========== -->
+<section id="quiz" class="hidden">
+  <div class="bar"><i id="fill" style="width:0%"></i></div>
+  <div class="meta"><span id="bandName"></span><span id="counter"></span></div>
+  <p class="q" id="stem"></p>
+  <div class="opts" id="opts"></div>
+  <div class="why hidden" id="why"><span class="tag" id="whyTag"></span><p id="whyText"></p></div>
+  <button class="go hidden" id="next">Next</button>
+</section>
+
+<!-- ========== RESULTS ========== -->
+<section id="results" class="hidden">
+  <h1>Where the electrons go, and which stop needs you</h1>
+  <p class="lede" id="summary"></p>
+  <div class="grid" id="resultGrid"></div>
+  <p class="fine">The outlined tiles are the stops to walk back to. The filled ones you can leave for now.</p>
+  <h2>The stops to walk back to</h2>
+  <div id="bands"></div>
+  <h2>How Checkpoint Chapter 7 counts and orders</h2>
+  <p>Checkpoint Chapter 7 sits on the NOVA Canvas Quizzes tab. Unlimited attempts, highest score kept, and it shows the right answer after every try. Take it cold, do the paper tasks above, take it again. None of its thirty-seven questions shows a figure. It asks you to put the stages in order and to count molecules instead, so every task above ends in an order or a tally. Eight of the thirty-seven sit on the proton gradient, more than on any other stop.</p>
+  <p>Two tools let you run the pathway instead of reading about it. <a href="organelles-energy.html">The Energy Patch</a>, Mitochondrion tab, Module 2, carries one glucose through all six steps and counts every carbon dioxide and carrier. <a href="mechanism-reel.html?anim=etc&amp;level=de">The Mechanism Reel</a> takes chemiosmosis one state at a time.</p>
+  <p style="margin-top:1.8rem"><button class="ghost" id="again">Run the check again</button></p>
+</section>
+
+
+<footer class="sop-foot">Unit 7, Cellular Respiration and Fermentation &middot; NVCC BIO 101, Campbell Chapter 7 &middot; eight stops, three questions each, nothing submitted. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>.</footer>
+</div>
+<script>
+const BANDS=[{"id": "redox", "sym": "e⁻→", "name": "Redox: which molecule loses the electrons", "color": "#1F7A8C", "task": "Write the overall equation for respiration: glucose and oxygen in, carbon dioxide and water out. Circle every atom that gives up electrons and box every atom that takes them. Then write one line naming the reducing agent and one line naming the oxidizing agent."}, {"id": "carriers", "sym": "NAD⁺", "name": "The carriers, and why the empty ones matter", "color": "#8C5222", "task": "Draw NAD⁺ as an empty truck and NADH as a loaded one. Follow a single truck from glycolysis to the chain and back again, and write at each stop whether it is picking up or dropping off. Count how many trips one truck could make in a minute if nothing ever empties it."}, {"id": "stages", "sym": "1→4", "name": "The four stages, and the room each one runs in", "color": "#4C5A56", "task": "Draw one cell with one mitochondrion in it. Number the four stages 1 to 4 in the order glucose meets them, and write each number inside the room where that stage runs: cytosol, matrix or inner membrane."}, {"id": "glycolysis", "sym": "C₆→2C₃", "name": "Glycolysis: the investment, the payoff, the net", "color": "#C98A2E", "task": "Make a two-column ledger for one glucose going through glycolysis, Spent and Made. Fill in ATP, NADH and pyruvate, then write the net in one line underneath."}, {"id": "cycle", "sym": "3 CO₂", "name": "Pyruvate oxidation and the cycle: counting the carbon out", "color": "#6B4E8C", "task": "Draw six circles for the six carbons of one glucose. Cross each circle off as it leaves as carbon dioxide and write beside it the stage where it left. Keep a running tally of the NADH and FADH₂ loaded along the way."}, {"id": "gradient", "sym": "H⁺⇅", "name": "The proton gradient, built and then spent", "color": "#B85042", "task": "Draw the inner membrane as a single line with the matrix below it. Show with arrows which way the chain pushes protons, mark the side that becomes more acidic, and draw the one door the protons come back through. Write what that door makes as they pass."}, {"id": "oxygen", "sym": "½O₂", "name": "What oxygen is for, and the whole-glucose tally", "color": "#3F7A55", "task": "Build the tally for one glucose: ATP from glycolysis, ATP from the cycle, ATP from the chain, and the total. Then cross out everything that needs oxygen and write what a cell with no oxygen is left with."}, {"id": "ferment", "sym": "−O₂", "name": "Fermentation: what a cell does with no oxygen", "color": "#7A5C3E", "task": "Write the two fermentation routes side by side, pyruvate to lactate and pyruvate to ethanol. Under each, tally the carbon dioxide given off and circle the step where NAD⁺ comes back."}];
+
+const ITEMS=[{"b": 0, "q": "Iron rusts as each iron atom hands electrons over to oxygen. What has happened to each of the two?", "o": ["Iron has been oxidized and oxygen has been reduced", "Iron has been reduced and oxygen has been oxidized", "Both have been oxidized, since both now hold oxygen", "Neither has changed, since redox happens only inside cells"], "a": 0, "w": "Losing electrons is oxidation and gaining them is reduction, and the two always happen together. Iron gave its electrons up, so iron is oxidized; oxygen took them, so oxygen is reduced. The same pairing runs through every step of respiration."}, {"b": 0, "q": "Partway through a pathway, an enzyme strips two hydrogen atoms off a molecule and passes them to a carrier. What state is the molecule in when it leaves that step?", "o": ["Reduced, because it gave something away", "Oxidized, because each hydrogen atom took an electron with it", "Hydrolyzed, because water was split during the step", "Unchanged, because only protons were removed"], "a": 1, "w": "A hydrogen atom is a proton plus an electron. Taking hydrogens away takes electrons away, so the molecule has been oxidized and the carrier that received them has been reduced. That is how dehydrogenases load NAD⁺."}, {"b": 0, "q": "Which of these still holds electrons that oxygen could pull away, releasing energy on the way?", "o": ["Carbon dioxide", "Water", "Oxygen gas", "A fatty acid, a long chain of CH₂ units"], "a": 3, "w": "Electrons shared between carbon and hydrogen sit high, held loosely; moving them onto oxygen releases energy. Carbon dioxide and water already have their electrons pulled toward oxygen, so there is nothing left to release, and oxygen is the puller, not the fuel."}, {"b": 1, "q": "Which form of the carrier can accept electrons stripped from a sugar?", "o": ["NADH, since it already carries hydrogen", "ATP, since it carries the cell's energy", "NAD⁺, the empty form", "FADH₂, the loaded form"], "a": 2, "w": "Only an empty carrier can take electrons on. NAD⁺ picks up two electrons and a proton and becomes NADH. A loaded carrier has nothing to offer the next sugar until it has been emptied."}, {"b": 1, "q": "Each turn of the citric acid cycle loads several carriers. Where do those carriers drop off their electrons?", "o": ["At the electron transport chain in the inner mitochondrial membrane", "In the cytosol, where the electrons help rebuild glucose", "Inside the cycle itself, where they become ATP directly", "Outside the cell, into the blood"], "a": 0, "w": "Loaded carriers travel to the chain in the inner membrane and hand their electrons to the first complex. Their payoff comes there, as pumped protons and later ATP, not inside the cycle."}, {"b": 1, "q": "A cell holds only a small pool of NAD⁺ molecules, yet it oxidizes glucose all day. How does it manage?", "o": ["It builds fresh NAD⁺ from glucose each time it needs some", "Each NAD⁺ is used over and over: loaded, emptied at the chain, and loaded again", "It needs NAD⁺ only when it ferments, so a small pool is enough", "NAD⁺ is never used up or changed during respiration"], "a": 1, "w": "Carriers are shuttles, not fuel. Each one is reduced to NADH, emptied back to NAD⁺ at the chain, and sent back for another load. That cycling is why a small pool goes a long way, and why a cell is in trouble the moment the emptying stops."}, {"b": 2, "q": "A biologist breaks open liver cells and spins them so the cytosol goes into one tube and the mitochondria into another. She adds glucose to each. Which tube can turn glucose into pyruvate?", "o": ["Only the mitochondria tube", "Both tubes", "Neither tube", "Only the cytosol tube"], "a": 3, "w": "Glycolysis runs in the cytosol, and its enzymes stayed with the cytosol. Mitochondria cannot take in glucose at all; they wait for pyruvate to be delivered."}, {"b": 2, "q": "Same two tubes, but now she adds pyruvate instead of glucose. Which tube can turn it into carbon dioxide and loaded carriers?", "o": ["Only the cytosol tube", "Neither tube", "Only the mitochondria tube", "Both tubes"], "a": 2, "w": "Pyruvate oxidation and the citric acid cycle run in the mitochondrial matrix. The cytosol has no enzymes for either, so only the mitochondria tube gives off carbon dioxide."}, {"b": 2, "q": "Many bacteria run an electron transport chain, yet they have no mitochondria. Where must their chain sit?", "o": ["In the plasma membrane", "Floating free in the cytosol", "In the cell wall", "In the nuclear envelope"], "a": 0, "w": "A chain only works across a membrane, because it pumps protons from one side to the other. A bacterium's only membrane is its plasma membrane, so the chain sits there, which is also a clue to where mitochondria came from."}, {"b": 3, "q": "Glycolysis spends 2 ATP and makes 4. A classmate writes that glycolysis “makes 4 ATP.” What is the better statement?", "o": ["It makes 6 ATP, the 2 spent plus the 4 made", "It nets 2 ATP, because 2 of the 4 only pay back the investment", "It nets 4 ATP, because the 2 spent are refunded at the chain", "It nets nothing, since glycolysis only loads NADH"], "a": 1, "w": "The first half spends 2 ATP to prime the sugar, and the second half makes 4. Two of those 4 replace what was spent, leaving a net of 2 ATP per glucose, along with 2 NADH and 2 pyruvate."}, {"b": 3, "q": "When glycolysis is finished, where are the six carbons that started in glucose?", "o": ["Released as six molecules of carbon dioxide", "Joined in a single six-carbon molecule", "Three in pyruvate and three released as carbon dioxide", "Split between two three-carbon pyruvate molecules"], "a": 3, "w": "Glycolysis splits the six-carbon sugar into two three-carbon pieces and releases no carbon dioxide at all. Every carbon is still on board, in two pyruvates, waiting for the mitochondrion."}, {"b": 3, "q": "A red blood cell has no mitochondria. How does it make the ATP it needs?", "o": ["From an electron transport chain in its plasma membrane", "By running the citric acid cycle in its cytosol", "By glycolysis, turning pyruvate into lactate to get NAD⁺ back", "It makes none, since it only carries oxygen"], "a": 2, "w": "With no mitochondria, glycolysis is all a red blood cell has. It nets 2 ATP per glucose and keeps going by turning pyruvate into lactate, which empties NADH back to NAD⁺. It still needs that ATP to run its sodium-potassium pumps."}, {"b": 4, "q": "Pyruvate has three carbons, but the acetyl group handed to the cycle has two. What became of the third carbon?", "o": ["It left as carbon dioxide when pyruvate was oxidized", "It was built into a molecule of NADH", "It was stored in the cell as glycogen", "It was pumped into the intermembrane space"], "a": 0, "w": "Oxidizing pyruvate to acetyl CoA cuts one carbon off as carbon dioxide and loads one NADH. Two pyruvates per glucose means two of the six carbons are gone before the cycle starts."}, {"b": 4, "q": "How many turns of the citric acid cycle does one glucose molecule pay for?", "o": ["One, since one glucose makes one acetyl group", "Four, one for each stage of respiration", "Two, since one glucose gives two acetyl groups", "Six, one for each carbon in glucose"], "a": 2, "w": "One glucose makes two pyruvates, and each pyruvate makes one acetyl CoA, so the cycle turns twice. Double every per-turn count when you tally a whole glucose."}, {"b": 4, "q": "Each turn, a two-carbon acetyl group joins a four-carbon molecule. Why doesn't the cycle run out of that four-carbon molecule?", "o": ["The cell builds a new one from glucose every turn", "It does run out, which is why the cycle stops after two turns", "Oxygen regenerates it at the end of the chain", "Each turn gives off two carbon dioxide and ends by rebuilding it"], "a": 3, "w": "The two carbons that come in leave as two carbon dioxide molecules, and the last steps of the turn rebuild the four-carbon starting molecule. It is regenerated, not consumed, which is what makes the cycle a cycle."}, {"b": 5, "q": "What is stored in a proton gradient across the inner membrane?", "o": ["Heat, trapped between the two membranes", "Glucose, waiting to be broken down", "Potential energy, like water held behind a dam", "Electrons, waiting for oxygen"], "a": 2, "w": "Protons crowded on one side have a strong push to flow back. That push is stored potential energy, the way water behind a dam can turn a turbine when it is let through. ATP synthase is where it is let through."}, {"b": 5, "q": "Follow the electrons from one NADH. Which order of events is right?", "o": ["ATP synthase makes ATP, then protons are pumped", "Electrons pass down the chain and protons are pumped, then protons flow back through ATP synthase", "Protons flow back through ATP synthase, then NADH gives up its electrons", "Oxygen becomes water, then electrons enter the chain"], "a": 1, "w": "The chain comes first: as electrons fall from carrier to oxygen, the complexes use the energy to pump protons out. Only once the gradient exists can protons flow back through ATP synthase and drive it."}, {"b": 5, "q": "Some bacteria make most of their ATP with an ATP synthase in their plasma membrane. Which way must their chain push protons?", "o": ["Out of the cell, across the plasma membrane", "Into the nucleus", "Into the cytosol from outside", "Nowhere, since bacterial ATP synthase runs on glucose directly"], "a": 0, "w": "ATP synthase is driven by protons flowing back in. For a bacterium, that means the chain pumps protons out across the plasma membrane, and they return through the synthase. Same machine, one membrane instead of two."}, {"b": 6, "q": "A cell suddenly runs out of oxygen. Which part of respiration stalls first?", "o": ["Glycolysis, since it can't run without oxygen", "The chain, because its last complex has nowhere to hand the electrons", "ATP synthase, since it uses oxygen to join ADP and phosphate", "The uptake of glucose into the cell"], "a": 1, "w": "Oxygen is the last stop for electrons. With none there, the final complex stays loaded, the chain backs up behind it, and pumping stops. Glycolysis can carry on, as long as the cell can empty its NADH some other way."}, {"b": 6, "q": "About how much ATP does one glucose yield with oxygen, and about how much without?", "o": ["About 2 with oxygen and about 32 without", "About 4 either way", "About 32 with oxygen and none without", "About 30 to 32 with oxygen and 2 without"], "a": 3, "w": "With oxygen, the chain adds the bulk of the yield, about 30 to 32 ATP in all. Without it, only glycolysis's net of 2 remains. That difference is why oxygen matters so much to an animal."}, {"b": 6, "q": "Of the roughly 32 ATP from one glucose, about how many come from the carriers' electrons going through the chain rather than straight from glycolysis and the cycle?", "o": ["About 4", "About 16", "About 28", "All 32"], "a": 2, "w": "Glycolysis makes 2 ATP directly and the cycle makes 2 more over its two turns, so 4 are made directly. The other 28 or so are paid for by electrons from NADH and FADH₂ falling through the chain."}, {"b": 7, "q": "Bread dough rises because yeast fermenting the flour gives off a gas. Which gas is it, and where does it come from?", "o": ["Oxygen, from water being split", "Hydrogen, released from NADH", "Carbon dioxide, from the electron transport chain", "Carbon dioxide, cut off pyruvate on its way to becoming ethanol"], "a": 3, "w": "In alcohol fermentation, pyruvate loses a carbon as carbon dioxide before the remaining piece is reduced to ethanol. The bubbles in the dough are that carbon dioxide; the electron transport chain gives off none."}, {"b": 7, "q": "Fermentation makes no ATP beyond glycolysis's 2. What does its last step do for the cell?", "o": ["It empties NADH back to NAD⁺, so glycolysis can keep running", "It makes 2 more ATP", "It passes the electrons on to oxygen", "It rebuilds glucose from pyruvate"], "a": 0, "w": "Glycolysis stalls without NAD⁺. Fermentation's last step hands NADH's electrons to pyruvate or to a piece of it, giving the carrier back empty. The cell gives up most of the energy in exchange for keeping glycolysis's 2 ATP coming."}, {"b": 7, "q": "A muscle cell and a yeast cell both switch to fermentation. What differs between them?", "o": ["The muscle cell gives off carbon dioxide and the yeast does not", "Muscle makes lactate with no carbon dioxide; yeast makes ethanol and carbon dioxide", "The yeast cell makes more ATP per glucose", "Only the muscle cell gets NAD⁺ back"], "a": 1, "w": "Both routes start from pyruvate and both return NAD⁺, and both stop at 2 ATP per glucose. Muscle reduces pyruvate straight to lactate, losing no carbon. Yeast cuts off a carbon dioxide first and makes ethanol."}];
+
+const $=id=>document.getElementById(id);
+let i=0,answers=new Array(ITEMS.length).fill(null);
+
+function tile(b,idx,score){
+  const d=document.createElement("div");
+  d.className="tile";
+  d.style.setProperty("--accent",b.color);
+  if(score!==undefined){
+    if(score===3)d.classList.add("solid");
+    else if(score===2)d.classList.add("mid");
+    else d.classList.add("flag");
+  }
+  d.innerHTML='<span class="idx">'+(idx+1)+'</span>'+
+    (score!==undefined?'<span class="score">'+score+'/3</span>':'')+
+    '<span class="sym">'+b.sym+'</span><span class="nm">'+b.name+'</span>';
+  return d;
+}
+BANDS.forEach((b,n)=>$("introGrid").appendChild(tile(b,n)));
+
+function render(){
+  const it=ITEMS[i];
+  $("bandName").textContent=BANDS[it.b].name;
+  $("counter").textContent=(i+1)+" of "+ITEMS.length;
+  $("fill").style.width=(i/ITEMS.length*100)+"%";
+  $("stem").textContent=it.q;
+  $("why").classList.add("hidden");
+  $("next").classList.add("hidden");
+  const box=$("opts");box.innerHTML="";
+  it.o.forEach((text,n)=>{
+    const btn=document.createElement("button");
+    btn.className="opt";btn.type="button";btn.textContent=text;
+    btn.addEventListener("click",()=>choose(n));
+    box.appendChild(btn);
+  });
+  window.scrollTo(0,0);
+}
+
+function choose(n){
+  const it=ITEMS[i];
+  answers[i]=(n===it.a);
+  [...$("opts").children].forEach((b,k)=>{
+    b.disabled=true;
+    if(k===it.a)b.classList.add("right");
+    else if(k===n)b.classList.add("wrong");
+  });
+  $("whyTag").textContent=(n===it.a)?"Right — and here is why":"The reasoning";
+  $("whyText").textContent=it.w;
+  $("why").classList.remove("hidden");
+  $("next").textContent=(i===ITEMS.length-1)?"See where you stand":"Next";
+  $("next").classList.remove("hidden");
+  save();
+}
+
+$("next").addEventListener("click",()=>{
+  if(i===ITEMS.length-1){finish();}
+  else{i++;render();save();}
+});
+
+$("start").addEventListener("click",()=>{
+  $("intro").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();
+});
+
+function finish(){
+  $("quiz").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  const scores=BANDS.map((b,n)=>
+    ITEMS.reduce((s,it,k)=>s+((it.b===n&&answers[k])?1:0),0));
+  const total=scores.reduce((a,c)=>a+c,0);
+  const weak=scores.filter(s=>s<=1).length;
+  $("summary").textContent=
+    total+" of "+ITEMS.length+" correct. "+
+    (weak===0?"Every one of the eight stops is clear or one count off. Take the two lowest, do their paper tasks once, and give the rest of your time to the Checkpoint. Run this again on another day, rested: it shows where your time should go, not a grade."
+     :weak===1?"One stop is where your studying starts. Its paper task is below, and the other seven can wait. Run this again on another day, after a good night's sleep, and see whether that stop still needs you."
+     :(weak===BANDS.length?"All eight stops are":weak+" of the eight stops are")+" where your studying starts. Walk them in the order below, two paper tasks at a time, then come back to this on another day, rested.");
+  const g=$("resultGrid");g.innerHTML="";
+  BANDS.forEach((b,n)=>g.appendChild(tile(b,n,scores[n])));
+  const holder=$("bands");holder.innerHTML="";
+  BANDS.map((b,n)=>({b,n,s:scores[n]})).sort((x,y)=>x.s-y.s).forEach(({b,n,s})=>{
+    const sec=document.createElement("section");
+    sec.className="band"+(s<=1?" flag":"");
+    sec.innerHTML='<h3>'+b.name+'</h3><p class="verdict">'+s+' of 3 — '+
+      (s===3?"this stop is clear":s===2?"one count off":"walk this one again")+'</p>'+
+      (s<3?'<div class="do"><h4>Count it out on paper</h4><p>'+b.task+'</p></div>':'');
+    holder.appendChild(sec);
+  });
+  window.scrollTo(0,0);
+  save();
+}
+
+$("again").addEventListener("click",()=>{
+  i=0;answers.fill(null);
+  $("results").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();save();
+});
+
+function save(){
+  try{localStorage.setItem("respirationcheck",JSON.stringify({i,answers}));}catch(e){}
+}
+try{
+  const raw=localStorage.getItem("respirationcheck");
+  if(raw){
+    const st=JSON.parse(raw);
+    if(st&&Array.isArray(st.answers)&&st.answers.length===ITEMS.length&&st.answers.some(a=>a!==null)){
+      answers=st.answers;i=Math.min(st.i||0,ITEMS.length-1);
+      $("start").textContent="Pick up where you left off";
+    }
+  }
+}catch(e){}
+</script>
+</body>
+</html>
