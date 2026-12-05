@@ -95,6 +95,16 @@ ol.rule li{padding:8px 10px;border:1.5px solid var(--rule);border-radius:5px;fon
 .gline{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px} footer a{color:var(--ember)}
 @media (max-width:520px){ body{font-size:16px} .block,.chrom{padding:12px} .dna{font-size:17px} .pen{padding:6px 9px;font-size:.82rem} }
+
+/* ---------- 2026-12-05 interface repairs ---------- */
+/* One green Next on the page. It pulses until it has been tapped once. Everything else stays quiet. */
+.next{background:var(--ok)!important;border-color:var(--ok)!important;color:var(--panel)!important;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.next.pulse{animation:nextpulse 1.9s ease-in-out infinite}
+@keyframes nextpulse{0%,100%{box-shadow:0 0 0 0 rgba(35,107,65,0)}50%{box-shadow:0 0 0 9px rgba(35,107,65,.3)}}
+@media (prefers-reduced-motion:reduce){ .next.pulse{animation:none} }
+/* Loading a different code: a small closed line, not a box to type in */
+details.comeback>summary{font:400 .95rem var(--body);color:var(--ember);text-decoration:underline;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.comeback[open]{border:1.5px solid var(--rule);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
 </style>
 <div class="wrap"><header class="top"><h1><a href="#find">Find the Genes</a></h1><span class="small muted">Blue Ridge Salamander Project</span></header><main id="app" class="sheet"></main><footer><span>© J. R. Schwebach. All rights reserved. Free to use with your own students. Draft for classroom testing.</span><span><a href="blue-ridge-salamander.html">All salamander pages</a> · genome mark <span id="gm"></span></span></footer></div>
 <script>
@@ -619,6 +629,14 @@ if (typeof module !== 'undefined') module.exports = BRS;
   try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.code && BRS.parseCode(j.code).ok) S = Object.assign(fresh(j.code), j); } catch (e) { /* storage is a convenience only */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
   let CR = BRS.creature(S.code), anchor = null, fb = {}, codeMsg = '', downloads = null, saveMsg = '';
+  /* ---- interface memory (2026-12-05), shared with Turn the Rock under its own key (brs-ui-v1): which green Next buttons
+     have been tapped once. The saved strips (find-the-genes-v3) keep their key and their shape. ---- */
+  const UIKEY = 'brs-ui-v1';
+  const readUI = () => { try { const j = JSON.parse(localStorage.getItem(UIKEY) || 'null'); return j && typeof j === 'object' ? j : {}; } catch (e) { return {}; } };
+  const tapped = id => !!(readUI().tapped || {})[id];
+  const nextAttr = id => ' data-next="' + id + '" class="btn next' + (tapped(id) ? '' : ' pulse') + '"';
+  document.addEventListener('click', function (ev) { const n = ev.target.closest && ev.target.closest('[data-next]'); if (!n) return; const u = readUI(); u.tapped = u.tapped || {}; u.tapped[n.dataset.next] = 1; try { localStorage.setItem(UIKEY, JSON.stringify(u)); } catch (e) { /* ignore */ } n.classList.remove('pulse'); }, true);
+  let codeOk = '', loadOpen = false;
   /* Arriving from Turn the Rock, the address carries the Creature Code (#c=TF-7CBW4), so the page opens on that animal and never on the example. */
   (function () {
     const m = /^#c=([A-Za-z0-9-]{7,9})$/.exec(location.hash || ''); if (!m) return;
@@ -631,7 +649,7 @@ if (typeof module !== 'undefined') module.exports = BRS;
   const assignedDone = () => assigned().filter(c => S.ok[c.key]).length;
   function doneHTML() {
     const a = assigned(), n = assignedDone();
-    return n === a.length ? '<section class="block"><p class="say good" role="status"><b>You found ' + n + ' of ' + a.length + '. Done.</b> The other strips are optional.</p><div class="row"><a class="btn" id="backttr" href="blue-ridge-salamander-turn-the-rock.html#decode">Back to Turn the Rock</a></div></section>' : '';
+    return n === a.length ? '<section class="block"><p class="say good" role="status"><b>You found ' + n + ' of ' + a.length + '. Done.</b> The other strips are optional.</p><div class="row"><a' + nextAttr('ftg-done') + ' id="backttr" href="blue-ridge-salamander-turn-the-rock.html#decode">Next: Decode, in Turn the Rock</a></div></section>' : '';
   }
   const PENS = [['r', 'TATA box'], ['g', 'Start · ATG'], ['p', 'Stop · TAA TAG TGA'], ['t', 'Coding part'], ['x', 'Eraser']];
   const COMP = { A: 'T', T: 'A', G: 'C', C: 'G' }, BASEHEX = { A: '#0072b2', C: '#f0c419', G: '#3d4750', T: '#d55e00' };
@@ -680,6 +698,7 @@ if (typeof module !== 'undefined') module.exports = BRS;
     if (S.sexOk) return '<section class="block"><h3>The 15th pair decides the sex</h3><p class="say good"><b>' + (CR.sex === 'XX' ? 'XX, female.' : 'XY, male.') + '</b> ' + (CR.sex === 'XX' ? 'Fifteen strips are drawn, and none is a Y. Her partner for the X is a second X from her father. It is in the animal and not drawn here.' : 'The 16th strip is the Y from his father: short, with no gene on it. His only X came from his mother.') + '</p></section>';
     return '<section class="block"><h3>The 15th pair decides the sex</h3><fieldset id="sexq"><legend>Count the strips. Is one of them a Y chromosome?</legend><label class="opt"><input type="radio" name="sex" id="sex-XX" value="XX"' + (S.sex === 'XX' ? ' checked' : '') + '><span><b>XX, female.</b> Fifteen strips and no Y. The father gave an X.</span></label><label class="opt"><input type="radio" name="sex" id="sex-XY" value="XY"' + (S.sex === 'XY' ? ' checked' : '') + '><span><b>XY, male.</b> A 16th strip, the Y, came from the father.</span></label></fieldset><div class="row"><button data-act="sex">Check</button></div>' + (fb.sex ? '<p class="say warn" role="status">' + fb.sex + '</p>' : '') + '</section>';
   }
+  const codeForm = v => '<form class="row" data-form="code"><div class="field"><label for="code">Creature Code</label><input type="text" id="code" maxlength="10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="text-transform:uppercase" placeholder="TF-7K3QM" value="' + esc(v) + '"></div><button class="ghost" style="align-self:flex-end">Load</button></form>';
   function findView() {
     const tot = totalGenes(), fd = foundGenes(), mine = assigned(), rest = CR.chroms.filter(c => mine.indexOf(c) < 0);
     let h = '<section class="block"><span class="eyebrow">Before decoding · find the genes</span><h2>Most of this DNA is not a gene. Mark the parts that are.</h2>' +
@@ -688,8 +707,9 @@ if (typeof module !== 'undefined') module.exports = BRS;
       '<p class="say"><b>What is drawn.</b> This salamander has 15 pairs of chromosomes. The set it got from its mother is drawn here: one chromosome from each pair. Each of chromosomes 1 to 14 has a partner from the father. That partner is in the animal and is not drawn. If you see a 16th strip, it is a Y chromosome, and it came from the father.</p>' +
       '<ol class="rule"><li><b class="k r">TATA</b> A gene is switched on at a TATA box. Find every one.</li><li><b class="k g">ATG</b> The start codon is the first ATG after the TATA box.</li><li><b class="k p">TAA · TAG · TGA</b> These three codons are stops. Count by threes from the start codon. The first TAA, TAG or TGA that lands on a count of three is the stop codon. A TGA (or TAA, TAG) only stops the gene when it falls in the reading frame, counted in threes from the start codon. One that straddles two codons is not a stop.</li><li><b class="k t">Coding part</b> Everything from the start codon (green) through the stop codon (purple) is the part of the gene that codes for the protein.</li><li><b class="k" style="background:transparent;color:var(--ink);border:1.5px solid var(--ink)">No gene</b> A strip with no TATA box holds no gene. An ATG with no TATA box in front of it does not start one. On a strip like that, tap “No gene here,” then check.</li></ol>' +
       '<p><b>To highlight:</b> pick a pen, tap the first letter, then tap the last letter.</p><p class="basekey" aria-label="Base colors"><span>Under every letter:</span><span><i style="background:var(--bA)"></i>A</span><span><i style="background:var(--bC)"></i>C</span><span><i style="background:var(--bG)"></i>G</span><span><i style="background:var(--bT)"></i>T</span><span>In RNA, U takes T’s color on a round tile.</span></p>' +
-      (S.example ? '<p class="say">This is an example salamander. Type your own Creature Code to load yours.</p>' : '') +
-      '<form class="row" data-form="code"><div class="field"><label for="code">Creature Code</label><input type="text" id="code" maxlength="10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="text-transform:uppercase" placeholder="TF-7K3QM" value="' + (S.example ? '' : esc(S.code)) + '"></div><button class="ghost" style="align-self:flex-end">Load</button></form>' + (codeMsg ? '<p class="say warn">' + codeMsg + '</p>' : '') + '</section>';
+      (S.example ? '<p class="say">This is an example salamander. Type your own Creature Code to load yours.</p>' : '<p class="say good" id="saved"><b>Your salamander ' + esc(S.code) + ' is loaded on this iPad.</b> Mark its strips below. The green Next appears when they are checked.</p>' + (codeOk ? '<p class="say good" role="status">' + codeOk + '</p>' : '')) +
+      (S.example ? codeForm('') + (codeMsg ? '<p class="say warn">' + codeMsg + '</p>' : '')
+        : '<details class="comeback" id="loadother"' + (loadOpen ? ' open' : '') + '><summary>Not your salamander? Load a different code</summary>' + codeForm('') + (codeMsg ? '<p class="say warn">' + codeMsg + '</p>' : '') + '</details>') + '</section>';
     h += '<div class="sticky">' + pensHTML() + '<p class="progress" id="prog">' + progressText() + '</p></div>';
     h += '<h3 class="grouphead">Your strips today</h3>' + mine.map(chromHTML).join('') + '<div id="donebox">' + doneHTML() + '</div><h3 class="grouphead">The other strips · optional</h3>' + rest.map(chromHTML).join('') + '<div id="sexbox">' + sexHTML() + '</div>';
     h += '<section class="block"><h3>Keep your genome</h3><p>Your highlighted genome page is the record of this animal’s DNA. Save it and upload it to Canvas.</p><div class="row"><a class="btn" href="#genome">Open my genome page</a><a class="btn ghost" id="see3d" href="blue-ridge-salamander-3d.html">See it in 3D</a></div><p class="small muted">The 3D page opens once every gene is decoded in Turn the Rock, or with a keeper code.</p></section>';
@@ -795,11 +815,14 @@ if (typeof module !== 'undefined') module.exports = BRS;
   app.addEventListener('submit', function (ev) {
     ev.preventDefault();
     const p = BRS.parseCode($('#code').value);
-    if (!p.ok) { codeMsg = p.why; render(); return; }
-    codeMsg = ''; if (p.code !== S.code) { S = fresh(p.code); CR = BRS.creature(p.code); fb = {}; anchor = null; save(); }
+    codeOk = '';
+    if (!p.ok) { codeMsg = p.why; loadOpen = true; render(); return; }
+    codeMsg = ''; loadOpen = false;
+    if (p.code !== S.code) { S = fresh(p.code); CR = BRS.creature(p.code); fb = {}; anchor = null; save(); }
+    else codeOk = '<b>You’re already here.</b> ' + esc(p.code) + ' is the salamander on this page. Its strips are below.';
     render();
   });
-  window.addEventListener('hashchange', function () { anchor = null; render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { anchor = null; codeOk = ''; loadOpen = false; render(); window.scrollTo(0, 0); });
   render();
   if (!(window.claude && window.claude.use)) { downloads = { save: function (o) { return new Promise(function (res) { const u = URL.createObjectURL(o.data), a = document.createElement('a'); a.href = u; a.download = o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 6000); res(); }); } }; const b0 = $('#pngbtn'); if (b0) b0.hidden = false; }
   if (window.claude && window.claude.use) window.claude.use('downloads').then(function (d) { downloads = d; const b = $('#pngbtn'); if (d && b) { b.hidden = false; const m = $('#savemsg'); if (m) m.textContent = 'The image holds every chromosome with your highlights. Upload it to the Canvas assignment.'; } }, function () { /* no saving here */ });

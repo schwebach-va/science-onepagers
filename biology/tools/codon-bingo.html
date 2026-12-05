@@ -149,9 +149,6 @@ footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;colo
 .coderow input{width:5.2em;font:700 1.7rem/1 var(--mono);letter-spacing:.18em;text-align:center;text-transform:uppercase;padding:6px 4px;min-height:52px}
 .openstat{font:600 .95rem var(--mono);color:var(--muted)}
 .openstat b{color:var(--ink)}
-.msg{min-height:2.4em;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:1rem}
-.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
-.msg small{font-weight:400;font-size:.9rem;color:var(--ink)}
 .cardhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .cardhead h2{font-size:1.15rem}
 .cardwrap{position:relative;width:100%;max-width:min(560px,calc(100vh - 300px));min-width:250px}
@@ -181,6 +178,34 @@ footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;colo
 .confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--bad);border-radius:5px;background:var(--bad-soft)}
 @media (max-width:520px){ body{font-size:16px} .block{padding:12px} .chart td{font-size:.7rem} .chart th,.chart td{padding:3px} .sq{padding:2px;gap:1px} }
 @media (prefers-reduced-motion:reduce){ .arrive,.slide,.release,.flipin,.sq.nope{animation:none}  }
+
+/* ---------- 2026-12-05 interface repairs: the start row, one status strip at the top of the card, the short rules ---------- */
+.crow.start{position:relative;border:calc(var(--u)*.3) solid var(--ok);box-shadow:0 0 0 calc(var(--u)*.22) var(--ok-soft)}
+.starttag{position:absolute;top:0;right:calc(var(--u)*.8);transform:translateY(-55%);font:700 calc(var(--u)*1.2)/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ok);border-radius:4px;padding:.1em .6em}
+.oneline{font-size:.98rem;max-width:none;padding:8px 10px;border-left:4px solid var(--ok);background:var(--paper);border-radius:0 5px 5px 0}
+.oneline b.n{font-family:var(--mono);color:var(--ok)}
+.passnote{font-size:max(.95rem,calc(var(--u)*1.1));color:var(--muted);max-width:none}
+.status{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:3.6em;padding:8px 12px;border-radius:6px;border:2.5px solid var(--rule);background:var(--paper);font-weight:700}
+.status small{font-weight:400;font-size:.92rem}
+.status.ok{border-color:var(--ok);background:var(--ok-soft)}
+.status.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)} .status.bad small{color:var(--ink)}
+.status.ask{border-color:var(--ember);background:var(--ember-soft)}
+.status .row button{min-height:44px;padding:6px 14px}
+.status small.green{color:var(--ok);font-weight:700}
+.rulesrow{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.rules3{list-style:decimal inside;padding:0;margin:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:0 14px;font-size:.85rem;max-width:none}
+.rules3 li::marker{font-family:var(--mono);font-weight:600;color:var(--moss)}
+.wrongs{font:600 .9rem var(--mono);color:var(--bad);white-space:nowrap}
+.coderow [data-act="sound"]{margin-left:auto}
+@media (orientation:portrait){ .chart td{line-height:1.34} }
+@media (orientation:landscape) and (min-width:900px) and (max-width:1160px){ .chartpane .chart td{padding:5px 5px;font-size:.94rem} .chartpane .chart th{padding:4px 2px} }
+
+.sq,button{touch-action:manipulation}
+.updatebar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;border:2.5px solid var(--ember);border-radius:6px;background:var(--ember-soft);font-weight:700}
+.changed{padding:10px 12px;border:1.5px solid var(--moss);border-radius:5px;background:var(--moss-soft);font-size:.95rem;max-width:none}
+.changed b{font-family:var(--display)}
+ol.five{font-size:1.08rem;gap:8px} ol.five li::marker{font-family:var(--mono);font-weight:600;color:var(--ok)}
+.ver{font:400 .8rem var(--mono)}
 
 /* ---------- paper cards (unchanged) ---------- */
 .pcards{display:grid;gap:18px}
@@ -272,7 +297,7 @@ footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;colo
 .pred.right{border-color:var(--ok);background:var(--ok-soft)} .pred.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .sq.gone{opacity:.4;border-style:dashed;border-color:var(--bad);background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 7px,var(--bad-soft) 7px,var(--bad-soft) 14px)}
 .score p{font-size:1.05rem}
-@media (orientation:landscape) and (min-width:900px){ .haspred .cardwrap{max-width:min(560px,calc(100vh - 430px))} }
+@media (orientation:landscape) and (min-width:900px){ .cardwrap{max-width:min(560px,calc(100vh - 318px))} .haspred .cardwrap{max-width:min(560px,calc(100vh - 470px))} }
 .pred.right,.pred.wrong{gap:4px;padding:8px 12px}
 
 @media print{
@@ -288,7 +313,7 @@ footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;colo
   .pchart{padding:0}
 }
 </style>
-<div class="wrap"><header class="top"><h1><a href="#home">Codon Bingo</a></h1><span class="small muted"><a href="../classroom-tools.html#unit-4">Bio Tool #37 · Biology Classroom Tools</a></span></header><main id="app" class="sheet"></main><footer><span>© J. R. Schwebach, licensed <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: free to use, adapt and hand to a class; not for resale.</span><span><a href="../classroom-tools.html#unit-4">← Biology Classroom Tools</a></span></footer></div>
+<div class="wrap"><header class="top"><h1><a href="#home">Codon Bingo</a></h1><span class="small muted"><a href="../classroom-tools.html#unit-4">Bio Tool #37 · Biology Classroom Tools</a></span></header><main id="app" class="sheet"></main><footer><span>© J. R. Schwebach, licensed <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: free to use, adapt and hand to a class; not for resale.</span><span><a href="../classroom-tools.html#unit-4">← Biology Classroom Tools</a></span><span class="ver">Version <span id="ver"></span></span></footer></div>
 <script>
 const BRS = (function () {
   'use strict';
@@ -330,6 +355,9 @@ const BRS = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = $('#app');
   const KEY = 'codon-bingo-tool-v2', SOUNDKEY = 'codon-bingo-sound';
+  /* Shown in the footer. Change it with every edit: an iPad holding an older copy of this page is told to update. */
+  const VERSION = '2026-12-05';
+  const UIKEY = 'codon-bingo-ui-v1';
   /* An optional recorded "Bingo!" can be dropped in later: put the file beside this page and name it here. */
   const BINGO_VOICE = '';
   const LOCKS = [0, 10, 15, 30], WINS = [1, 2, 12], PRESETS = ['dna', 'mrna', 'trna', 'aa'];
@@ -342,7 +370,22 @@ const BRS = (function () {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
   let sound = true;
   try { sound = localStorage.getItem(SOUNDKEY) !== 'off'; } catch (e) { /* ignore */ }
-  let fb = null; /* the message line above the student card: { kind, text, hint } */
+  let fb = null; /* the status strip at the top of the student card: { kind, text, hint, acts } */
+
+  /* ---- interface memory (2026-12-05), under its own key so the saved game above keeps its key and its shape ----
+     The day a card or a projector game was started, wrong taps, squares already earned, the row a call started from.
+     None of it feeds a call, a card or a code. */
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  const freshUI = () => ({ s: { game: '', card: null, date: '', wrong: 0, streak: 0, earned: {}, mg: 0, mearned: {} }, c: { game: '', date: '', n: -1, start: '' } });
+  let UI = freshUI();
+  try { const j = JSON.parse(localStorage.getItem(UIKEY) || 'null'); if (j && j.s && j.c) { Object.assign(UI.s, j.s); Object.assign(UI.c, j.c); } } catch (e) { /* storage is a convenience only */ }
+  const saveUI = () => { try { localStorage.setItem(UIKEY, JSON.stringify(UI)); } catch (e) { /* ignore */ } };
+  /* the memory for the card on this iPad. A card saved before 12/5 has none, so it has no date and counts as an earlier day's card. */
+  function uiS() { const s = S.s; if (UI.s.game !== s.game || UI.s.card !== s.cardId) UI.s = Object.assign(freshUI().s, { game: s.game, card: s.cardId }); return UI.s; }
+  function uiC() { const c = S.c; if (UI.c.game !== c.game) UI.c = Object.assign(freshUI().c, { game: c.game }); return UI.c; }
+  const staleCard = () => !!S.s.game && uiS().date !== today();
+  const staleGame = () => !!S.c.on && uiC().date !== today();
+  let joining = false, pend = null; /* the join screen opened from a card; a code waiting for the student to confirm it */
 
   const FULL = { Ala: 'Alanine', Arg: 'Arginine', Asn: 'Asparagine', Asp: 'Aspartic acid', Cys: 'Cysteine', Gln: 'Glutamine', Glu: 'Glutamic acid', Gly: 'Glycine', His: 'Histidine', Ile: 'Isoleucine', Leu: 'Leucine', Lys: 'Lysine', Met: 'Methionine', Phe: 'Phenylalanine', Pro: 'Proline', Ser: 'Serine', Thr: 'Threonine', Trp: 'Tryptophan', Tyr: 'Tyrosine', Val: 'Valine', STOP: 'Stop' };
   /* ---- v1 generators, kept exactly as they were so printed cards and the video's game still play the same ---- */
@@ -357,6 +400,16 @@ const BRS = (function () {
     return shuffled(BRS.AMINO.concat(['STOP']), r).map(aa => ({ aa: aa, codon: BRS.SYN[aa][Math.floor(r() * BRS.SYN[aa].length)] }));
   }
   const cardCodons = (game, id) => shuffled(ALLCODONS, BRS.rng('bingo|' + norm(game) + '|card|' + id)).slice(0, 25);
+  /* The second pass (2026-12-05): the same 20 amino acids and Stop in a new order, drawn from a stream of its own
+     ('|calls2'), so the first pass, the cards and the video's game are exactly what they were. Calls 22 to 42. */
+  const NCALL = 21;
+  function callList2(game) {
+    const r = BRS.rng('bingo|' + norm(game) + '|calls2');
+    return shuffled(BRS.AMINO.concat(['STOP']), r).map(aa => ({ aa: aa, codon: BRS.SYN[aa][Math.floor(r() * BRS.SYN[aa].length)] }));
+  }
+  const allCalls = game => callList(game, 'classic').concat(callList2(game));
+  const callName = n => n > NCALL ? 'second pass, call ' + (n - NCALL) : 'call ' + n;
+  const CallName = n => n > NCALL ? 'Second pass, call ' + (n - NCALL) : 'Call ' + n;
   const LINES = (function () { const L = []; for (let i = 0; i < 5; i++) { L.push([0, 1, 2, 3, 4].map(k => i * 5 + k)); L.push([0, 1, 2, 3, 4].map(k => k * 5 + i)); } L.push([0, 6, 12, 18, 24]); L.push([4, 8, 12, 16, 20]); return L; })();
   const view = () => { const h = (location.hash || '').slice(1); return ['caller', 'card', 'howto', 'paper', 'chart'].indexOf(h) >= 0 ? h : 'home'; };
   const tdna = { A: 'T', U: 'A', G: 'C', C: 'G' };
@@ -383,6 +436,18 @@ const BRS = (function () {
     if (i == null) return null;
     return { call: Math.floor(i / 12) + 1, lock: LOCKS[Math.floor(i / 3) % 4], win: WINS[i % 3], code: k };
   }
+  /* Second-pass codes are the next 252 slots of the same shuffle (calls 22 to 42 in slotOf), so a first-pass code
+     never opens a second-pass call. decode() above still reads first-pass codes only, as it always did. */
+  const back2Cache = {};
+  function decode2(game, code) {
+    const g = norm(game), k = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/B/g, '8').replace(/G/g, '6').replace(/U/g, 'V');
+    if (!back2Cache[g]) { const perm = codeTable(game).perm, b = {}; for (let i = NSLOT; i < 2 * NSLOT; i++) b[perm[i]] = i; back2Cache[g] = b; }
+    const i = back2Cache[g][k];
+    if (i == null) return null;
+    return { call: Math.floor(i / 12) + 1, lock: LOCKS[Math.floor(i / 3) % 4], win: WINS[i % 3], code: k };
+  }
+  /* each wrong tap in a row waits longer: the chosen wait, then 2x, then 4x, never more than 60 s; 0 stays 0 */
+  const waitFor = (base, streak) => base ? Math.min(60, base * Math.pow(2, Math.min(streak, 6))) : 0;
   const winWords = w => w === 1 ? 'one line' : w === 2 ? 'two lines' : 'the whole card';
   const lockWords = l => l ? l + ' s' : 'off';
 
@@ -486,17 +551,26 @@ const BRS = (function () {
 
   /* ---------- home, how to play, the printable chart ---------- */
   function homeView() {
-    return '<section class="block"><span class="eyebrow">Unit 4 · LT 4.3</span><h2>One caller, a different card on every iPad</h2><p class="lede">The projector reads one codon at a time, from template DNA, mRNA, tRNA or the amino acid itself. Each student works out the amino acid and taps every codon on their own card that codes for it. A code on the board opens each call on the iPads, and a wrong tap makes the card wait. The <b>Mutation round</b> reads a short gene, then the same gene with one changed base, and every iPad predicts what the change does before the ribosome reads it.</p>' +
+    return '<section class="block"><span class="eyebrow">Unit 4 · LT 4.3</span><h2>One caller, a different card on every iPad</h2><p class="lede">The projector reads one codon at a time, from template DNA, mRNA, tRNA or the amino acid itself. Each student works out the amino acid and taps every codon on their own card that codes for it. A code on the board opens each call on the iPads. Only the call on the board can be marked, and each wrong tap makes the card wait longer. The <b>Mutation round</b> reads a short gene, then the same gene with one changed base, and every iPad predicts what the change does before the ribosome reads it.</p>' +
       '<p>▶ <a href="https://youtu.be/hzQ_7oHHpr8" target="_blank" rel="noopener">Watch how to play Codon Bingo on YouTube</a> (5½ min): a round from the call on the board to a checked bingo, with codons, anticodons and the tRNA’s job explained along the way.</p>' +
       '<div class="row"><a class="btn" href="#caller">Run the game on the projector</a><a class="btn ghost" href="#card">Open my card</a><a class="btn quiet" href="#paper">Print paper cards</a><a class="btn quiet" href="#chart">Print a codon chart</a><a class="btn quiet" href="#howto">How to play</a></div></section>';
   }
   function howView() {
-    return '<section class="block"><span class="eyebrow">For the teacher</span><h2>How to run Codon Bingo</h2><p class="lede">About ten minutes for a one-line game. Students need the codon chart: it sits beside the card on the iPad, and <a href="#chart">a printed copy</a> works on paper.</p>' +
-      '<h3>Set up</h3><ol><li>On the projector, choose <b>Run the game</b>. Pick a game word (a new one each class), the win, how long a wrong tap waits, and which row to start from: template DNA, mRNA, tRNA or the amino acid.</li><li>Students choose <b>Open my card</b> and type the game word. Every iPad draws a different card of 25 mRNA codons.</li></ol>' +
-      '<h3>Each call</h3><ol><li>Press <b>Read the next codon</b>. The board shows a two-character code. Students type it to open that call; until they do, their squares do nothing.</li><li>Students work out the amino acid, then tap <b>every</b> codon on their card that codes for it.</li><li>Reveal the hidden rows one at a time, or press <b>Reveal all</b>, and say what the picture shows.</li></ol>' +
-      '<h3>The rules the iPad keeps</h3><ul><li>A tap on a square that codes for nothing called so far shakes red, stays unmarked, and locks the card for the wait you chose. Unmarking is free.</li><li>A completed win turns the iPad green on its own: BINGO, the card, the game word and the code. Check the code against the board.</li><li>Change the win or the wait at any time; the board shows a new code and the iPads follow it.</li></ul>' +
+    return '<section class="block"><span class="eyebrow">For the teacher</span><h2>How to run Codon Bingo</h2>' +
+      '<p class="changed"><b>What changed, December 5, 2026.</b><br>1. Only the call on the board can be marked, plus the one just before it for students catching up.<br>2. Each wrong tap in a row waits longer: the wait you chose, then double, then double again, up to 60 seconds.<br>3. No winner after the last call? <b>Second pass</b> re-reads the same 21 calls in a new order with new codes. A green box marks the row each call starts from.</p>' +
+      '<ol class="five"><li><b>New game word on the board.</b> A new word each class. Students choose <b>Open my card</b> and type it.</li>' +
+      '<li><b>Pick what each call starts from.</b> Template DNA, mRNA, tRNA or the amino acid. That row gets the green box.</li>' +
+      '<li><b>Read the next call.</b> Students type the code from the board, then tap every codon on their card for that call.</li>' +
+      '<li><b>Bingo.</b> The iPad turns green by itself. Check its code against the board.</li>' +
+      '<li><b>No winner after the last call?</b> Tap <b>Second pass</b>.</li></ol>' +
+      '<p>About ten minutes for a one-line game. Students need the codon chart: it sits beside the card on the iPad, and <a href="#chart">a printed copy</a> works on paper.</p>' +
+      '<details><summary>The details</summary>' +
+      '<h3>Set up</h3><ol><li>On the projector, choose <b>Run the game</b>. Pick a game word (a new one each class), the win, how long a wrong tap waits, and which row to start from: template DNA, mRNA, tRNA or the amino acid.</li><li>Students choose <b>Open my card</b> and type the game word. Every iPad draws a different card of 25 mRNA codons. An iPad still holding a card from an earlier day asks for today’s word first.</li></ol>' +
+      '<h3>Each call</h3><ol><li>Press <b>Read the next codon</b>. The board shows a two-character code and a green box around the row the call starts from. Students type the code to open that call; until they do, their squares do nothing.</li><li>Students work out the amino acid, then tap <b>every</b> codon on their card that codes for it.</li><li>Reveal the hidden rows one at a time, or press <b>Reveal all</b>, and say what the picture shows.</li></ol>' +
+      '<h3>The rules the iPad keeps</h3><ul><li><b>Only the call on the board counts,</b> plus the one just before it. A tap on any other square shakes red, stays unmarked, and locks the card.</li><li><b>Wrong taps in a row wait longer:</b> the wait you chose, then twice that, then four times, never more than 60 seconds. A correct tap sets it back. With the wait off, the card counts wrong taps and shows the number.</li><li>Unmarking is free, and a square a student earned can be marked again.</li><li>A completed win turns the iPad green on its own: BINGO, the card, the game word and the code. Check the code against the board.</li><li>Change the win or the wait at any time; the board shows a new code and the iPads follow it.</li><li>A code that does not open a call says so at the top of the card.</li></ul>' +
       '<p><b>Stop is an ordinary call.</b> When Stop is called, students mark every stop codon on their card (UAA, UAG, UGA). The calls are not one protein read in order: each call is its own codon.</p>' +
-      '<p><b>Setting the length.</b> In a class of 30, the first true line usually comes around call 7 and the first two-line card around call 10. A full card is rare before call 19, and every card is full by call 21.</p>' +
+      '<p><b>Setting the length.</b> A round has 21 calls: each of the 20 amino acids once, and Stop. In a class of 30, the first true line usually comes around call 7 and the first two-line card around call 10, for students who mark every call. A student who misses a call can’t go back for it, so some games reach call 21 with no winner.</p>' +
+      '<p><b>Second pass.</b> After call 21 the board offers <b>Second pass</b>. It reads the same 21 amino acids in a new order, with new codes, so students can mark the squares they missed. There are no new amino acids to call: the second pass calls the same ones again.</p>' +
       '<h3>Paper</h3><p>Students without an iPad play on a printed card from <b>Print paper cards</b> with the same game word. On the projector, <b>Check a paper card</b> lights the called squares green.</p>' +
       '<h3>The Mutation round</h3><p class="lede">The same game and the same cards, after students have played Classic once. Three short genes, about 6 to 7 minutes each, so about 20 minutes for the round.</p><ol>' +
       '<li>Start a new game word and choose <b>Mutation round</b>. Shuffle the three outcomes or pick one per gene: <b>silent</b> (same amino acid), <b>changed</b> (a different amino acid) or <b>stopped</b> (a new stop codon). Advanced classes can add a fourth gene with one base added or lost.</li>' +
@@ -505,7 +579,8 @@ const BRS = (function () {
       '<li><b>Change one base.</b> The template DNA shows the changed base lit. <b>Show the T → U step</b> if the class needs the mRNA. The board shows a predict code; every iPad predicts same, different or stop, and the choice locks.</li>' +
       '<li><b>Read the changed gene</b> as bingo, with a code for each codon. When the ribosome reaches the changed codon, every iPad says whether its prediction was right. A stop brings a release factor instead of a tRNA: the protein is done, the gene’s later calls are crossed out, and squares waiting on them can’t be won.</li>' +
       '<li>After each gene, count the hands for right predictions; the board keeps the tally and shows it at the end. Each gene is its own game, and iPads clear their marks when the next gene opens. A gene that stops early rarely has a winner, and that is the point.</li></ol>' +
-      '<h3>Playing on a salamander</h3><p>Classes running the Blue Ridge Salamander Project have a second round, the Ember Round, on <a href="blue-ridge-salamander-codon-bingo.html">the salamander project’s copy of Codon Bingo</a>.</p>' +
+      '<p>The Mutation round keeps the same marking rule: the codon on the board, plus the one before it.</p>' +
+      '<h3>Playing on a salamander</h3><p>Classes running the Blue Ridge Salamander Project have a second round, the Ember Round, on <a href="blue-ridge-salamander-codon-bingo.html">the salamander project’s copy of Codon Bingo</a>.</p></details>' +
       '<div class="row"><a class="btn ghost" href="#home">Back</a></div></section>';
   }
   function printChart(half) {
@@ -540,7 +615,7 @@ const BRS = (function () {
     const c = S.c, id = c.pcheck || '';
     let h = '<details class="noprint"' + (id ? ' open' : '') + '><summary>Check a paper card</summary><form data-form="pcheck" class="row"><div class="field"><label for="pcn">Paper card number</label><input type="text" id="pcn" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P07 or D07" value="' + esc(id) + '" style="max-width:8rem"></div><button style="align-self:flex-end">Show it</button></form>';
     if (id && c.round === 'mut' && c.m) { const M = c.m, hi = M.phase === 'read' ? { g: M.g, kind: M.plan[M.g - 1], step: M.step } : null; h += '<div class="pcheck">' + pcardHTML(c.game, id, mCalledSet(c.game, hi)) + '</div><p class="small muted">Green squares code for an amino acid called so far in gene ' + M.g + (hi ? ' (codons 1 to ' + M.step + ')' : '') + '. A mark on any other square is a wrong mark.</p>'; }
-    else if (id) { const called = {}; callList(c.game, 'classic').slice(0, c.n).forEach(x => { called[x.aa] = 1; }); h += '<div class="pcheck">' + pcardHTML(c.game, id, called) + '</div><p class="small muted">Green squares code for an amino acid called so far (calls 1 to ' + c.n + '). A student’s mark on any other square is a wrong mark.</p>'; }
+    else if (id) { const called = {}; callList(c.game, 'classic').slice(0, c.n).forEach(x => { called[x.aa] = 1; }); h += '<div class="pcheck">' + pcardHTML(c.game, id, called) + '</div><p class="small muted">Green squares code for an amino acid called so far (calls 1 to ' + Math.min(c.n, NCALL) + '). A student’s mark on any other square is a wrong mark.</p>'; }
     return h + '</details>';
   }
 
@@ -550,32 +625,40 @@ const BRS = (function () {
   let fx = { slide: false, release: false }, rollT = null;
   function segHTML(name, opts, cur) { return '<div class="seg" role="group">' + opts.map(o => '<button type="button" data-act="set" data-k="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(cur)) + '">' + o[1] + '</button>').join('') + '</div>'; }
   const presetOpts = PRESETS.map(p => [p, presetWords[p]]), winOpts = WINS.map(w => [w, winWords(w)]), lockOpts = LOCKS.map(l => [l, lockWords(l)]);
-  function crow(cls, label, dir, shown, key, body) {
-    return '<div class="crow ' + cls + '"><span class="lab">' + (cls === 'dna' ? '<span class="band">nucleus</span>' : '') + label + (dir ? '<span class="dir">' + dir + '</span>' : '') + '</span>' +
+  /* the row a call starts from keeps a green box and the words Start here for the whole call (2026-12-05) */
+  const startKey = () => { const c = S.c; return c.round === 'mut' && c.m ? 'm' + c.m.g + '.' + c.m.step : c.n; };
+  const startRow = () => { const u = uiC(); return u.n === startKey() && u.start ? u.start : S.c.preset; };
+  function markStart() { const u = uiC(); u.n = startKey(); u.start = S.c.preset; saveUI(); }
+  function oldGameHTML() {
+    if (!staleGame()) return '';
+    return '<div class="status ask noprint" role="status"><span>This game, ' + esc(norm(S.c.game)) + ', was started on an earlier day. New class, new game word.</span><div class="row"><button type="button" data-act="end">Start a new game</button><button type="button" class="ghost" data-act="keepday">Keep this game</button></div></div>';
+  }
+  function crow(cls, label, dir, shown, key, body, start) {
+    return '<div class="crow ' + cls + (start ? ' start' : '') + '"><span class="lab">' + (start ? '<span class="starttag">Start here</span>' : '') + (cls === 'dna' ? '<span class="band">nucleus</span>' : '') + label + (dir ? '<span class="dir">' + dir + '</span>' : '') + '</span>' +
       (shown ? body : '<span class="cover" aria-label="hidden">? ? ?</span><button class="ghost rv" data-act="rev" data-k="' + key + '">Reveal</button>') + '</div>';
   }
   function callerView() {
     const c = S.c;
     if (!c.on) {
-      return '<section class="block" style="max-width:820px"><span class="eyebrow">Projector</span><h2>Start a game</h2><form data-form="start" class="stack"><div class="field"><label for="gw">Game word</label><input type="text" id="gw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" value="' + esc(c.game || 'RIDGE' + (10 + Math.floor(Math.random() * 89))) + '" style="max-width:14rem"><span class="small muted">Students type this word to get their cards. Use a new word each class, so codes from one class don’t work in the next.</span></div>' +
+      return '<section class="block" style="max-width:820px"><span class="eyebrow">Projector</span><h2>Start a game</h2><p class="oneline"><b class="n">1</b> New game word on the board. <b class="n">2</b> Pick the row each call starts from (green box). <b class="n">3</b> Read the next call; students type the code. <b class="n">4</b> Bingo: check the code. <b class="n">5</b> No winner after the last call: <b>Second pass</b>.</p><form data-form="start" class="stack"><div class="field"><label for="gw">Game word</label><input type="text" id="gw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" value="' + esc(c.game || 'RIDGE' + (10 + Math.floor(Math.random() * 89))) + '" style="max-width:14rem"><span class="small muted">Students type this word to get their cards. Use a new word each class, so codes from one class don’t work in the next.</span></div>' +
         '<div><span class="lbl">Round</span>' + segHTML('round', [['classic', 'Classic'], ['mut', 'Mutation round']], c.round) + '</div>' +
         (c.round === 'mut' ? '<p class="small muted">Three short genes. Each is read normally, then with one changed base: silent, changed or stopped. Students predict before the ribosome reads the changed codon. Play Classic first.</p>' + mutSetupHTML(c) : '<p class="small muted">Calls: all 20 amino acids and Stop, in a shuffled order.</p>') +
         '<div class="settings"><div><span class="lbl">Start each call from</span>' + segHTML('preset', presetOpts, c.preset) + '</div>' + (c.round === 'mut' ? '' : '<div><span class="lbl">A win is</span>' + segHTML('win', winOpts, c.win) + '</div>') + '<div><span class="lbl">A wrong tap waits</span>' + segHTML('lock', lockOpts, c.lock) + '</div></div>' +
         '<div class="row"><button>Start</button><a class="btn quiet" href="#howto">How to play</a></div></form></section>';
     }
-    if (c.round === 'mut' && c.m) return mutCallerView();
-    const calls = callList(c.game, 'classic'), cur = c.n ? calls[c.n - 1] : null, total = calls.length, r = c.rev, stop = cur && cur.aa === 'STOP';
-    let h = '<section class="block"><div class="bbar"><span>Game word <b class="gw">' + esc(norm(c.game)) + '</b></span><span>Win: <b>' + winWords(c.win) + '</b></span><span>Wrong tap waits: <b>' + lockWords(c.lock) + '</b></span><span class="callno">' + (cur ? 'Call ' + c.n + ' of ' + total : 'Ready') + '</span></div>';
+    if (c.round === 'mut' && c.m) return oldGameHTML() + mutCallerView();
+    const calls = allCalls(c.game), cur = c.n ? calls[c.n - 1] : null, total = NCALL, pass2 = c.n > NCALL, kk = pass2 ? c.n - NCALL : c.n, base = pass2 ? NCALL : 0, r = c.rev, stop = cur && cur.aa === 'STOP', sr = startRow();
+    let h = oldGameHTML() + '<section class="block"><div class="bbar"><span>Game word <b class="gw">' + esc(norm(c.game)) + '</b></span><span>Win: <b>' + winWords(c.win) + '</b></span><span>Wrong tap waits: <b>' + lockWords(c.lock) + '</b></span><span class="callno">' + (cur ? (pass2 ? 'Second pass · call ' : 'Call ') + kk + ' of ' + total : 'Ready') + '</span></div>';
     h += '<div class="board"><div class="rows">';
     if (cur) {
       const rolling = !!rollT;
       const tl = s => '<span class="tiles' + (rolling ? ' rolling' : '') + '">' + s.split('').map(bt).join('') + '</span>';
-      h += crow('dna', 'template DNA', '3′ → 5′', r.dna, 'dna', tl(templ(cur.codon)));
-      h += crow('mrna', '<b>codon</b> · on the mRNA', '5′ → 3′', r.mrna, 'mrna', tl(cur.codon));
-      h += crow('trna', '<b>anticodon</b> · on the tRNA', stop ? '' : '3′ → 5′', r.trna, 'trna', stop ? '<span class="notrna">no tRNA</span>' : tl(anti(cur.codon)));
-      h += crow('aa', '<b>amino acid</b> · on the tRNA', '', r.aa, 'aa', '<span class="aaname' + (stop ? ' stop' : '') + (rolling ? ' pending' : '') + '">' + (stop ? 'STOP <span>release factor</span>' : FULL[cur.aa] + ' <span>' + cur.aa + '</span>') + '</span>');
+      h += crow('dna', 'template DNA', '3′ → 5′', r.dna, 'dna', tl(templ(cur.codon)), sr === 'dna');
+      h += crow('mrna', '<b>codon</b> · on the mRNA', '5′ → 3′', r.mrna, 'mrna', tl(cur.codon), sr === 'mrna');
+      h += crow('trna', '<b>anticodon</b> · on the tRNA', stop ? '' : '3′ → 5′', r.trna, 'trna', stop ? '<span class="notrna">no tRNA</span>' : tl(anti(cur.codon)), sr === 'trna');
+      h += crow('aa', '<b>amino acid</b> · on the tRNA', '', r.aa, 'aa', '<span class="aaname' + (stop ? ' stop' : '') + (rolling ? ' pending' : '') + '">' + (stop ? 'STOP <span>release factor</span>' : FULL[cur.aa] + ' <span>' + cur.aa + '</span>') + '</span>', sr === 'aa');
       if (r.dna && r.trna && !stop) h += '<p class="note">The anticodon reads like the template DNA, with U in place of T.</p>';
-      h += '<div class="codebox"><span class="k">Code<b>call ' + c.n + '</b></span><span class="code" aria-label="Code for this call">' + codeFor(c.game, c.n, c.lock, c.win) + '</span></div>';
+      h += '<div class="codebox"><span class="k">Code<b>' + (pass2 ? '2nd pass · ' : '') + 'call ' + kk + '</b></span><span class="code" aria-label="Code for this call">' + codeFor(c.game, c.n, c.lock, c.win) + '</span></div>';
     } else h += '<p class="aaname">Ready</p><p class="caption">Cards open? Press <b>Read the next codon</b>.</p>';
     h += '</div><div>' + ribosome(calls, c.n, cur && !rollT ? r : {}, fx);
     let cap = '';
@@ -585,10 +668,12 @@ const BRS = (function () {
     else if (!stop && r.mrna && r.trna && r.aa) cap = 'The tRNA with anticodon ' + anti(cur.codon) + ' carries ' + cur.aa + ' to the codon ' + cur.codon + '. ' + (BRS.SYN[cur.aa].length > 1 ? BRS.SYN[cur.aa].length + ' different codons code for ' + cur.aa + '.' : 'Only this one codon codes for ' + cur.aa + '.');
     else cap = 'Work out the amino acid, then tap every codon on your card that codes for it.';
     h += '<p class="caption" aria-live="polite">' + cap + '</p></div></div>';
-    const chips = calls.slice(0, c.n).map((x, i) => ({ x: x, i: i })).filter(o => o.i < c.n - 1 || (r.aa || r.trna) && !rollT);
-    if (chips.length) h += '<div class="called" aria-label="Called so far">' + chips.map(o => '<span class="' + (o.i === c.n - 1 ? 'now' : '') + (o.x.aa === 'STOP' ? ' stopchip' : '') + '"><i>' + (o.i + 1) + '</i>' + o.x.aa + '</span>').join('') + '</div>';
+    const chips = calls.slice(base, c.n).map((x, i) => ({ x: x, i: base + i })).filter(o => o.i < c.n - 1 || (r.aa || r.trna) && !rollT);
+    if (chips.length) h += '<div class="called" aria-label="Called so far' + (pass2 ? ' in the second pass' : '') + '">' + chips.map(o => '<span class="' + (o.i === c.n - 1 ? 'now' : '') + (o.x.aa === 'STOP' ? ' stopchip' : '') + '"><i>' + (o.i + 1 - base) + '</i>' + o.x.aa + '</span>').join('') + '</div>';
     const hidden = cur && PRESETS.some(k => !r[k]);
-    h += '<div class="row ctl">' + (c.n < total ? '<button data-act="next">Read the next codon</button>' : '<b>That was the last call.</b>') + (hidden ? '<button class="ghost" data-act="revall">Reveal all</button>' : '') + (c.n > 0 ? '<button class="quiet" data-act="back">Back one</button>' : '') + '</div></section>';
+    const more = c.n < NCALL || (pass2 && c.n < 2 * NCALL);
+    h += '<div class="row ctl">' + (more ? '<button data-act="next">Read the next codon</button>' : c.n === NCALL ? '<b>That was the last call.</b><button data-act="next">No bingo yet? Second pass</button>' : '<b>That was the last call of the second pass.</b>') + (hidden ? '<button class="ghost" data-act="revall">Reveal all</button>' : '') + (c.n > 0 ? '<button class="quiet" data-act="back">Back one</button>' : '') + '</div>' +
+      (c.n === NCALL ? '<p class="passnote">Second pass reads the same 21 amino acids in a new order, with new codes, so students can mark the squares they missed.</p>' : '') + '</section>';
     h += '<section class="block" style="max-width:1200px"><div class="settings"><div><span class="lbl">Start the next call from</span>' + segHTML('preset', presetOpts, c.preset) + '</div><div><span class="lbl">A win is</span>' + segHTML('win', winOpts, c.win) + '</div><div><span class="lbl">A wrong tap waits</span>' + segHTML('lock', lockOpts, c.lock) + '</div></div><p class="small muted">A change to the win or the wait gives this call a new code at once; iPads follow it when students type it.</p>' +
       (c.ending ? '<div class="confirm"><span>End this game and set up a new one?</span><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#howto">How to play</a></div>') + paperCheckHTML() + '</section>';
     return h;
@@ -621,28 +706,46 @@ const BRS = (function () {
     for (const a of B) { h += '<tr><th scope="row">' + bt(a) + '</th>'; for (const b of B) h += '<td>' + B.split('').map(c => { const cd = a + b + c, aa = BRS.CODON[cd]; return aa === 'STOP' ? '<span class="stop">' + cd + ' STOP</span>' : cd === 'AUG' ? '<span class="start">' + cd + ' Met <i>start</i></span>' : cd + ' ' + aa; }).join('<br>') + '</td>'; h += '</tr>'; }
     return h + '</tbody></table></div>';
   }
-  const calledSet = (game, hi) => { const o = {}; callList(game, 'classic').slice(0, hi).forEach(c => { o[c.aa] = 1; }); return o; };
+  const calledSet = (game, hi) => { const o = {}; allCalls(game).slice(0, hi).forEach(c => { o[c.aa] = 1; }); return o; };
+  /* What can be marked now (2026-12-05): the call on the board, plus the one just before it for students catching up. */
+  const openSet = (game, hi) => { const o = {}, L = allCalls(game); [hi, hi - 1].forEach(k => { if (k >= 1 && L[k - 1]) o[L[k - 1].aa] = 1; }); return o; };
+  /* the latest call, at or before this one, that called this amino acid (0 if none) */
+  const calledAt = (game, hi, aa) => { const L = allCalls(game); for (let k = Math.min(hi, L.length); k >= 1; k--) if (L[k - 1].aa === aa) return k; return 0; };
   function hasWin(marks, win) { if (win === 12) { for (let i = 0; i < 25; i++) if (!marks[i]) return false; return true; } return LINES.filter(L => L.every(i => marks[i])).length >= win; }
-  const lockLeft = () => Math.max(0, Math.ceil(((S.s.round === 'mut' ? S.s.mr : S.s).lockUntil - Date.now()) / 1000));
+  /* a lock can never outlast the longest wait: a clock that jumped, or an old saved lock, clears itself */
+  const lockLeft = () => { const o = S.s.round === 'mut' ? S.s.mr : S.s, ms = o.lockUntil - Date.now(); if (ms > 61000) { o.lockUntil = 0; return 0; } return Math.max(0, Math.ceil(ms / 1000)); };
   let lockTimer = null;
+  function statusHTML(idle) {
+    const f = fb || idle;
+    return '<div class="status ' + (f.kind || '') + '" role="' + (f.kind === 'bad' || f.kind === 'ask' ? 'alert' : 'status') + '" id="status"><span>' + esc(f.text) + '</span>' + (f.hint ? '<small' + (f.green ? ' class="green"' : '') + '>' + esc(f.hint) + '</small>' : '') +
+      (f.acts ? '<div class="row">' + f.acts.map(a => '<button type="button" class="' + (a[2] == null ? 'ghost' : a[2]) + '" data-act="' + a[0] + '">' + esc(a[1]) + '</button>').join('') + '</div>' : '') + '</div>';
+  }
+  const lockHTML = left => left ? '<div class="lock" role="status" aria-live="polite"><span>Card locked</span><b>' + left + '</b><span>seconds</span></div>' : '';
+  const wrongsHTML = u => u.wrong ? '<span class="wrongs" role="status">' + u.wrong + ' wrong tap' + (u.wrong === 1 ? '' : 's') + '</span>' : '';
+  const rulesHTML = u => '<div class="rulesrow"><ol class="rules3"><li>Type the code.</li><li>Tap only the codons for <b>this</b> call.</li><li>A wrong tap makes you wait longer each time.</li></ol>' + wrongsHTML(u) + '</div>';
+  function joinView() {
+    const s = S.s, old = !!s.game && staleCard(), back = !!s.game && !old;
+    return '<section class="block" style="max-width:820px"><span class="eyebrow">My card</span><h2>Type the game word from the projector</h2>' +
+      (old ? '<p class="say"><b>New class, new game word.</b> Type today’s word.</p>' : '') +
+      '<form data-form="join" class="row"><div class="field"><label for="jw">Game word</label><input type="text" id="jw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RIDGE42"></div><button style="align-self:flex-end">Get my card</button></form>' +
+      (fb ? '<p class="say warn" role="alert">' + esc(fb.text) + '</p>' : '') +
+      (old ? '<div class="row"><button type="button" class="quiet" data-act="keepold">Go back to my earlier card (game ' + esc(norm(s.game)) + ')</button></div>' : back ? '<div class="row"><button type="button" class="quiet" data-act="nojoin">Back to my card (game ' + esc(norm(s.game)) + ')</button></div>' : '') + '</section>';
+  }
   function cardView() {
     const s = S.s;
-    if (!s.game) return '<section class="block" style="max-width:820px"><span class="eyebrow">My card</span><h2>Type the game word from the projector</h2><form data-form="join" class="row"><div class="field"><label for="jw">Game word</label><input type="text" id="jw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RIDGE42"></div><button style="align-self:flex-end">Get my card</button></form>' + (fb ? '<p class="say warn">' + esc(fb.text) + '</p>' : '') + '</section>';
+    if (!s.game || joining || staleCard()) return joinView();
     if (s.round === 'mut') return mutCardView();
-    const codons = cardCodons(s.game, s.cardId), won = s.hi && hasWin(s.marks, s.win), left = lockLeft();
-    let h = '<div class="cardlayout"><section class="block cardpane"><div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span>' + roundSeg() + soundBtn() + '</div>';
-    h += '<form data-form="code" class="coderow"><label for="cc">Code from the board</label><input type="text" id="cc" maxlength="2" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="openstat"><button>Open</button><span class="openstat" id="openstat">' + (s.hi ? 'Call <b>' + s.hi + '</b> open · win: <b>' + winWords(s.win) + '</b> · wait <b>' + lockWords(s.lock) + '</b>' : 'No call open yet') + '</span></form>';
-    let m = '';
-    if (fb) m = '<div class="msg ' + fb.kind + '" role="status">' + esc(fb.text) + (fb.hint ? '<small>' + esc(fb.hint) + '</small>' : '') + '</div>';
-    else if (!s.hi) m = '<div class="msg" role="status">Type the code from the board.</div>';
-    else m = '<div class="msg" role="status"></div>';
-    h += m;
-    h += '<div class="cardhead"><h2>Your card: 25 mRNA codons.</h2><span class="small muted">Tap <b>every</b> codon that codes for the call.</span></div>';
-    h += '<div class="cardwrap"><div class="card' + (s.hi ? '' : ' idle') + '" role="group" aria-label="Bingo card">' + codons.map((cd, i) => '<button class="sq" data-act="mark" data-i="' + i + '" aria-pressed="' + !!s.marks[i] + '" aria-label="' + cd + '">' + tiles(cd) + '</button>').join('') + '</div>' +
-      (left ? '<div class="lock" role="status" aria-live="polite"><span>Card locked</span><b>' + left + '</b><span>seconds</span></div>' : '') +
-      (won ? '<div class="win" role="status"><b>BINGO</b><span>Card ' + s.cardId + ' · game ' + esc(norm(s.game)) + ' · call ' + s.hi + '</span><span class="wc">' + codeFor(s.game, s.hi, s.lock, s.win) + '</span></div>' : '') + '</div>';
+    const codons = cardCodons(s.game, s.cardId), won = s.hi && hasWin(s.marks, s.win), left = lockLeft(), u = uiS();
+    let h = '<div class="cardlayout"><section class="block cardpane">' +
+      statusHTML(s.hi ? { kind: 'ok', text: CallName(s.hi) + ' is open · win: ' + winWords(s.win) + ' · wait ' + lockWords(s.lock), hint: 'Each call starts at the green box on the board.', green: true } : { kind: '', text: 'No call open yet.', hint: 'Type the code from the board.' }) +
+      '<div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span>' + roundSeg() + '</div>';
+    h += '<form data-form="code" class="coderow"><label for="cc">Code from the board</label><input type="text" id="cc" maxlength="2" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="status"><button>Open</button>' + soundBtn() + '</form>';
+    h += rulesHTML(u);
+    h += '<div class="cardwrap"><div class="card' + (s.hi ? '' : ' idle') + '" role="group" aria-label="Your bingo card: 25 mRNA codons">' + codons.map((cd, i) => '<button class="sq" data-act="mark" data-i="' + i + '" aria-pressed="' + !!s.marks[i] + '" aria-label="' + cd + '">' + tiles(cd) + '</button>').join('') + '</div>' +
+      lockHTML(left) +
+      (won ? '<div class="win" role="status"><b>BINGO</b><span>Card ' + s.cardId + ' · game ' + esc(norm(s.game)) + ' · ' + callName(s.hi) + '</span><span class="wc">' + codeFor(s.game, s.hi, s.lock, s.win) + '</span></div>' : '') + '</div>';
     h += '</section><div class="side"><section class="block chartpane"><h2>Codon chart</h2><p class="small muted">First base on the left, second across the top, third read down the box. <span style="color:var(--ok);font-weight:700">AUG</span> is start.</p>' + chart() + '</section>';
-    if (s.ask === 'clear') h += '<div class="confirm"><span>Clear every mark on this card?</span><button data-act="clear">Yes, clear</button><button class="ghost" data-act="noask">Keep my marks</button></div>';
+    if (s.ask === 'clear') h += '<div class="confirm"><span>Clear every mark on this card? A cleared square can’t be marked again until it is called again.</span><button data-act="clear">Yes, clear</button><button class="ghost" data-act="noask">Keep my marks</button></div>';
     else if (s.ask === 'leave') h += '<div class="confirm"><span>Leave this game? You get a new card and lose these marks.</span><button data-act="leave">Yes, leave</button><button class="ghost" data-act="noask">Stay</button></div>';
     else h += '<div class="row"><button class="quiet" data-act="askclear">Clear my marks</button><button class="quiet" data-act="askleave">Join a different game</button></div>';
     h += '</div></div>';
@@ -653,28 +756,42 @@ const BRS = (function () {
     if (!lockLeft()) return;
     lockTimer = setInterval(function () {
       const left = lockLeft(), el = $('.lock b');
-      if (!left || view() !== 'card') { clearInterval(lockTimer); if (view() === 'card') { fb = null; render(); } return; }
+      if (!left || view() !== 'card') { clearInterval(lockTimer); if (view() === 'card' && !$('#jw')) { fb = null; render(); } return; }
       if (el) el.textContent = left;
     }, 200);
   }
+  /* one tap is one tap: a second touch of the same square inside 300 ms is ignored, and two wrong taps inside 300 ms count once */
+  let lastTap = { i: -1, t: 0 }, lastWrong = 0;
+  const doubled = i => { const now = Date.now(), d = i === lastTap.i && now - lastTap.t < 300; if (!d) lastTap = { i: i, t: now }; return d; };
+  function wrongTap(i, o, text, hint) {
+    const now = Date.now(), u = uiS();
+    if (now - lastWrong < 300) return;
+    lastWrong = now;
+    const wait = waitFor(o.lock, u.streak), next = waitFor(o.lock, u.streak + 1);
+    u.streak++; u.wrong++;
+    fb = { kind: 'bad', text: text, hint: hint + (o.lock ? ' This wait: ' + wait + ' s.' + (next > wait ? ' The next wrong tap: ' + next + ' s.' : '') : '') };
+    if (wait) o.lockUntil = now + wait * 1000;
+    save(); saveUI(); render(); chime('wrong');
+    const sq = app.querySelector('.sq[data-i="' + i + '"]'); if (sq) { sq.classList.add('nope'); setTimeout(function () { sq.classList.remove('nope'); }, 650); }
+    tickLock();
+  }
   function tap(i, el) {
+    if (staleCard()) { fb = null; render(); return; }
     if (S.s.round === 'mut') { mtap(i); return; }
-    const s = S.s;
-    if (!s.hi) { fb = { kind: '', text: 'Type the code from the board.' }; render(); return; }
+    const s = S.s, u = uiS();
+    if (!s.hi) { fb = { kind: '', text: 'No call open yet.', hint: 'Type the code from the board.' }; render(); return; }
     if (lockLeft()) return;
+    if (doubled(i)) return;
     if (s.marks[i]) { delete s.marks[i]; fb = null; save(); render(); return; }
-    const cd = cardCodons(s.game, s.cardId)[i];
-    if (calledSet(s.game, s.hi)[BRS.CODON[cd]]) {
+    const aa = BRS.CODON[cardCodons(s.game, s.cardId)[i]], open = openSet(s.game, s.hi)[aa];
+    if (open || u.earned[i]) {
       const before = hasWin(s.marks, s.win);
-      s.marks[i] = 1; fb = null; save(); render();
+      s.marks[i] = 1; u.earned[i] = 1; if (open) u.streak = 0; fb = null; save(); saveUI(); render();
       if (!before && hasWin(s.marks, s.win)) chime('bingo');
       return;
     }
-    fb = { kind: 'bad', text: 'Not this one. Check the chart.', hint: 'Is the new code in? Your card is on call ' + s.hi + '.' };
-    if (s.lock) s.lockUntil = Date.now() + s.lock * 1000;
-    save(); render(); chime('wrong');
-    const sq = app.querySelector('.sq[data-i="' + i + '"]'); if (sq) { sq.classList.add('nope'); setTimeout(function () { sq.classList.remove('nope'); }, 650); }
-    tickLock();
+    const was = calledAt(s.game, s.hi, aa);
+    wrongTap(i, s, was ? 'Too late for that one. It was ' + callName(was) + '.' : 'Not this one. Check the chart.', (was ? 'Only the call on the board counts, plus the one just before it. ' : '') + 'Your card is on ' + callName(s.hi) + '.');
     void el;
   }
 
@@ -857,7 +974,7 @@ const BRS = (function () {
       return h + mSettings();
     }
     /* reading the changed gene, one bingo call per codon */
-    const calls = R.calls, L = calls.length, cur = calls[M.step - 1], r = c.rev, stop = cur.aa === 'STOP', isChg = cur.i === R.ci, shown = r.aa || r.trna;
+    const calls = R.calls, L = calls.length, cur = calls[M.step - 1], r = c.rev, stop = cur.aa === 'STOP', isChg = cur.i === R.ci, shown = r.aa || r.trna, sr = startRow();
     const stopRead = R.kind === 'nonsense' && (M.step > R.ci + 1 || (M.step === R.ci + 1 && shown));
     const pastChg = M.step - 1 > R.ci || (isChg && shown);
     const protCells = [];
@@ -875,10 +992,10 @@ const BRS = (function () {
     const tl = (s, at) => '<span class="tiles' + (rolling ? ' rolling' : '') + '">' + (at == null ? tiles(s) : lit(s, at)) + '</span>';
     const litAt = isChg && !R.fs ? R.pos : isChg && R.fs.type === 'ins' ? R.pos : null;
     const tag = isChg ? ' <span class="chgtag">changed codon</span>' : R.fs && cur.i > R.ci ? ' <span class="chgtag shift">new frame</span>' : '';
-    h += crow('dna', 'template DNA', '3′ → 5′' + tag, r.dna, 'dna', tl(templ(cur.codon), litAt));
-    h += crow('mrna', '<b>codon</b> · on the mRNA', '5′ → 3′', r.mrna, 'mrna', tl(cur.codon, litAt));
-    h += crow('trna', '<b>anticodon</b> · on the tRNA', stop ? '' : '3′ → 5′', r.trna, 'trna', stop ? '<span class="notrna">no tRNA</span>' : tl(anti(cur.codon)));
-    h += crow('aa', '<b>amino acid</b> · on the tRNA', '', r.aa, 'aa', '<span class="aaname' + (stop ? ' stop' : '') + (rolling ? ' pending' : '') + '">' + (stop ? 'STOP <span>release factor</span>' : FULL[cur.aa] + ' <span>' + cur.aa + '</span>') + '</span>');
+    h += crow('dna', 'template DNA', '3′ → 5′' + tag, r.dna, 'dna', tl(templ(cur.codon), litAt), sr === 'dna');
+    h += crow('mrna', '<b>codon</b> · on the mRNA', '5′ → 3′', r.mrna, 'mrna', tl(cur.codon, litAt), sr === 'mrna');
+    h += crow('trna', '<b>anticodon</b> · on the tRNA', stop ? '' : '3′ → 5′', r.trna, 'trna', stop ? '<span class="notrna">no tRNA</span>' : tl(anti(cur.codon)), sr === 'trna');
+    h += crow('aa', '<b>amino acid</b> · on the tRNA', '', r.aa, 'aa', '<span class="aaname' + (stop ? ' stop' : '') + (rolling ? ' pending' : '') + '">' + (stop ? 'STOP <span>release factor</span>' : FULL[cur.aa] + ' <span>' + cur.aa + '</span>') + '</span>', sr === 'aa');
     h += '<div class="codebox"><span class="k">Code<b>codon ' + M.step + '</b></span><span class="code" aria-label="Code for this codon">' + mcodeFor(c.game, g, kind, M.step, c.lock) + '</span></div></div>';
     let cap;
     if (rolling) cap = '';
@@ -962,46 +1079,54 @@ const BRS = (function () {
   }
   function mutCardView() {
     const s = S.s, r = s.mr, hi = r.hi, codons = cardCodons(s.game, s.cardId), left = lockLeft();
-    const open = hi && hi.step > 0, won = open && hasWin(r.marks, 1), gone = mGoneSet(s.game, hi);
-    let h = '<div class="cardlayout"><section class="block cardpane' + (hi ? ' haspred' : '') + '"><div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span>' + roundSeg() + soundBtn() + '</div>';
-    h += '<form data-form="code" class="coderow"><label for="cc">Code from the board</label><input type="text" id="cc" maxlength="3" class="three" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="openstat"><button>Open</button><span class="openstat" id="openstat">' + (hi ? 'Gene <b>' + hi.g + '</b> · ' + (hi.step ? 'codon <b>' + hi.step + '</b> open' : 'predict') + ' · wait <b>' + lockWords(r.lock) + '</b>' : 'No gene open yet') + '</span></form>';
+    const open = hi && hi.step > 0, won = open && hasWin(r.marks, 1), gone = mGoneSet(s.game, hi), u = uiS();
+    let h = '<div class="cardlayout"><section class="block cardpane' + (hi ? ' haspred' : '') + '">' +
+      statusHTML(!hi ? { kind: '', text: 'No gene open yet.', hint: 'Watch the normal gene on the board. Then type the predict code.' } : !open ? { kind: 'ok', text: 'Gene ' + hi.g + ': predict · wait ' + lockWords(r.lock), hint: 'Marking opens with the first codon of the changed gene.' } : { kind: 'ok', text: 'Gene ' + hi.g + ', codon ' + hi.step + ' is open · wait ' + lockWords(r.lock), hint: 'Each codon starts at the green box on the board.', green: true }) +
+      '<div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span>' + roundSeg() + '</div>';
+    h += '<form data-form="code" class="coderow"><label for="cc">Code from the board</label><input type="text" id="cc" maxlength="3" class="three" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="status"><button>Open</button>' + soundBtn() + '</form>';
     h += mPredPanel(hi);
-    if (fb) h += '<div class="msg ' + fb.kind + '" role="status">' + esc(fb.text) + (fb.hint ? '<small>' + esc(fb.hint) + '</small>' : '') + '</div>';
-    else h += '<div class="msg" role="status">' + (!hi ? 'Watch the normal gene on the board. Then type the predict code.' : !open ? 'Marking opens with the first codon of the changed gene.' : '') + '</div>';
-    h += '<div class="cardhead"><h2>Your card: 25 mRNA codons.</h2><span class="small muted">One line wins. Each gene is a new game.</span></div>';
-    h += '<div class="cardwrap"><div class="card' + (open ? '' : ' idle') + '" role="group" aria-label="Bingo card">' + codons.map((cd, i) => { const x = gone[BRS.CODON[cd]] && !r.marks[i]; return '<button class="sq' + (x ? ' gone' : '') + '" data-act="mark" data-i="' + i + '" aria-pressed="' + !!r.marks[i] + '" aria-label="' + cd + (x ? ', cancelled' : '') + '">' + tiles(cd) + '</button>'; }).join('') + '</div>' +
-      (left ? '<div class="lock" role="status" aria-live="polite"><span>Card locked</span><b>' + left + '</b><span>seconds</span></div>' : '') +
+    h += '<div class="rulesrow"><ol class="rules3"><li>One line wins. Each gene is a new game.</li><li>Tap only the squares for <b>this</b> codon.</li><li>A wrong tap makes you wait longer each time.</li></ol>' + wrongsHTML(u) + '</div>';
+    h += '<div class="cardwrap"><div class="card' + (open ? '' : ' idle') + '" role="group" aria-label="Your bingo card: 25 mRNA codons">' + codons.map((cd, i) => { const x = gone[BRS.CODON[cd]] && !r.marks[i]; return '<button class="sq' + (x ? ' gone' : '') + '" data-act="mark" data-i="' + i + '" aria-pressed="' + !!r.marks[i] + '" aria-label="' + cd + (x ? ', cancelled' : '') + '">' + tiles(cd) + '</button>'; }).join('') + '</div>' +
+      lockHTML(left) +
       (won ? '<div class="win" role="status"><b>BINGO</b><span>Card ' + s.cardId + ' · game ' + esc(norm(s.game)) + ' · gene ' + hi.g + ', codon ' + hi.step + '</span><span class="wc">' + mcodeFor(s.game, hi.g, hi.kind, hi.step, r.lock) + '</span></div>' : '') + '</div>';
     const done = Object.keys(r.res), nr = done.filter(k => r.res[k] === 'right').length;
     h += '</section><div class="side">' + (done.length ? '<section class="block score"><span class="eyebrow">Your predictions</span><p><b>' + nr + ' of ' + done.length + '</b> right so far.</p></section>' : '') + '<section class="block chartpane"><h2>Codon chart</h2><p class="small muted">First base on the left, second across the top, third read down the box. <span style="color:var(--ok);font-weight:700">AUG</span> is start.</p>' + chart() + '</section>';
-    if (s.ask === 'clear') h += '<div class="confirm"><span>Clear every mark on this card?</span><button data-act="clear">Yes, clear</button><button class="ghost" data-act="noask">Keep my marks</button></div>';
+    if (s.ask === 'clear') h += '<div class="confirm"><span>Clear every mark on this card? A cleared square can’t be marked again until it is called again.</span><button data-act="clear">Yes, clear</button><button class="ghost" data-act="noask">Keep my marks</button></div>';
     else if (s.ask === 'leave') h += '<div class="confirm"><span>Leave this game? You get a new card and lose these marks.</span><button data-act="leave">Yes, leave</button><button class="ghost" data-act="noask">Stay</button></div>';
     else h += '<div class="row"><button class="quiet" data-act="askclear">Clear my marks</button><button class="quiet" data-act="askleave">Join a different game</button></div>';
     return h + '</div></div>';
   }
+  /* what can be marked now in the Mutation round: the codon on the board, plus the one before it */
+  function mOpenSet(game, hi) { const o = {}; if (!hi || !hi.step) return o; mutRead(game, hi.g, hi.kind).calls.slice(Math.max(0, hi.step - 2), hi.step).forEach(c => { o[c.aa] = 1; }); return o; }
   function mtap(i) {
-    const s = S.s, r = s.mr;
-    if (!r.hi || !r.hi.step) { fb = { kind: '', text: r.hi ? 'Predict first. Marking opens with the first codon of the changed gene.' : 'Type the code from the board.' }; render(); return; }
+    const s = S.s, r = s.mr, u = uiS();
+    if (!r.hi || !r.hi.step) { fb = r.hi ? { kind: '', text: 'Predict first.', hint: 'Marking opens with the first codon of the changed gene.' } : { kind: '', text: 'No gene open yet.', hint: 'Type the code from the board.' }; render(); return; }
     if (lockLeft()) return;
+    if (doubled(i)) return;
+    if (u.mg !== r.hi.g) { u.mg = r.hi.g; u.mearned = {}; }
     if (r.marks[i]) { delete r.marks[i]; fb = null; save(); render(); return; }
     const aa = BRS.CODON[cardCodons(s.game, s.cardId)[i]];
     if (mGoneSet(s.game, r.hi)[aa]) { fb = { kind: 'bad', text: 'That call was cancelled. The protein is done.', hint: 'A stop codon ended this gene early, so its last calls never come.' }; render(); return; }
-    if (mCalledSet(s.game, r.hi)[aa]) { const before = hasWin(r.marks, 1); r.marks[i] = 1; fb = null; save(); render(); if (!before && hasWin(r.marks, 1)) chime('bingo'); return; }
-    fb = { kind: 'bad', text: 'Not this one. Check the chart.', hint: 'Is the new code in? Your card is on codon ' + r.hi.step + ' of gene ' + r.hi.g + '.' };
-    if (r.lock) r.lockUntil = Date.now() + r.lock * 1000;
-    save(); render(); chime('wrong');
-    const sq = app.querySelector('.sq[data-i="' + i + '"]'); if (sq) { sq.classList.add('nope'); setTimeout(function () { sq.classList.remove('nope'); }, 650); }
-    tickLock();
+    const open = mOpenSet(s.game, r.hi)[aa];
+    if (open || u.mearned[i]) { const before = hasWin(r.marks, 1); r.marks[i] = 1; u.mearned[i] = 1; if (open) u.streak = 0; fb = null; save(); saveUI(); render(); if (!before && hasWin(r.marks, 1)) chime('bingo'); return; }
+    const was = mCalledSet(s.game, r.hi)[aa];
+    wrongTap(i, r, was ? 'Too late for that one. It was called earlier in this gene.' : 'Not this one. Check the chart.', (was ? 'Only the codon on the board counts, plus the one just before it. ' : '') + 'Your card is on codon ' + r.hi.step + ' of gene ' + r.hi.g + '.');
   }
   function mCode(val) {
     const s = S.s, r = s.mr, d = mdecode(s.game, val);
-    if (!d) { fb = { kind: 'bad', text: cleanCode(val).length === 2 && decode(s.game, val) ? 'That code is for the Classic round. Tap Classic at the top.' : 'That code isn’t from this game. Check the board and your game word.', hint: 'Mutation round codes have three characters.' }; return false; }
-    if (r.hi && (d.g < r.hi.g || (d.g === r.hi.g && d.step < r.hi.step))) { fb = { kind: 'bad', text: 'That code is from an earlier step.' }; return false; }
+    if (!d) {
+      const k = cleanCode(val), classic = k.length === 2 && (decode(s.game, val) || decode2(s.game, val));
+      fb = classic ? { kind: 'bad', text: 'Code ' + k + ' is for the Classic round. Tap Classic at the top.', hint: 'Mutation round codes have three characters.' }
+        : { kind: 'bad', text: 'Code ' + k + ' is not from game ' + norm(s.game) + '. Check the board.', hint: 'Mutation round codes have three characters. A different game word on the board? This card is from an earlier game.', acts: [['rejoin', 'Tap here to join today’s game']] };
+      return false;
+    }
+    if (r.hi && (d.g < r.hi.g || (d.g === r.hi.g && d.step < r.hi.step))) { fb = { kind: 'bad', text: 'Code ' + d.code + ' is from an earlier step.', hint: 'Type the code that is on the board now.' }; return false; }
     const newGene = !r.hi || d.g !== r.hi.g, R = mutRead(s.game, d.g, d.kind);
     if (newGene) r.marks = {};
     if (d.step > R.ci && r.res[d.g] == null) r.res[d.g] = r.preds[d.g] ? (r.preds[d.g] === ANSWER[d.kind] ? 'right' : 'wrong') : 'none';
     const before = !newGene && r.hi.step && hasWin(r.marks, 1);
     r.hi = { g: d.g, kind: d.kind, step: d.step }; r.lock = d.lock;
+    if (newGene) { const u = uiS(); u.mg = d.g; u.mearned = {}; saveUI(); }
     fb = newGene && r.hi.g > 1 ? { kind: 'ok', text: 'Gene ' + d.g + ': a new protein, so your marks are cleared.' } : null;
     save(); render(); if (!before && d.step && hasWin(r.marks, 1)) chime('bingo');
     return true;
@@ -1023,7 +1148,12 @@ const BRS = (function () {
     const t = ev.target.closest('[data-act]'); if (!t) return;
     const a = t.dataset.act, c = S.c, s = S.s;
     if (a === 'mark') { tap(+t.dataset.i, t); return; }
-    if (a === 'next') { clearInterval(rollT); rollT = -1; c.n++; c.rev = revFor(c.preset); fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false }; rollTiles(); return; }
+    if (a === 'rejoin') { joining = true; fb = null; pend = null; render(); const j = $('#jw'); if (j) { try { j.focus(); } catch (e) { /* the box is on screen either way */ } } return; }
+    if (a === 'nojoin') { joining = false; fb = null; render(); tickLock(); return; }
+    if (a === 'keepold') { uiS().date = today(); saveUI(); joining = false; fb = null; render(); tickLock(); return; }
+    if (a === 'openpend') { if (pend) openCall(pend); return; }
+    if (a === 'keepday') { uiC().date = today(); saveUI(); render(); return; }
+    if (a === 'next') { if (c.n >= 2 * NCALL) return; clearInterval(rollT); rollT = -1; c.n++; markStart(); c.rev = revFor(c.preset); fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false }; rollTiles(); return; }
     if (a === 'rev') { const cc = curCall(); c.rev[t.dataset.k] = true; if (cc && cc.aa === 'STOP' && (t.dataset.k === 'trna' || t.dataset.k === 'aa')) fx.release = true; save(); render(); fx.release = false; return; }
     if (a === 'revall') { const cc = curCall(), st = cc && cc.aa === 'STOP' && !(c.rev.trna || c.rev.aa); c.rev = { dna: true, mrna: true, trna: true, aa: true }; fx.release = !!st; save(); render(); fx.release = false; return; }
     if (a === 'sround') { s.round = t.dataset.v === 'mut' ? 'mut' : 'classic'; fb = null; save(); render(); tickLock(); return; }
@@ -1034,7 +1164,7 @@ const BRS = (function () {
       if (a === 'mnormall') { if (!playT) mPlayAll(); render(); return; }
       if (a === 'mpredict') { clearInterval(playT); playT = null; M.phase = 'read'; M.step = 0; M.showT = false; anim = { n: -1, arrived: false, released: false }; }
       else if (a === 'mshowt') M.showT = true;
-      else if (a === 'mread' || a === 'mnext') { clearInterval(rollT); rollT = -1; M.step++; c.rev = revFor(c.preset); fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false }; rollTiles(); return; }
+      else if (a === 'mread' || a === 'mnext') { clearInterval(rollT); rollT = -1; M.step++; markStart(); c.rev = revFor(c.preset); fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false }; rollTiles(); return; }
       else if (a === 'mback') {
         clearInterval(rollT); rollT = null; clearInterval(playT); playT = null;
         if (M.phase === 'done') { M.phase = 'read'; M.g = M.plan.length; M.step = mutRead(c.game, M.g, M.plan[M.g - 1]).calls.length; c.rev = Object.assign({}, ALLREV); }
@@ -1056,36 +1186,87 @@ const BRS = (function () {
     else if (a === 'askclear') s.ask = 'clear';
     else if (a === 'askleave') s.ask = 'leave';
     else if (a === 'noask') s.ask = '';
-    else if (a === 'clear') { s.marks = {}; s.ask = ''; fb = null; }
-    else if (a === 'leave') { S.s = fresh().s; fb = null; }
+    else if (a === 'clear') { s.marks = {}; s.ask = ''; fb = null; const u = uiS(); u.earned = {}; u.mearned = {}; saveUI(); }
+    else if (a === 'leave') { S.s = fresh().s; fb = null; joining = false; pend = null; }
     else if (a === 'sound') { sound = !sound; try { localStorage.setItem(SOUNDKEY, sound ? 'on' : 'off'); } catch (e) { /* ignore */ } if (sound) audio(); }
     save(); render();
   });
   app.addEventListener('input', function (ev) {
     const t = ev.target;
-    if (t.id === 'cc') { const n = S.s.round === 'mut' ? 3 : 2; t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, n); if (t.value.length === n) t.form.requestSubmit ? t.form.requestSubmit() : t.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
+    if (t.id === 'cc') { const n = S.s.round === 'mut' ? 3 : 2; t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, n); if (t.value.length === n) t.form.requestSubmit ? t.form.requestSubmit() : t.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); else if (n === 3) mutTwo(t.value); }
   });
   app.addEventListener('submit', function (ev) {
     ev.preventDefault();
     const f = ev.target.dataset.form, s = S.s;
-    if (f === 'start') { const g = norm($('#gw').value); if (g.length < 3) { $('#gw').focus(); return; } const k = S.c; S.c = Object.assign(fresh().c, { game: g, on: true, preset: k.preset, lock: k.lock, win: k.win, round: k.round, mset: k.mset }); S.c.rev = revFor(S.c.preset); if (S.c.round === 'mut') { S.c.m = { plan: mPlan(g, k.mset), g: 1, phase: 'normal', play: 0, step: 0, showT: false, tally: {}, classN: k.m ? k.m.classN : '' }; anim = { n: -1, arrived: false, released: false }; } }
+    if (f === 'start') { const g = norm($('#gw').value); if (g.length < 3) { $('#gw').focus(); return; } const k = S.c; S.c = Object.assign(fresh().c, { game: g, on: true, preset: k.preset, lock: k.lock, win: k.win, round: k.round, mset: k.mset }); S.c.rev = revFor(S.c.preset); if (S.c.round === 'mut') { S.c.m = { plan: mPlan(g, k.mset), g: 1, phase: 'normal', play: 0, step: 0, showT: false, tally: {}, classN: k.m ? k.m.classN : '' }; anim = { n: -1, arrived: false, released: false }; } UI.c = Object.assign(freshUI().c, { game: g, date: today() }); saveUI(); }
     else if (f === 'paper') { const g = norm($('#pw').value); if (g.length < 3) { $('#pw').focus(); return; } let k = Math.round(+$('#pn').value || 30); k = Math.max(2, Math.min(60, k + (k % 2))); S.p = { game: g, count: k }; }
     else if (f === 'pcheck') { const m = String($('#pcn').value).toUpperCase().replace(/\s/g, '').match(/^([PD])?0*(\d{1,2})$/); S.c.pcheck = m && +m[2] >= 1 && +m[2] <= 60 ? (m[1] || 'P') + (+m[2] < 10 ? '0' : '') + (+m[2]) : ''; }
-    else if (f === 'join') { const g = norm($('#jw').value); if (g.length < 3) { fb = { kind: 'bad', text: 'Type the game word exactly as the projector shows it.' }; render(); return; } fb = null; S.s = Object.assign(fresh().s, { game: g, cardId: 1000 + Math.floor(Math.random() * 9000) }); }
-    else if (f === 'code' && s.round === 'mut') { if (mCode($('#cc').value)) return; }
+    else if (f === 'join') {
+      const g = norm($('#jw').value); if (g.length < 3) { fb = { kind: 'bad', text: 'Type the game word exactly as the projector shows it.' }; render(); return; }
+      /* the same word as the card already here, on the same day: keep the card and its marks */
+      if (s.game && !staleCard() && g === norm(s.game)) { joining = false; fb = { kind: 'ok', text: 'You are already in game ' + g + '.', hint: 'This is your card.' }; render(); tickLock(); return; }
+      fb = null; joining = false; pend = null; S.s = Object.assign(fresh().s, { game: g, cardId: 1000 + Math.floor(Math.random() * 9000) });
+      UI.s = Object.assign(freshUI().s, { game: g, card: S.s.cardId, date: today() }); saveUI();
+    }
+    else if (f === 'code' && staleCard()) { fb = null; render(); return; }
+    else if (f === 'code' && s.round === 'mut') { if (mCode($('#cc').value)) return; save(); render(); refocus(); return; }
     else if (f === 'code') {
-      const d = decode(s.game, $('#cc').value);
-      if (!d) fb = { kind: 'bad', text: mcodeTable(s.game).pre[cleanCode($('#cc').value).slice(0, 2)] ? 'That looks like a Mutation round code. Tap Mutation round at the top.' : 'That code isn’t from this game. Check the board and your game word.' };
-      else if (d.call < s.hi) fb = { kind: 'bad', text: 'That code is from an earlier call.' };
-      else { const before = s.hi && hasWin(s.marks, s.win); s.hi = d.call; s.lock = d.lock; s.win = d.win; fb = null; save(); render(); if (!before && hasWin(s.marks, s.win)) chime('bingo'); return; }
+      const raw = $('#cc').value, k = cleanCode(raw);
+      if (!k) { fb = { kind: 'bad', text: 'Type the two-character code from the board, then Open.' }; render(); refocus(); return; }
+      let d = decode(s.game, raw), second = false;
+      if (!d) { d = decode2(s.game, raw); second = !!d; }
+      const mutLike = !!mcodeTable(s.game).pre[k.slice(0, 2)];
+      pend = null;
+      /* Nearly every two characters that are not a Classic code begin some Mutation round code, so the old line
+         "that looks like a Mutation round code" sent students with the wrong game word to the wrong round. Say both. */
+      if (!d) fb = { kind: 'bad', text: 'Code ' + k + ' is not from game ' + norm(s.game) + '. Check the board.', hint: 'A different game word on the board? This card is from an earlier game.' + (mutLike ? ' Board on the Mutation round? Tap Mutation round at the top.' : ''), acts: [['rejoin', 'Tap here to join today’s game']] };
+      else if (d.call < s.hi) fb = { kind: 'bad', text: 'Code ' + k + ' is from an earlier call. Your card is already on ' + callName(s.hi) + '.', hint: 'Type the code that is on the board now.' };
+      /* A code from another game word opens a call far from where this card is. Say so; never open it silently.
+         (A second-pass code can also share its two characters with the start of a Mutation round code.) */
+      else if (d.call > s.hi + 3) { pend = d; fb = { kind: 'ask', text: 'Code ' + k + ' opens ' + callName(d.call) + '. Your card is on ' + (s.hi ? callName(s.hi) : 'no call yet') + '.', hint: 'If the board says ' + callName(d.call) + ', open it. If the game word on the board is not ' + norm(s.game) + ', this card is from an earlier game.' + (second && mutLike ? ' Board on the Mutation round? Tap Mutation round at the top.' : ''), acts: [['openpend', 'Open ' + callName(d.call), ''], ['rejoin', 'Tap here to join today’s game']] }; }
+      else { openCall(d); return; }
+      save(); render(); refocus(); return;
     }
     save(); render();
   });
+  function openCall(d) {
+    const s = S.s, before = s.hi && hasWin(s.marks, s.win);
+    s.hi = d.call; s.lock = d.lock; s.win = d.win; pend = null; fb = null;
+    save(); render(); if (!before && hasWin(s.marks, s.win)) chime('bingo');
+  }
+  /* after a code that did not open a call, the message is at the top of the card and the box is ready for another try */
+  function refocus() { const st = $('#status'), cc = $('#cc'); if (st && st.scrollIntoView) st.scrollIntoView({ block: 'nearest' }); if (cc && fb && fb.kind === 'bad') { try { cc.focus({ preventScroll: true }); } catch (e) { /* the message shows either way */ } } }
+  /* In the Mutation round a two-character code used to sit in the box with no answer. A Classic code now says so at once,
+     and two characters left alone for three seconds get a line at the top of the card. The box keeps what was typed. */
+  let twoT = null;
+  function mutTwo(v) {
+    clearTimeout(twoT); if (v.length !== 2) return;
+    const say = function (text, hint) { const st = $('#status'); if (!st) return; st.className = 'status bad'; st.setAttribute('role', 'alert'); st.innerHTML = '<span>' + esc(text) + '</span><small>' + esc(hint) + '</small>'; };
+    if (decode(S.s.game, v)) { say('Code ' + cleanCode(v) + ' is for the Classic round. Tap Classic at the top.', 'Mutation round codes have three characters.'); return; }
+    twoT = setTimeout(function () { const cc = $('#cc'); if (cc && cc.value === v && S.s.round === 'mut') say('Mutation round codes have three characters.', 'Type the third character. If the board shows two, it is on Classic: tap Classic at the top.'); }, 3000);
+  }
   app.addEventListener('change', function (ev) { const t = ev.target; if (t.id === 'mclassn' && S.c.m) { S.c.m.classN = String(Math.max(0, Math.min(60, Math.round(+t.value || 0))) || ''); save(); render(); } });
-  window.addEventListener('hashchange', function () { fb = null; render(); window.scrollTo(0, 0); tickLock(); });
+  window.addEventListener('hashchange', function () { fb = null; joining = false; pend = null; render(); window.scrollTo(0, 0); tickLock(); });
+  /* an iPad left on this page overnight wakes on yesterday's card: look again when the page comes back into view */
+  function wake() { if (document.hidden) return; if ((view() === 'card' && staleCard() && !$('#jw')) || (view() === 'caller' && staleGame() && !$('[data-act="keepday"]'))) { fb = null; render(); } tickLock(); }
+  document.addEventListener('visibilitychange', wake); window.addEventListener('pageshow', wake);
+  { const v = $('#ver'); if (v) v.textContent = VERSION; }
   render(); tickLock();
+  /* An old cached copy: ask the site for this page fresh and compare versions. A newer one puts an update bar at the top. */
+  (function () {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    let u; try { u = new URL(location.href); u.hash = ''; u.searchParams.set('fresh', String(Date.now())); } catch (e) { return; }
+    fetch(u.toString(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      const m = /const VERSION = '([0-9a-z.\-]+)';/.exec(t);
+      if (!m || m[1] <= VERSION || document.getElementById('updatebar')) return;
+      const bar = document.createElement('div'); bar.id = 'updatebar'; bar.className = 'updatebar noprint'; bar.setAttribute('role', 'status');
+      bar.innerHTML = '<span>This iPad has an older copy of Codon Bingo.</span><button type="button" data-act="update" data-v="' + m[1] + '">Tap to update</button>';
+      app.parentNode.insertBefore(bar, app);
+      bar.addEventListener('click', function (ev) { const b = ev.target.closest('[data-act="update"]'); if (!b) return; try { const n = new URL(location.href); n.searchParams.set('v', m[1]); location.replace(n.toString()); } catch (e) { location.reload(); } });
+    }).catch(function () { /* offline, or opened from a file: nothing to compare */ });
+  })();
   /* for the build and test scripts only */
-  window.CodonBingo = { callList: callList, cardCodons: cardCodons, codeFor: codeFor, decode: decode, hasWin: hasWin, LINES: LINES, LOCKS: LOCKS, WINS: WINS, CODEALPH: CODEALPH, played: played, templ: templ, anti: anti, FULL: FULL, printChart: printChart, mutGene: mutGene, mutRead: mutRead, mPlan: mPlan, mcodeFor: mcodeFor, mdecode: mdecode, mCalledSet: mCalledSet, mGoneSet: mGoneSet, MK3: MK3 };
+  window.CodonBingo = { VERSION: VERSION, callList2: callList2, allCalls: allCalls, decode2: decode2, waitFor: waitFor, openSet: openSet, callList: callList, cardCodons: cardCodons, codeFor: codeFor, decode: decode, hasWin: hasWin, LINES: LINES, LOCKS: LOCKS, WINS: WINS, CODEALPH: CODEALPH, played: played, templ: templ, anti: anti, FULL: FULL, printChart: printChart, mutGene: mutGene, mutRead: mutRead, mPlan: mPlan, mcodeFor: mcodeFor, mdecode: mdecode, mCalledSet: mCalledSet, mGoneSet: mGoneSet, MK3: MK3 };
 })();
 </script>
 
