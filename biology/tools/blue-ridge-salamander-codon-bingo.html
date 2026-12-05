@@ -2,7 +2,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Science One-Pagers">
 <meta property="og:title" content="Codon Bingo: Blue Ridge Salamander Project">
-<meta property="og:description" content="Whole-class codon bingo for the Blue Ridge Salamander Project: one caller, a different card on every iPad, and a round played on your own animal. SOL Biology Unit 4.">
+<meta property="og:description" content="Whole-class codon bingo for the Blue Ridge Salamander Project: one caller, a different card on every iPad, and two rounds played on your own animal. SOL Biology Unit 4.">
 <meta property="og:url" content="https://scienceonepagers.org/biology/tools/blue-ridge-salamander-codon-bingo.html">
 <meta property="og:image" content="https://scienceonepagers.org/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -10,10 +10,12 @@
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <title>Codon Bingo</title>
+<meta name="description" content="Codon Bingo for the Blue Ridge Salamander Project (Bio Tool #36). The Classic game of Bio Tool #37: a code on the board opens each call, and a wrong tap makes the card wait. Then the Ember Round and the Mutation Round, read on each student&rsquo;s own salamander. SOL Biology Unit 4, protein synthesis and mutation.">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/blue-ridge-salamander-codon-bingo.html">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: one field-book column, a sticky strip of four survey steps on top, sequences set in mono on a ruled page. */
+/* Layout: a field-book page. The projector uses the whole screen; the student card sits beside its codon chart. */
 :root{
   --paper:#eef1ea; --panel:#f9faf6; --ink:#1d2925; --muted:#55655d; --rule:#c8d2c7;
   --ember:#b8480f; --ember-soft:#f6dfd0; --moss:#2f6347; --moss-soft:#dbe9de;
@@ -42,122 +44,281 @@
   --litter:#4a4334; --leaf:#5f5236; --soil:#1c1611; --stone1:#56625b; --stone2:#77746c; --stone3:#7a6550; --wood:#4c3a29; --mossfill:#42683a; --slip:#e9e7da; --water:#7db3d6;
   color-scheme:dark }
 
+
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-block:14px 48px}
+body[data-view="card"] .wrap{max-width:1180px;gap:10px;padding-block:8px 32px}
+body[data-view="caller"] .wrap{max-width:none;gap:calc(var(--u)*.8);padding-block:calc(var(--u)*.5) 32px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
 h1{font-size:1.5rem} h2{font-size:1.45rem} h3{font-size:1.05rem;margin-top:6px}
-p{margin:0;max-width:65ch} ol{margin:0;padding-left:1.3rem;max-width:65ch;display:flex;flex-direction:column;gap:6px}
+p{margin:0;max-width:65ch} ol,ul{margin:0;padding-left:1.3rem;max-width:65ch;display:flex;flex-direction:column;gap:6px}
 .muted{color:var(--muted)} .small{font-size:.9rem} .lede{font-size:1.05rem}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
 .top a{color:var(--ink);text-decoration:none}
+body[data-view="card"] .top h1,body[data-view="caller"] .top h1{font-size:1.15rem}
+body[data-view="card"] .top,body[data-view="caller"] .top{padding-bottom:4px}
 .sheet,.stack{display:flex;flex-direction:column;gap:16px}
 .block{background:var(--panel);border:1.5px solid var(--rule);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .eyebrow{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--moss);margin:0}
-button,.btn{font:700 1rem var(--body);min-height:46px;padding:10px 16px;border-radius:5px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button,.btn{font:700 1rem var(--body);min-height:46px;padding:10px 16px;border-radius:5px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 button.ghost,.btn.ghost{background:transparent;color:var(--ink)}
 button.quiet,.btn.quiet{border-color:var(--rule);background:transparent;color:var(--ink);font-weight:400}
+button[disabled]{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--ember);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input[type=text],select{font:600 16px var(--mono);color:var(--ink);background:var(--paper);border:1.5px solid var(--muted);border-radius:4px;padding:9px 8px;min-height:46px;min-width:0}
 label,legend{font-weight:700} .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1.5px solid var(--rule);border-radius:5px;font-weight:400;cursor:pointer}
-.opt input{margin-top:5px;accent-color:var(--ember)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:transparent;color:var(--ink);border-color:var(--rule);font-weight:400;min-height:44px;padding:8px 12px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
 .say{padding:10px 12px;border-radius:5px;background:var(--moss-soft);border:1.5px solid var(--moss)}
 .say.warn{background:var(--bad-soft);border-color:var(--bad)} .say.good{background:var(--ok-soft);border-color:var(--ok)}
-.gamebar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 .85rem var(--mono);color:var(--muted)}
+.gamebar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 .85rem var(--mono);color:var(--muted);align-items:center}
 .gw{font-size:1.25rem;color:var(--ink);letter-spacing:.08em;padding:1px 8px;border:1.5px solid var(--ink);border-radius:3px;background:var(--paper)}
-.bigcall{font:700 clamp(2.4rem,9vw,4.6rem)/1 var(--display);max-width:none;letter-spacing:-.01em}
-.bigcall span{font:600 .45em var(--mono);color:var(--ember);letter-spacing:.04em}
-.ribo{width:100%;height:auto;display:block}
-.arrive{animation:arrive 1.3s ease-out both}
-@keyframes arrive{from{transform:translate(210px,-150px);opacity:0}to{transform:none;opacity:1}}
-.caption{font-size:1.1rem;min-height:3.2em}
-.called{display:flex;flex-wrap:wrap;gap:6px}
-.called span{font:600 .9rem var(--mono);padding:4px 8px;border:1.5px solid var(--rule);border-radius:4px;display:inline-flex;gap:6px;align-items:baseline}
-.called span i{font-style:normal;font-size:.7rem;color:var(--muted)}
-.called span.now{border-color:var(--ember);background:var(--ember-soft)}
-.tabs{display:flex;gap:6px} .tabs button{background:transparent;color:var(--ink);border-color:var(--rule);min-height:44px}
-.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.card{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px}
-.sq{aspect-ratio:1;min-height:0;padding:0;justify-content:center;font:600 clamp(1rem,4.6vw,1.45rem) var(--mono);letter-spacing:.04em;background:var(--paper);color:var(--ink);border:2px solid var(--muted)}
-.sq{gap:2px;display:flex;align-items:center}
-.sq[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
-.sq[aria-pressed="true"] .bt{box-shadow:0 0 0 1.5px var(--paper)}
 .bt{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:3px;font:700 .95em/1 var(--mono);font-style:normal;letter-spacing:0;vertical-align:middle}
 .bt.bA{background:var(--bA);color:var(--bA-ink)} .bt.bC{background:var(--bC);color:var(--bC-ink)} .bt.bG{background:var(--bG);color:var(--bG-ink)} .bt.bT{background:var(--bT);color:var(--bT-ink)}
 .bt.u{border-radius:50%}
-.sq .bt{flex:1 1 0;min-width:0;max-width:1.5em;width:auto;height:auto;aspect-ratio:1/1;font-size:.74em}
-.six .cod{display:flex;justify-content:center;gap:2px;padding:3px 0}
-.six .cod .bt{flex:1 1 0;min-width:0;max-width:1.75em;width:auto;height:auto;aspect-ratio:1/1}
-.chart th .bt{font-size:.85rem}
-@media (max-width:520px){ .six .cod .bt{font-size:11.5px;border-radius:2px} .six .cod{gap:1px} .sq{padding:2px;gap:1px} }
-.sq.wrong{border:3px dashed var(--bad)}
-.win{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:6px;background:var(--ok);color:var(--paper);text-align:center}
-.win b{font:700 3rem/1 var(--display);letter-spacing:.06em}
-.strand{display:flex;flex-direction:column;gap:4px;padding:10px;border:1.5px solid var(--rule);border-radius:5px;background:var(--paper)}
-.strand .lab{font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.six{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-@media (max-width:760px){ .six{gap:3px} .six>*{font-size:13px!important;letter-spacing:0} }
-@media (max-width:520px){ .six{gap:2px} .six>*{font-size:10.5px!important} }
-.six>*{min-width:0;width:100%;text-align:center;font:600 16px var(--mono)}
-.six span{padding:8px 0;background:var(--panel);border:1.5px solid var(--rule);border-radius:4px}
-.six input{padding:8px 0;text-transform:uppercase} .six select{padding:8px 2px;font-size:13px;white-space:normal}
-.ok{border:2.5px solid var(--ok)!important;background:var(--ok-soft)!important}
-.bad{border:2.5px dashed var(--bad)!important;background:var(--bad-soft)!important}
-.result{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1.5px solid var(--ok);border-radius:5px;background:var(--ok-soft)}
 details{border:1.5px solid var(--rule);border-radius:6px;background:var(--panel);padding:10px 14px}
 summary{cursor:pointer;font:700 1rem var(--display)} details>*+*{margin-top:10px}
 .scroll{overflow-x:auto;max-width:100%}
 table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:var(--moss-soft)} .chart td{font:400 .82rem/1.45 var(--mono);white-space:nowrap} .chart th{text-align:center;font:600 .9rem var(--mono)}
-.chart .stop{color:var(--bad);font-weight:600} .chart .start{color:var(--ok);font-weight:600}
+th{background:var(--moss-soft)}
 footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-@media (max-width:520px){ body{font-size:16px} .block{padding:12px} .six{gap:3px} .chart td{font-size:.7rem} .chart th,.chart td{padding:4px} }
-@media (prefers-reduced-motion:reduce){ .arrive{animation:none} }
-.mstrip{display:grid;grid-template-columns:max-content repeat(var(--cols),minmax(0,1fr));gap:4px 5px;align-items:center;padding:8px 10px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);overflow-x:auto}
-.mstrip .ml{font:600 .78rem/1.15 var(--mono);color:var(--muted);padding-right:8px}
+
+/* ---------- projector: one unit, --u, scales the whole board with the screen (19.2 px at 1920 x 1080) ---------- */
+:root{--u:min(1vw,1.78vh)}
+.board{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:calc(var(--u)*1.6);align-items:start}
+.bbar{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.6) calc(var(--u)*2);align-items:center;font:600 calc(var(--u)*1.25) var(--mono);color:var(--muted)}
+.bbar .gw{font-size:calc(var(--u)*1.7)}
+.bbar b{color:var(--ink)}
+.callno{font:700 calc(var(--u)*1.5) var(--display);color:var(--ink);margin-left:auto}
+.rows{display:flex;flex-direction:column;gap:calc(var(--u)*.55)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(var(--u)*.4) calc(var(--u)*1);padding:calc(var(--u)*.45) calc(var(--u)*.8);border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
+.crow .lab{grid-column:1/-1;font:600 calc(var(--u)*1.5)/1.1 var(--mono);color:var(--muted)}
+.crow .lab b{color:var(--ink);font-weight:600}
+.crow .lab .dir{font-size:.8em;margin-left:.5em}
+.crow.dna{background:var(--moss-soft);border-color:var(--moss)}
+.crow.dna .band{display:inline-block;font:700 calc(var(--u)*1.1) var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);border:1.5px solid var(--moss);border-radius:3px;padding:0 .4em;margin-right:.6em;vertical-align:.1em}
+.tiles{display:flex;gap:calc(var(--u)*.35);align-items:center;min-height:calc(var(--u)*3.4)}
+.tiles .bt{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);font-size:calc(var(--u)*2);border-radius:calc(var(--u)*.3)}
+.tiles .bt.u{border-radius:50%}
+.tiles .ends{font:600 calc(var(--u)*1.3) var(--mono);color:var(--muted)}
+.cover{font:700 calc(var(--u)*2.4) var(--mono);color:var(--muted);letter-spacing:.3em;min-height:calc(var(--u)*3.4);display:flex;align-items:center}
+.crow .rv{font-size:calc(var(--u)*1.2);min-height:max(46px,calc(var(--u)*2.6));padding:0 calc(var(--u)*1)}
+.aaname{font:700 calc(var(--u)*3.8)/1.05 var(--display);letter-spacing:-.01em;display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;min-height:calc(var(--u)*4)}
+.aaname span{font:600 .5em var(--mono);color:var(--ember);letter-spacing:.04em}
+.aaname.stop{color:var(--bad)}
+.notrna{font:700 calc(var(--u)*2) var(--display);color:var(--bad)}
+.note{font:400 calc(var(--u)*1.15)/1.3 var(--body);color:var(--muted);padding:0 calc(var(--u)*.4)}
+.codebox{display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*.4) calc(var(--u)*1.2);border:3px solid var(--ink);border-radius:8px;background:var(--panel)}
+.codebox .k{font:600 calc(var(--u)*1.5)/1.15 var(--mono);color:var(--muted)}
+.codebox .k b{display:block;color:var(--ink);font-size:1.15em}
+.codebox .code{font:700 calc(var(--u)*6.5)/1 var(--mono);letter-spacing:.12em;color:var(--ink)}
+.ribo{width:100%;height:auto;display:block}
+.caption{font-size:calc(var(--u)*1.5);line-height:1.3;min-height:2.7em;max-width:none}
+.called{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.4)}
+.called span{font:600 calc(var(--u)*1.3) var(--mono);padding:calc(var(--u)*.2) calc(var(--u)*.5);border:1.5px solid var(--rule);border-radius:4px;display:inline-flex;gap:.4em;align-items:baseline}
+.called span i{font-style:normal;font-size:.7em;color:var(--muted)}
+.called span.now{border-color:var(--ember);background:var(--ember-soft)}
+.called span.stopchip{color:var(--bad)}
+.ctl button,.ctl .btn{font-size:max(1rem,calc(var(--u)*1.25));min-height:max(46px,calc(var(--u)*2.9));padding:0 calc(var(--u)*1.3)}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}
+.settings .lbl{font-weight:700;display:block;margin-bottom:4px}
+.rolling .bt{animation:none}
+.flipin{animation:flipin .35s ease-out both}
+@keyframes flipin{from{transform:rotateX(90deg);opacity:.2}to{transform:none;opacity:1}}
+.arrive{animation:arrive 1.3s ease-out both}
+@keyframes arrive{from{transform:translate(260px,-190px);opacity:0}to{transform:none;opacity:1}}
+.slide{animation:slide .7s ease-out both}
+@keyframes slide{from{transform:translateX(180px)}to{transform:none}}
+.release{animation:release 1.6s ease-in .4s both}
+@keyframes release{from{transform:translate(50px,34px)}to{transform:none}}
+.aaname.pending{opacity:0}
+@media (max-width:900px){ .board{grid-template-columns:1fr} :root{--u:min(1.9vw,1.1vh)} }
+
+/* ---------- student card: card and chart side by side in landscape, chart under in portrait ---------- */
+.cardlayout{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
+@media (orientation:landscape) and (min-width:900px){ .cardlayout{grid-template-columns:minmax(0,56fr) minmax(0,44fr)} }
+.cardpane{gap:8px;padding:12px}
+.coderow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.coderow label{font-size:1rem}
+.coderow .openstat{flex:1 1 auto;white-space:nowrap}
+.coderow input.three{width:6.4em}
+.coderow input{width:5.2em;font:700 1.7rem/1 var(--mono);letter-spacing:.18em;text-align:center;text-transform:uppercase;padding:6px 4px;min-height:52px}
+.openstat{font:600 .95rem var(--mono);color:var(--muted)}
+.openstat b{color:var(--ink)}
+.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cardhead h2{font-size:1.15rem}
+.cardwrap{position:relative;width:100%;max-width:min(560px,calc(100vh - 300px));min-width:250px}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sq{aspect-ratio:1;min-height:0;padding:0;justify-content:center;font:600 clamp(1rem,4.6vw,1.45rem) var(--mono);letter-spacing:.04em;background:var(--paper);color:var(--ink);border:2px solid var(--muted);gap:2px;display:flex;align-items:center}
+.sq[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.sq[aria-pressed="true"] .bt{box-shadow:0 0 0 1.5px var(--paper)}
+.sq .bt{flex:1 1 0;min-width:0;max-width:1.5em;width:auto;height:auto;aspect-ratio:1/1;font-size:.74em}
+.sq.nope{background:var(--bad);border-color:var(--bad);animation:shake .5s ease-in-out}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.card.idle .sq{opacity:.55}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bad-soft);background:color-mix(in srgb,var(--bad-soft) 82%,transparent);border:3px solid var(--bad);border-radius:6px;color:var(--bad);text-align:center;font-weight:700}
+.lock b{font:700 5rem/1 var(--display)}
+.win{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:6px;background:var(--ok);color:var(--paper);text-align:center}
+.cardwrap .win{position:absolute;left:-4px;right:-4px;top:50%;transform:translateY(-50%);box-shadow:0 6px 24px rgba(0,0,0,.35);border:3px solid var(--paper);pointer-events:none}
+.win b{font:700 3rem/1 var(--display);letter-spacing:.06em}
+.win .wc{font:700 2rem/1.1 var(--mono);letter-spacing:.14em}
+.chartpane{padding:12px;gap:6px}
+.chartpane h2{font-size:1.1rem}
+.chart td{font:400 .86rem/1.45 var(--mono);white-space:nowrap;padding:4px 6px} .chart th{text-align:center;font:600 .9rem var(--mono);padding:4px}
+.chart th .bt{font-size:.85rem}
+.chart .stop{color:var(--bad);font-weight:700} .chart .start{color:var(--ok);font-weight:700}
+.chart .start i{font-style:normal;font-size:.78em;letter-spacing:.02em}
+@media (orientation:portrait){ .cardwrap{max-width:min(560px,calc(100vh - 745px));margin-inline:auto} .chart td{line-height:1.38} }
+@media (orientation:landscape) and (min-width:900px){ .chart td{font-size:1rem;line-height:1.62;padding:5px 9px} .chart th{font-size:1rem} }
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--bad);border-radius:5px;background:var(--bad-soft)}
+@media (max-width:520px){ body{font-size:16px} .block{padding:12px} .chart td{font-size:.7rem} .chart th,.chart td{padding:3px} .sq{padding:2px;gap:1px} }
+@media (prefers-reduced-motion:reduce){ .arrive,.slide,.release,.flipin,.sq.nope{animation:none}  }
+
+/* ---------- 2026-12-05 interface repairs: the start row, one status strip at the top of the card, the short rules ---------- */
+.crow.start{position:relative;border:calc(var(--u)*.3) solid var(--ok);box-shadow:0 0 0 calc(var(--u)*.22) var(--ok-soft)}
+.starttag{position:absolute;top:0;right:calc(var(--u)*.8);transform:translateY(-55%);font:700 calc(var(--u)*1.2)/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ok);border-radius:4px;padding:.1em .6em}
+.oneline{font-size:.98rem;max-width:none;padding:8px 10px;border-left:4px solid var(--ok);background:var(--paper);border-radius:0 5px 5px 0}
+.oneline b.n{font-family:var(--mono);color:var(--ok)}
+.passnote{font-size:max(.95rem,calc(var(--u)*1.1));color:var(--muted);max-width:none}
+.status{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:3.6em;padding:8px 12px;border-radius:6px;border:2.5px solid var(--rule);background:var(--paper);font-weight:700}
+.status small{font-weight:400;font-size:.92rem}
+.status.ok{border-color:var(--ok);background:var(--ok-soft)}
+.status.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)} .status.bad small{color:var(--ink)}
+.status.ask{border-color:var(--ember);background:var(--ember-soft)}
+.status .row button{min-height:44px;padding:6px 14px}
+.status small.green{color:var(--ok);font-weight:700}
+.rulesrow{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.rules3{list-style:decimal inside;padding:0;margin:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:0 14px;font-size:.85rem;max-width:none}
+.rules3 li::marker{font-family:var(--mono);font-weight:600;color:var(--moss)}
+.wrongs{font:600 .9rem var(--mono);color:var(--bad);white-space:nowrap}
+.coderow [data-act="sound"]{margin-left:auto}
+@media (orientation:portrait){ .chart td{line-height:1.34} }
+@media (orientation:landscape) and (min-width:900px) and (max-width:1160px){ .chartpane .chart td{padding:5px 5px;font-size:.94rem} .chartpane .chart th{padding:4px 2px} }
+
+.sq,button{touch-action:manipulation}
+.updatebar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;border:2.5px solid var(--ember);border-radius:6px;background:var(--ember-soft);font-weight:700}
+.changed{padding:10px 12px;border:1.5px solid var(--moss);border-radius:5px;background:var(--moss-soft);font-size:.95rem;max-width:none}
+.changed b{font-family:var(--display)}
+ol.five{font-size:1.08rem;gap:8px} ol.five li::marker{font-family:var(--mono);font-weight:600;color:var(--ok)}
+.ver{font:400 .8rem var(--mono)}
+
+/* ---------- paper cards (unchanged) ---------- */
+.pcards{display:grid;gap:18px}
+.pcard{background:#fff;color:#111;border:1.5px solid #333;border-radius:6px;padding:14px 16px;break-inside:avoid;page-break-inside:avoid}
+.pcard .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 .95rem var(--mono);margin-bottom:8px}
+.pcard .ph b{font:700 1.15rem "Bricolage Grotesque",system-ui,sans-serif}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid #111}
+.pgrid span{aspect-ratio:1.25;display:flex;align-items:center;justify-content:center;border:1px solid #555;font:700 1.35rem var(--mono);letter-spacing:.12em;color:#111}
+.pcard .pf{display:flex;justify-content:space-between;font-size:.8rem;margin-top:6px;color:#333}
+.pcheck .pgrid span.hit{background:#cfe9d6;outline:2px solid #2f6347;outline-offset:-3px}
+
+/* ---------- the printable codon chart (#chart): outlines only, U round, start and STOP spelled out ---------- */
+.pchart{background:#fff;color:#111;padding:.2in .1in;max-width:7.6in;margin:0 auto}
+.pchart h2{font:700 28pt var(--display);margin:0 0 4pt}
+.pchart .how{font:13pt var(--body);margin:0 0 12pt;max-width:none}
+.pchart table{border-collapse:collapse;width:100%;border:2px solid #111}
+.pchart th,.pchart td{border:1px solid #111;background:#fff;color:#111}
+.pchart th{font:700 14pt var(--mono);text-align:center;padding:6pt}
+.pchart td{font:500 14pt/2.05 var(--mono);padding:5pt 9pt;white-space:nowrap}
+.pchart .pb{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border:1.6px solid #111;border-radius:3px;font:700 14pt/1 var(--mono);margin-left:3pt}
+.pchart .pb.u{border-radius:50%}
+.pchart .start b{font-weight:700;text-decoration:underline}
+.pchart .start i,.pchart .stop{font-style:normal;font-weight:700}
+.pchart .stop{letter-spacing:.02em}
+.pchart .third{font:600 8.5pt var(--mono);color:#333}
+.pchart .lic{font:10pt var(--body);color:#333;margin-top:10pt;max-width:none}
+.pchart.half{width:5.0in;max-width:5.0in;padding:.06in .06in 0;box-sizing:border-box}
+.pchart.half h2{font-size:17pt} .pchart.half .how{font-size:9.5pt;margin-bottom:6pt}
+.pchart.half th{font-size:10pt;padding:3pt} .pchart.half td{font-size:10.5pt;line-height:1.88;padding:3pt 5pt}
+.pchart.half .pb{font-size:10pt;width:1.5em;height:1.5em}
+.pchart.half .lic{font-size:7.5pt;margin-top:5pt}
+
+/* ---------- Mutation round ---------- */
+.mstrip{display:grid;grid-template-columns:max-content repeat(var(--cols),minmax(0,1fr));gap:calc(var(--u)*.3) calc(var(--u)*.35);align-items:center;padding:calc(var(--u)*.5) calc(var(--u)*.7);border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
+.mstrip .ml{font:600 calc(var(--u)*1.1)/1.15 var(--mono);color:var(--muted);padding-right:calc(var(--u)*.5);white-space:nowrap}
 .mstrip .ml b{color:var(--ink);font-weight:600}
-.mstrip .mn{font:600 .7rem var(--mono);color:var(--muted);text-align:center}
-.mstrip .mc{display:flex;justify-content:center;align-items:center;gap:1px;min-height:30px;border-radius:4px;padding:2px 0}
-.mstrip .mc .bt{flex:1 1 0;min-width:0;max-width:1.55em;width:auto;height:auto;aspect-ratio:1/1;font-size:.8rem}
-.mstrip .mc.aa{font:700 .95rem var(--display)} .mstrip .mc.aa.stop{color:var(--bad)}
-.mstrip .mc.hid{font:700 .8rem var(--mono);color:var(--muted);letter-spacing:.1em}
+.mstrip .mn{font:600 calc(var(--u)*.9) var(--mono);color:var(--muted);text-align:center}
+.mstrip .mc{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*.12);min-height:calc(var(--u)*2.3);border-radius:4px;padding:calc(var(--u)*.15) 0}
+.mstrip .mc .bt{width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);font-size:calc(var(--u)*1.05);border-radius:calc(var(--u)*.2)}
+.mstrip .mc .bt.u{border-radius:50%}
+.mstrip .mc.cur{outline:3px solid var(--ink);outline-offset:1px}
+.mstrip .mc.aa{font:700 calc(var(--u)*1.35) var(--display)}
+.mstrip .mc.aa.stop{color:var(--bad)}
+.mstrip .mc.hid{font:700 calc(var(--u)*1.1) var(--mono);color:var(--muted);letter-spacing:.15em}
 .mstrip .mc.chg{background:var(--ember-soft);outline:2.5px solid var(--ember)}
 .mstrip .mc.chg.same{background:var(--ok-soft);outline-color:var(--ok)}
 .mstrip .mc.chgcol{outline:2px dashed var(--ember)}
-.mstrip .mc.gone{color:var(--bad);opacity:.7;text-decoration:line-through;text-decoration-thickness:2.5px}
-.bt.lit{outline:3px solid var(--ember);outline-offset:1px}
-.bt.was{outline:2px dashed var(--ember);outline-offset:1px}
-@media (max-width:620px){ .mstrip{grid-template-columns:repeat(var(--cols),minmax(0,1fr))} .mstrip .ml{grid-column:1/-1;padding-top:4px} .mstrip>.ml:first-child{display:none} .mstrip .mc .bt{font-size:.62rem} .mstrip .mc.aa{font-size:.72rem} }
-.verdict{font:700 2rem/1.05 var(--display);padding:10px 14px;border-radius:6px;border:3px solid}
-.verdict span{display:block;font:400 1rem/1.4 var(--body);color:var(--ink);margin-top:.35em}
+.mstrip .mc.shift{background:var(--bad-soft)}
+.mstrip .mc.gone{color:var(--bad);opacity:.7;text-decoration:line-through;text-decoration-thickness:3px}
+.bt.lit{outline:3px solid var(--ember);outline-offset:2px;box-shadow:0 0 0 6px var(--ember-soft)}
+.bt.was{outline:2.5px dashed var(--ember);outline-offset:2px}
+.bt.lost{outline:3px solid var(--bad);outline-offset:2px;text-decoration:line-through;text-decoration-thickness:3px;opacity:.85}
+.mh{font-size:calc(var(--u)*2.1)}
+.mopts{font:700 calc(var(--u)*1.6)/1.3 var(--display);gap:calc(var(--u)*.3);max-width:none}
+.zoom{display:flex;flex-direction:column;gap:calc(var(--u)*.6);padding:calc(var(--u)*1);border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
+.zrow{display:flex;align-items:center;gap:calc(var(--u)*1)}
+.zl{font:600 calc(var(--u)*1.3) var(--mono);color:var(--muted);min-width:calc(var(--u)*17)}
+.zc{display:flex;gap:calc(var(--u)*.35)}
+.zc .bt{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);font-size:calc(var(--u)*2.2);border-radius:calc(var(--u)*.35)}
+.zc .bt.u{border-radius:50%}
+.zc.cover{font:700 calc(var(--u)*2.4) var(--mono);color:var(--muted);letter-spacing:.3em}
+.zc+.zc{margin-left:calc(var(--u)*1)}
+.tstep{display:flex;flex-direction:column;gap:calc(var(--u)*.6);border-top:1.5px dashed var(--rule);padding-top:calc(var(--u)*.6)}
+.chgtag{font:700 calc(var(--u)*1)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper);background:var(--ember);border-radius:3px;padding:.2em .5em;margin-left:.6em;vertical-align:.15em}
+.chgtag.shift{background:var(--bad)}
+.verdict{margin-top:calc(var(--u)*.6);font:700 calc(var(--u)*2.8)/1.05 var(--display);padding:calc(var(--u)*.5) calc(var(--u)*1);border-radius:6px;border:3px solid}
+.verdict span{display:block;font:400 calc(var(--u)*1.35)/1.3 var(--body);color:var(--ink);margin-top:.35em}
 .verdict.silent{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
 .verdict.missense{color:var(--ember);border-color:var(--ember);background:var(--ember-soft)}
-.verdict.nonsense{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
-.verdict.none{color:var(--moss);border-color:var(--moss);background:var(--moss-soft)}
-.gonenote{font-weight:700;color:var(--bad)}
-.tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.tal{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
-.tal .lbl{font-weight:700} .tal .num{font:700 2rem var(--mono);min-width:2ch;text-align:center}
-.msteps{gap:10px} .msteps li .row{margin-top:6px}
-.mopts button{flex:1 1 9em;justify-content:center}
-.pred{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:2px solid var(--ember);border-radius:6px;background:var(--ember-soft)}
+.verdict.nonsense,.verdict.frameshift{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.gonenote{font:700 calc(var(--u)*1.35)/1.3 var(--body);color:var(--bad);max-width:none}
+.called span.gone{color:var(--bad);opacity:.75;text-decoration:line-through;border-style:dashed}
+.tallybox{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:2px solid var(--moss);border-radius:6px;background:var(--moss-soft)}
+.tallybox .lbl{font:700 max(1rem,calc(var(--u)*1.4)) var(--display)}
+.tally{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:max(1rem,calc(var(--u)*1.3))}
+.tally .num{font:700 max(2rem,calc(var(--u)*3)) var(--mono);min-width:2.2ch;text-align:center}
+.tally input{font-size:1.1rem}
+.mtab td,.mtab th{font-size:max(1rem,calc(var(--u)*1.3))}
+.takeaways{font-size:max(1rem,calc(var(--u)*1.3));max-width:none}
+.msetup{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}
+.msetup .lbl{font-weight:700;display:block;margin-bottom:4px}
+.roundseg button{min-height:40px;padding:4px 12px}
+.pred{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:2px solid var(--ember);border-radius:6px;background:var(--ember-soft)}
+.pred .opts{display:flex;flex-wrap:wrap;gap:8px}
+.pred .opts button{flex:1 1 9em}
+.pred .cmp{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font:600 .95rem var(--mono)}
+.pred .cmp .bt{width:1.7em;height:1.7em}
+.pred .cmp .gap{display:inline-block;width:.5em}
 .pred.right{border-color:var(--ok);background:var(--ok-soft)} .pred.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.tabs{flex-wrap:wrap}
-.wrap:has(.mutcall){max-width:1400px}
-.mutcall .mstrip{gap:8px 8px;padding:12px 14px}
-.mutcall .mstrip .ml{font-size:1rem}
-.mutcall .mstrip .mn{font-size:.95rem}
-.mutcall .mstrip .mc{min-height:46px}
-.mutcall .mstrip .mc .bt{font-size:1.3rem;max-width:1.6em}
-.mutcall .mstrip .mc.aa{font-size:1.45rem}
-.mutcall .caption{font-size:1.4rem}
-.mutcall .verdict{font-size:2.6rem} .mutcall .verdict span{font-size:1.3rem}
-.mutcall .ribo{max-width:900px;margin:0 auto}
+.sq.gone{opacity:.4;border-style:dashed;border-color:var(--bad);background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 7px,var(--bad-soft) 7px,var(--bad-soft) 14px)}
+.score p{font-size:1.05rem}
+@media (orientation:landscape) and (min-width:900px){ .cardwrap{max-width:min(560px,calc(100vh - 318px))} .haspred .cardwrap{max-width:min(560px,calc(100vh - 470px))} }
+.pred.right,.pred.wrong{gap:4px;padding:8px 12px}
+
+.seg a.btn{background:transparent;color:var(--ink);border-color:var(--rule);font-weight:400;min-height:44px;padding:8px 12px}
+.roundseg a.btn{min-height:40px;padding:4px 12px}
+.salnote{font-size:.95rem;color:var(--muted)}
+body.salwide .wrap{max-width:1400px}
+
+@media print{
+  @page{size:letter;margin:.45in}
+  body{background:#fff!important}
+  header.top,footer,.noprint{display:none!important}
+  .block{border:0!important;padding:0!important;background:none!important}
+  .pcards{display:block}
+  .pcard{width:6.4in;margin:0 auto .3in;padding:10px 14px}
+  .pcard:nth-child(2n){page-break-after:always;break-after:page;margin-bottom:0}
+  .pgrid span{aspect-ratio:auto;height:.74in;font-size:17pt}
+  main.sheet,.wrap{padding:0!important;margin:0!important;max-width:none!important}
+  .pchart{padding:0}
+}
 </style>
-<div class="wrap"><header class="top"><h1><a href="#home">Codon Bingo</a></h1><span class="small muted">Blue Ridge Salamander Project</span></header><main id="app" class="sheet"></main><footer><span>© J. R. Schwebach. All rights reserved. Free to use with your own students. Draft for classroom testing.</span><span><a href="blue-ridge-salamander-3d.html">See it in 3D</a> · genome mark <span id="gm"></span></span></footer></div>
+<div class="wrap"><header class="top"><h1><a href="#home">Codon Bingo</a></h1><span class="small muted"><a href="blue-ridge-salamander.html">Blue Ridge Salamander Project</a></span></header><main id="app" class="sheet"></main><footer><span>© J. R. Schwebach. All rights reserved. Free to use with your own students. Draft for classroom testing.</span><span><a href="blue-ridge-salamander.html">All salamander pages</a> · <a href="blue-ridge-salamander-3d.html">See it in 3D</a> · genome mark <span id="gm"></span></span><span class="ver">Version <span id="ver"></span></span></footer></div>
 <script>
 /* Blue Ridge Salamander Project genome engine. v3 (two alleles, one spelling per allele), built 2026-11-11.
    FROZEN for edition 2026-27 at genome mark D3Y-KTT (Reid's decision, 2026-11-15). This school year, do not change genes,
@@ -672,12 +833,1089 @@ if (typeof module !== 'undefined') module.exports = BRS;
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = $('#app');
+  const KEY = 'codon-bingo-salamander-v1', SOUNDKEY = 'codon-bingo-sound';
+  /* Shown in the footer. Change it with every edit: an iPad holding an older copy of this page is told to update. */
+  const VERSION = '2026-12-05';
+  const UIKEY = 'codon-bingo-salamander-ui-v1';
+  /* An optional recorded "Bingo!" can be dropped in later: put the file beside this page and name it here. */
+  const BINGO_VOICE = '';
+  const LOCKS = [0, 10, 15, 30], WINS = [1, 2, 12], PRESETS = ['dna', 'mrna', 'trna', 'aa'];
+  const fresh = () => ({
+    c: { game: '', n: 0, on: false, ending: false, preset: 'aa', lock: 10, win: 1, rev: { dna: false, mrna: false, trna: false, aa: true }, pcheck: '', round: 'classic', mset: { pick: 'shuffle', picks: ['silent', 'missense', 'nonsense'], fs: false }, m: null },
+    s: { game: '', cardId: null, marks: {}, hi: 0, lock: 10, win: 1, lockUntil: 0, ask: '', round: 'classic', mr: { hi: null, marks: {}, lock: 10, lockUntil: 0, preds: {}, res: {} } }
+  });
+  let S = fresh();
+  try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.c && j.s) { S = fresh(); Object.assign(S.c, j.c, { ending: false }); Object.assign(S.s, j.s, { ask: '' }); if (j.p) S.p = j.p; } } catch (e) { /* storage is a convenience only */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
+  let sound = true;
+  try { sound = localStorage.getItem(SOUNDKEY) !== 'off'; } catch (e) { /* ignore */ }
+  let fb = null; /* the status strip at the top of the student card: { kind, text, hint, acts } */
+
+  /* ---- interface memory (2026-12-05), under its own key so the saved game above keeps its key and its shape ----
+     The day a card or a projector game was started, wrong taps, squares already earned, the row a call started from.
+     None of it feeds a call, a card or a code. */
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  const freshUI = () => ({ s: { game: '', card: null, date: '', wrong: 0, streak: 0, earned: {}, mg: 0, mearned: {} }, c: { game: '', date: '', n: -1, start: '' } });
+  let UI = freshUI();
+  try { const j = JSON.parse(localStorage.getItem(UIKEY) || 'null'); if (j && j.s && j.c) { Object.assign(UI.s, j.s); Object.assign(UI.c, j.c); } } catch (e) { /* storage is a convenience only */ }
+  const saveUI = () => { try { localStorage.setItem(UIKEY, JSON.stringify(UI)); } catch (e) { /* ignore */ } };
+  /* the memory for the card on this iPad. A card saved before 12/5 has none, so it has no date and counts as an earlier day's card. */
+  function uiS() { const s = S.s; if (UI.s.game !== s.game || UI.s.card !== s.cardId) UI.s = Object.assign(freshUI().s, { game: s.game, card: s.cardId }); return UI.s; }
+  function uiC() { const c = S.c; if (UI.c.game !== c.game) UI.c = Object.assign(freshUI().c, { game: c.game }); return UI.c; }
+  const staleCard = () => !!S.s.game && uiS().date !== today();
+  const staleGame = () => !!S.c.on && uiC().date !== today();
+  let joining = false, pend = null; /* the join screen opened from a card; a code waiting for the student to confirm it */
+
+  const FULL = { Ala: 'Alanine', Arg: 'Arginine', Asn: 'Asparagine', Asp: 'Aspartic acid', Cys: 'Cysteine', Gln: 'Glutamine', Glu: 'Glutamic acid', Gly: 'Glycine', His: 'Histidine', Ile: 'Isoleucine', Leu: 'Leucine', Lys: 'Lysine', Met: 'Methionine', Phe: 'Phenylalanine', Pro: 'Proline', Ser: 'Serine', Thr: 'Threonine', Trp: 'Tryptophan', Tyr: 'Tyrosine', Val: 'Valine', STOP: 'Stop' };
+  /* ---- v1 generators, kept exactly as they were so printed cards and the video's game still play the same ---- */
+  const norm = g => String(g || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const pair = { A: 'U', U: 'A', G: 'C', C: 'G' };
+  const anti = codon => codon.split('').map(b => pair[b]).join('');
+  const ALLCODONS = Object.keys(BRS.CODON);
+  function shuffled(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function callList(game, round) {
+    if (round === 'ember') return BRS.EMB.protein.map((aa, i) => ({ aa: aa, codon: BRS.EMB.mrna[i] }));
+    const r = BRS.rng('bingo|' + norm(game) + '|calls');
+    return shuffled(BRS.AMINO.concat(['STOP']), r).map(aa => ({ aa: aa, codon: BRS.SYN[aa][Math.floor(r() * BRS.SYN[aa].length)] }));
+  }
+  const cardCodons = (game, id) => shuffled(ALLCODONS, BRS.rng('bingo|' + norm(game) + '|card|' + id)).slice(0, 25);
+  /* The second pass (2026-12-05): the same 20 amino acids and Stop in a new order, drawn from a stream of its own
+     ('|calls2'), so the first pass, the cards and the video's game are exactly what they were. Calls 22 to 42. */
+  const NCALL = 21;
+  function callList2(game) {
+    const r = BRS.rng('bingo|' + norm(game) + '|calls2');
+    return shuffled(BRS.AMINO.concat(['STOP']), r).map(aa => ({ aa: aa, codon: BRS.SYN[aa][Math.floor(r() * BRS.SYN[aa].length)] }));
+  }
+  const allCalls = game => callList(game, 'classic').concat(callList2(game));
+  const callName = n => n > NCALL ? 'second pass, call ' + (n - NCALL) : 'call ' + n;
+  const CallName = n => n > NCALL ? 'Second pass, call ' + (n - NCALL) : 'Call ' + n;
+  const LINES = (function () { const L = []; for (let i = 0; i < 5; i++) { L.push([0, 1, 2, 3, 4].map(k => i * 5 + k)); L.push([0, 1, 2, 3, 4].map(k => k * 5 + i)); } L.push([0, 6, 12, 18, 24]); L.push([4, 8, 12, 16, 20]); return L; })();
+  const view = () => { const h = (location.hash || '').slice(1); return ['caller', 'card', 'howto', 'paper', 'chart'].indexOf(h) >= 0 ? h : 'home'; };
+  /* the Ember Round and the salamander Mutation Round are drawn by the second script below */
+  const SAL = () => /^#(ember|mutation|emberboard|mutationboard)$/.test(location.hash || '');
+  const tdna = { A: 'T', U: 'A', G: 'C', C: 'G' };
+  const templ = codon => codon.split('').map(b => tdna[b]).join('');
+
+  /* ---- the call codes ----
+     24 characters that can't be misread (no 0/O, 1/I/L, 5/S, 2/Z, and only one of each look-alike pair B/8, G/6, U/V),
+     so 576 two-character codes. Each game word shuffles all 576 once; slot (call, lockout, win type) takes the code
+     at its index. 21 calls x 4 lockouts x 3 win types = 252 slots, every one with its own code. */
+  const CODEALPH = 'ACDEFHJKMNPQRTVWXY346789';
+  const ALLCODES = (function () { const a = []; for (const x of CODEALPH) for (const y of CODEALPH) a.push(x + y); return a; })();
+  const NSLOT = 21 * LOCKS.length * WINS.length;
+  const codeCache = {};
+  function codeTable(game) {
+    const g = norm(game);
+    if (!codeCache[g]) { const perm = shuffled(ALLCODES, BRS.rng('bingo|' + g + '|codes')), back = {}; for (let i = 0; i < NSLOT; i++) back[perm[i]] = i; codeCache[g] = { perm: perm, back: back }; }
+    return codeCache[g];
+  }
+  const slotOf = (call, lock, win) => ((call - 1) * LOCKS.length + LOCKS.indexOf(lock)) * WINS.length + WINS.indexOf(win);
+  const codeFor = (game, call, lock, win) => codeTable(game).perm[slotOf(call, lock, win)];
+  function decode(game, code) {
+    const k = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/B/g, '8').replace(/G/g, '6').replace(/U/g, 'V');
+    const i = codeTable(game).back[k];
+    if (i == null) return null;
+    return { call: Math.floor(i / 12) + 1, lock: LOCKS[Math.floor(i / 3) % 4], win: WINS[i % 3], code: k };
+  }
+  /* Second-pass codes are the next 252 slots of the same shuffle (calls 22 to 42 in slotOf), so a first-pass code
+     never opens a second-pass call. decode() above still reads first-pass codes only, as it always did. */
+  const back2Cache = {};
+  function decode2(game, code) {
+    const g = norm(game), k = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/B/g, '8').replace(/G/g, '6').replace(/U/g, 'V');
+    if (!back2Cache[g]) { const perm = codeTable(game).perm, b = {}; for (let i = NSLOT; i < 2 * NSLOT; i++) b[perm[i]] = i; back2Cache[g] = b; }
+    const i = back2Cache[g][k];
+    if (i == null) return null;
+    return { call: Math.floor(i / 12) + 1, lock: LOCKS[Math.floor(i / 3) % 4], win: WINS[i % 3], code: k };
+  }
+  /* each wrong tap in a row waits longer: the chosen wait, then 2x, then 4x, never more than 60 s; 0 stays 0 */
+  const waitFor = (base, streak) => base ? Math.min(60, base * Math.pow(2, Math.min(streak, 6))) : 0;
+  const winWords = w => w === 1 ? 'one line' : w === 2 ? 'two lines' : 'the whole card';
+  const lockWords = l => l ? l + ' s' : 'off';
+
+  /* one color per base everywhere; U is a round tile, T a square one; the letter is always printed */
+  const bt = x => '<i class="bt b' + (x === 'U' ? 'T u' : x) + '">' + x + '</i>';
+  const tiles = s => s.split('').map(bt).join('');
+
+  /* ---------- sound: synthesized, no files. Three rising mallet notes for a true bingo, one soft low note for a wrong tap ---------- */
+  let actx = null;
+  function audio() {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { actx = new AC(); } catch (e) { return null; } }
+    if (actx.state === 'suspended') { try { actx.resume(); } catch (e) { /* ignore */ } }
+    return actx;
+  }
+  ['touchend', 'click'].forEach(function (e) { document.addEventListener(e, function () { if (view() === 'card' && sound) audio(); }, { passive: true }); });
+  function mallet(ctx, f, t0, dur, vol) {
+    [[1, vol], [4, vol * .18]].forEach(function (p) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (p[0] === 1 ? dur : dur * .35));
+      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+    });
+  }
+  const played = [];
+  function chime(kind) {
+    played.push(kind + (sound ? '' : ' (muted)'));
+    if (!sound) return;
+    const ctx = audio(); if (!ctx) return;
+    const t = ctx.currentTime + 0.02;
+    if (kind === 'bingo') { mallet(ctx, 523.25, t, 0.32, 0.32); mallet(ctx, 659.25, t + 0.19, 0.32, 0.32); mallet(ctx, 783.99, t + 0.38, 0.34, 0.34);
+      if (BINGO_VOICE) { try { const a = new Audio(BINGO_VOICE); setTimeout(function () { a.play().catch(function () {}); }, 750); } catch (e) { /* ignore */ } } }
+    else mallet(ctx, 174.61, t, 0.26, 0.14);
+  }
+
+  /* ---------- the ribosome picture ---------- */
+  const T = 44, G = 6, CW = 3 * T + 2 * G;
+  function svgTile(x, y, b, dim) {
+    const f = 'var(--b' + (b === 'U' ? 'T' : b) + ')', ink = 'var(--b' + (b === 'U' ? 'T' : b) + '-ink)';
+    return '<g' + (dim ? ' opacity=".45"' : '') + '>' + (b === 'U' ? '<circle cx="' + (x + T / 2) + '" cy="' + (y + T / 2) + '" r="' + (T / 2) + '" fill="' + f + '"/>' : '<rect x="' + x + '" y="' + y + '" width="' + T + '" height="' + T + '" rx="5" fill="' + f + '"/>') +
+      '<text x="' + (x + T / 2) + '" y="' + (y + T / 2 + 10) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="29" fill="' + ink + '">' + b + '</text></g>';
+  }
+  const svgCodon = (cx, y, s, dim) => s.split('').map((b, i) => svgTile(cx - CW / 2 + i * (T + G), y, b, dim)).join('');
+  const svgCover = (cx, y) => '<text x="' + cx + '" y="' + (y + 33) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="32" fill="var(--muted)">? ? ?</text>';
+  const txt = (x, y, s, o) => '<text x="' + x + '" y="' + y + '"' + (o || '') + '>' + s + '</text>';
+  const MONO = ' font-family="IBM Plex Mono,monospace"', DISP = ' font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="700"';
+  const MRNA_Y = 330, AC_Y = 270, AA_Y = 98, P = 430, A = 640;
+  function aaBall(x, y, aa, ring) { return '<circle cx="' + x + '" cy="' + y + '" r="32" fill="' + (ring ? 'var(--panel)' : 'var(--ember)') + '" stroke="' + (ring ? 'var(--ember)' : 'var(--ink)') + '" stroke-width="2.5"/>' + txt(x, y + 9, aa, ' text-anchor="middle"' + DISP + ' font-size="25" fill="' + (ring ? 'var(--ink)' : 'var(--paper)') + '"'); }
+  function trnaBody(x, cls, inner) {
+    return '<g' + (cls ? ' class="' + cls + '"' : '') + '><path d="M' + (x - 40) + ' ' + (AC_Y - T - 4) + ' V' + (AA_Y + 54) + ' q0 -18 18 -18 h44 q18 0 18 18 V' + (AC_Y - T - 4) + ' Z" fill="var(--ember-soft)" stroke="var(--ember)" stroke-width="2.5"/>' +
+      '<line x1="' + x + '" y1="' + (AA_Y + 32) + '" x2="' + x + '" y2="' + (AA_Y + 36) + '" stroke="var(--ember)" stroke-width="3"/>' + txt(x, AA_Y + 112, 'tRNA', ' text-anchor="middle"' + MONO + ' font-size="20" fill="var(--ink)"') + inner + '</g>';
+  }
+  let anim = { n: -1, arrived: false, released: false };
+  function ribosome(calls, n, rev, fx) {
+    const cur = n ? calls[n - 1] : null, prev = n > 1 ? calls[n - 2] : null;
+    if (anim.n !== n) anim = { n: n, arrived: false, released: false };
+    let s = '<svg class="ribo" viewBox="0 -40 1000 522" role="img" aria-label="A ribosome reading the mRNA">' +
+      '<ellipse cx="540" cy="200" rx="300" ry="152" fill="var(--moss-soft)" stroke="var(--moss)" stroke-width="2.5"/>' +
+      '<ellipse cx="540" cy="408" rx="270" ry="40" fill="var(--moss-soft)" stroke="var(--moss)" stroke-width="2.5"/>' +
+      txt(770, 176, 'RIBOSOME', ' text-anchor="middle"' + MONO + ' font-size="20" letter-spacing="3" fill="var(--moss)"') +
+      txt(P, 38, 'P site', ' text-anchor="middle"' + MONO + ' font-size="18" fill="var(--moss)"') + txt(A, 38, 'A site', ' text-anchor="middle"' + MONO + ' font-size="18" fill="var(--moss)"');
+    /* the mRNA strip slides in by one codon on each new read */
+    let strip = '<rect x="10" y="' + (MRNA_Y - 8) + '" width="980" height="' + (T + 16) + '" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>';
+    [220, 860].forEach(x => { strip += txt(x, MRNA_Y + 31, '· · ·', ' text-anchor="middle"' + MONO + ' font-size="30" fill="var(--muted)"'); });
+    if (prev) strip += svgCodon(P, MRNA_Y, prev.codon, true);
+    if (cur) strip += rev.mrna ? svgCodon(A, MRNA_Y, cur.codon, false) : svgCover(A, MRNA_Y);
+    s += '<g' + (fx.slide ? ' class="slide"' : '') + '>' + strip + '</g>';
+    s += txt(18, MRNA_Y - 18, '5′', DISP + ' font-size="34" fill="var(--ink)"') + txt(982, MRNA_Y - 18, '3′', ' text-anchor="end"' + DISP + ' font-size="34" fill="var(--ink)"') +
+      txt(70, MRNA_Y - 18, 'mRNA', MONO + ' font-weight="600" font-size="24" fill="var(--ink)"');
+    if (cur) s += txt(A, MRNA_Y + T + 46, 'codon · on the mRNA', ' text-anchor="middle"' + MONO + ' font-weight="600" font-size="26" fill="var(--ink)"');
+    s += '<g>' + txt(500, 476, 'ribosome reads 5′ → 3′', ' text-anchor="middle"' + MONO + ' font-weight="600" font-size="24" fill="var(--moss)"') + '<path d="M676 469 h110" stroke="var(--moss)" stroke-width="3" marker-end="url(#ar)"/></g>' +
+      '<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--moss)"/></marker></defs>';
+    /* the chain: everything read since the last Stop, joined N to C, ending at the P-site tRNA's amino acid */
+    let start = 0; for (let i = 0; i < n - 1; i++) if (calls[i].aa === 'STOP') start = i + 1;
+    const chain = calls.slice(start, Math.max(start, n - 1)).map(c => c.aa);
+    if (prev && prev.aa !== 'STOP') s += trnaBody(P, '', svgCodon(P, AC_Y - T + 6 - 6, anti(prev.codon), true).replace(/opacity="\.45"/g, 'opacity=".55"'));
+    else if (prev && prev.aa === 'STOP') s += txt(P, AA_Y + 80, 'new chain starts', ' text-anchor="middle"' + MONO + ' font-size="20" fill="var(--muted)"');
+    if (chain.length) {
+      const show = chain.slice(-5), cut = chain.length > show.length;
+      let g = '', pts = show.map((aa, k) => { const back = show.length - 1 - k; return { x: P - 70 * back, y: AA_Y - 8 * back + (back ? 4 : 0), aa: aa }; });
+      for (let k = 1; k < pts.length; k++) g += '<line x1="' + pts[k - 1].x + '" y1="' + pts[k - 1].y + '" x2="' + pts[k].x + '" y2="' + pts[k].y + '" stroke="var(--ink)" stroke-width="5"/>';
+      pts.forEach((p, k) => { g += aaBall(p.x, p.y, p.aa, k < pts.length - 1); });
+      const n0 = pts[0];
+      g += txt(n0.x - 44, n0.y + 10, cut ? 'N …' : 'N', ' text-anchor="end"' + DISP + ' font-size="30" fill="var(--ink)"');
+      g += txt(P + 40, AA_Y + 10, 'C', DISP + ' font-size="30" fill="var(--ink)"');
+      const off = cur && cur.aa === 'STOP' && (rev.trna || rev.aa);
+      if (off) { g += txt(n0.x, n0.y - 48, 'let go', ' text-anchor="middle"' + MONO + ' font-size="20" fill="var(--bad)"'); s += '<g transform="translate(-50 -34)" opacity=".85"><g' + (anim.released ? '' : ' class="release"') + '>' + g + '</g></g>'; anim.released = true; }
+      else s += '<g>' + g + '</g>';
+    }
+    if (cur && (rev.trna || rev.aa)) {
+      const arr = anim.arrived ? '' : 'arrive'; anim.arrived = true;
+      if (cur.aa === 'STOP') s += '<g class="' + arr + '"><rect x="' + (A - 48) + '" y="' + (AA_Y + 20) + '" width="96" height="' + (AC_Y - AA_Y - 14) + '" rx="28" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="2.5"/>' + txt(A, AA_Y + 92, 'release', ' text-anchor="middle"' + MONO + ' font-size="20" fill="var(--ink)"') + txt(A, AA_Y + 116, 'factor', ' text-anchor="middle"' + MONO + ' font-size="20" fill="var(--ink)"') + '</g>';
+      else {
+        let inner = (rev.trna ? svgCodon(A, AC_Y - T, anti(cur.codon), false) : svgCover(A, AC_Y - T)) + (rev.aa ? aaBall(A, AA_Y, cur.aa, false) : '<circle cx="' + A + '" cy="' + AA_Y + '" r="32" fill="var(--panel)" stroke="var(--ember)" stroke-width="2.5" stroke-dasharray="6 5"/>' + txt(A, AA_Y + 10, '?', ' text-anchor="middle"' + DISP + ' font-size="30" fill="var(--muted)"'));
+        if (rev.trna && rev.mrna) for (let i = 0; i < 3; i++) { const x = A - CW / 2 + i * (T + G) + T / 2; inner += '<path d="M' + (x - 7) + ' ' + (AC_Y + 6) + ' v' + (MRNA_Y - AC_Y - 18) + ' M' + (x + 7) + ' ' + (AC_Y + 6) + ' v' + (MRNA_Y - AC_Y - 18) + '" stroke="var(--ink)" stroke-width="3"/>'; }
+        inner += txt(A + CW / 2 + 20, AC_Y - 14, 'anticodon', MONO + ' font-weight="600" font-size="26" fill="var(--ink)"') + txt(A + CW / 2 + 20, AC_Y + 16, '· on the tRNA', MONO + ' font-weight="600" font-size="26" fill="var(--ink)"');
+        s += trnaBody(A, arr, inner);
+      }
+    }
+    return s + '</svg>';
+  }
+
+  /* ---------- home, how to play, the printable chart ---------- */
+  function homeView() {
+    return '<section class="block"><span class="eyebrow">Unit 4 · LT 4.3 · Blue Ridge Salamander Project</span><h2>One caller, a different card on every iPad</h2><p class="lede">The projector reads one codon at a time, from template DNA, mRNA, tRNA or the amino acid itself. Each student works out the amino acid and taps every codon on their own card that codes for it. A code on the board opens each call on the iPads. Only the call on the board can be marked, and each wrong tap makes the card wait longer.</p>' +
+      '<p class="lede">Two more rounds are read on each student’s own salamander. The <b>Ember Round</b> checks the animal’s ember gene against the normal ember protein, call by call. The <b>Mutation Round</b> lines up its two copies of the gene and asks what one changed base does.</p>' +
+      '<p>▶ <a href="https://youtu.be/hzQ_7oHHpr8" target="_blank" rel="noopener">Watch how to play Codon Bingo on YouTube</a> (5½ min): a round from the call on the board to a checked bingo, with codons, anticodons and the tRNA’s job explained along the way.</p>' +
+      '<div class="row"><a class="btn" href="#caller">Run the game on the projector</a><a class="btn ghost" href="#card">Open my card</a><a class="btn ghost" href="#ember">Ember Round</a><a class="btn ghost" href="#mutation">Mutation Round</a></div>' +
+      '<div class="row"><a class="btn quiet" href="#paper">Print paper cards</a><a class="btn quiet" href="#chart">Print a codon chart</a><a class="btn quiet" href="#howto">How to play</a></div></section>';
+  }
+  function howView() {
+    return '<section class="block"><span class="eyebrow">For the teacher</span><h2>How to run Codon Bingo</h2>' +
+      '<p class="changed"><b>What changed, December 5, 2026.</b><br>1. Classic on this page is now the same game as Codon Bingo: a code on the board opens each call, and only that call can be marked, plus the one just before it.<br>2. Each wrong tap in a row waits longer, up to 60 seconds. No winner after the last call? <b>Second pass</b> re-reads the same 21 calls in a new order with new codes.<br>3. The Ember Round and the Mutation Round play as they did, on each student’s own salamander. They open from the top of the card and no longer ask for the game word.</p>' +
+      '<ol class="five"><li><b>New game word on the board.</b> A new word each class. Students choose <b>Open my card</b> and type it.</li>' +
+      '<li><b>Pick what each call starts from.</b> Template DNA, mRNA, tRNA or the amino acid. That row gets the green box.</li>' +
+      '<li><b>Read the next call.</b> Students type the code from the board, then tap every codon on their card for that call.</li>' +
+      '<li><b>Bingo.</b> The iPad turns green by itself. Check its code against the board.</li>' +
+      '<li><b>No winner after the last call?</b> Tap <b>Second pass</b>.</li></ol>' +
+      '<p>About ten minutes for a one-line game. Students need the codon chart: it sits beside the card on the iPad, and <a href="#chart">a printed copy</a> works on paper. The two salamander rounds, about fifteen minutes each, are under <b>The details</b>.</p>' +
+      '<details><summary>The details</summary>' +
+      '<h3>Set up</h3><ol><li>On the projector, choose <b>Run the game</b>. Pick a game word (a new one each class), the win, how long a wrong tap waits, and which row to start from: template DNA, mRNA, tRNA or the amino acid.</li><li>Students choose <b>Open my card</b> and type the game word. Every iPad draws a different card of 25 mRNA codons. An iPad still holding a card from an earlier day asks for today’s word first.</li></ol>' +
+      '<h3>Each call</h3><ol><li>Press <b>Read the next codon</b>. The board shows a two-character code and a green box around the row the call starts from. Students type the code to open that call; until they do, their squares do nothing.</li><li>Students work out the amino acid, then tap <b>every</b> codon on their card that codes for it.</li><li>Reveal the hidden rows one at a time, or press <b>Reveal all</b>, and say what the picture shows.</li></ol>' +
+      '<h3>The rules the iPad keeps</h3><ul><li><b>Only the call on the board counts,</b> plus the one just before it. A tap on any other square shakes red, stays unmarked, and locks the card.</li><li><b>Wrong taps in a row wait longer:</b> the wait you chose, then twice that, then four times, never more than 60 seconds. A correct tap sets it back. With the wait off, the card counts wrong taps and shows the number.</li><li>Unmarking is free, and a square a student earned can be marked again.</li><li>A completed win turns the iPad green on its own: BINGO, the card, the game word and the code. Check the code against the board.</li><li>Change the win or the wait at any time; the board shows a new code and the iPads follow it.</li><li>A code that does not open a call says so at the top of the card.</li></ul>' +
+      '<p><b>Stop is an ordinary call.</b> When Stop is called, students mark every stop codon on their card (UAA, UAG, UGA). The calls are not one protein read in order: each call is its own codon.</p>' +
+      '<p><b>Setting the length.</b> A round has 21 calls: each of the 20 amino acids once, and Stop. In a class of 30, the first true line usually comes around call 7 and the first two-line card around call 10, for students who mark every call. A student who misses a call can’t go back for it, so some games reach call 21 with no winner.</p>' +
+      '<p><b>Second pass.</b> After call 21 the board offers <b>Second pass</b>. It reads the same 21 amino acids in a new order, with new codes, so students can mark the squares they missed. There are no new amino acids to call: the second pass calls the same ones again.</p>' +
+      '<h3>Paper</h3><p>Students without an iPad play on a printed card from <b>Print paper cards</b> with the same game word. On the projector, <b>Check a paper card</b> lights the called squares green.</p>' +
+      '<h3>Round 2 · The Ember Round</h3><ol><li>On the projector, choose <b>Ember Round</b> and press Start. Students tap <b>Ember</b> at the top of their card, or <b>Ember Round</b> on the first screen, and type their Creature Code. No game word is needed.</li><li>Each iPad shows that salamander’s own copy of the ember gene as template DNA. Students transcribe it into mRNA first.</li><li>Call the normal ember protein in order: eight amino acids, then the stop. For each call, students check their own codon and tap <b>codes for it</b> or <b>does not</b>.</li><li>Students press Check. Anyone with a mismatch has found their salamander’s changed amino acid. Anyone whose chain stops early has found a stop codon. Anyone whose calls all match checks the lab slip: either one base changed without changing the protein, a silent change, or the animal has no new mutation.</li></ol>' +
+      '<h3>Round 3 · The Mutation Round</h3><ol><li>On the projector, choose <b>Mutation Round</b>. Type up to three Creature Codes for class salamanders, or leave the boxes empty and the page picks one silent, one changed and one stopped from the game word.</li><li>For each class salamander, the board lines up the ridge copy (from the father) and the mother’s copy, with the changed base lit. Students transcribe it and predict by hands: same amino acid, different amino acid, or stop. Then <b>Read it on the ribosome</b>. A stop crosses out the rest of the protein.</li><li>Then <b>Now yours</b>: students tap <b>Mutation</b> at the top of their card and type their Creature Code. The iPad lines up their two copies, they transcribe the changed codon, predict (it locks), and read it. A salamander with no new mutation says so, and its owner looks under the next rock at a neighbor that does carry a change.</li><li>Count hands for each result and for right predictions; the board keeps the tally.</li></ol>' +
+      '<p>Codon Bingo without a salamander, for any class, is <a href="codon-bingo.html">its own tool</a>, Bio Tool #37, with a Mutation round of its own on three short genes.</p><p class="muted">A DE Bio round, with a TATA box, the AUG start and a poly-A tail on the projector, is not built yet.</p></details>' +
+      '<div class="row"><a class="btn ghost" href="#home">Back</a></div></section>';
+  }
+  function printChart(half) {
+    const B = BRS.BASES, pb = b => '<span class="pb' + (b === 'U' ? ' u' : '') + '">' + b + '</span>';
+    let h = '<div class="pchart' + (half ? ' half' : '') + '"><h2>The codon chart</h2><p class="how">Read an mRNA codon: first base on the left, second base across the top, third base read down the box.</p><table><thead><tr><th>1st</th>' + B.split('').map(b => '<th>2nd' + pb(b) + '</th>').join('') + '</tr></thead><tbody>';
+    for (const a of B) { h += '<tr><th>' + pb(a) + '</th>'; for (const b of B) h += '<td>' + B.split('').map(c => { const cd = a + b + c, aa = BRS.CODON[cd]; return aa === 'STOP' ? '<span class="stop">' + cd + ' STOP</span>' : cd === 'AUG' ? '<span class="start"><b>' + cd + '</b> Met <i>start</i></span>' : cd + ' ' + aa; }).join('<br>') + '</td>'; h += '</tr>'; }
+    return h + '</tbody></table><p class="lic">© J. R. Schwebach · CC BY-NC 4.0 · scienceonepagers.org · Bio Tool #37 Codon Bingo</p></div>';
+  }
+  function chartView() {
+    const half = /half/.test(location.search);
+    return '<section class="block noprint"><span class="eyebrow">For the teacher</span><h2>Print a codon chart</h2><p class="lede">The same chart as the one beside each card, drawn in outline so it prints clean in black and white.</p><div class="row"><button data-act="print">Print</button><a class="btn quiet" href="codon-bingo-chart-letter.pdf">Letter PDF</a><a class="btn quiet" href="codon-bingo-chart-half-letter.pdf">Half-page PDF (5.0 × 6.3 in)</a><a class="btn quiet" href="codon-bingo-chart-half-letter.svg">Half-page SVG</a><a class="btn quiet" href="#home">Back</a></div></section>' + printChart(half);
+  }
+
+  /* ---------- paper cards: same game word, same generator, so paper and iPad players share one game ---------- */
+  const pid = n => 'P' + (n < 10 ? '0' : '') + n;
+  function pcardHTML(game, n, called) {
+    const id = typeof n === 'string' ? n : pid(n), cds = cardCodons(game, id);
+    return '<div class="pcard"><div class="ph"><b>Codon Bingo</b><span>game ' + esc(norm(game)) + ' · card ' + id + '</span></div><div class="pgrid">' +
+      cds.map(cd => '<span' + (called && called[BRS.CODON[cd]] ? ' class="hit"' : '') + '>' + cd + '</span>').join('') +
+      '</div><div class="pf"><span>Name ______________________</span><span>Mark every codon that codes for the called amino acid.</span></div><div class="pf"><span>© J. R. Schwebach · CC BY-NC 4.0 · scienceonepagers.org</span></div></div>';
+  }
+  function paperView() {
+    const pg = S.p || (S.p = { game: '', count: 30 });
+    let h = '<section class="block noprint"><span class="eyebrow">For the teacher</span><h2>Print paper cards</h2><p class="lede">Paper cards play the same game as the iPads. Use the same game word, run the calls from the projector, and paper and iPad players can be in one game together.</p>' +
+      '<form data-form="paper" class="row"><div class="field"><label for="pw">Game word</label><input type="text" id="pw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" value="' + esc(pg.game || S.c.game || 'RIDGE' + (10 + Math.floor(Math.random() * 89))) + '" style="max-width:12rem"></div><div class="field"><label for="pn">How many cards</label><input type="number" id="pn" min="2" max="60" step="2" value="' + pg.count + '" style="max-width:7rem"></div><button style="align-self:flex-end">Make the cards</button></form>' +
+      '<p class="small muted">Two cards to a page. Each card has its own number (P01, P02 …). To check a paper bingo, open <b>Run the game</b>, choose <b>Check a paper card</b> and type the card number: every square that codes for something already called lights up green.</p>' +
+      (pg.game ? '<div class="row"><button data-act="print">Print</button><a class="btn quiet" href="#home">Back</a></div>' : '<div class="row"><a class="btn quiet" href="#home">Back</a></div>') + '</section>';
+    if (pg.game) { h += '<section class="block"><div class="pcards">'; for (let n = 1; n <= pg.count; n++) h += pcardHTML(pg.game, n, null); h += '</div></section>'; }
+    return h;
+  }
+  function paperCheckHTML() {
+    const c = S.c, id = c.pcheck || '';
+    let h = '<details class="noprint"' + (id ? ' open' : '') + '><summary>Check a paper card</summary><form data-form="pcheck" class="row"><div class="field"><label for="pcn">Paper card number</label><input type="text" id="pcn" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P07 or D07" value="' + esc(id) + '" style="max-width:8rem"></div><button style="align-self:flex-end">Show it</button></form>';
+    if (id && c.round === 'mut' && c.m) { const M = c.m, hi = M.phase === 'read' ? { g: M.g, kind: M.plan[M.g - 1], step: M.step } : null; h += '<div class="pcheck">' + pcardHTML(c.game, id, mCalledSet(c.game, hi)) + '</div><p class="small muted">Green squares code for an amino acid called so far in gene ' + M.g + (hi ? ' (codons 1 to ' + M.step + ')' : '') + '. A mark on any other square is a wrong mark.</p>'; }
+    else if (id) { const called = {}; callList(c.game, 'classic').slice(0, c.n).forEach(x => { called[x.aa] = 1; }); h += '<div class="pcheck">' + pcardHTML(c.game, id, called) + '</div><p class="small muted">Green squares code for an amino acid called so far (calls 1 to ' + Math.min(c.n, NCALL) + '). A student’s mark on any other square is a wrong mark.</p>'; }
+    return h + '</details>';
+  }
+
+  /* ---------- caller ---------- */
+  const presetWords = { dna: 'Template DNA', mrna: 'mRNA codon', trna: 'tRNA anticodon', aa: 'Amino acid' };
+  const revFor = p => ({ dna: p === 'dna', mrna: p === 'mrna', trna: p === 'trna', aa: p === 'aa' });
+  let fx = { slide: false, release: false }, rollT = null;
+  function segHTML(name, opts, cur) { return '<div class="seg" role="group">' + opts.map(o => '<button type="button" data-act="set" data-k="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(cur)) + '">' + o[1] + '</button>').join('') + '</div>'; }
+  const presetOpts = PRESETS.map(p => [p, presetWords[p]]), winOpts = WINS.map(w => [w, winWords(w)]), lockOpts = LOCKS.map(l => [l, lockWords(l)]);
+  /* the row a call starts from keeps a green box and the words Start here for the whole call (2026-12-05) */
+  const startKey = () => { const c = S.c; return c.round === 'mut' && c.m ? 'm' + c.m.g + '.' + c.m.step : c.n; };
+  const startRow = () => { const u = uiC(); return u.n === startKey() && u.start ? u.start : S.c.preset; };
+  function markStart() { const u = uiC(); u.n = startKey(); u.start = S.c.preset; saveUI(); }
+  function oldGameHTML() {
+    if (!staleGame()) return '';
+    return '<div class="status ask noprint" role="status"><span>This game, ' + esc(norm(S.c.game)) + ', was started on an earlier day. New class, new game word.</span><div class="row"><button type="button" data-act="end">Start a new game</button><button type="button" class="ghost" data-act="keepday">Keep this game</button></div></div>';
+  }
+  function crow(cls, label, dir, shown, key, body, start) {
+    return '<div class="crow ' + cls + (start ? ' start' : '') + '"><span class="lab">' + (start ? '<span class="starttag">Start here</span>' : '') + (cls === 'dna' ? '<span class="band">nucleus</span>' : '') + label + (dir ? '<span class="dir">' + dir + '</span>' : '') + '</span>' +
+      (shown ? body : '<span class="cover" aria-label="hidden">? ? ?</span><button class="ghost rv" data-act="rev" data-k="' + key + '">Reveal</button>') + '</div>';
+  }
+  function callerView() {
+    const c = S.c;
+    if (!c.on) {
+      return '<section class="block" style="max-width:820px"><span class="eyebrow">Projector</span><h2>Start a game</h2><p class="oneline"><b class="n">1</b> New game word on the board. <b class="n">2</b> Pick the row each call starts from (green box). <b class="n">3</b> Read the next call; students type the code. <b class="n">4</b> Bingo: check the code. <b class="n">5</b> No winner after the last call: <b>Second pass</b>.</p><form data-form="start" class="stack"><div class="field"><label for="gw">Game word</label><input type="text" id="gw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" value="' + esc(c.game || 'RIDGE' + (10 + Math.floor(Math.random() * 89))) + '" style="max-width:14rem"><span class="small muted">Students type this word to get their cards. Use a new word each class, so codes from one class don’t work in the next.</span></div>' +
+        '<div><span class="lbl">Round</span><div class="seg" role="group"><button type="button" aria-pressed="true">Classic</button><a class="btn" href="#emberboard">Ember Round</a><a class="btn" href="#mutationboard">Mutation Round</a></div></div>' +
+        (c.round === 'mut' ? '<p class="small muted">Three short genes. Each is read normally, then with one changed base: silent, changed or stopped. Students predict before the ribosome reads the changed codon. Play Classic first.</p>' + mutSetupHTML(c) : '<p class="small muted">Classic calls all 20 amino acids and Stop, in a shuffled order. The Ember Round and the Mutation Round are read on each student’s own salamander.</p>') +
+        '<div class="settings"><div><span class="lbl">Start each call from</span>' + segHTML('preset', presetOpts, c.preset) + '</div>' + (c.round === 'mut' ? '' : '<div><span class="lbl">A win is</span>' + segHTML('win', winOpts, c.win) + '</div>') + '<div><span class="lbl">A wrong tap waits</span>' + segHTML('lock', lockOpts, c.lock) + '</div></div>' +
+        '<div class="row"><button>Start</button><a class="btn quiet" href="#howto">How to play</a></div></form></section>';
+    }
+    if (c.round === 'mut' && c.m) return oldGameHTML() + mutCallerView();
+    const calls = allCalls(c.game), cur = c.n ? calls[c.n - 1] : null, total = NCALL, pass2 = c.n > NCALL, kk = pass2 ? c.n - NCALL : c.n, base = pass2 ? NCALL : 0, r = c.rev, stop = cur && cur.aa === 'STOP', sr = startRow();
+    let h = oldGameHTML() + '<section class="block"><div class="bbar"><span>Game word <b class="gw">' + esc(norm(c.game)) + '</b></span><span>Win: <b>' + winWords(c.win) + '</b></span><span>Wrong tap waits: <b>' + lockWords(c.lock) + '</b></span><span class="callno">' + (cur ? (pass2 ? 'Second pass · call ' : 'Call ') + kk + ' of ' + total : 'Ready') + '</span></div>';
+    h += '<div class="board"><div class="rows">';
+    if (cur) {
+      const rolling = !!rollT;
+      const tl = s => '<span class="tiles' + (rolling ? ' rolling' : '') + '">' + s.split('').map(bt).join('') + '</span>';
+      h += crow('dna', 'template DNA', '3′ → 5′', r.dna, 'dna', tl(templ(cur.codon)), sr === 'dna');
+      h += crow('mrna', '<b>codon</b> · on the mRNA', '5′ → 3′', r.mrna, 'mrna', tl(cur.codon), sr === 'mrna');
+      h += crow('trna', '<b>anticodon</b> · on the tRNA', stop ? '' : '3′ → 5′', r.trna, 'trna', stop ? '<span class="notrna">no tRNA</span>' : tl(anti(cur.codon)), sr === 'trna');
+      h += crow('aa', '<b>amino acid</b> · on the tRNA', '', r.aa, 'aa', '<span class="aaname' + (stop ? ' stop' : '') + (rolling ? ' pending' : '') + '">' + (stop ? 'STOP <span>release factor</span>' : FULL[cur.aa] + ' <span>' + cur.aa + '</span>') + '</span>', sr === 'aa');
+      if (r.dna && r.trna && !stop) h += '<p class="note">The anticodon reads like the template DNA, with U in place of T.</p>';
+      h += '<div class="codebox"><span class="k">Code<b>' + (pass2 ? '2nd pass · ' : '') + 'call ' + kk + '</b></span><span class="code" aria-label="Code for this call">' + codeFor(c.game, c.n, c.lock, c.win) + '</span></div>';
+    } else h += '<p class="aaname">Ready</p><p class="caption">Cards open? Press <b>Read the next codon</b>.</p>';
+    h += '</div><div>' + ribosome(calls, c.n, cur && !rollT ? r : {}, fx);
+    let cap = '';
+    if (!cur) cap = '';
+    else if (rollT) cap = '';
+    else if (stop && (r.trna || r.aa)) cap = 'No tRNA carries anything to a stop codon, so the protein is let go. A release factor fits there instead.';
+    else if (!stop && r.mrna && r.trna && r.aa) cap = 'The tRNA with anticodon ' + anti(cur.codon) + ' carries ' + cur.aa + ' to the codon ' + cur.codon + '. ' + (BRS.SYN[cur.aa].length > 1 ? BRS.SYN[cur.aa].length + ' different codons code for ' + cur.aa + '.' : 'Only this one codon codes for ' + cur.aa + '.');
+    else cap = 'Work out the amino acid, then tap every codon on your card that codes for it.';
+    h += '<p class="caption" aria-live="polite">' + cap + '</p></div></div>';
+    const chips = calls.slice(base, c.n).map((x, i) => ({ x: x, i: base + i })).filter(o => o.i < c.n - 1 || (r.aa || r.trna) && !rollT);
+    if (chips.length) h += '<div class="called" aria-label="Called so far' + (pass2 ? ' in the second pass' : '') + '">' + chips.map(o => '<span class="' + (o.i === c.n - 1 ? 'now' : '') + (o.x.aa === 'STOP' ? ' stopchip' : '') + '"><i>' + (o.i + 1 - base) + '</i>' + o.x.aa + '</span>').join('') + '</div>';
+    const hidden = cur && PRESETS.some(k => !r[k]);
+    const more = c.n < NCALL || (pass2 && c.n < 2 * NCALL);
+    h += '<div class="row ctl">' + (more ? '<button data-act="next">Read the next codon</button>' : c.n === NCALL ? '<b>That was the last call.</b><button data-act="next">No bingo yet? Second pass</button>' : '<b>That was the last call of the second pass.</b>') + (hidden ? '<button class="ghost" data-act="revall">Reveal all</button>' : '') + (c.n > 0 ? '<button class="quiet" data-act="back">Back one</button>' : '') + '</div>' +
+      (c.n === NCALL ? '<p class="passnote">Second pass reads the same 21 amino acids in a new order, with new codes, so students can mark the squares they missed.</p>' : '') + '</section>';
+    h += '<section class="block" style="max-width:1200px"><div class="settings"><div><span class="lbl">Start the next call from</span>' + segHTML('preset', presetOpts, c.preset) + '</div><div><span class="lbl">A win is</span>' + segHTML('win', winOpts, c.win) + '</div><div><span class="lbl">A wrong tap waits</span>' + segHTML('lock', lockOpts, c.lock) + '</div></div><p class="small muted">A change to the win or the wait gives this call a new code at once; iPads follow it when students type it.</p>' +
+      (c.ending ? '<div class="confirm"><span>End this game and set up a new one?</span><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#emberboard">Ember Round and Mutation Round</a><a class="btn quiet" href="#howto">How to play</a></div>') + paperCheckHTML() + '</section>';
+    return h;
+  }
+  function rollTiles() {
+    const els = Array.from(document.querySelectorAll('.tiles.rolling'));
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!els.length || reduce) { rollT = null; render(); return; }
+    const truth = els.map(e => Array.from(e.querySelectorAll('.bt')).map(b => b.textContent));
+    const t0 = performance.now(), letters = ['A', 'C', 'G', 'U'];
+    clearInterval(rollT);
+    rollT = setInterval(function () {
+      const dt = performance.now() - t0;
+      els.forEach(function (e, k) {
+        const dna = e.closest('.dna'), bs = e.querySelectorAll('.bt');
+        bs.forEach(function (b, i) {
+          let x = dt >= 500 * (i + 1) ? truth[k][i] : (dna ? 'ACGT' : 'ACGU')[Math.floor(Math.random() * 4)];
+          b.textContent = x; b.className = 'bt b' + (x === 'U' ? 'T u' : x);
+        });
+      });
+      if (dt >= 1500) { clearInterval(rollT); rollT = null; render(); }
+    }, 70);
+    void letters;
+  }
+
+  /* ---------- student card ---------- */
+  function chart() {
+    const B = BRS.BASES;
+    let h = '<div class="scroll"><table class="chart"><thead><tr><th scope="col">1st</th>' + B.split('').map(b => '<th scope="col">2nd ' + bt(b) + '</th>').join('') + '</tr></thead><tbody>';
+    for (const a of B) { h += '<tr><th scope="row">' + bt(a) + '</th>'; for (const b of B) h += '<td>' + B.split('').map(c => { const cd = a + b + c, aa = BRS.CODON[cd]; return aa === 'STOP' ? '<span class="stop">' + cd + ' STOP</span>' : cd === 'AUG' ? '<span class="start">' + cd + ' Met <i>start</i></span>' : cd + ' ' + aa; }).join('<br>') + '</td>'; h += '</tr>'; }
+    return h + '</tbody></table></div>';
+  }
+  const calledSet = (game, hi) => { const o = {}; allCalls(game).slice(0, hi).forEach(c => { o[c.aa] = 1; }); return o; };
+  /* What can be marked now (2026-12-05): the call on the board, plus the one just before it for students catching up. */
+  const openSet = (game, hi) => { const o = {}, L = allCalls(game); [hi, hi - 1].forEach(k => { if (k >= 1 && L[k - 1]) o[L[k - 1].aa] = 1; }); return o; };
+  /* the latest call, at or before this one, that called this amino acid (0 if none) */
+  const calledAt = (game, hi, aa) => { const L = allCalls(game); for (let k = Math.min(hi, L.length); k >= 1; k--) if (L[k - 1].aa === aa) return k; return 0; };
+  function hasWin(marks, win) { if (win === 12) { for (let i = 0; i < 25; i++) if (!marks[i]) return false; return true; } return LINES.filter(L => L.every(i => marks[i])).length >= win; }
+  /* a lock can never outlast the longest wait: a clock that jumped, or an old saved lock, clears itself */
+  const lockLeft = () => { const o = S.s.round === 'mut' ? S.s.mr : S.s, ms = o.lockUntil - Date.now(); if (ms > 61000) { o.lockUntil = 0; return 0; } return Math.max(0, Math.ceil(ms / 1000)); };
+  let lockTimer = null;
+  function statusHTML(idle) {
+    const f = fb || idle;
+    return '<div class="status ' + (f.kind || '') + '" role="' + (f.kind === 'bad' || f.kind === 'ask' ? 'alert' : 'status') + '" id="status"><span>' + esc(f.text) + '</span>' + (f.hint ? '<small' + (f.green ? ' class="green"' : '') + '>' + esc(f.hint) + '</small>' : '') +
+      (f.acts ? '<div class="row">' + f.acts.map(a => '<button type="button" class="' + (a[2] == null ? 'ghost' : a[2]) + '" data-act="' + a[0] + '">' + esc(a[1]) + '</button>').join('') + '</div>' : '') + '</div>';
+  }
+  const lockHTML = left => left ? '<div class="lock" role="status" aria-live="polite"><span>Card locked</span><b>' + left + '</b><span>seconds</span></div>' : '';
+  const wrongsHTML = u => u.wrong ? '<span class="wrongs" role="status">' + u.wrong + ' wrong tap' + (u.wrong === 1 ? '' : 's') + '</span>' : '';
+  const rulesHTML = u => '<div class="rulesrow"><ol class="rules3"><li>Type the code.</li><li>Tap only the codons for <b>this</b> call.</li><li>A wrong tap makes you wait longer each time.</li></ol>' + wrongsHTML(u) + '</div>';
+  function joinView() {
+    const s = S.s, old = !!s.game && staleCard(), back = !!s.game && !old;
+    return '<section class="block" style="max-width:820px"><span class="eyebrow">My card</span><h2>Type the game word from the projector</h2>' +
+      (old ? '<p class="say"><b>New class, new game word.</b> Type today’s word.</p>' : '') +
+      '<form data-form="join" class="row"><div class="field"><label for="jw">Game word</label><input type="text" id="jw" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RIDGE42"></div><button style="align-self:flex-end">Get my card</button></form>' +
+      (fb ? '<p class="say warn" role="alert">' + esc(fb.text) + '</p>' : '') +
+      '<p class="salnote">On your own salamander, no game word needed: <a href="#ember">Ember Round</a> · <a href="#mutation">Mutation Round</a></p>' +
+      (old ? '<div class="row"><button type="button" class="quiet" data-act="keepold">Go back to my earlier card (game ' + esc(norm(s.game)) + ')</button></div>' : back ? '<div class="row"><button type="button" class="quiet" data-act="nojoin">Back to my card (game ' + esc(norm(s.game)) + ')</button></div>' : '') + '</section>';
+  }
+  function cardView() {
+    const s = S.s;
+    if (!s.game || joining || staleCard()) return joinView();
+    if (s.round === 'mut') return mutCardView();
+    const codons = cardCodons(s.game, s.cardId), won = s.hi && hasWin(s.marks, s.win), left = lockLeft(), u = uiS();
+    let h = '<div class="cardlayout"><section class="block cardpane">' +
+      statusHTML(s.hi ? { kind: 'ok', text: CallName(s.hi) + ' is open · win: ' + winWords(s.win) + ' · wait ' + lockWords(s.lock), hint: 'Each call starts at the green box on the board.', green: true } : { kind: '', text: 'No call open yet.', hint: 'Type the code from the board.' }) +
+      '<div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span>' + roundSeg() + '</div>';
+    h += '<form data-form="code" class="coderow"><label for="cc">Code from the board</label><input type="text" id="cc" maxlength="2" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="status"><button>Open</button>' + soundBtn() + '</form>';
+    h += rulesHTML(u);
+    h += '<div class="cardwrap"><div class="card' + (s.hi ? '' : ' idle') + '" role="group" aria-label="Your bingo card: 25 mRNA codons">' + codons.map((cd, i) => '<button class="sq" data-act="mark" data-i="' + i + '" aria-pressed="' + !!s.marks[i] + '" aria-label="' + cd + '">' + tiles(cd) + '</button>').join('') + '</div>' +
+      lockHTML(left) +
+      (won ? '<div class="win" role="status"><b>BINGO</b><span>Card ' + s.cardId + ' · game ' + esc(norm(s.game)) + ' · ' + callName(s.hi) + '</span><span class="wc">' + codeFor(s.game, s.hi, s.lock, s.win) + '</span></div>' : '') + '</div>';
+    h += '</section><div class="side"><section class="block chartpane"><h2>Codon chart</h2><p class="small muted">First base on the left, second across the top, third read down the box. <span style="color:var(--ok);font-weight:700">AUG</span> is start.</p>' + chart() + '</section>';
+    if (s.ask === 'clear') h += '<div class="confirm"><span>Clear every mark on this card? A cleared square can’t be marked again until it is called again.</span><button data-act="clear">Yes, clear</button><button class="ghost" data-act="noask">Keep my marks</button></div>';
+    else if (s.ask === 'leave') h += '<div class="confirm"><span>Leave this game? You get a new card and lose these marks.</span><button data-act="leave">Yes, leave</button><button class="ghost" data-act="noask">Stay</button></div>';
+    else h += '<div class="row"><button class="quiet" data-act="askclear">Clear my marks</button><button class="quiet" data-act="askleave">Join a different game</button></div>';
+    h += '</div></div>';
+    return h;
+  }
+  function tickLock() {
+    clearInterval(lockTimer);
+    if (!lockLeft()) return;
+    lockTimer = setInterval(function () {
+      const left = lockLeft(), el = $('.lock b');
+      if (!left || view() !== 'card') { clearInterval(lockTimer); if (view() === 'card' && !$('#jw')) { fb = null; render(); } return; }
+      if (el) el.textContent = left;
+    }, 200);
+  }
+  /* one tap is one tap: a second touch of the same square inside 300 ms is ignored, and two wrong taps inside 300 ms count once */
+  let lastTap = { i: -1, t: 0 }, lastWrong = 0;
+  const doubled = i => { const now = Date.now(), d = i === lastTap.i && now - lastTap.t < 300; if (!d) lastTap = { i: i, t: now }; return d; };
+  function wrongTap(i, o, text, hint) {
+    const now = Date.now(), u = uiS();
+    if (now - lastWrong < 300) return;
+    lastWrong = now;
+    const wait = waitFor(o.lock, u.streak), next = waitFor(o.lock, u.streak + 1);
+    u.streak++; u.wrong++;
+    fb = { kind: 'bad', text: text, hint: hint + (o.lock ? ' This wait: ' + wait + ' s.' + (next > wait ? ' The next wrong tap: ' + next + ' s.' : '') : '') };
+    if (wait) o.lockUntil = now + wait * 1000;
+    save(); saveUI(); render(); chime('wrong');
+    const sq = app.querySelector('.sq[data-i="' + i + '"]'); if (sq) { sq.classList.add('nope'); setTimeout(function () { sq.classList.remove('nope'); }, 650); }
+    tickLock();
+  }
+  function tap(i, el) {
+    if (staleCard()) { fb = null; render(); return; }
+    if (S.s.round === 'mut') { mtap(i); return; }
+    const s = S.s, u = uiS();
+    if (!s.hi) { fb = { kind: '', text: 'No call open yet.', hint: 'Type the code from the board.' }; render(); return; }
+    if (lockLeft()) return;
+    if (doubled(i)) return;
+    if (s.marks[i]) { delete s.marks[i]; fb = null; save(); render(); return; }
+    const aa = BRS.CODON[cardCodons(s.game, s.cardId)[i]], open = openSet(s.game, s.hi)[aa];
+    if (open || u.earned[i]) {
+      const before = hasWin(s.marks, s.win);
+      s.marks[i] = 1; u.earned[i] = 1; if (open) u.streak = 0; fb = null; save(); saveUI(); render();
+      if (!before && hasWin(s.marks, s.win)) chime('bingo');
+      return;
+    }
+    const was = calledAt(s.game, s.hi, aa);
+    wrongTap(i, s, was ? 'Too late for that one. It was ' + callName(was) + '.' : 'Not this one. Check the chart.', (was ? 'Only the call on the board counts, plus the one just before it. ' : '') + 'Your card is on ' + callName(s.hi) + '.');
+    void el;
+  }
+
+
+  /* ================= Mutation round: the same gene with one changed base =================
+     Each gene is its own short bingo game. The projector reads the normal gene on the ribosome (no marking),
+     shows the template DNA with one base changed, every iPad predicts (same, different or stop), then the
+     changed gene is read call by call with a code for each codon. A stop cancels the rest of that gene's calls.
+     Genes come from the game word, so the projector and every iPad build the same genes with no server. */
+  const MK3 = ['silent', 'missense', 'nonsense'];
+  const MWORD = { silent: 'Silent', missense: 'Changed', nonsense: 'Stopped', frameshift: 'Shifted' };
+  const MSHORT = { silent: 'same amino acid', missense: 'a different amino acid', nonsense: 'a stop', frameshift: 'a new reading frame' };
+  const ANSWER = { silent: 'same', missense: 'diff', nonsense: 'stop', frameshift: 'all' };
+  const PRED = { same: 'Same amino acid', diff: 'Different amino acid', stop: 'Stop', one: 'Only that one amino acid changes', all: 'Every amino acid after it can change' };
+  const predOpts = kind => kind === 'frameshift' ? ['one', 'all', 'stop'] : ['same', 'diff', 'stop'];
+  const STOPC = ['UAA', 'UAG', 'UGA'];
+  const MPOOL = ALLCODONS.filter(cd => BRS.CODON[cd] !== 'STOP' && cd !== 'AUG');
+  const ALLREV = { dna: true, mrna: true, trna: true, aa: true };
+  const triplets = s => { const o = []; for (let i = 0; i + 3 <= s.length; i += 3) o.push(s.slice(i, i + 3)); return o; };
+  function readFrame(codons) { const o = []; for (const cd of codons) { o.push(cd); if (BRS.CODON[cd] === 'STOP') return o; } return null; }
+  /* every one-base change in codons 3 to 7 that gives this outcome; never a new AUG, never Glu to Val */
+  function pointCands(m, kind) {
+    const out = [];
+    for (let ci = 2; ci <= 6; ci++) for (let pos = 0; pos < 3; pos++) for (const b of 'UCAG') {
+      const old = m[ci]; if (old[pos] === b) continue;
+      const neu = old.slice(0, pos) + b + old.slice(pos + 1), oa = BRS.CODON[old], na = BRS.CODON[neu];
+      const k = na === oa ? 'silent' : na === 'STOP' ? 'nonsense' : 'missense';
+      if (k !== kind || neu === 'AUG' || (oa === 'Glu' && na === 'Val')) continue;
+      out.push({ ci: ci, pos: pos, old: old, neu: neu, oa: oa, na: na });
+    }
+    const pref = out.filter(x => kind === 'silent' ? x.pos === 2 : kind === 'missense' ? x.pos < 2 : x.ci <= 4);
+    return pref.length ? pref : out;
+  }
+  /* gene 4 (Advanced): one base added or lost; the new frame must run at least two codons and stop by codon 12 */
+  function shiftOf(m, r) {
+    for (let t = 0; t < 600; t++) {
+      let tail = ''; for (let i = 0; i < 9; i++) tail += 'UCAG'[Math.floor(r() * 4)];
+      const seq = m.join('') + tail, ci = 2 + Math.floor(r() * 3), pos = Math.floor(r() * 3), ins = r() < 0.5, b = 'UCAG'[Math.floor(r() * 4)], i = ci * 3 + pos;
+      const seq2 = ins ? seq.slice(0, i) + b + seq.slice(i) : seq.slice(0, i) + seq.slice(i + 1);
+      const rf = readFrame(triplets(seq2)); if (!rf) continue;
+      const s = rf.length - 1;
+      if (s < ci + 2 || s > 11 || s === 8) continue;
+      if (BRS.CODON[rf[ci]] === BRS.CODON[m[ci]] || BRS.CODON[rf[ci + 1]] === BRS.CODON[m[ci + 1]]) continue;
+      if (rf.slice(ci, s).some(cd => cd === 'AUG')) continue;
+      return { type: ins ? 'ins' : 'del', ci: ci, pos: pos, base: ins ? b : seq[i], tail: tail, codons: rf };
+    }
+    return null;
+  }
+  const mgCache = {};
+  function mutGene(game, g) {
+    const key = norm(game) + '|' + g; if (mgCache[key]) return mgCache[key];
+    const r = BRS.rng('bingo|' + norm(game) + '|mgene|' + g), pick = a => a[Math.floor(r() * a.length)];
+    for (let t = 0; t < 5000; t++) {
+      const m = ['AUG']; for (let i = 1; i < 8; i++) m.push(pick(MPOOL)); m.push(pick(STOPC));
+      const prot = m.map(cd => BRS.CODON[cd]);
+      if (new Set(prot.slice(1, 8)).size < 6) continue;
+      if (prot.slice(0, 4).join(' ') === 'Met Val His Leu') continue;
+      const mut = {}; let ok = true;
+      MK3.forEach(function (k) { const cs = pointCands(m, k); if (!cs.length) { ok = false; return; } const rk = BRS.rng('bingo|' + norm(game) + '|mgene|' + g + '|' + k); mut[k] = cs[Math.floor(rk() * cs.length)]; });
+      if (!ok) continue;
+      let fs = null;
+      if (g === 4) { fs = shiftOf(m, r); if (!fs) continue; }
+      return (mgCache[key] = { g: g, m: m, prot: prot, mut: mut, fs: fs });
+    }
+    return null;
+  }
+  /* the changed gene as the ribosome reads it, from AUG to the first stop */
+  function mutRead(game, g, kind) {
+    const G = mutGene(game, g);
+    if (kind === 'frameshift') { const f = G.fs; return { kind: kind, g: g, codons: f.codons, ci: f.ci, pos: f.pos, fs: f, calls: f.codons.map((cd, i) => ({ aa: BRS.CODON[cd], codon: cd, i: i })) }; }
+    const x = G.mut[kind], codons = G.m.slice(); codons[x.ci] = x.neu;
+    const rf = readFrame(codons);
+    return { kind: kind, g: g, codons: codons, ci: x.ci, pos: x.pos, x: x, calls: rf.map((cd, i) => ({ aa: BRS.CODON[cd], codon: cd, i: i })) };
+  }
+  function mPlan(game, set) {
+    let k = set.pick === 'teacher' ? set.picks.slice(0, 3) : shuffled(MK3, BRS.rng('bingo|' + norm(game) + '|morder'));
+    if (set.fs) k = k.concat(['frameshift']);
+    return k;
+  }
+  /* the codes: one per step of each gene (step 0 = predict, then one per codon), for each outcome and each wait.
+     Mutation codes have three characters, and their first two are never a Classic code for the same game word,
+     so a code typed into the wrong round is caught instead of opening a wrong call. */
+  const MSTEPS = 14, NMSLOT = 10 * MSTEPS * LOCKS.length;
+  const mcombo = (g, kind) => kind === 'frameshift' ? 9 : (g - 1) * 3 + MK3.indexOf(kind);
+  const mcodeCache = {};
+  function mcodeTable(game) {
+    const g = norm(game);
+    if (!mcodeCache[g]) {
+      const all = []; codeTable(game).perm.slice(NSLOT).forEach(function (two) { for (const x of CODEALPH) all.push(two + x); });
+      const perm = shuffled(all, BRS.rng('bingo|' + g + '|mcodes')).slice(0, NMSLOT), back = {}, pre = {};
+      perm.forEach(function (cd, i) { back[cd] = i; pre[cd.slice(0, 2)] = 1; });
+      mcodeCache[g] = { perm: perm, back: back, pre: pre };
+    }
+    return mcodeCache[g];
+  }
+  const mcodeFor = (game, g, kind, step, lock) => mcodeTable(game).perm[(mcombo(g, kind) * MSTEPS + step) * LOCKS.length + LOCKS.indexOf(lock)];
+  const cleanCode = code => String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/B/g, '8').replace(/G/g, '6').replace(/U/g, 'V');
+  function mdecode(game, code) {
+    const k = cleanCode(code), i = mcodeTable(game).back[k];
+    if (i == null) return null;
+    const lock = LOCKS[i % LOCKS.length], step = Math.floor(i / LOCKS.length) % MSTEPS, combo = Math.floor(i / (LOCKS.length * MSTEPS));
+    const g = combo === 9 ? 4 : Math.floor(combo / 3) + 1, kind = combo === 9 ? 'frameshift' : MK3[combo % 3];
+    if (step > mutRead(game, g, kind).calls.length) return null;
+    return { g: g, kind: kind, step: step, lock: lock, code: k };
+  }
+  function mCalledSet(game, hi) { const o = {}; if (!hi) return o; mutRead(game, hi.g, hi.kind).calls.slice(0, hi.step).forEach(c => { o[c.aa] = 1; }); return o; }
+  /* after an early stop has been read, the normal gene's later amino acids can no longer be called in this gene */
+  function mGoneSet(game, hi) {
+    const o = {}; if (!hi || hi.kind !== 'nonsense') return o;
+    const R = mutRead(game, hi.g, hi.kind); if (hi.step < R.ci + 1) return o;
+    const called = mCalledSet(game, hi);
+    mutGene(game, hi.g).prot.slice(R.ci + 1).forEach(aa => { if (!called[aa]) o[aa] = 1; });
+    return o;
+  }
+  const lit = (s, at, cls) => s.split('').map((b, i) => i === at ? bt(b).replace('class="bt', 'class="bt ' + (cls || 'lit')) : bt(b)).join('');
+  const mcell = (html, cls) => '<span class="mc' + (cls ? ' ' + cls : '') + '">' + html + '</span>';
+  const aaCell = (aa, cls) => mcell(aa === 'STOP' ? 'Stop' : aa, 'aa' + (aa === 'STOP' ? ' stop' : '') + (cls ? ' ' + cls : ''));
+  function mstrip(rows, cols) {
+    return '<div class="mstrip" style="--cols:' + cols + '"><span class="ml"></span>' + Array.from({ length: cols }, (x, i) => '<span class="mn">' + (i + 1) + '</span>').join('') +
+      rows.map(r => '<span class="ml">' + r.label + '</span>' + Array.from({ length: cols }, (x, i) => r.cells[i] == null ? '<span></span>' : r.cells[i]).join('')).join('') + '</div>';
+  }
+  /* the template DNA rows, normal and changed, with the changed base lit */
+  function templRows(GN, R) {
+    const fs = R.fs, del = fs && fs.type === 'del';
+    const normal = GN.m.map((cd, i) => mcell(i === R.ci && (del || !fs) ? lit(templ(cd), R.pos, del ? 'lost' : 'was') : tiles(templ(cd)), i === R.ci ? 'chgcol' : ''));
+    const changed = R.codons.map((cd, i) => mcell(i === R.ci && !del ? lit(templ(cd), R.pos) : tiles(templ(cd)), i === R.ci ? 'chg' : fs && i > R.ci ? 'shift' : ''));
+    return [{ label: 'normal gene · <b>template DNA</b> 3′→5′', cells: normal }, { label: 'changed gene · <b>template DNA</b>', cells: changed }];
+  }
+  function whatChanged(R) {
+    if (R.fs) return 'codon ' + (R.ci + 1) + ': one base ' + (R.fs.type === 'ins' ? 'added' : 'lost');
+    return 'codon ' + (R.ci + 1) + ': ' + R.x.old + ' → ' + R.x.neu + ' (mRNA)';
+  }
+  function verdictText(R, GN, full) {
+    const n = R.ci + 1;
+    if (R.kind === 'silent') return { big: 'Silent', small: 'Same amino acid. ' + R.x.old + ' and ' + R.x.neu + ' both code for ' + R.x.oa + ', so the protein comes out the same.' };
+    if (R.kind === 'missense') return { big: 'Changed', small: 'A different amino acid: ' + R.x.na + ' where the normal protein has ' + R.x.oa + '.' };
+    if (R.kind === 'nonsense') return { big: 'Stopped', small: 'Codon ' + n + ' is now a stop. The protein is done after ' + R.ci + ' amino acids instead of ' + (GN.m.length - 1) + '.' };
+    const s = R.calls.length - 1;
+    return { big: 'Shifted', small: 'Every codon after the ' + (R.fs.type === 'ins' ? 'added' : 'lost') + ' base is read in a new frame.' + (full ? ' The new frame hits a stop at codon ' + (s + 1) + (s < 8 ? ', earlier than the normal stop.' : ', past where the normal stop was.') : '') };
+  }
+  function mCaption(R, GN, cur) {
+    const n = R.ci + 1;
+    if (R.kind === 'silent') return 'Codon ' + n + ' changed from ' + R.x.old + ' to ' + R.x.neu + ', and both code for ' + R.x.oa + '. A tRNA carrying ' + R.x.oa + ' still fits, so the protein is the same. A changed base does not always change the protein.';
+    if (R.kind === 'missense') return 'Codon ' + n + ' changed from ' + R.x.old + ' to ' + R.x.neu + '. A different tRNA comes in, anticodon ' + anti(R.x.neu) + ', and it brings ' + R.x.na + ' instead of ' + R.x.oa + '. One amino acid in the chain is different, and that can change how the protein folds and does its job.';
+    if (R.kind === 'nonsense') return 'Codon ' + n + ' changed from ' + R.x.old + ' to ' + R.x.neu + ', a stop codon. No tRNA fits it: a release factor comes in and the ribosome lets go. The protein is done after ' + R.ci + ' amino acids, and the rest of this gene’s calls are cancelled.';
+    return 'One base was ' + (R.fs.type === 'ins' ? 'added' : 'lost') + ' in codon ' + n + ', so from here the ribosome reads the bases in a new frame of three. ' + (cur && cur.i > R.ci ? 'This codon would have been ' + (GN.m[cur.i] ? GN.m[cur.i] + ' (' + GN.prot[cur.i] + ')' : 'past the end of the normal gene') + ' in the normal gene.' : 'Every amino acid after it can change.');
+  }
+
+  /* ---------- projector, Mutation round ---------- */
+  const mStepWords = (M, R) => M.phase === 'normal' ? 'The normal gene' : M.step ? 'Codon ' + M.step + (M.step === R.calls.length && R.calls[M.step - 1].aa === 'STOP' ? ' · the end' : '') : 'Predict';
+  function mutCallerView() {
+    const c = S.c, M = c.m, G = M.plan.length;
+    let h = '<section class="block"><div class="bbar"><span>Game word <b class="gw">' + esc(norm(c.game)) + '</b></span><span>Mutation round' + (M.phase === 'done' ? '' : ' · <b>gene ' + M.g + ' of ' + G + '</b>') + '</span><span>Wrong tap waits: <b>' + lockWords(c.lock) + '</b></span>';
+    if (M.phase === 'done') return h + '<span class="callno">Tally</span></div>' + mSummary() + '</section>' + mSettings();
+    const g = M.g, kind = M.plan[g - 1], GN = mutGene(c.game, g), R = mutRead(c.game, g, kind), cols = Math.max(GN.m.length, M.phase === 'read' ? M.step : 0);
+    h += '<span class="callno">' + mStepWords(M, R) + '</span></div>';
+    if (M.phase === 'normal') {
+      const p = M.play, calls = GN.m.map((cd, i) => ({ aa: BRS.CODON[cd], codon: cd, i: i }));
+      h += mstrip([
+        { label: '<b>template DNA</b> 3′→5′', cells: GN.m.map((cd, i) => mcell(tiles(templ(cd)), i === p - 1 ? 'cur' : '')) },
+        { label: '<b>mRNA</b> 5′→3′', cells: GN.m.map((cd, i) => i < p ? mcell(tiles(cd), i === p - 1 ? 'cur' : '') : mcell('· · ·', 'hid')) },
+        { label: 'normal <b>protein</b>', cells: GN.m.map((cd, i) => i < p ? aaCell(BRS.CODON[cd], i === p - 1 ? 'cur' : '') : mcell('', '')) }], cols);
+      h += '<div class="board"><div class="rows"><h2 class="mh">Gene ' + g + ': the normal gene</h2><p class="caption">Watch the ribosome read it, codon by codon. No marking yet. This is the protein the cell is supposed to make.</p>' +
+        '<div class="row ctl">' + (p < calls.length ? '<button data-act="mnorm">Read the next codon</button><button class="ghost" data-act="mnormall">' + (playT ? 'Reading…' : 'Read it all') + '</button>' : '') + '<button' + (p < calls.length ? ' class="ghost"' : '') + ' data-act="mpredict">Change one base →</button>' + (p ? '<button class="quiet" data-act="mback">Back one</button>' : '') + '</div></div>';
+      h += '<div>' + ribosome(calls, p, p ? ALLREV : {}, fx) + '<p class="caption" aria-live="polite">' + (!p ? 'Press <b>Read the next codon</b>, or <b>Read it all</b>.' : p === calls.length ? 'The normal protein: ' + GN.prot.slice(0, -1).join(' – ') + '. Then the stop codon lets it go.' : '') + '</p></div></div></section>';
+      return h + mSettings();
+    }
+    if (M.step === 0) {
+      const t = M.showT, hideFrom = R.fs ? R.ci : R.ci, hideTo = R.fs ? R.codons.length - 1 : R.ci;
+      h += mstrip(templRows(GN, R).concat([
+        { label: 'changed gene · <b>mRNA</b> 5′→3′', cells: R.codons.map((cd, i) => i >= hideFrom && i <= hideTo && !t ? mcell('? ? ?', 'hid chg') : mcell(tiles(cd), i === R.ci ? 'chg' : R.fs && i > R.ci ? 'shift' : '')) },
+        { label: 'normal <b>protein</b>', cells: GN.prot.map(aa => aaCell(aa)) }]), cols);
+      const n = R.ci + 1;
+      h += '<div class="board"><div class="rows"><h2 class="mh">Gene ' + g + ': the same gene, ' + (R.fs ? 'one base ' + (R.fs.type === 'ins' ? 'added' : 'lost') : 'one base changed') + '</h2>' +
+        '<p class="caption">' + (R.fs ? 'Find where a base was ' + (R.fs.type === 'ins' ? 'added' : 'lost') + '. Before the ribosome gets there, predict on your iPad: what happens to the protein from codon ' + n + ' on?' : 'Find the changed base in codon ' + n + '. Before the ribosome reads it, predict on your iPad: will it bring the same amino acid, a different amino acid, or stop?') + '</p>' +
+        '<ul class="mopts">' + predOpts(kind).map(o => '<li>' + PRED[o] + '</li>').join('') + '</ul>' +
+        '<div class="codebox"><span class="k">Code<b>predict</b></span><span class="code" aria-label="Predict code">' + mcodeFor(c.game, g, kind, 0, c.lock) + '</span></div></div>';
+      h += '<div class="zoom"><p class="eyebrow">Codon ' + n + (R.fs ? ' on' : '') + '</p>' + mZoom(GN, R, t) + '</div></div>';
+      h += '<div class="row ctl"><button data-act="mread">Read the changed gene</button>' + (t ? '' : '<button class="ghost" data-act="mshowt">Show the T → U step</button>') + '<button class="quiet" data-act="mback">Back one</button></div></section>';
+      return h + mSettings();
+    }
+    /* reading the changed gene, one bingo call per codon */
+    const calls = R.calls, L = calls.length, cur = calls[M.step - 1], r = c.rev, stop = cur.aa === 'STOP', isChg = cur.i === R.ci, shown = r.aa || r.trna, sr = startRow();
+    const stopRead = R.kind === 'nonsense' && (M.step > R.ci + 1 || (M.step === R.ci + 1 && shown));
+    const pastChg = M.step - 1 > R.ci || (isChg && shown);
+    const protCells = [];
+    for (let i = 0; i < cols; i++) {
+      if (i < M.step - 1 || (i === M.step - 1 && shown && !rollT)) protCells.push(aaCell(calls[i].aa, i === R.ci ? 'chg' + (R.kind === 'silent' ? ' same' : '') : R.fs && i > R.ci ? 'shift' : ''));
+      else if (i === M.step - 1) protCells.push(mcell('?', 'hid cur'));
+      else if (stopRead && i < GN.prot.length) protCells.push(aaCell(GN.prot[i], 'gone'));
+      else protCells.push(i < L ? mcell('', '') : null);
+    }
+    h += mstrip([
+      { label: 'normal <b>protein</b>', cells: GN.prot.map((aa, i) => aaCell(aa, i === R.ci ? 'chgcol' : '')) },
+      { label: 'this <b>protein</b>', cells: protCells }], cols);
+    h += '<div class="board"><div class="rows">';
+    const rolling = !!rollT;
+    const tl = (s, at) => '<span class="tiles' + (rolling ? ' rolling' : '') + '">' + (at == null ? tiles(s) : lit(s, at)) + '</span>';
+    const litAt = isChg && !R.fs ? R.pos : isChg && R.fs.type === 'ins' ? R.pos : null;
+    const tag = isChg ? ' <span class="chgtag">changed codon</span>' : R.fs && cur.i > R.ci ? ' <span class="chgtag shift">new frame</span>' : '';
+    h += crow('dna', 'template DNA', '3′ → 5′' + tag, r.dna, 'dna', tl(templ(cur.codon), litAt), sr === 'dna');
+    h += crow('mrna', '<b>codon</b> · on the mRNA', '5′ → 3′', r.mrna, 'mrna', tl(cur.codon, litAt), sr === 'mrna');
+    h += crow('trna', '<b>anticodon</b> · on the tRNA', stop ? '' : '3′ → 5′', r.trna, 'trna', stop ? '<span class="notrna">no tRNA</span>' : tl(anti(cur.codon)), sr === 'trna');
+    h += crow('aa', '<b>amino acid</b> · on the tRNA', '', r.aa, 'aa', '<span class="aaname' + (stop ? ' stop' : '') + (rolling ? ' pending' : '') + '">' + (stop ? 'STOP <span>release factor</span>' : FULL[cur.aa] + ' <span>' + cur.aa + '</span>') + '</span>', sr === 'aa');
+    h += '<div class="codebox"><span class="k">Code<b>codon ' + M.step + '</b></span><span class="code" aria-label="Code for this codon">' + mcodeFor(c.game, g, kind, M.step, c.lock) + '</span></div></div>';
+    let cap;
+    if (rolling) cap = '';
+    else if (isChg && shown) cap = mCaption(R, GN, cur);
+    else if (R.fs && cur.i > R.ci && shown) cap = mCaption(R, GN, cur);
+    else if (stop && shown) cap = cur.i === GN.m.length - 1 ? 'The normal stop codon. A release factor comes in and the finished protein is let go.' : 'No tRNA fits a stop codon, so the protein is let go here. A release factor fits instead.';
+    else if (isChg) cap = 'This is the changed codon. Predictions are locked. Work out the amino acid, then mark your card.';
+    else cap = 'Work out the amino acid, then tap every codon on your card that codes for it.';
+    let side = '';
+    if (pastChg && !rolling) { const v = verdictText(R, GN, M.step === L); side += '<div class="verdict ' + R.kind + '">' + v.big + '<span>' + v.small + '</span></div>'; }
+    if (stopRead) side += '<p class="gonenote">Cancelled: the protein is done. These calls never come, and squares waiting on them can’t be won in this gene.</p>';
+    h += '<div>' + ribosome(calls, M.step, rolling ? {} : r, fx) + '<p class="caption" aria-live="polite">' + cap + '</p>' + side + '</div></div>';
+    const chips = calls.slice(0, M.step).map((x, i) => ({ x: x, i: i })).filter(o => o.i < M.step - 1 || (shown && !rolling));
+    let ch = chips.map(o => '<span class="' + (o.i === M.step - 1 ? 'now' : '') + (o.x.aa === 'STOP' ? ' stopchip' : '') + '"><i>' + (o.i + 1) + '</i>' + o.x.aa + '</span>').join('');
+    if (stopRead) ch += GN.prot.slice(R.ci + 1).map((aa, k) => '<span class="gone"><i>' + (R.ci + 2 + k) + '</i>' + aa + '</span>').join('');
+    if (ch) h += '<div class="called" aria-label="Called in this gene">' + ch + '</div>';
+    const hidden = PRESETS.some(k => !r[k]);
+    h += '<div class="row ctl">' + (M.step < L ? '<button data-act="mnext">Read the next codon</button>' : '') + (hidden ? '<button class="ghost" data-act="revall">Reveal all</button>' : '') + '<button class="quiet" data-act="mback">Back one</button></div>';
+    if (M.step === L && shown && !rolling) h += mTallyBox(g, G);
+    return h + '</section>' + mSettings();
+  }
+  function mZoom(GN, R, t) {
+    const del = R.fs && R.fs.type === 'del', a = R.ci, b = R.fs ? Math.min(R.ci + 1, R.codons.length - 1) : R.ci;
+    const nrm = GN.m.slice(a, b + 1), chg = R.codons.slice(a, b + 1);
+    const row = (lab, cds, mark, cls) => '<div class="zrow"><span class="zl">' + lab + '</span>' + cds.map((cd, k) => '<span class="zc">' + (k === 0 && mark != null ? lit(cd, mark, cls) : tiles(cd)) + '</span>').join('') + '</div>';
+    let h = row('normal · template DNA', nrm.map(templ), del || !R.fs ? R.pos : null, del ? 'lost' : 'was') + row('changed · template DNA', chg.map(templ), del ? null : R.pos);
+    if (t) h += '<div class="tstep">' + row('normal · mRNA', nrm, null) + row('changed · mRNA', chg, del ? null : R.pos) + '<p class="note">Each template base pairs with its partner: A with U (RNA has no T), T with A, G with C, C with G.</p></div>';
+    else h += '<div class="zrow"><span class="zl">changed · mRNA</span><span class="zc cover">? ? ?</span></div>';
+    return h;
+  }
+  function mTallyBox(g, G) {
+    const M = S.c.m, n = M.tally[g] || 0;
+    return '<div class="tallybox"><span class="lbl">Gene ' + g + ' tally. Hands up if your iPad says your prediction was right.</span><div class="tally"><button class="ghost" data-act="mtally" data-d="-1" aria-label="One fewer">−</button><span class="num">' + n + '</span><button class="ghost" data-act="mtally" data-d="1" aria-label="One more">+</button><span>right' + (M.classN ? ' of ' + M.classN : '') + '</span><label class="small">Students here <input type="number" id="mclassn" min="0" max="60" value="' + esc(M.classN || '') + '" style="max-width:5.5rem"></label></div>' +
+      '<div class="row ctl"><button data-act="mnextgene">' + (g < G ? 'Next gene →' : 'See the round’s tally →') + '</button></div></div>';
+  }
+  function mSummary() {
+    const c = S.c, M = c.m;
+    let right = 0, h = '<h2 class="mh">The round’s tally</h2><div class="scroll"><table class="mtab"><thead><tr><th>Gene</th><th>What changed</th><th>What happened</th><th>Predicted right</th></tr></thead><tbody>';
+    M.plan.forEach(function (kind, k) {
+      const g = k + 1, R = mutRead(c.game, g, kind), GN = mutGene(c.game, g), v = verdictText(R, GN, true), n = M.tally[g] || 0; right += n;
+      h += '<tr><td>' + g + '</td><td>' + whatChanged(R) + '</td><td><b>' + v.big + '.</b> ' + v.small + '</td><td><b>' + n + '</b>' + (M.classN ? ' of ' + esc(M.classN) : '') + '</td></tr>';
+    });
+    h += '</tbody></table></div><ul class="takeaways"><li><b>Silent:</b> the base changed and the protein did not. A mutation is not always harmful.</li><li><b>Changed:</b> one different amino acid can change how a protein folds and works.</li><li><b>Stopped:</b> a new stop codon ends the protein early, and everything after it is never made.</li>' + (M.plan.indexOf('frameshift') >= 0 ? '<li><b>Shifted:</b> one base added or lost moves the reading frame, so every codon after it changes.</li>' : '') + '</ul>';
+    return h + '<div class="row ctl"><button class="ghost" data-act="mback">Back to the last gene</button><button class="quiet" data-act="askend">End this game</button></div>';
+  }
+  function mSettings() {
+    const c = S.c;
+    return '<section class="block" style="max-width:1200px"><div class="settings"><div><span class="lbl">Start each codon from</span>' + segHTML('preset', presetOpts, c.preset) + '</div><div><span class="lbl">A wrong tap waits</span>' + segHTML('lock', lockOpts, c.lock) + '</div></div><p class="small muted">A win is one line in each gene. Each gene is its own game: iPads clear their marks when the next gene opens.</p>' +
+      (c.ending ? '<div class="confirm"><span>End this game and set up a new one?</span><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#howto">How to play</a></div>') + paperCheckHTML() + '</section>';
+  }
+  function mutSetupHTML(c) {
+    const ms = c.mset, kindOpts = MK3.map(k => [k, MWORD[k]]);
+    return '<div class="msetup"><div><span class="lbl">Outcomes, one per gene</span>' + segHTML('mpick', [['shuffle', 'Shuffle the three'], ['teacher', 'I pick']], ms.pick) + '</div>' +
+      (ms.pick === 'teacher' ? [0, 1, 2].map(i => '<div><span class="lbl">Gene ' + (i + 1) + '</span>' + segHTML('mpk' + i, kindOpts, ms.picks[i]) + '</div>').join('') : '') +
+      '<div><span class="lbl">Advanced</span>' + segHTML('mfs', [['0', 'Three genes'], ['1', 'Add a fourth gene: one base added or lost']], ms.fs ? '1' : '0') + '</div></div>';
+  }
+  let playT = null;
+  function mPlayAll() {
+    clearInterval(playT);
+    playT = setInterval(function () {
+      const M = S.c.m;
+      if (view() !== 'caller' || !M || M.phase !== 'normal' || M.play >= mutGene(S.c.game, M.g).m.length) { clearInterval(playT); playT = null; render(); return; }
+      M.play++; fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false };
+    }, 1700);
+  }
+
+  /* ---------- the student card, Mutation round ---------- */
+  function mPredPanel(hi) {
+    if (!hi) return '';
+    const s = S.s, r = s.mr, g = hi.g, R = mutRead(s.game, g, hi.kind), GN = mutGene(s.game, g), mine = r.preds[g], read = hi.step > R.ci, n = R.ci + 1;
+    const del = R.fs && R.fs.type === 'del', b = R.fs ? R.ci + 1 : R.ci;
+    const seg = (cds, mark, cls) => cds.map((cd, k) => k === 0 && mark != null ? lit(templ(cd), mark, cls) : tiles(templ(cd))).join('<span class="gap"></span>');
+    const cmp = '<div class="cmp"><span>Codon ' + n + (R.fs ? '–' + (b + 1) : '') + ', template DNA</span><span>normal ' + seg(GN.m.slice(R.ci, b + 1), del || !R.fs ? R.pos : null, del ? 'lost' : 'was') + '</span><span>changed ' + seg(R.codons.slice(R.ci, b + 1), del ? null : R.pos) + '</span></div>';
+    if (!read) {
+      if (mine) return '<div class="pred"><b>Gene ' + g + ': locked in. You predicted “' + PRED[mine] + '.”</b>' + cmp + '<span class="small">You find out when the ribosome reads codon ' + n + '.</span></div>';
+      return '<div class="pred"><b>Gene ' + g + ': ' + (R.fs ? 'one base ' + (R.fs.type === 'ins' ? 'added' : 'lost') + '. What happens from codon ' + n + ' on?' : 'one base changed. When the ribosome reads codon ' + n + ', what comes in?') + '</b>' + cmp +
+        '<div class="opts">' + predOpts(hi.kind).map(o => '<button data-act="pred" data-v="' + o + '">' + PRED[o] + '</button>').join('') + '</div><span class="small">Work out the new mRNA codon and find it on the chart. One tap, and it locks.</span></div>';
+    }
+    const res = r.res[g], v = verdictText(R, GN, hi.step === R.calls.length);
+    return '<div class="pred ' + (res === 'right' ? 'right' : res === 'wrong' ? 'wrong' : '') + '"><b>' + (res === 'right' ? 'Right. ' : res === 'wrong' ? 'Not this time. ' : 'No prediction for gene ' + g + '. ') + 'Gene ' + g + ' was ' + v.big.toLowerCase() + '.</b><span>' + v.small + '</span>' + (mine ? '<span class="small">You predicted “' + PRED[mine] + '.”</span>' : '') + '</div>';
+  }
+  function mutCardView() {
+    const s = S.s, r = s.mr, hi = r.hi, codons = cardCodons(s.game, s.cardId), left = lockLeft();
+    const open = hi && hi.step > 0, won = open && hasWin(r.marks, 1), gone = mGoneSet(s.game, hi), u = uiS();
+    let h = '<div class="cardlayout"><section class="block cardpane' + (hi ? ' haspred' : '') + '">' +
+      statusHTML(!hi ? { kind: '', text: 'No gene open yet.', hint: 'Watch the normal gene on the board. Then type the predict code.' } : !open ? { kind: 'ok', text: 'Gene ' + hi.g + ': predict · wait ' + lockWords(r.lock), hint: 'Marking opens with the first codon of the changed gene.' } : { kind: 'ok', text: 'Gene ' + hi.g + ', codon ' + hi.step + ' is open · wait ' + lockWords(r.lock), hint: 'Each codon starts at the green box on the board.', green: true }) +
+      '<div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span>' + roundSeg() + '</div>';
+    h += '<form data-form="code" class="coderow"><label for="cc">Code from the board</label><input type="text" id="cc" maxlength="3" class="three" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="status"><button>Open</button>' + soundBtn() + '</form>';
+    h += mPredPanel(hi);
+    h += '<div class="rulesrow"><ol class="rules3"><li>One line wins. Each gene is a new game.</li><li>Tap only the squares for <b>this</b> codon.</li><li>A wrong tap makes you wait longer each time.</li></ol>' + wrongsHTML(u) + '</div>';
+    h += '<div class="cardwrap"><div class="card' + (open ? '' : ' idle') + '" role="group" aria-label="Your bingo card: 25 mRNA codons">' + codons.map((cd, i) => { const x = gone[BRS.CODON[cd]] && !r.marks[i]; return '<button class="sq' + (x ? ' gone' : '') + '" data-act="mark" data-i="' + i + '" aria-pressed="' + !!r.marks[i] + '" aria-label="' + cd + (x ? ', cancelled' : '') + '">' + tiles(cd) + '</button>'; }).join('') + '</div>' +
+      lockHTML(left) +
+      (won ? '<div class="win" role="status"><b>BINGO</b><span>Card ' + s.cardId + ' · game ' + esc(norm(s.game)) + ' · gene ' + hi.g + ', codon ' + hi.step + '</span><span class="wc">' + mcodeFor(s.game, hi.g, hi.kind, hi.step, r.lock) + '</span></div>' : '') + '</div>';
+    const done = Object.keys(r.res), nr = done.filter(k => r.res[k] === 'right').length;
+    h += '</section><div class="side">' + (done.length ? '<section class="block score"><span class="eyebrow">Your predictions</span><p><b>' + nr + ' of ' + done.length + '</b> right so far.</p></section>' : '') + '<section class="block chartpane"><h2>Codon chart</h2><p class="small muted">First base on the left, second across the top, third read down the box. <span style="color:var(--ok);font-weight:700">AUG</span> is start.</p>' + chart() + '</section>';
+    if (s.ask === 'clear') h += '<div class="confirm"><span>Clear every mark on this card? A cleared square can’t be marked again until it is called again.</span><button data-act="clear">Yes, clear</button><button class="ghost" data-act="noask">Keep my marks</button></div>';
+    else if (s.ask === 'leave') h += '<div class="confirm"><span>Leave this game? You get a new card and lose these marks.</span><button data-act="leave">Yes, leave</button><button class="ghost" data-act="noask">Stay</button></div>';
+    else h += '<div class="row"><button class="quiet" data-act="askclear">Clear my marks</button><button class="quiet" data-act="askleave">Join a different game</button></div>';
+    return h + '</div></div>';
+  }
+  /* what can be marked now in the Mutation round: the codon on the board, plus the one before it */
+  function mOpenSet(game, hi) { const o = {}; if (!hi || !hi.step) return o; mutRead(game, hi.g, hi.kind).calls.slice(Math.max(0, hi.step - 2), hi.step).forEach(c => { o[c.aa] = 1; }); return o; }
+  function mtap(i) {
+    const s = S.s, r = s.mr, u = uiS();
+    if (!r.hi || !r.hi.step) { fb = r.hi ? { kind: '', text: 'Predict first.', hint: 'Marking opens with the first codon of the changed gene.' } : { kind: '', text: 'No gene open yet.', hint: 'Type the code from the board.' }; render(); return; }
+    if (lockLeft()) return;
+    if (doubled(i)) return;
+    if (u.mg !== r.hi.g) { u.mg = r.hi.g; u.mearned = {}; }
+    if (r.marks[i]) { delete r.marks[i]; fb = null; save(); render(); return; }
+    const aa = BRS.CODON[cardCodons(s.game, s.cardId)[i]];
+    if (mGoneSet(s.game, r.hi)[aa]) { fb = { kind: 'bad', text: 'That call was cancelled. The protein is done.', hint: 'A stop codon ended this gene early, so its last calls never come.' }; render(); return; }
+    const open = mOpenSet(s.game, r.hi)[aa];
+    if (open || u.mearned[i]) { const before = hasWin(r.marks, 1); r.marks[i] = 1; u.mearned[i] = 1; if (open) u.streak = 0; fb = null; save(); saveUI(); render(); if (!before && hasWin(r.marks, 1)) chime('bingo'); return; }
+    const was = mCalledSet(s.game, r.hi)[aa];
+    wrongTap(i, r, was ? 'Too late for that one. It was called earlier in this gene.' : 'Not this one. Check the chart.', (was ? 'Only the codon on the board counts, plus the one just before it. ' : '') + 'Your card is on codon ' + r.hi.step + ' of gene ' + r.hi.g + '.');
+  }
+  function mCode(val) {
+    const s = S.s, r = s.mr, d = mdecode(s.game, val);
+    if (!d) {
+      const k = cleanCode(val), classic = k.length === 2 && (decode(s.game, val) || decode2(s.game, val));
+      fb = classic ? { kind: 'bad', text: 'Code ' + k + ' is for the Classic round. Tap Classic at the top.', hint: 'Mutation round codes have three characters.' }
+        : { kind: 'bad', text: 'Code ' + k + ' is not from game ' + norm(s.game) + '. Check the board.', hint: 'Mutation round codes have three characters. A different game word on the board? This card is from an earlier game.', acts: [['rejoin', 'Tap here to join today’s game']] };
+      return false;
+    }
+    if (r.hi && (d.g < r.hi.g || (d.g === r.hi.g && d.step < r.hi.step))) { fb = { kind: 'bad', text: 'Code ' + d.code + ' is from an earlier step.', hint: 'Type the code that is on the board now.' }; return false; }
+    const newGene = !r.hi || d.g !== r.hi.g, R = mutRead(s.game, d.g, d.kind);
+    if (newGene) r.marks = {};
+    if (d.step > R.ci && r.res[d.g] == null) r.res[d.g] = r.preds[d.g] ? (r.preds[d.g] === ANSWER[d.kind] ? 'right' : 'wrong') : 'none';
+    const before = !newGene && r.hi.step && hasWin(r.marks, 1);
+    r.hi = { g: d.g, kind: d.kind, step: d.step }; r.lock = d.lock;
+    if (newGene) { const u = uiS(); u.mg = d.g; u.mearned = {}; saveUI(); }
+    fb = newGene && r.hi.g > 1 ? { kind: 'ok', text: 'Gene ' + d.g + ': a new protein, so your marks are cleared.' } : null;
+    save(); render(); if (!before && d.step && hasWin(r.marks, 1)) chime('bingo');
+    return true;
+  }
+  const roundSeg = () => '<span class="seg roundseg" role="group" aria-label="Round"><button type="button" aria-pressed="true" aria-label="Classic card">Classic</button><a class="btn" href="#ember" aria-label="Ember Round">Ember</a><a class="btn" href="#mutation" aria-label="Mutation Round">Mutation</a></span>';
+  const soundBtn = () => '<button class="quiet" data-act="sound" aria-pressed="' + sound + '" style="min-height:40px;padding:4px 12px">Sound: ' + (sound ? 'on' : 'off') + '</button>';
+
+  function curCall() {
+    const c = S.c;
+    if (c.round === 'mut' && c.m) { const M = c.m; return M.phase === 'read' && M.step ? mutRead(c.game, M.g, M.plan[M.g - 1]).calls[M.step - 1] : null; }
+    return c.n ? callList(c.game, 'classic')[c.n - 1] : null;
+  }
+  /* ---------- render and events ---------- */
+  function render() {
+    if (SAL()) return;
+    const v = view(); document.body.dataset.view = v; document.body.classList.remove('salwide');
+    app.innerHTML = v === 'caller' ? callerView() : v === 'card' ? cardView() : v === 'howto' ? howView() : v === 'paper' ? paperView() : v === 'chart' ? chartView() : homeView();
+  }
+  app.addEventListener('click', function (ev) {
+    if (SAL()) return;
+    const t = ev.target.closest('[data-act]'); if (!t) return;
+    const a = t.dataset.act, c = S.c, s = S.s;
+    if (a === 'mark') { tap(+t.dataset.i, t); return; }
+    if (a === 'rejoin') { joining = true; fb = null; pend = null; render(); const j = $('#jw'); if (j) { try { j.focus(); } catch (e) { /* the box is on screen either way */ } } return; }
+    if (a === 'nojoin') { joining = false; fb = null; render(); tickLock(); return; }
+    if (a === 'keepold') { uiS().date = today(); saveUI(); joining = false; fb = null; render(); tickLock(); return; }
+    if (a === 'openpend') { if (pend) openCall(pend); return; }
+    if (a === 'keepday') { uiC().date = today(); saveUI(); render(); return; }
+    if (a === 'next') { if (c.n >= 2 * NCALL) return; clearInterval(rollT); rollT = -1; c.n++; markStart(); c.rev = revFor(c.preset); fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false }; rollTiles(); return; }
+    if (a === 'rev') { const cc = curCall(); c.rev[t.dataset.k] = true; if (cc && cc.aa === 'STOP' && (t.dataset.k === 'trna' || t.dataset.k === 'aa')) fx.release = true; save(); render(); fx.release = false; return; }
+    if (a === 'revall') { const cc = curCall(), st = cc && cc.aa === 'STOP' && !(c.rev.trna || c.rev.aa); c.rev = { dna: true, mrna: true, trna: true, aa: true }; fx.release = !!st; save(); render(); fx.release = false; return; }
+    if (a === 'sround') { s.round = t.dataset.v === 'mut' ? 'mut' : 'classic'; fb = null; save(); render(); tickLock(); return; }
+    if (a === 'pred') { const r = s.mr, hi = r.hi; if (hi && !r.preds[hi.g] && hi.step <= mutRead(s.game, hi.g, hi.kind).ci && predOpts(hi.kind).indexOf(t.dataset.v) >= 0) { r.preds[hi.g] = t.dataset.v; fb = null; } save(); render(); return; }
+    if (a.charAt(0) === 'm' && a !== 'mark' && c.m) {
+      const M = c.m, GN = mutGene(c.game, M.g);
+      if (a === 'mnorm') { if (M.play < GN.m.length) { M.play++; fx = { slide: true, release: false }; } save(); render(); fx = { slide: false, release: false }; return; }
+      if (a === 'mnormall') { if (!playT) mPlayAll(); render(); return; }
+      if (a === 'mpredict') { clearInterval(playT); playT = null; M.phase = 'read'; M.step = 0; M.showT = false; anim = { n: -1, arrived: false, released: false }; }
+      else if (a === 'mshowt') M.showT = true;
+      else if (a === 'mread' || a === 'mnext') { clearInterval(rollT); rollT = -1; M.step++; markStart(); c.rev = revFor(c.preset); fx = { slide: true, release: false }; save(); render(); fx = { slide: false, release: false }; rollTiles(); return; }
+      else if (a === 'mback') {
+        clearInterval(rollT); rollT = null; clearInterval(playT); playT = null;
+        if (M.phase === 'done') { M.phase = 'read'; M.g = M.plan.length; M.step = mutRead(c.game, M.g, M.plan[M.g - 1]).calls.length; c.rev = Object.assign({}, ALLREV); }
+        else if (M.phase === 'normal') M.play = Math.max(0, M.play - 1);
+        else if (M.step > 0) { M.step--; c.rev = Object.assign({}, ALLREV); }
+        else { M.phase = 'normal'; M.play = GN.m.length; }
+        anim = { n: -1, arrived: true, released: true };
+      }
+      else if (a === 'mtally') { M.tally[M.g] = Math.max(0, (M.tally[M.g] || 0) + (+t.dataset.d)); }
+      else if (a === 'mnextgene') { if (M.g < M.plan.length) { M.g++; M.phase = 'normal'; M.play = 0; M.step = 0; M.showT = false; } else M.phase = 'done'; anim = { n: -1, arrived: false, released: false }; }
+      save(); render(); return;
+    }
+    if (a === 'back') { clearInterval(rollT); rollT = null; c.n = Math.max(0, c.n - 1); c.rev = { dna: true, mrna: true, trna: true, aa: true }; anim = { n: c.n, arrived: true, released: true }; }
+    else if (a === 'set') { const k = t.dataset.k, v = t.dataset.v; if (!c.on && $('#gw')) c.game = norm($('#gw').value); if (k === 'preset') c.preset = v; else if (k === 'round') c.round = v === 'mut' ? 'mut' : 'classic'; else if (k === 'mpick') c.mset.pick = v; else if (k === 'mfs') c.mset.fs = v === '1'; else if (/^mpk\d$/.test(k)) c.mset.picks[+k.slice(3)] = v; else c[k] = +v; }
+    else if (a === 'askend') c.ending = true;
+    else if (a === 'keepgame') c.ending = false;
+    else if (a === 'end') { S.c = fresh().c; }
+    else if (a === 'print') { window.print(); return; }
+    else if (a === 'askclear') s.ask = 'clear';
+    else if (a === 'askleave') s.ask = 'leave';
+    else if (a === 'noask') s.ask = '';
+    else if (a === 'clear') { s.marks = {}; s.ask = ''; fb = null; const u = uiS(); u.earned = {}; u.mearned = {}; saveUI(); }
+    else if (a === 'leave') { S.s = fresh().s; fb = null; joining = false; pend = null; }
+    else if (a === 'sound') { sound = !sound; try { localStorage.setItem(SOUNDKEY, sound ? 'on' : 'off'); } catch (e) { /* ignore */ } if (sound) audio(); }
+    save(); render();
+  });
+  app.addEventListener('input', function (ev) {
+    if (SAL()) return;
+    const t = ev.target;
+    if (t.id === 'cc') { const n = S.s.round === 'mut' ? 3 : 2; t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, n); if (t.value.length === n) t.form.requestSubmit ? t.form.requestSubmit() : t.form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); else if (n === 3) mutTwo(t.value); }
+  });
+  app.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (SAL()) return;
+    const f = ev.target.dataset.form, s = S.s;
+    if (f === 'start') { const g = norm($('#gw').value); if (g.length < 3) { $('#gw').focus(); return; } const k = S.c; S.c = Object.assign(fresh().c, { game: g, on: true, preset: k.preset, lock: k.lock, win: k.win, round: k.round, mset: k.mset }); S.c.rev = revFor(S.c.preset); if (S.c.round === 'mut') { S.c.m = { plan: mPlan(g, k.mset), g: 1, phase: 'normal', play: 0, step: 0, showT: false, tally: {}, classN: k.m ? k.m.classN : '' }; anim = { n: -1, arrived: false, released: false }; } UI.c = Object.assign(freshUI().c, { game: g, date: today() }); saveUI(); }
+    else if (f === 'paper') { const g = norm($('#pw').value); if (g.length < 3) { $('#pw').focus(); return; } let k = Math.round(+$('#pn').value || 30); k = Math.max(2, Math.min(60, k + (k % 2))); S.p = { game: g, count: k }; }
+    else if (f === 'pcheck') { const m = String($('#pcn').value).toUpperCase().replace(/\s/g, '').match(/^([PD])?0*(\d{1,2})$/); S.c.pcheck = m && +m[2] >= 1 && +m[2] <= 60 ? (m[1] || 'P') + (+m[2] < 10 ? '0' : '') + (+m[2]) : ''; }
+    else if (f === 'join') {
+      const g = norm($('#jw').value); if (g.length < 3) { fb = { kind: 'bad', text: 'Type the game word exactly as the projector shows it.' }; render(); return; }
+      /* the same word as the card already here, on the same day: keep the card and its marks */
+      if (s.game && !staleCard() && g === norm(s.game)) { joining = false; fb = { kind: 'ok', text: 'You are already in game ' + g + '.', hint: 'This is your card.' }; render(); tickLock(); return; }
+      fb = null; joining = false; pend = null; S.s = Object.assign(fresh().s, { game: g, cardId: 1000 + Math.floor(Math.random() * 9000) });
+      UI.s = Object.assign(freshUI().s, { game: g, card: S.s.cardId, date: today() }); saveUI();
+    }
+    else if (f === 'code' && staleCard()) { fb = null; render(); return; }
+    else if (f === 'code' && s.round === 'mut') { if (mCode($('#cc').value)) return; save(); render(); refocus(); return; }
+    else if (f === 'code') {
+      const raw = $('#cc').value, k = cleanCode(raw);
+      if (!k) { fb = { kind: 'bad', text: 'Type the two-character code from the board, then Open.' }; render(); refocus(); return; }
+      let d = decode(s.game, raw), second = false;
+      if (!d) { d = decode2(s.game, raw); second = !!d; }
+      const mutLike = !!mcodeTable(s.game).pre[k.slice(0, 2)];
+      pend = null;
+      /* Nearly every two characters that are not a Classic code begin some Mutation round code, so the old line
+         "that looks like a Mutation round code" sent students with the wrong game word to the wrong round. Say both. */
+      if (!d) fb = { kind: 'bad', text: 'Code ' + k + ' is not from game ' + norm(s.game) + '. Check the board.', hint: 'A different game word on the board? This card is from an earlier game.' + (mutLike ? ' Board on the Mutation round? Tap Mutation round at the top.' : ''), acts: [['rejoin', 'Tap here to join today’s game']] };
+      else if (d.call < s.hi) fb = { kind: 'bad', text: 'Code ' + k + ' is from an earlier call. Your card is already on ' + callName(s.hi) + '.', hint: 'Type the code that is on the board now.' };
+      /* A code from another game word opens a call far from where this card is. Say so; never open it silently.
+         (A second-pass code can also share its two characters with the start of a Mutation round code.) */
+      else if (d.call > s.hi + 3) { pend = d; fb = { kind: 'ask', text: 'Code ' + k + ' opens ' + callName(d.call) + '. Your card is on ' + (s.hi ? callName(s.hi) : 'no call yet') + '.', hint: 'If the board says ' + callName(d.call) + ', open it. If the game word on the board is not ' + norm(s.game) + ', this card is from an earlier game.' + (second && mutLike ? ' Board on the Mutation round? Tap Mutation round at the top.' : ''), acts: [['openpend', 'Open ' + callName(d.call), ''], ['rejoin', 'Tap here to join today’s game']] }; }
+      else { openCall(d); return; }
+      save(); render(); refocus(); return;
+    }
+    save(); render();
+  });
+  function openCall(d) {
+    const s = S.s, before = s.hi && hasWin(s.marks, s.win);
+    s.hi = d.call; s.lock = d.lock; s.win = d.win; pend = null; fb = null;
+    save(); render(); if (!before && hasWin(s.marks, s.win)) chime('bingo');
+  }
+  /* after a code that did not open a call, the message is at the top of the card and the box is ready for another try */
+  function refocus() { const st = $('#status'), cc = $('#cc'); if (st && st.scrollIntoView) st.scrollIntoView({ block: 'nearest' }); if (cc && fb && fb.kind === 'bad') { try { cc.focus({ preventScroll: true }); } catch (e) { /* the message shows either way */ } } }
+  /* In the Mutation round a two-character code used to sit in the box with no answer. A Classic code now says so at once,
+     and two characters left alone for three seconds get a line at the top of the card. The box keeps what was typed. */
+  let twoT = null;
+  function mutTwo(v) {
+    clearTimeout(twoT); if (v.length !== 2) return;
+    const say = function (text, hint) { const st = $('#status'); if (!st) return; st.className = 'status bad'; st.setAttribute('role', 'alert'); st.innerHTML = '<span>' + esc(text) + '</span><small>' + esc(hint) + '</small>'; };
+    if (decode(S.s.game, v)) { say('Code ' + cleanCode(v) + ' is for the Classic round. Tap Classic at the top.', 'Mutation round codes have three characters.'); return; }
+    twoT = setTimeout(function () { const cc = $('#cc'); if (cc && cc.value === v && S.s.round === 'mut') say('Mutation round codes have three characters.', 'Type the third character. If the board shows two, it is on Classic: tap Classic at the top.'); }, 3000);
+  }
+  app.addEventListener('change', function (ev) { if (SAL()) return; const t = ev.target; if (t.id === 'mclassn' && S.c.m) { S.c.m.classN = String(Math.max(0, Math.min(60, Math.round(+t.value || 0))) || ''); save(); render(); } });
+  window.addEventListener('hashchange', function () { fb = null; joining = false; pend = null; render(); window.scrollTo(0, 0); tickLock(); });
+  /* an iPad left on this page overnight wakes on yesterday's card: look again when the page comes back into view */
+  function wake() { if (document.hidden) return; if ((view() === 'card' && staleCard() && !$('#jw')) || (view() === 'caller' && staleGame() && !$('[data-act="keepday"]'))) { fb = null; render(); } tickLock(); }
+  document.addEventListener('visibilitychange', wake); window.addEventListener('pageshow', wake);
+  { const v = $('#ver'); if (v) v.textContent = VERSION; }
+  render(); tickLock();
+  /* An old cached copy: ask the site for this page fresh and compare versions. A newer one puts an update bar at the top. */
+  (function () {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    let u; try { u = new URL(location.href); u.hash = ''; u.searchParams.set('fresh', String(Date.now())); } catch (e) { return; }
+    fetch(u.toString(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      const m = /const VERSION = '([0-9a-z.\-]+)';/.exec(t);
+      if (!m || m[1] <= VERSION || document.getElementById('updatebar')) return;
+      const bar = document.createElement('div'); bar.id = 'updatebar'; bar.className = 'updatebar noprint'; bar.setAttribute('role', 'status');
+      bar.innerHTML = '<span>This iPad has an older copy of Codon Bingo.</span><button type="button" data-act="update" data-v="' + m[1] + '">Tap to update</button>';
+      app.parentNode.insertBefore(bar, app);
+      bar.addEventListener('click', function (ev) { const b = ev.target.closest('[data-act="update"]'); if (!b) return; try { const n = new URL(location.href); n.searchParams.set('v', m[1]); location.replace(n.toString()); } catch (e) { location.reload(); } });
+    }).catch(function () { /* offline, or opened from a file: nothing to compare */ });
+  })();
+  /* for the build and test scripts only */
+  window.CodonBingo = { VERSION: VERSION, callList2: callList2, allCalls: allCalls, decode2: decode2, waitFor: waitFor, openSet: openSet, callList: callList, cardCodons: cardCodons, codeFor: codeFor, decode: decode, hasWin: hasWin, LINES: LINES, LOCKS: LOCKS, WINS: WINS, CODEALPH: CODEALPH, played: played, templ: templ, anti: anti, FULL: FULL, printChart: printChart, mutGene: mutGene, mutRead: mutRead, mPlan: mPlan, mcodeFor: mcodeFor, mdecode: mdecode, mCalledSet: mCalledSet, mGoneSet: mGoneSet, MK3: MK3 };
+})();
+</script>
+<template id="sal-style"><style>
+/* Layout: one field-book column, a sticky strip of four survey steps on top, sequences set in mono on a ruled page. */
+:host{
+  --paper:#eef1ea; --panel:#f9faf6; --ink:#1d2925; --muted:#55655d; --rule:#c8d2c7;
+  --ember:#b8480f; --ember-soft:#f6dfd0; --moss:#2f6347; --moss-soft:#dbe9de;
+  --ok:#236b41; --ok-soft:#d9eedf; --bad:#a8301f; --bad-soft:#f6ddd8;
+  --bA:#0072b2; --bC:#f0c419; --bG:#3d4750; --bT:#d55e00; --bA-ink:#fff; --bC-ink:#14201c; --bG-ink:#fff; --bT-ink:#fff;
+  --tray:#e2e7df; --tray-ink:#1d2925; --skin:#3a4147;
+  --litter:#b9a57e; --leaf:#9c7f4f; --soil:#4a3a2a; --stone1:#7c8a80; --stone2:#a9a59a; --stone3:#b08f6c; --wood:#6e5238; --mossfill:#5d8a4c; --slip:#fbfaf2; --water:#3878a4;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Verdana","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :host{
+  --paper:#131a17; --panel:#1a2320; --ink:#e3eae4; --muted:#9aaca2; --rule:#2f3c36;
+  --ember:#f2935a; --ember-soft:#3a2518; --moss:#86c09a; --moss-soft:#1f3327;
+  --ok:#74c990; --ok-soft:#183324; --bad:#f09283; --bad-soft:#3b1d18;
+  --bA:#3f9be0; --bC:#f5d547; --bG:#e1e6ea; --bT:#e8662a; --bA-ink:#0b1512; --bC-ink:#0b1512; --bG-ink:#0b1512; --bT-ink:#0b1512;
+  --tray:#ccd3c9; --tray-ink:#1d2925; --skin:#3a4147;
+  --litter:#4a4334; --leaf:#5f5236; --soil:#1c1611; --stone1:#56625b; --stone2:#77746c; --stone3:#7a6550; --wood:#4c3a29; --mossfill:#42683a; --slip:#e9e7da; --water:#7db3d6;
+  color-scheme:dark } }
+:host([data-theme="dark"]){
+  --paper:#131a17; --panel:#1a2320; --ink:#e3eae4; --muted:#9aaca2; --rule:#2f3c36;
+  --ember:#f2935a; --ember-soft:#3a2518; --moss:#86c09a; --moss-soft:#1f3327;
+  --ok:#74c990; --ok-soft:#183324; --bad:#f09283; --bad-soft:#3b1d18;
+  --bA:#3f9be0; --bC:#f5d547; --bG:#e1e6ea; --bT:#e8662a; --bA-ink:#0b1512; --bC-ink:#0b1512; --bG-ink:#0b1512; --bT-ink:#0b1512;
+  --tray:#ccd3c9; --tray-ink:#1d2925; --skin:#3a4147;
+  --litter:#4a4334; --leaf:#5f5236; --soil:#1c1611; --stone1:#56625b; --stone2:#77746c; --stone3:#7a6550; --wood:#4c3a29; --mossfill:#42683a; --slip:#e9e7da; --water:#7db3d6;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-block:14px 48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:1.5rem} h2{font-size:1.45rem} h3{font-size:1.05rem;margin-top:6px}
+p{margin:0;max-width:65ch} ol{margin:0;padding-left:1.3rem;max-width:65ch;display:flex;flex-direction:column;gap:6px}
+.muted{color:var(--muted)} .small{font-size:.9rem} .lede{font-size:1.05rem}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.top a{color:var(--ink);text-decoration:none}
+.sheet,.stack{display:flex;flex-direction:column;gap:16px}
+.block{background:var(--panel);border:1.5px solid var(--rule);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--moss);margin:0}
+button,.btn{font:700 1rem var(--body);min-height:46px;padding:10px 16px;border-radius:5px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink)}
+button.quiet,.btn.quiet{border-color:var(--rule);background:transparent;color:var(--ink);font-weight:400}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],select{font:600 16px var(--mono);color:var(--ink);background:var(--paper);border:1.5px solid var(--muted);border-radius:4px;padding:9px 8px;min-height:46px;min-width:0}
+label,legend{font-weight:700} .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1.5px solid var(--rule);border-radius:5px;font-weight:400;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--ember)}
+.say{padding:10px 12px;border-radius:5px;background:var(--moss-soft);border:1.5px solid var(--moss)}
+.say.warn{background:var(--bad-soft);border-color:var(--bad)} .say.good{background:var(--ok-soft);border-color:var(--ok)}
+.gamebar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 .85rem var(--mono);color:var(--muted)}
+.gw{font-size:1.25rem;color:var(--ink);letter-spacing:.08em;padding:1px 8px;border:1.5px solid var(--ink);border-radius:3px;background:var(--paper)}
+.bigcall{font:700 clamp(2.4rem,9vw,4.6rem)/1 var(--display);max-width:none;letter-spacing:-.01em}
+.bigcall span{font:600 .45em var(--mono);color:var(--ember);letter-spacing:.04em}
+.ribo{width:100%;height:auto;display:block}
+.arrive{animation:arrive 1.3s ease-out both}
+@keyframes arrive{from{transform:translate(210px,-150px);opacity:0}to{transform:none;opacity:1}}
+.caption{font-size:1.1rem;min-height:3.2em}
+.called{display:flex;flex-wrap:wrap;gap:6px}
+.called span{font:600 .9rem var(--mono);padding:4px 8px;border:1.5px solid var(--rule);border-radius:4px;display:inline-flex;gap:6px;align-items:baseline}
+.called span i{font-style:normal;font-size:.7rem;color:var(--muted)}
+.called span.now{border-color:var(--ember);background:var(--ember-soft)}
+.tabs{display:flex;gap:6px} .tabs button{background:transparent;color:var(--ink);border-color:var(--rule);min-height:44px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px}
+.sq{aspect-ratio:1;min-height:0;padding:0;justify-content:center;font:600 clamp(1rem,4.6vw,1.45rem) var(--mono);letter-spacing:.04em;background:var(--paper);color:var(--ink);border:2px solid var(--muted)}
+.sq{gap:2px;display:flex;align-items:center}
+.sq[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.sq[aria-pressed="true"] .bt{box-shadow:0 0 0 1.5px var(--paper)}
+.bt{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:3px;font:700 .95em/1 var(--mono);font-style:normal;letter-spacing:0;vertical-align:middle}
+.bt.bA{background:var(--bA);color:var(--bA-ink)} .bt.bC{background:var(--bC);color:var(--bC-ink)} .bt.bG{background:var(--bG);color:var(--bG-ink)} .bt.bT{background:var(--bT);color:var(--bT-ink)}
+.bt.u{border-radius:50%}
+.sq .bt{flex:1 1 0;min-width:0;max-width:1.5em;width:auto;height:auto;aspect-ratio:1/1;font-size:.74em}
+.six .cod{display:flex;justify-content:center;gap:2px;padding:3px 0}
+.six .cod .bt{flex:1 1 0;min-width:0;max-width:1.75em;width:auto;height:auto;aspect-ratio:1/1}
+.chart th .bt{font-size:.85rem}
+@media (max-width:520px){ .six .cod .bt{font-size:11.5px;border-radius:2px} .six .cod{gap:1px} .sq{padding:2px;gap:1px} }
+.sq.wrong{border:3px dashed var(--bad)}
+.win{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:6px;background:var(--ok);color:var(--paper);text-align:center}
+.win b{font:700 3rem/1 var(--display);letter-spacing:.06em}
+.strand{display:flex;flex-direction:column;gap:4px;padding:10px;border:1.5px solid var(--rule);border-radius:5px;background:var(--paper)}
+.strand .lab{font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.six{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+@media (max-width:760px){ .six{gap:3px} .six>*{font-size:13px!important;letter-spacing:0} }
+@media (max-width:520px){ .six{gap:2px} .six>*{font-size:10.5px!important} }
+.six>*{min-width:0;width:100%;text-align:center;font:600 16px var(--mono)}
+.six span{padding:8px 0;background:var(--panel);border:1.5px solid var(--rule);border-radius:4px}
+.six input{padding:8px 0;text-transform:uppercase} .six select{padding:8px 2px;font-size:13px;white-space:normal}
+.ok{border:2.5px solid var(--ok)!important;background:var(--ok-soft)!important}
+.bad{border:2.5px dashed var(--bad)!important;background:var(--bad-soft)!important}
+.result{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1.5px solid var(--ok);border-radius:5px;background:var(--ok-soft)}
+details{border:1.5px solid var(--rule);border-radius:6px;background:var(--panel);padding:10px 14px}
+summary{cursor:pointer;font:700 1rem var(--display)} details>*+*{margin-top:10px}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--moss-soft)} .chart td{font:400 .82rem/1.45 var(--mono);white-space:nowrap} .chart th{text-align:center;font:600 .9rem var(--mono)}
+.chart .stop{color:var(--bad);font-weight:600} .chart .start{color:var(--ok);font-weight:600}
+footer{border-top:1.5px solid var(--rule);padding-top:12px;font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+@media (max-width:520px){ body{font-size:16px} .block{padding:12px} .six{gap:3px} .chart td{font-size:.7rem} .chart th,.chart td{padding:4px} }
+@media (prefers-reduced-motion:reduce){ .arrive{animation:none} }
+.mstrip{display:grid;grid-template-columns:max-content repeat(var(--cols),minmax(0,1fr));gap:4px 5px;align-items:center;padding:8px 10px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);overflow-x:auto}
+.mstrip .ml{font:600 .78rem/1.15 var(--mono);color:var(--muted);padding-right:8px}
+.mstrip .ml b{color:var(--ink);font-weight:600}
+.mstrip .mn{font:600 .7rem var(--mono);color:var(--muted);text-align:center}
+.mstrip .mc{display:flex;justify-content:center;align-items:center;gap:1px;min-height:30px;border-radius:4px;padding:2px 0}
+.mstrip .mc .bt{flex:1 1 0;min-width:0;max-width:1.55em;width:auto;height:auto;aspect-ratio:1/1;font-size:.8rem}
+.mstrip .mc.aa{font:700 .95rem var(--display)} .mstrip .mc.aa.stop{color:var(--bad)}
+.mstrip .mc.hid{font:700 .8rem var(--mono);color:var(--muted);letter-spacing:.1em}
+.mstrip .mc.chg{background:var(--ember-soft);outline:2.5px solid var(--ember)}
+.mstrip .mc.chg.same{background:var(--ok-soft);outline-color:var(--ok)}
+.mstrip .mc.chgcol{outline:2px dashed var(--ember)}
+.mstrip .mc.gone{color:var(--bad);opacity:.7;text-decoration:line-through;text-decoration-thickness:2.5px}
+.bt.lit{outline:3px solid var(--ember);outline-offset:1px}
+.bt.was{outline:2px dashed var(--ember);outline-offset:1px}
+@media (max-width:620px){ .mstrip{grid-template-columns:repeat(var(--cols),minmax(0,1fr))} .mstrip .ml{grid-column:1/-1;padding-top:4px} .mstrip>.ml:first-child{display:none} .mstrip .mc .bt{font-size:.62rem} .mstrip .mc.aa{font-size:.72rem} }
+.verdict{font:700 2rem/1.05 var(--display);padding:10px 14px;border-radius:6px;border:3px solid}
+.verdict span{display:block;font:400 1rem/1.4 var(--body);color:var(--ink);margin-top:.35em}
+.verdict.silent{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.verdict.missense{color:var(--ember);border-color:var(--ember);background:var(--ember-soft)}
+.verdict.nonsense{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.verdict.none{color:var(--moss);border-color:var(--moss);background:var(--moss-soft)}
+.gonenote{font-weight:700;color:var(--bad)}
+.tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tal{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
+.tal .lbl{font-weight:700} .tal .num{font:700 2rem var(--mono);min-width:2ch;text-align:center}
+.msteps{gap:10px} .msteps li .row{margin-top:6px}
+.mopts button{flex:1 1 9em;justify-content:center}
+.pred{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:2px solid var(--ember);border-radius:6px;background:var(--ember-soft)}
+.pred.right{border-color:var(--ok);background:var(--ok-soft)} .pred.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tabs{flex-wrap:wrap}
+.wrap:has(.mutcall){max-width:1400px}
+.mutcall .mstrip{gap:8px 8px;padding:12px 14px}
+.mutcall .mstrip .ml{font-size:1rem}
+.mutcall .mstrip .mn{font-size:.95rem}
+.mutcall .mstrip .mc{min-height:46px}
+.mutcall .mstrip .mc .bt{font-size:1.3rem;max-width:1.6em}
+.mutcall .mstrip .mc.aa{font-size:1.45rem}
+.mutcall .caption{font-size:1.4rem}
+.mutcall .verdict{font-size:2.6rem} .mutcall .verdict span{font-size:1.3rem}
+.mutcall .ribo{max-width:900px;margin:0 auto}
+:host{display:block;font:17px/1.5 var(--body);color:var(--ink);min-width:0}
+@media (max-width:520px){ :host{font-size:16px} }
+.tabs a.btn{background:transparent;color:var(--ink);border-color:var(--rule);min-height:44px}
+.tabs a.btn[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+</style></template>
+<script>
+(function () {
+  'use strict';
+  const outer = document.getElementById('app');
+  const host = document.createElement('div'); host.id = 'sal';
+  const shadow = host.attachShadow({ mode: 'open' });
+  shadow.appendChild(document.getElementById('sal-style').content.cloneNode(true));
+  const $ = (s, r) => (r || shadow).querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const app = document.createElement('main'); app.id = 'salapp'; app.className = 'sheet'; shadow.appendChild(app);
   const KEY = 'codon-bingo-v3';
   const fresh = () => ({ c: { game: '', round: 'classic', pattern: 1, n: 0, shown: false, on: false, ending: false, mu: null }, s: { game: '', cardId: null, tab: 'classic', marks: {}, pattern: 1, upto: '', code: '', m: [], yn: [], done: false, mu: null } });
   let S = fresh();
   try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.c && j.s) { S = fresh(); Object.assign(S.c, j.c, { ending: false }); Object.assign(S.s, j.s); } } catch (e) { /* storage is a convenience only */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
-  let claim = null, fb = '';
+  let fb = '';
 
   const FULL = { Ala: 'Alanine', Arg: 'Arginine', Asn: 'Asparagine', Asp: 'Aspartic acid', Cys: 'Cysteine', Gln: 'Glutamine', Glu: 'Glutamic acid', Gly: 'Glycine', His: 'Histidine', Ile: 'Isoleucine', Leu: 'Leucine', Lys: 'Lysine', Met: 'Methionine', Phe: 'Phenylalanine', Pro: 'Proline', Ser: 'Serine', Thr: 'Threonine', Trp: 'Tryptophan', Tyr: 'Tyrosine', Val: 'Valine', STOP: 'Stop' };
   const norm = g => String(g || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -692,7 +1930,9 @@ if (typeof module !== 'undefined') module.exports = BRS;
   }
   const cardCodons = (game, id) => shuffled(ALLCODONS, BRS.rng('bingo|' + norm(game) + '|card|' + id)).slice(0, 25);
   const LINES = (function () { const L = []; for (let i = 0; i < 5; i++) { L.push([0, 1, 2, 3, 4].map(k => i * 5 + k)); L.push([0, 1, 2, 3, 4].map(k => k * 5 + i)); } L.push([0, 6, 12, 18, 24]); L.push([4, 8, 12, 16, 20]); return L; })();
-  const view = () => { const h = (location.hash || '').slice(1); return ['caller', 'card', 'howto'].indexOf(h) >= 0 ? h : 'home'; };
+  /* #emberboard and #mutationboard are the projector; #ember and #mutation are the student's iPad. Any other address belongs to the Classic script. */
+  const view = () => { const h = (location.hash || '').slice(1); return h === 'emberboard' || h === 'mutationboard' ? 'caller' : h === 'ember' || h === 'mutation' ? 'card' : ''; };
+  const classicWord = () => { try { const b = JSON.parse(localStorage.getItem('codon-bingo-salamander-v1') || 'null'); return b && b.c && b.c.on ? norm(b.c.game) : ''; } catch (e) { return ''; } };
 
   /* one color per base everywhere; U is a round tile, T a square one; the letter is always printed */
   const bt = x => '<i class="bt b' + (x === 'U' ? 'T u' : x) + '">' + x + '</i>';
@@ -728,42 +1968,28 @@ if (typeof module !== 'undefined') module.exports = BRS;
     return s + '</svg>';
   }
 
-  /* ---------- home and how to play ---------- */
-  function homeView() {
-    return '<section class="block"><span class="eyebrow">Unit 4 · LT 4.3</span><h2>One caller, a different card on every iPad</h2><p class="lede">The teacher calls an amino acid. Each student finds the codons on their own card that code for it, using a codon chart or wheel. After every call the projector shows the tRNA that carries that amino acid into the ribosome.</p>' +
-      '<div class="row"><a class="btn" href="#caller">Run the game on the projector</a><a class="btn ghost" href="#card">Open my card</a><a class="btn quiet" href="#howto">How to play</a></div></section>';
-  }
-  function howView() {
-    return '<section class="block"><span class="eyebrow">For the teacher</span><h2>How to run Codon Bingo</h2><p class="lede">Two rounds, about fifteen minutes each. Students need a codon chart or wheel.</p>' +
-      '<h3>Set up, two minutes</h3><ol><li>On the projector, choose <b>Run the game</b>, type a game word, and press Start.</li><li>Students choose <b>Open my card</b> and type the same game word. Every iPad draws a different card of 25 mRNA codons.</li></ol>' +
-      '<h3>Round 1 · Classic</h3><ol><li>Press <b>Next call</b> and read the amino acid aloud.</li><li>Students find <b>every</b> codon on their card that codes for it and tap each one. Give them about half a minute.</li><li>Press <b>Show the tRNA</b>. Say what the picture shows: the tRNA carries the amino acid, and its anticodon pairs with the codon on the mRNA.</li><li>Call again. A student with a full line of five taps <b>Check my bingo</b> and enters the call number from the projector. A green screen is a true bingo. A red message outlines any marked square that does not code for something called, and one wrong mark anywhere on the card blocks the bingo.</li></ol>' +
-      '<p><b>Setting the length.</b> In a class of 30, the first true line usually comes around call 7 and the first two-line card around call 10. A full card is rare before call 19, and every card is full by call 21.</p>' +
-      '<h3>Round 2 · The Ember Round</h3><ol><li>Start a new game and choose <b>Ember Round</b>. Students switch their card to <b>Ember Round</b> and type their Creature Code.</li><li>Each iPad shows that salamander’s own copy of the ember gene as template DNA. Students transcribe it into mRNA first.</li><li>Call the normal ember protein in order: eight amino acids, then the stop. For each call, students check their own codon and tap <b>codes for it</b> or <b>does not</b>.</li><li>Students press Check. Anyone with a mismatch has found their salamander’s changed amino acid. Anyone whose chain stops early has found a stop codon. Anyone whose calls all match checks the lab slip: either one base changed without changing the protein, a silent change, or the animal has no new mutation.</li></ol>' +
-      '<h3>Round 3 · The Mutation Round</h3><ol><li>Start a new game and choose <b>Mutation Round</b>. Type up to three Creature Codes for class salamanders, or leave the boxes empty and the page picks one silent, one changed and one stopped from the game word.</li><li>For each class salamander, the board lines up the ridge copy (from the father) and the mother’s copy, with the changed base lit. Students transcribe it and predict by hands: same amino acid, different amino acid, or stop. Then <b>Read it on the ribosome</b>. A stop crosses out the rest of the protein.</li><li>Then <b>Now yours</b>: students switch their card to <b>Mutation Round</b> and type their Creature Code. The iPad lines up their two copies, they transcribe the changed codon, predict (it locks), and read it. A salamander with no new mutation says so, and its owner looks under the next rock at a neighbor that does carry a change.</li><li>Count hands for each result and for right predictions; the board keeps the tally.</li></ol>' +
-      '<p>Codon Bingo without a salamander, for any class, is also <a href="codon-bingo.html">its own tool</a>, with a Mutation round of its own.</p><p class="muted">A DE Bio round, with a TATA box, the AUG start and a poly-A tail on the projector, is not built yet.</p><div class="row"><a class="btn ghost" href="#home">Back</a></div></section>';
-  }
-
   /* ---------- caller ---------- */
   function callerView() {
     const c = S.c;
-    if (!c.on) {
-      return '<section class="block"><span class="eyebrow">Projector</span><h2>Start a game</h2><form data-form="start" class="stack"><div class="field"><label for="gw">Game word</label><input type="text" id="gw" maxlength="12" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" value="' + esc(c.game || 'RIDGE' + (10 + Math.floor(Math.random() * 89))) + '" style="max-width:14rem;text-transform:uppercase"><span class="small muted">Students type this word to get their cards.</span></div>' +
-        '<fieldset><legend>Round</legend><label class="opt"><input type="radio" name="round" id="r-classic" value="classic"' + (c.round !== 'ember' ? ' checked' : '') + '><span><b>Classic.</b> All 20 amino acids and Stop, in a shuffled order.</span></label><label class="opt"><input type="radio" name="round" id="r-ember" value="ember"' + (c.round === 'ember' ? ' checked' : '') + '><span><b>Ember Round.</b> The nine calls of the normal ember protein: eight amino acids and the stop, checked against each student’s own salamander.</span></label><label class="opt"><input type="radio" name="round" id="r-mutation" value="mutation"' + (c.round === 'mutation' ? ' checked' : '') + '><span><b>Mutation Round.</b> The ember gene with one changed base: a few class salamanders on the board first, then each student’s own. Silent, changed or stopped.</span></label></fieldset>' +
+    if (!c.on || (c.round !== 'ember' && c.round !== 'mutation')) {
+      const want = location.hash === '#mutationboard' ? 'mutation' : 'ember';
+      return '<section class="block"><span class="eyebrow">Projector · on the salamanders</span><h2>Start the Ember Round or the Mutation Round</h2><form data-form="start" class="stack"><div class="field"><label for="gw">Game word</label><input type="text" id="gw" maxlength="12" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" value="' + esc(c.game || classicWord() || 'RIDGE' + (10 + Math.floor(Math.random() * 89))) + '" style="max-width:14rem;text-transform:uppercase"><span class="small muted">For the board. In these two rounds students type their Creature Code, not the game word.</span></div>' +
+        '<fieldset><legend>Round</legend><label class="opt"><input type="radio" name="round" id="r-ember" value="ember"' + (want !== 'mutation' ? ' checked' : '') + '><span><b>Ember Round.</b> The nine calls of the normal ember protein: eight amino acids and the stop, checked against each student’s own salamander.</span></label><label class="opt"><input type="radio" name="round" id="r-mutation" value="mutation"' + (want === 'mutation' ? ' checked' : '') + '><span><b>Mutation Round.</b> The ember gene with one changed base: a few class salamanders on the board first, then each student’s own. Silent, changed or stopped.</span></label></fieldset>' +
         '<fieldset><legend>Mutation Round: class salamanders</legend><span class="small muted">Up to three Creature Codes for the board. Leave them empty and the page picks one silent, one changed and one stopped salamander from the game word.</span><div class="row">' + [0, 1, 2].map(i => '<input type="text" id="ms' + i + '" maxlength="10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="TF-·····" value="' + esc((c.mu && c.mu.typed && c.mu.typed[i]) || '') + '" style="max-width:9.5rem;text-transform:uppercase" aria-label="Class salamander ' + (i + 1) + '">').join('') + '</div></fieldset>' +
-        '<div class="field"><label for="pat">A classic win is</label><select id="pat" style="max-width:14rem">' + [[1, 'one line of five'], [2, 'two lines'], [12, 'the whole card']].map(p => '<option value="' + p[0] + '"' + (c.pattern === p[0] ? ' selected' : '') + '>' + p[1] + '</option>').join('') + '</select></div><div class="row"><button>Start</button><a class="btn quiet" href="#howto">How to play</a></div></form></section>';
+        '<div class="row"><button>Start</button><a class="btn ghost" href="#caller">Classic bingo</a><a class="btn quiet" href="#howto">How to play</a></div></form></section>';
     }
     if (c.round === 'mutation' && c.mu) return mutCaller();
     const calls = callList(c.game, c.round), cur = c.n ? calls[c.n - 1] : null, total = calls.length;
     let cap = '';
     if (cur && c.shown) cap = cur.aa === 'STOP' ? 'No tRNA has an anticodon for ' + cur.codon + '. A release factor fits there instead, and the finished chain is set free.' : 'The tRNA with anticodon ' + anti(cur.codon) + ' carries ' + cur.aa + ' to the codon ' + cur.codon + '. ' + (BRS.SYN[cur.aa].length > 1 ? BRS.SYN[cur.aa].length + ' different codons code for ' + cur.aa + '.' : 'Only this one codon codes for ' + cur.aa + '.');
     else if (cur) cap = 'Find it on the chart, mark your card, then watch the tRNA arrive.';
-    let h = '<section class="block callbox"><div class="gamebar"><span>Game word <b class="gw">' + esc(norm(c.game)) + '</b></span><span>' + (c.round === 'ember' ? 'Ember Round' : 'Classic · win with ' + (c.pattern === 1 ? 'one line' : c.pattern === 2 ? 'two lines' : 'the whole card')) + '</span></div>';
+    let h = '<section class="block callbox"><div class="gamebar"><span>Game word <b class="gw">' + esc(norm(c.game)) + '</b></span><span>Ember Round</span></div>';
     h += cur ? '<p class="eyebrow">Call ' + c.n + ' of ' + total + '</p><p class="bigcall">' + FULL[cur.aa] + (cur.aa !== 'STOP' ? ' <span>' + cur.aa + '</span>' : '') + '</p>' : '<p class="bigcall">Ready</p><p>Cards open? Press Next call.</p>';
     h += ribosome(calls, c.n, c.shown) + '<p class="caption" aria-live="polite">' + cap + '</p>';
     h += '<div class="row">' + (cur && !c.shown ? '<button data-act="show">Show the tRNA</button>' : '') + (c.n < total ? '<button class="' + (cur && !c.shown ? 'ghost' : '') + '" data-act="next">Next call</button>' : '<b>That was the last call.</b>') + (c.n > 0 ? '<button class="quiet" data-act="back">Back one</button>' : '') + '</div>';
     if (c.n) h += '<div class="called" aria-label="Called so far">' + calls.slice(0, c.n).map((x, i) => '<span' + (i === c.n - 1 ? ' class="now"' : '') + '><i>' + (i + 1) + '</i>' + x.aa + '</span>').join('') + '</div>';
     if (c.round === 'ember' && c.n === total && c.shown) h += '<p class="say good">Check your answers now. A mismatch is your salamander’s changed amino acid. If every call matched, look at your lab slip: either the change is silent and still there in the DNA, or your animal has no new mutation.</p>';
-    h += '</section><section class="block">' + (c.ending ? '<p>End this game and set up a new one?</p><div class="row"><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#howto">How to play</a></div>') + '</section>';
+    h += '</section><section class="block">' + (c.ending ? '<p>End this game and set up a new one?</p><div class="row"><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#caller">Classic bingo</a><a class="btn quiet" href="#howto">How to play</a></div>') + '</section>';
     return h;
   }
 
@@ -775,17 +2001,9 @@ if (typeof module !== 'undefined') module.exports = BRS;
     return h + '</tbody></table></div>';
   }
   function cardView() {
-    const s = S.s;
-    if (!s.game) return '<section class="block"><span class="eyebrow">My card</span><h2>Type the game word from the projector</h2><form data-form="join" class="row"><div class="field"><label for="jw">Game word</label><input type="text" id="jw" maxlength="12" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="text-transform:uppercase" placeholder="RIDGE42"></div><button style="align-self:flex-end">Get my card</button></form>' + (fb ? '<p class="say warn">' + fb + '</p>' : '') + '</section>';
-    let h = '<section class="block"><div class="gamebar"><span>Game <b class="gw">' + esc(norm(s.game)) + '</b></span><span>Card ' + s.cardId + '</span></div><div class="tabs" role="group" aria-label="Round"><button data-act="tab" data-t="classic" aria-pressed="' + (s.tab === 'classic') + '">Classic card</button><button data-act="tab" data-t="ember" aria-pressed="' + (s.tab === 'ember') + '">Ember Round</button><button data-act="tab" data-t="mutation" aria-pressed="' + (s.tab === 'mutation') + '">Mutation Round</button></div>';
-    if (s.tab === 'classic') {
-      const codons = cardCodons(s.game, s.cardId);
-      const bad = claim && claim.bad ? claim.bad : {};
-      h += '<p>When an amino acid is called, tap <b>every</b> codon on this card that codes for it.</p><div class="card" role="group" aria-label="Bingo card">' + codons.map((cd, i) => '<button class="sq' + (bad[i] ? ' wrong' : '') + '" data-act="mark" data-i="' + i + '" aria-pressed="' + !!s.marks[i] + '" aria-label="' + cd + '">' + tiles(cd) + '</button>').join('') + '</div>';
-      if (claim && claim.ok) h += '<div class="win" role="status"><b>BINGO</b><span>Card ' + s.cardId + ' · game ' + esc(norm(s.game)) + ' · true at call ' + claim.n + '</span></div>';
-      else if (claim) h += '<p class="say warn" role="status">' + claim.msg + '</p>';
-      h += '<div class="row"><div class="field"><label for="upto">Call number on the projector</label><select id="upto" style="max-width:9rem"><option value="">Choose</option>' + Array.from({ length: 21 }, (x, i) => '<option' + (String(s.upto) === String(i + 1) ? ' selected' : '') + '>' + (i + 1) + '</option>').join('') + '</select></div><div class="field"><label for="spat">A win is</label><select id="spat" style="max-width:11rem">' + [[1, 'one line'], [2, 'two lines'], [12, 'the whole card']].map(p => '<option value="' + p[0] + '"' + (s.pattern === p[0] ? ' selected' : '') + '>' + p[1] + '</option>').join('') + '</select></div><button data-act="claim" style="align-self:flex-end">Check my bingo</button></div><div class="row"><button class="quiet" data-act="clear">Clear my marks</button><button class="quiet" data-act="leave">Join a different game</button></div>';
-    } else if (s.tab === 'mutation') h += mutTab();
+    const s = S.s, tab = location.hash === '#mutation' ? 'mutation' : 'ember';
+    let h = '<section class="block"><div class="tabs" role="group" aria-label="Round"><a class="btn" href="#card">Classic card</a><a class="btn" href="#ember"' + (tab === 'ember' ? ' aria-current="page"' : '') + '>Ember Round</a><a class="btn" href="#mutation"' + (tab === 'mutation' ? ' aria-current="page"' : '') + '>Mutation Round</a></div>';
+    if (tab === 'mutation') h += mutTab();
     else {
       const cr = s.code ? BRS.creature(s.code) : null;
       if (!cr) h += '<p>The Ember Round is played on your own salamander.</p><form data-form="code" class="row"><div class="field"><label for="cc">Creature Code</label><input type="text" id="cc" maxlength="10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="text-transform:uppercase" placeholder="TF-7K3QM"></div><button style="align-self:flex-end">Load my salamander</button></form>' + (fb ? '<p class="say warn">' + fb + '</p>' : '');
@@ -801,23 +2019,8 @@ if (typeof module !== 'undefined') module.exports = BRS;
         h += '<div class="row"><button class="quiet" data-act="ecode">Use a different Creature Code</button></div>';
       }
     }
-    return h + '</section><details' + (S.s.tab !== 'classic' ? ' open' : '') + '><summary>Codon chart</summary><p class="small muted">First base on the left, second base across the top, third base inside the box.</p>' + chart() + '</details>';
+    return h + '</section><details open><summary>Codon chart</summary><p class="small muted">First base on the left, second base across the top, third base inside the box.</p>' + chart() + '</details>';
   }
-  function checkClaim() {
-    const s = S.s, n = +s.upto;
-    if (!n) return { msg: 'Choose the call number shown on the projector first.' };
-    const codons = cardCodons(s.game, s.cardId), called = {};
-    callList(s.game, 'classic').slice(0, n).forEach(c => { called[c.aa] = 1; });
-    const valid = i => !!called[BRS.CODON[codons[i]]];
-    const full = LINES.filter(L => L.every(i => s.marks[i])).length;
-    const marked = Array.from({ length: 25 }, (x, i) => i).filter(i => s.marks[i]);
-    const bad = {}; let nbad = 0;
-    marked.forEach(i => { if (!valid(i)) { bad[i] = 1; nbad++; } });
-    if (nbad) return { bad: bad, msg: nbad + ' marked ' + (nbad === 1 ? 'square does' : 'squares do') + ' not code for anything called by call ' + n + '. They are outlined with dashes. Check them on the chart, unmark them, and try again.' };
-    if (s.pattern === 12 ? marked.length === 25 : full >= s.pattern) return { ok: true, n: n };
-    return { msg: s.pattern === 12 ? 'The whole card is not marked yet.' : s.pattern === 2 ? 'Two full lines are needed. This card has ' + full + '.' : 'No full line of five yet.' };
-  }
-
 
   /* ================= Ember Mutation Round =================
      Reads each salamander's own ember gene: the mother's copy lined up under the ridge reference (the father's copy).
@@ -896,7 +2099,7 @@ if (typeof module !== 'undefined') module.exports = BRS;
         '<h3>Class tally</h3><div class="tallies">' + ['silent', 'missense', 'nonsense', 'none', 'right'].map(k => '<div class="tal"><span class="lbl">' + (k === 'right' ? 'Predicted right' : MK[k]) + '</span><div class="row"><button class="ghost" data-act="mtal" data-k="' + k + '" data-d="-1" aria-label="One fewer">−</button><span class="num">' + (M.tally[k] || 0) + '</span><button class="ghost" data-act="mtal" data-k="' + k + '" data-d="1" aria-label="One more">+</button></div></div>').join('') + '</div>' +
         '<p class="small muted">Count hands for each result, then for right predictions. About half the class carries a new ember mutation; the rest have none.</p>' + (list.length ? '<div class="row"><button class="quiet" data-act="mprev">Back to the class salamanders</button></div>' : '');
     }
-    h += '</section><section class="block">' + (c.ending ? '<p>End this game and set up a new one?</p><div class="row"><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#howto">How to play</a></div>') + '</section>';
+    h += '</section><section class="block">' + (c.ending ? '<p>End this game and set up a new one?</p><div class="row"><button data-act="end">Yes, end it</button><button class="ghost" data-act="keepgame">Keep playing</button></div>' : '<div class="row"><button class="quiet" data-act="askend">End this game</button><a class="btn quiet" href="#caller">Classic bingo</a><a class="btn quiet" href="#howto">How to play</a></div>') + '</section>';
     return h;
   }
 
@@ -934,9 +2137,14 @@ if (typeof module !== 'undefined') module.exports = BRS;
   }
 
   /* ---------- render and events ---------- */
-  function render() { const v = view(); app.innerHTML = v === 'caller' ? callerView() : v === 'card' ? cardView() : v === 'howto' ? howView() : homeView(); }
+  function render() {
+    const v = view(); if (!v) return;
+    if (host.parentNode !== outer || outer.childNodes.length !== 1) { outer.textContent = ''; outer.appendChild(host); }
+    document.body.dataset.view = 'sal'; document.body.classList.toggle('salwide', v === 'caller' && S.c.on && S.c.round === 'mutation' && !!S.c.mu);
+    app.innerHTML = v === 'caller' ? callerView() : cardView();
+  }
   app.addEventListener('click', function (ev) {
-    const t = ev.target.closest('[data-act]'); if (!t) return;
+    const t = ev.target.closest('[data-act]'); if (!t || !view()) return;
     const a = t.dataset.act, c = S.c, s = S.s;
     if (a === 'next') { c.n++; c.shown = false; }
     else if (a === 'show') c.shown = true;
@@ -944,11 +2152,6 @@ if (typeof module !== 'undefined') module.exports = BRS;
     else if (a === 'askend') c.ending = true;
     else if (a === 'keepgame') c.ending = false;
     else if (a === 'end') { const g = c.game; S.c = fresh().c; S.c.game = ''; void g; }
-    else if (a === 'tab') { s.tab = t.dataset.t; fb = ''; claim = null; }
-    else if (a === 'mark') { const i = t.dataset.i; s.marks[i] = !s.marks[i]; claim = null; save(); t.setAttribute('aria-pressed', String(!!s.marks[i])); t.classList.remove('wrong'); const w = $('.win'); if (w) render(); return; }
-    else if (a === 'claim') claim = checkClaim();
-    else if (a === 'clear') { s.marks = {}; claim = null; }
-    else if (a === 'leave') { const keep = { code: s.code }; S.s = Object.assign(fresh().s, keep); claim = null; fb = ''; }
     else if (a === 'ecode') { s.code = ''; s.m = []; s.yn = []; s.done = false; s.mu = null; fb = ''; }
     else if (a === 'mread' && view() === 'caller') { if (c.mu) c.mu.read = true; }
     else if (a === 'mread') { if (s.mu && s.mu.pred) s.mu.read = true; }
@@ -975,16 +2178,14 @@ if (typeof module !== 'undefined') module.exports = BRS;
   app.addEventListener('change', function (ev) {
     const t = ev.target;
     if (t.classList.contains('yn')) { S.s.yn[+t.dataset.i] = t.value; t.classList.remove('ok', 'bad'); save(); }
-    else if (t.id === 'upto') { S.s.upto = t.value; save(); }
-    else if (t.id === 'spat') { S.s.pattern = +t.value; claim = null; save(); }
   });
   app.addEventListener('submit', function (ev) {
     ev.preventDefault();
     const f = ev.target.dataset.form;
     if (f === 'start') {
       const g = norm($('#gw').value); if (g.length < 3) { $('#gw').focus(); return; }
-      const round = $('#r-mutation').checked ? 'mutation' : $('#r-ember').checked ? 'ember' : 'classic';
-      S.c = Object.assign(fresh().c, { game: g, round: round, pattern: +$('#pat').value, on: true });
+      const round = $('#r-mutation').checked ? 'mutation' : 'ember';
+      S.c = Object.assign(fresh().c, { game: g, round: round, on: true });
       if (round === 'mutation') {
         const typed = [0, 1, 2].map(i => $('#ms' + i).value.trim()), codes = [];
         for (const t of typed) { if (!t) continue; const p = BRS.parseCode(t); if (!p.ok) { alertMsg($('#ms' + typed.indexOf(t)), p.why); return; } codes.push(p.code); }
@@ -996,12 +2197,19 @@ if (typeof module !== 'undefined') module.exports = BRS;
       if (v === e.mrna[e.ci]) { mu.txok = true; fb = ''; }
       else fb = (v.indexOf('T') >= 0 ? 'RNA has no T. Where DNA would use T, RNA uses U. ' : '') + 'Pair each template base with its partner: A with U, T with A, G with C, C with G.';
     }
-    else if (f === 'join') { const g = norm($('#jw').value); if (g.length < 3) { fb = 'Type the game word exactly as the projector shows it.'; render(); return; } fb = ''; S.s = Object.assign(fresh().s, { game: g, cardId: 1000 + Math.floor(Math.random() * 9000), code: S.s.code }); }
     else if (f === 'code') { const p = BRS.parseCode($('#cc').value); if (!p.ok) { fb = p.why; render(); return; } fb = ''; S.s.code = p.code; S.s.m = []; S.s.yn = []; S.s.done = false; S.s.mu = null; }
     save(); render();
   });
-  function alertMsg(el, why) { const old = document.getElementById('msbad'); if (old) old.remove(); el.focus(); el.insertAdjacentHTML('afterend', '<span id="msbad" class="say warn small" role="status">' + esc(why) + '</span>'); }
-  window.addEventListener('hashchange', function () { fb = ''; claim = null; render(); window.scrollTo(0, 0); });
+  function alertMsg(el, why) { const old = shadow.getElementById('msbad'); if (old) old.remove(); el.focus(); el.insertAdjacentHTML('afterend', '<span id="msbad" class="say warn small" role="status">' + esc(why) + '</span>'); }
+  window.addEventListener('hashchange', function () { if (!view()) return; fb = ''; render(); });
+  /* An iPad that was on the old page's Ember or Mutation tab, or a projector that was running one of those rounds, opens
+     where it was: the old page kept all three rounds at #card and #caller. Once only. */
+  (function () {
+    let b = null; try { b = JSON.parse(localStorage.getItem('codon-bingo-salamander-v1') || 'null'); } catch (e) { /* ignore */ }
+    const hsh = location.hash, s = S.s, c = S.c;
+    if (hsh === '#card' && !(b && b.s && b.s.game) && s.code && (s.tab === 'ember' || s.tab === 'mutation')) { const to = s.tab; s.tab = 'classic'; save(); location.replace('#' + to); }
+    else if (hsh === '#caller' && !(b && b.c && b.c.on) && c.on && (c.round === 'ember' || c.round === 'mutation')) location.replace('#' + (c.round === 'mutation' ? 'mutationboard' : 'emberboard'));
+  })();
   render();
   (function () { const gm = document.getElementById('gm'); if (gm) gm.textContent = BRS.fingerprint(); })();
 })();
