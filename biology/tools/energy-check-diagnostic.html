@@ -178,13 +178,13 @@ button{font:inherit;cursor:pointer}
 
 <!-- ========== RESULTS ========== -->
 <section id="results" class="hidden">
-  <h1>What this maps, and where to start</h1>
+  <h1>Eight ideas, and the order to meet them in</h1>
   <p class="lede" id="summary"></p>
   <div class="grid" id="resultGrid"></div>
   <p class="fine">The outlined tiles are the ones worth a weekend. The filled ones you can skip.</p>
-  <h2>Where your hands go first</h2>
+  <h2>Take them in this order</h2>
   <div id="bands"></div>
-  <h2>How the Checkpoint asks Chapter 6</h2>
+  <h2>What Checkpoint Chapter 6 does with this</h2>
   <p>Checkpoint Chapter 6 sits on the NOVA Canvas Quizzes tab. Unlimited attempts, highest score kept, and it shows the right answer after every try. Take it cold, work the drawings above, take it again. Seven of its thirty-seven questions put a graph in front of you &mdash; an energy diagram with its arrows lettered, a rate curve that levels off, temperature and pH profiles &mdash; and ask you to read ΔG, activation energy or an optimum straight off it, so practise on your own drawings until the arrows mean something without a label.</p>
   <p>One thing in Unit 6 is built to be handled rather than read. <a href="water-patch.html">The Water Patch</a>, Module 2, folds a protein in water and then runs an enzyme through induced fit, hydrolysis and release, one step at a time. When Unit 7 starts, <a href="organelles-energy.html">the Energy Patch</a> follows the ATP this chapter spends back to where a cell makes it.</p>
   <p style="margin-top:1.8rem"><button class="ghost" id="again">Run the check again</button></p>
@@ -246,7 +246,7 @@ function choose(n){
   $("whyTag").textContent=(n===it.a)?"Right — and here is why":"The reasoning";
   $("whyText").textContent=it.w;
   $("why").classList.remove("hidden");
-  $("next").textContent=(i===ITEMS.length-1)?"See what it found":"Next";
+  $("next").textContent=(i===ITEMS.length-1)?"See the map":"Next";
   $("next").classList.remove("hidden");
   save();
 }
@@ -272,8 +272,8 @@ function finish(){
   $("summary").textContent=
     total+" of "+ITEMS.length+" correct. "+
     (weak===0?"Nothing here is asking for a weekend. Take the two lowest tiles, work their drawings once, and give the rest of your time to the Checkpoint itself. This is a map of where your time goes rather than a score, so run it again another day, rested, and see whether it still reads the same."
-     :weak===1?"One of the eight is where your studying starts. Its drawing is below and the other seven are close enough to leave alone. This is a map rather than a score, so run it again on a different day, after a proper night's sleep, to see whether that one holds."
-     :(weak===BANDS.length?"All eight are":weak+" of the eight are")+" where your studying starts. Take them one at a time in the order below. Work two of the drawings, then come back to this on another day and rested — it is a map of where your time goes, and the map only reads true when you are fresh.");
+     :weak===1?"One of the eight is the one that wants an hour. Its drawing is below and the other seven are close enough to leave alone. This is a map rather than a score, so run it again on a different day, after a proper night's sleep, to see whether that one holds."
+     :(weak===BANDS.length?"All eight":weak+" of the eight")+" want an hour. Take them one at a time in the order below. Work two of the drawings, then come back to this on another day and rested — it is a map of where your time goes, and the map only reads true when you are fresh.");
   const g=$("resultGrid");g.innerHTML="";
   BANDS.forEach((b,n)=>g.appendChild(tile(b,n,scores[n])));
   const holder=$("bands");holder.innerHTML="";
@@ -281,8 +281,8 @@ function finish(){
     const sec=document.createElement("section");
     sec.className="band"+(s<=1?" flag":"");
     sec.innerHTML='<h3>'+b.name+'</h3><p class="verdict">'+s+' of 3 — '+
-      (s===3?"this one is yours":s===2?"one loose end":"start your studying here")+'</p>'+
-      (s<3?'<div class="do"><h4>Draw it before you read it</h4><p>'+b.task+'</p></div>':'');
+      (s===3?"you have this":s===2?"one piece missing":"this one wants an hour")+'</p>'+
+      (s<3?'<div class="do"><h4>Put a pencil on it</h4><p>'+b.task+'</p></div>':'');
     holder.appendChild(sec);
   });
   window.scrollTo(0,0);

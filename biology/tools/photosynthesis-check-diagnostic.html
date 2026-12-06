@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Twenty-four questions across the eight ideas of Campbell Chapter 8 - the chloroplast's two rooms, pigments and the spectrum, photosystem II and water, photosystem I and the handover, cyclic flow, the thylakoid gradient, the Calvin cycle, and rubisco's fork into photorespiration, C4 and CAM - each one answered with the reasoning and followed by something to draw. Nothing is submitted.">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/photosynthesis-check-diagnostic.html">
+<meta name="author" content="J. R. Schwebach">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Photosynthesis Check - The Eight Ideas Behind Chapter 8">
+<meta property="og:description" content="Twenty-four questions across the eight ideas of Campbell Chapter 8 - the chloroplast's two rooms, pigments and the spectrum, photosystem II and water, photosystem I and the handover, cyclic flow, the thylakoid gradient, the Calvin cycle, and rubisco's fork into photorespiration, C4 and CAM - each one answered with the reasoning and followed by something to draw. Nothing is submitted.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/photosynthesis-check-diagnostic.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Photosynthesis Check | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;
+  --card:#FFFFFF;
+  --ink:#1D1A15;
+  --ink-soft:#5A544A;
+  --bond:#1F7A8C;
+  --bond-soft:#DEEBEE;
+  --shell:#D2CCC0;
+  --rule:#DDD8CE;
+  --flag:#B85042;
+  --flag-soft:#F7E9E6;
+  --solid:#3F7A55;
+  --solid-soft:#E2EDE6;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15130F;
+    --card:#1D1A15;
+    --ink:#EDE9E1;
+    --ink-soft:#A8A198;
+    --bond:#6FC0CE;
+    --bond-soft:#172E33;
+    --shell:#423D34;
+    --rule:#332E27;
+    --flag:#E08A7C;
+    --flag-soft:#2E1E1A;
+    --solid:#7FC395;
+    --solid-soft:#18291E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15130F;--card:#1D1A15;--ink:#EDE9E1;--ink-soft:#A8A198;
+  --bond:#6FC0CE;--bond-soft:#172E33;--shell:#423D34;--rule:#332E27;
+  --flag:#E08A7C;--flag-soft:#2E1E1A;--solid:#7FC395;--solid-soft:#18291E;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:18px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:46rem;margin:0 auto;padding:2rem 1.15rem 5rem}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.75rem,5.5vw,2.5rem);
+  line-height:1.1;letter-spacing:-0.015em;margin:0 0 .75rem}
+h2{font-family:var(--sans);font-weight:600;font-size:1.2rem;letter-spacing:-0.01em;margin:2.5rem 0 .6rem}
+p{margin:0 0 1rem;max-width:36rem}
+.lede{font-size:1.06rem;color:var(--ink-soft)}
+.fine{font-size:.9rem;color:var(--ink-soft);line-height:1.45}
+.sop-back{display:inline-block;margin:0 0 .9rem;font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--bond);text-decoration:none}
+.sop-back:hover{text-decoration:underline}
+.sop-eyebrow{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .35rem}
+.sop-foot{margin-top:2.6rem;padding-top:.9rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.82rem;line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+
+/* ---- tile grid : one card per idea, coloured the way the board is coloured ---- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:1.6rem 0 1.8rem}
+@media (max-width:34rem){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:24rem){.grid{grid-template-columns:repeat(2,1fr)}}
+.tile{
+  position:relative;background:var(--card);border:1.5px solid var(--shell);
+  border-left:5px solid var(--accent,var(--shell));
+  border-radius:3px;padding:.7rem .6rem .6rem;min-height:6rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.tile .idx{font-family:var(--sans);font-size:.7rem;font-weight:600;color:var(--ink-soft)}
+.tile .sym{font-family:var(--sans);font-size:1.35rem;font-weight:700;line-height:1;margin:.2rem 0 .3rem;letter-spacing:-0.01em;color:var(--accent,var(--ink))}
+.tile .nm{font-family:var(--sans);font-size:.74rem;font-weight:500;color:var(--ink-soft);line-height:1.25}
+.tile.solid{background:var(--solid-soft);border-color:var(--solid)}
+.tile.mid{background:var(--bond-soft);border-color:var(--bond)}
+.tile.flag{background:var(--flag-soft);border-color:var(--flag);border-width:2.5px;border-left-width:5px}
+.tile .score{position:absolute;top:.55rem;right:.6rem;font-family:var(--sans);
+  font-size:.72rem;font-weight:700;color:var(--ink-soft)}
+
+/* ---- buttons ---- */
+button{font:inherit;cursor:pointer}
+.go{
+  font-family:var(--sans);font-weight:600;font-size:1rem;
+  background:var(--bond);color:var(--paper);border:none;border-radius:3px;
+  padding:.85rem 1.5rem;min-height:3rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#12100D}}
+:root[data-theme="dark"] .go{color:#12100D}
+.go:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--bond);outline-offset:2px}
+.ghost{background:none;border:1.5px solid var(--rule);color:var(--ink);
+  font-family:var(--sans);font-weight:600;font-size:.92rem;border-radius:3px;padding:.7rem 1.15rem;min-height:2.75rem}
+
+/* ---- question ---- */
+.bar{height:4px;background:var(--rule);border-radius:2px;overflow:hidden;margin-bottom:1rem}
+.bar i{display:block;height:100%;background:var(--bond);transition:width .25s}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--ink-soft);
+  border-bottom:1.5px solid var(--rule);padding-bottom:.5rem;margin-bottom:1.4rem}
+.q{font-size:1.2rem;line-height:1.45;margin:0 0 1.3rem;max-width:34rem}
+.opts{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.2rem}
+.opt{
+  text-align:left;background:var(--card);border:1.5px solid var(--rule);
+  border-radius:3px;padding:.85rem 1rem;min-height:3.1rem;color:var(--ink);
+  font-family:var(--serif);font-size:1rem;line-height:1.4;width:100%;
+}
+.opt:hover:not(:disabled){border-color:var(--bond)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:var(--solid);background:var(--solid-soft);font-weight:600}
+.opt.wrong{border-color:var(--flag);background:var(--flag-soft)}
+.why{background:var(--card);border:1.5px solid var(--rule);border-left:5px solid var(--bond);
+  border-radius:3px;padding:1rem 1.1rem;margin-bottom:1.2rem}
+.why .tag{display:block;font-family:var(--sans);font-size:.76rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.4rem}
+.why p{margin:0;font-size:1rem;line-height:1.5}
+
+/* ---- results ---- */
+.band{border-top:1.5px solid var(--rule);padding:1.1rem 0 .3rem}
+.band.flag{border-top-color:var(--flag);border-top-width:2.5px}
+.band h3{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:0 0 .2rem}
+.band .verdict{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink-soft);margin:0 0 .7rem}
+.do{background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:.9rem 1rem}
+.do h4{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .4rem}
+.do p{margin:0;font-size:1rem;line-height:1.5}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="sop-back" href="../de-biology-101-resources.html">&larr; DE Biology 101 Resources</a>
+<p class="sop-eyebrow">Bio Tool #47 &middot; DE Bio 101 Unit 8 &middot; Campbell Chapter 8</p>
+
+
+<!-- ========== INTRO ========== -->
+<section id="intro">
+  <h1>Photosynthesis Check</h1>
+  <p class="lede">A leaf does two separate jobs with one organelle: it turns light into two portable carriers, then spends those carriers building sugar out of air. Chapter 8 keeps the two halves in different rooms and asks you to know which room you are standing in. Twenty-four questions sort out which of the eight ideas you already own. About twenty minutes.</p>
+  <p class="fine">Nothing is submitted. No score leaves this iPad and I never see it. Answer honestly and the result is worth something.</p>
+
+  <div class="grid" id="introGrid"></div>
+
+  <p class="fine" style="margin-bottom:1.6rem">Three questions on each idea. Rubisco gets a tile to itself, because its one imperfection is what C4 and CAM plants exist to work around. My GMU survey data put CAM plants first on the hard list for nine students in ten, and rubisco with the Calvin cycle next at eight in ten, so the last two tiles are where most of the trouble has always been.</p>
+  <button class="go" id="start">Start the check</button>
+</section>
+
+<!-- ========== QUESTION ========== -->
+<section id="quiz" class="hidden">
+  <div class="bar"><i id="fill" style="width:0%"></i></div>
+  <div class="meta"><span id="bandName"></span><span id="counter"></span></div>
+  <p class="q" id="stem"></p>
+  <div class="opts" id="opts"></div>
+  <div class="why hidden" id="why"><span class="tag" id="whyTag"></span><p id="whyText"></p></div>
+  <button class="go hidden" id="next">Next</button>
+</section>
+
+<!-- ========== RESULTS ========== -->
+<section id="results" class="hidden">
+  <h1>From the photon to the sugar, where to put your time</h1>
+  <p class="lede" id="summary"></p>
+  <div class="grid" id="resultGrid"></div>
+  <p class="fine">The outlined tiles are the ones worth a weekend. The filled ones you can skip.</p>
+  <h2>The first two to draw</h2>
+  <div id="bands"></div>
+  <h2>What Chapter 8's figures ask you to read</h2>
+  <p>Checkpoint Chapter 8 sits on the NOVA Canvas Quizzes tab. Unlimited attempts, highest score kept, and it shows the right answer after every try. Take it cold, work the drawings above, take it again. Five of its forty-two questions hang on a figure rather than a sentence &mdash; three on an absorption spectrum laid over an action spectrum, and two on a Calvin cycle whose compounds are lettered instead of named &mdash; so the two drawings that reproduce those figures are worth more than any amount of rereading. Ten of the forty-two sit on the Calvin cycle alone, more than any other idea here, and six more on rubisco's fork.</p>
+  <p>Two things in Unit 8 are built to be handled rather than read. <a href="organelles-energy.html">The Energy Patch</a>, chloroplast tab, runs light through the thylakoid and carbon round the stroma with every ATP and NADPH counted. <a href="respiration-check-diagnostic.html">Respiration Check</a> covers the chapter before this one, and its proton-gradient idea is the same machine you have just met running the other way.</p>
+  <p style="margin-top:1.8rem"><button class="ghost" id="again">Run the check again</button></p>
+</section>
+
+
+<footer class="sop-foot">Unit 8, Photosynthesis &middot; NVCC BIO 101, Campbell Chapter 8 &middot; eight ideas, three questions each, nothing submitted. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>.</footer>
+</div>
+<script>
+const BANDS=[{"id": "thetworoomso", "sym": "thy|str", "name": "The two rooms of a chloroplast, and what each one makes", "color": "#4C5A56", "task": "Draw a chloroplast about twice the size of your thumbnail: two outlines for the envelope, then a stack of five flattened sacs inside. Shade the inside of the sacs one colour and the space around them another, and write on each shaded region what gets made there. Then put one dot where rubisco sits and one dot where the knob of ATP synthase pokes out. If both dots land in the same shaded region, you have the handover right; if they do not, the sugar has no fuel."}, {"id": "lightpigment", "sym": "hν", "name": "Light, pigments, and the colour a leaf throws away", "color": "#C98A2E", "task": "Rule a box with wavelength along the bottom, violet on the left and red on the right. Draw one line for how strongly chlorophyll a absorbs at each colour, then a second line in a different pencil for how fast photosynthesis actually runs. Make the second line sit higher than the first across the green and yellow middle. Then write one sentence under the box naming what has to exist inside the leaf for that gap between your two lines to be there at all."}, {"id": "photosystemi", "sym": "P680", "name": "Photosystem II, and the water that refills it", "color": "#1F7A8C", "task": "Draw photosystem II as a box sitting in the membrane with a pair of chlorophylls at its centre. Draw the arrow for the electron leaving, then the arrow for the electron arriving, and label where the arriving one came from. Then count on the same page: write how many water molecules you must split to replace four departing electrons, and circle the oxygen that comes off as a result. The circle is the only oxygen in this whole unit, so put a box round it too."}, {"id": "photosystemi", "sym": "P700", "name": "Photosystem I, and what the light reactions hand over", "color": "#6B4E8C", "task": "Rule two columns, one headed light reactions and one headed Calvin cycle, and draw one arrow across for each thing handed over. On each arrow write whether it carries energy, electrons, or both. Then draw one electron's path from water to its final carrier as a single unbroken line, and put a small sun above every place along it where a photon has to be spent. Count the suns and write the number down."}, {"id": "cyclicflowan", "sym": "e⁻↺", "name": "Cyclic flow, and why a leaf would want extra ATP", "color": "#8C5222", "task": "Draw the chain once with the electron finishing on NADP⁺, then draw it a second time with the electron looping back into the chain instead. Under each drawing write the same four-line tally: protons pumped, ATP, NADPH, oxygen. Put a bracket round every number that differs between your two tallies, then write one sentence saying what has to be true of a leaf's afternoon for it to want the second drawing."}, {"id": "thegradienti", "sym": "ΔpH", "name": "The gradient in the thylakoid, and the ATP it buys", "color": "#B85042", "task": "Draw the thylakoid membrane as a line, with the sac interior below it and the stroma above. Draw arrows for protons being pumped in, then one arrow for protons coming back out through a knob you draw on the stroma side. Write a pH figure on each side of the line. Now cross the membrane with a wavy line to make it leaky, and go back and change every number your crossing-out affects. Whatever you did not have to change is what light was never paying for."}, {"id": "thecalvincyc", "sym": "C₅+C₁", "name": "The Calvin cycle: fix, reduce, regenerate", "color": "#3F7A55", "task": "Draw the cycle as a ring with three stops on it. Use a pentagon for the five-carbon acceptor and write a three inside each three-carbon molecule. Feed in three carbon dioxides, carry six three-carbon molecules round the ring, let exactly one leave, and rebuild your pentagons out of what is left. Then mark a circle wherever a phosphate is added and a star wherever NADPH is spent, and check that your circles outnumber your stars."}, {"id": "rubiscosfork", "sym": "CO₂|O₂", "name": "Rubisco's fork: photorespiration, C4 and CAM", "color": "#7A5C3E", "task": "Draw rubisco's active site as a notch with two gases queueing for it. Run the carbon dioxide route onward to sugar, and the oxygen route to a salvage step that costs the cell carbon and energy and returns no sugar. Then draw a C4 leaf as two cells side by side and a CAM leaf as one cell split into a night half and a day half, and on each, mark the exact point where carbon dioxide is handed to rubisco. Write under both what that handover is protecting rubisco from."}];
+
+const ITEMS=[{"b": 0, "q": "A cyanobacterium has no chloroplast at all, yet it runs oxygen-releasing photosynthesis. Where does its light-harvesting machinery sit?", "o": ["on the outer surface of its ribosomes", "in folds of the plasma membrane", "free in the cytosol, attached to no membrane", "in channels running through the cell wall"], "a": 1, "w": "Photosynthesis needs a sealed membrane it can build a proton gradient across, and a cyanobacterium uses infolded plasma membrane for exactly that job. A chloroplast does the same work, only with the membrane tucked away inside the organelle. When Unit 16 asks where chloroplasts came from, this shared membrane habit turns out to be part of the evidence."}, {"b": 0, "q": "A plant cell is broken open and its chloroplasts and its mitochondria are separated into two tubes. Both tubes can make ATP. What do the two organelles share that explains this?", "o": ["both contain chlorophyll", "both fix carbon dioxide into sugar", "both enclose a compartment behind a membrane that holds an electron transport chain", "both release oxygen when they are lit"], "a": 2, "w": "ATP synthase needs a sealed compartment and a membrane that can pump protons into it, and both organelles supply precisely that. Chlorophyll, carbon fixation and oxygen release all belong to the chloroplast alone, so none of them can be the shared feature. Unit 16 returns to this point, because two separate organelles running the same trick is a clue about ancestry rather than a coincidence."}, {"b": 0, "q": "The catalytic head of ATP synthase in a chloroplast releases its ATP into one particular compartment, and rubisco has to be paid in that ATP. Which compartment does rubisco work in?", "o": ["the stroma", "the space enclosed inside a thylakoid", "the gap between the inner and outer chloroplast membranes", "the cytosol, just outside the chloroplast"], "a": 0, "w": "The head of chloroplast ATP synthase faces the stroma, so that is where ATP appears and that is where the Calvin cycle has to run. Put rubisco anywhere else and it is stranded from its own fuel, however good the enzyme is. The same reasoning fixes where the matrix enzymes of a mitochondrion sit, which is why Unit 7's compartment map transfers straight across to this one."}, {"b": 1, "q": "A seaweed growing in deep water looks deep red. Which wavelengths is its accessory pigment most likely taking in?", "o": ["red and orange", "yellow and red", "blue and green", "the whole visible range about equally"], "a": 2, "w": "A pigment reflects what it does not absorb, so looking red means red light is bouncing off and the blue-green end is being taken in. That is useful at depth, where blue-green is close to all the light the water has left. Reading a colour backwards like this, as a statement about what a molecule refuses, is a habit worth keeping."}, {"b": 1, "q": "Chlorophyll a on its own cannot account for the full range of wavelengths that drive photosynthesis in a leaf. What accounts for the rest?", "o": ["accessory pigments take in wavelengths chlorophyll a misses and pass the energy along", "bright light reshapes chlorophyll a so that it absorbs more broadly", "oxygen coming off the leaf scatters light into usable wavelengths", "the leaf's surface refracts green light into red light before it is absorbed"], "a": 0, "w": "Carotenoids and chlorophyll b catch what chlorophyll a misses and hand the energy on to the reaction centre, which widens the useful spectrum well past any one pigment's own absorption. That is the whole design of a light-harvesting complex: many antennae feeding a single exit. Refraction cannot change a wavelength, and no amount of light rebuilds a pigment into a different one."}, {"b": 1, "q": "A grower wants the most photosynthesis for the least electricity and must pick one single-colour lamp. Which of these would waste the largest share of its output on a leaf?", "o": ["a red lamp", "a green lamp", "a violet lamp", "a blue lamp"], "a": 1, "w": "Green is the band a leaf reflects rather than absorbs, which is why leaves look green at all, so a green lamp spends most of its energy on light the leaf throws straight back. Violet, blue and red all sit at or near absorption peaks. This is the practical face of an absorption spectrum, and the same reasoning picks a wavelength for any instrument that has to be absorbed in order to work."}, {"b": 2, "q": "A photon strikes a leaf. What is the first thing light itself does, before any gradient, any ATP or any sugar exists?", "o": ["it splits a carbon dioxide molecule", "it reduces NADP⁺ to NADPH", "it pumps a proton across the thylakoid membrane", "it drives an electron out of a reaction-centre chlorophyll"], "a": 3, "w": "Everything downstream is paid for by that first ejected electron: the proton pumping, the gradient, the NADPH, the sugar. Light's one direct job is to lift an electron to an energy it would never reach on its own; the rest of the chain is ordinary chemistry running downhill. Pumping and reducing do happen, but the electron has to leave first for either to be possible."}, {"b": 2, "q": "Photosystem II has just handed an electron to the transport chain. Where does its replacement electron come from?", "o": ["from ATP being hydrolysed inside the thylakoid space", "from the splitting of a water molecule", "from NADPH made earlier in the stroma", "from carbon dioxide arriving through the stomata"], "a": 1, "w": "Photosystem II is the only place in biology that pulls electrons out of water, and that extraction is where every oxygen molecule you have ever breathed came from. The oxygen is a by-product; the electrons are the point. Hold on to the direction, because Unit 7 ran the same atoms the other way, putting electrons onto oxygen to make water."}, {"b": 2, "q": "An alga has a working photosystem I but a defective photosystem II. Which observation would single out that particular fault rather than any other defect?", "o": ["it cannot absorb blue light", "it grows more slowly than a healthy alga", "it releases no oxygen in the light", "it has no thylakoid membranes at all"], "a": 2, "w": "Oxygen release is tied to photosystem II alone, because that is the complex that splits water, so a well-lit flask producing no oxygen points straight at it. Slow growth is certainly true of such an alga, but almost any defect would produce it, so it singles out nothing. A test that only one broken part can explain is worth more than a test that twenty can, and Unit 15 leans on that distinction hard when it sorts out which gene a cancer belongs to."}, {"b": 3, "q": "Follow one electron from water through linear electron flow. Where does it finally come to rest?", "o": ["back in photosystem II, where the cycle began", "in NADPH, bound for the stroma", "in the terminal phosphate of ATP", "in oxygen, forming water"], "a": 1, "w": "In a chloroplast the electron finishes on NADP⁺, making the reducing power the Calvin cycle will spend on carbon. ATP carries energy but no electrons at all, so it can never be an electron's destination, and finishing on oxygen is what respiration does, not photosynthesis. That difference between carrying energy and carrying electrons decides what a cell can do with each carrier, so it is worth getting straight now."}, {"b": 3, "q": "The electrons reaching photosystem I have already given up energy coming down the chain from photosystem II. How does photosystem I raise them high enough to reduce NADP⁺?", "o": ["by coupling them to the hydrolysis of ATP", "by concentrating them against a gradient", "by stripping a second electron out of water", "by absorbing a second photon at its own reaction centre"], "a": 3, "w": "Two photons are spent per electron, one at each photosystem, and that is why the scheme is drawn as a zigzag rather than a single slope. One photon simply cannot lift an electron from water all the way to NADPH. Counting the photons, rather than only naming the parts, is what makes the energetics of this pathway come out right."}, {"b": 3, "q": "A chloroplast is given plenty of carbon dioxide, then the light is switched off. What runs out first and brings the Calvin cycle to a halt?", "o": ["rubisco", "water in the stroma", "ATP and NADPH", "the carbon skeleton of the acceptor"], "a": 2, "w": "The light reactions do not make sugar; they make the ATP and NADPH that the Calvin cycle spends, so cutting the light starves it of both within seconds. The acceptor does drain away as well, but only because regenerating it is itself paid for in ATP, which makes it a consequence rather than the first thing to go. An enzyme is not used up by the reaction it catalyses, so rubisco is still sitting there with nothing to pay it."}, {"b": 4, "q": "Over an hour, a chloroplast's Calvin cycle spends noticeably more ATP than NADPH, and the chloroplast is importing nothing across its envelope. What covers the difference?", "o": ["electrons cycling back from photosystem I into the chain, pumping protons without reducing NADP⁺", "extra water split at photosystem II", "fermentation running in the cytosol", "ATP sent over from the mitochondria"], "a": 0, "w": "Cyclic flow sends photosystem I's electrons back down the chain instead of on to NADP⁺, so it pumps protons and yields ATP with no NADPH to show for it. Splitting more water is the tempting answer and the wrong one, because that raises both products together and leaves the ratio exactly where it was. Any pathway whose two products come out in a fixed ratio needs a bypass like this when the demand is unequal."}, {"b": 4, "q": "A chloroplast is running cyclic electron flow and nothing else. Which measurement would read zero?", "o": ["ATP produced", "protons accumulating in the thylakoid space", "light absorbed by chlorophyll", "oxygen released"], "a": 3, "w": "Cyclic flow never splits water, so no oxygen comes off, and yet protons still move and ATP still appears. That decoupling is why oxygen release and ATP synthesis are not interchangeable measures of photosynthesis, however often they are used as though they were. Choosing a measurement that tracks the one thing you actually care about is a habit the labs ahead will keep asking of you."}, {"b": 4, "q": "Cyclic electron flow earns its keep under which of these conditions?", "o": ["carbon dioxide is plentiful and the Calvin cycle is running flat out", "the leaf has just been carried into deep shade", "the stomata are shut and carbon fixation has slowed, leaving NADPH unspent", "the leaf is in complete darkness"], "a": 2, "w": "With NADP⁺ already loaded and nowhere for its electrons to go, linear flow backs up, and routing electrons round in a circle keeps the gradient and the ATP coming anyway. A shut stoma on a hot midday is exactly that situation, which is why cyclic flow turns up in the same conversation as C4 and CAM plants. A fast-running cycle spends both carriers evenly and needs no bypass, and in the dark nothing flows at all."}, {"b": 5, "q": "Electron transport in a chloroplast pumps protons. In which direction, and into what?", "o": ["out of the cytosol and into the stroma", "out of a thylakoid and into the stroma", "out of the stroma and into the space enclosed inside a thylakoid", "out of the stroma and into the cytosol"], "a": 2, "w": "Protons are driven into the flattened sac, so the thylakoid interior becomes the acidic compartment and the stroma the alkaline one. It is the mirror image of a mitochondrion, where protons are pushed outward into the intermembrane space; the return trip out of the sac and through ATP synthase is what the gradient is later spent on. Both organelles are doing one thing, which is packing protons into the smallest sealed space available."}, {"b": 5, "q": "A mitochondrion and a chloroplast make most of their ATP by the same mechanism. What is that mechanism called when the energy driving it arrives as light?", "o": ["photophosphorylation", "fermentation", "substrate-level phosphorylation", "carbon fixation"], "a": 0, "w": "Photophosphorylation and oxidative phosphorylation are the same machine with different energy sources upstream: a proton gradient spun into ATP by ATP synthase. Only the origin of the electrons differs. If you learned the mitochondrial version in Unit 7, you already own most of this one, and you should expect the Checkpoint to ask you to say so."}, {"b": 5, "q": "A chemical is added that makes the thylakoid membrane freely permeable to protons, leaving every protein in it intact. What happens in the light?", "o": ["electron transport stops, but ATP synthesis carries on", "the chloroplast makes more ATP than it did before", "both electron transport and ATP synthesis carry on unchanged", "electrons keep flowing and oxygen is still released, but ATP synthesis collapses"], "a": 3, "w": "ATP synthase is paid in protons crossing at one particular place, so a membrane that leaks them everywhere earns nothing, even while the chain runs and water is still being split. The gradient is the currency, and the membrane is what makes it a currency at all. The same uncoupling trick on a mitochondrion gives the same result, and a cell that deliberately leaks protons produces heat instead of ATP."}, {"b": 6, "q": "Carbon dioxide is joined to a five-carbon acceptor, and the six-carbon product breaks apart at once into two three-carbon molecules. What is that acceptor?", "o": ["pyruvate", "glyceraldehyde 3-phosphate", "starch", "ribulose bisphosphate"], "a": 3, "w": "RuBP is the five-carbon molecule rubisco holds ready, and its six-carbon product is so unstable that it splits before anyone can isolate it. Counting carbons through this one step is the fastest way to keep fixation and reduction apart in your head. Unit 7 had you counting carbon out of a cycle as carbon dioxide; here you count it in."}, {"b": 6, "q": "Three carbon dioxide molecules are fixed and six molecules of G3P are produced. Only one of the six leaves the cycle. What becomes of the other five?", "o": ["they are rebuilt into three molecules of the five-carbon acceptor", "they are oxidised back to carbon dioxide", "they are exported to the mitochondria", "they are stored as starch inside the thylakoid"], "a": 0, "w": "Fifteen carbons sitting in five G3P are reshuffled into three five-carbon acceptors, and that regeneration is what makes the pathway a cycle rather than a line. It is also where most of the ATP goes, which is why only the sixth G3P counts as profit. Every cycle you meet later carries this same hidden cost of putting its own starting material back."}, {"b": 6, "q": "The Calvin cycle needs both ATP and NADPH overall, but one of its three stages spends ATP with no NADPH alongside. Which stage is that?", "o": ["the release of oxygen", "the regeneration of the acceptor", "the fixation of carbon dioxide onto the acceptor", "the reduction of 3-phosphoglycerate to G3P"], "a": 1, "w": "Reduction spends both carriers; regeneration spends ATP alone, phosphorylating the rearranged sugars back into the acceptor; fixation itself is spontaneous and costs neither. Oxygen never appears anywhere in this half of photosynthesis, which the Checkpoint likes to test by slipping it into a list of things the cycle supposedly does. Knowing which stage costs what is what lets you predict where a shortage will bite first."}, {"b": 7, "q": "Rubisco will accept either of two gases at its active site. When it takes the wrong one, what has it just begun?", "o": ["the fixing of nitrogen", "photorespiration, which costs the cell carbon and energy and yields no sugar", "the release of oxygen from water", "the Calvin cycle running backwards"], "a": 1, "w": "Oxygen competes with carbon dioxide for the same site, and the oxygenated product has to be salvaged at a loss, so a hot bright afternoon with the stomata shut is expensive for a C3 plant. An enzyme that cannot fully tell two substrates apart is a permanent tax on the pathway it serves. Unit 17 comes back to this, because an imperfection this old and this widespread says something about the air life started in."}, {"b": 7, "q": "A C4 plant and a CAM plant solve the same problem by different means. What is the problem?", "o": ["too little light reaching the lower leaves", "a shortage of NADPH in the stroma", "too little rubisco in the bundle sheath", "keeping carbon dioxide high at rubisco while the stomata stay shut against water loss"], "a": 3, "w": "Both strategies trap carbon dioxide first with an enzyme that will not touch oxygen, then release it to rubisco where or when it is concentrated: C4 separates the two steps in space, between cells, and CAM separates them in time, between night and day. Neither plant has given rubisco up, which is the detail most often got wrong. Two unrelated answers to one pressure is the shape of convergent evolution, and Unit 16 takes that up directly."}, {"b": 7, "q": "Carbon dioxide in a growth chamber is doubled. Which plant gains the least from it?", "o": ["a C4 grass", "a C3 plant in cool, moist conditions", "a C3 crop in a hot, bright summer", "all three gain about equally"], "a": 0, "w": "A C4 plant already concentrates carbon dioxide at rubisco, so its enzyme was never short of substrate and extra supply in the air changes little, while a C3 plant's rubisco is relieved of competition from oxygen and gains a great deal. Whoever has already solved a problem gains least when that problem eases. That asymmetry is why rising carbon dioxide is expected to shift which plants outcompete which, a question Unit 17 gives you the tools for."}];
+const $=id=>document.getElementById(id);
+let i=0,answers=new Array(ITEMS.length).fill(null);
+
+function tile(b,idx,score){
+  const d=document.createElement("div");
+  d.className="tile";
+  d.style.setProperty("--accent",b.color);
+  if(score!==undefined){
+    if(score===3)d.classList.add("solid");
+    else if(score===2)d.classList.add("mid");
+    else d.classList.add("flag");
+  }
+  d.innerHTML='<span class="idx">'+(idx+1)+'</span>'+
+    (score!==undefined?'<span class="score">'+score+'/3</span>':'')+
+    '<span class="sym">'+b.sym+'</span><span class="nm">'+b.name+'</span>';
+  return d;
+}
+BANDS.forEach((b,n)=>$("introGrid").appendChild(tile(b,n)));
+
+function render(){
+  const it=ITEMS[i];
+  $("bandName").textContent=BANDS[it.b].name;
+  $("counter").textContent=(i+1)+" of "+ITEMS.length;
+  $("fill").style.width=(i/ITEMS.length*100)+"%";
+  $("stem").textContent=it.q;
+  $("why").classList.add("hidden");
+  $("next").classList.add("hidden");
+  const box=$("opts");box.innerHTML="";
+  it.o.forEach((text,n)=>{
+    const btn=document.createElement("button");
+    btn.className="opt";btn.type="button";btn.textContent=text;
+    btn.addEventListener("click",()=>choose(n));
+    box.appendChild(btn);
+  });
+  window.scrollTo(0,0);
+}
+
+function choose(n){
+  const it=ITEMS[i];
+  answers[i]=(n===it.a);
+  [...$("opts").children].forEach((b,k)=>{
+    b.disabled=true;
+    if(k===it.a)b.classList.add("right");
+    else if(k===n)b.classList.add("wrong");
+  });
+  $("whyTag").textContent=(n===it.a)?"Right — and here is why":"The reasoning";
+  $("whyText").textContent=it.w;
+  $("why").classList.remove("hidden");
+  $("next").textContent=(i===ITEMS.length-1)?"Show me the eight":"Next";
+  $("next").classList.remove("hidden");
+  save();
+}
+
+$("next").addEventListener("click",()=>{
+  if(i===ITEMS.length-1){finish();}
+  else{i++;render();save();}
+});
+
+$("start").addEventListener("click",()=>{
+  $("intro").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();
+});
+
+function finish(){
+  $("quiz").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  const scores=BANDS.map((b,n)=>
+    ITEMS.reduce((s,it,k)=>s+((it.b===n&&answers[k])?1:0),0));
+  const total=scores.reduce((a,c)=>a+c,0);
+  const weak=scores.filter(s=>s<=1).length;
+  $("summary").textContent=
+    total+" of "+ITEMS.length+" correct. "+
+    (weak===0?"No idea here is down to its last question. Take the two lowest tiles anyway, draw them once, and spend the rest of the week on the Checkpoint's figures. What this gives you is a map of where your hour goes, not a score, so run it on another day when you are rested and see whether the map still reads the same."
+     :weak===1?"One of the eight is where to put the hour. Its drawing is below; the other seven are close enough to leave. What this gives you is a map rather than a score, so run it again on a different day and properly rested, and see whether that one idea still stands out."
+     :(weak===BANDS.length?"All eight are":weak+" of the eight are")+" down to one question or none. Take them one at a time in the order below, and start by drawing two of them rather than rereading anything. Then come back to this on another day and rested, because the map only reads true when you are fresh.");
+  const g=$("resultGrid");g.innerHTML="";
+  BANDS.forEach((b,n)=>g.appendChild(tile(b,n,scores[n])));
+  const holder=$("bands");holder.innerHTML="";
+  BANDS.map((b,n)=>({b,n,s:scores[n]})).sort((x,y)=>x.s-y.s).forEach(({b,n,s})=>{
+    const sec=document.createElement("section");
+    sec.className="band"+(s<=1?" flag":"");
+    sec.innerHTML='<h3>'+b.name+'</h3><p class="verdict">'+s+' of 3 — '+
+      (s===3?"you can run this one":s===2?"one handover missing":"clear your desk for this")+'</p>'+
+      (s<3?'<div class="do"><h4>Trace it, arrow by arrow</h4><p>'+b.task+'</p></div>':'');
+    holder.appendChild(sec);
+  });
+  window.scrollTo(0,0);
+  save();
+}
+
+$("again").addEventListener("click",()=>{
+  i=0;answers.fill(null);
+  $("results").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  render();save();
+});
+
+function save(){
+  try{localStorage.setItem("photosynthesisCheckDE_v1",JSON.stringify({i,answers}));}catch(e){}
+}
+try{
+  const raw=localStorage.getItem("photosynthesisCheckDE_v1");
+  if(raw){
+    const st=JSON.parse(raw);
+    if(st&&Array.isArray(st.answers)&&st.answers.length===ITEMS.length&&st.answers.some(a=>a!==null)){
+      answers=st.answers;i=Math.min(st.i||0,ITEMS.length-1);
+      $("start").textContent="Pick up where you left off";
+    }
+  }
+}catch(e){}
+</script>
+</body>
+</html>
