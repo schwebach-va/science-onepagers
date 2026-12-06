@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <link rel="canonical" href="https://scienceonepagers.org/biology/tools/follow-the-carbon.html">
-<meta name="description" content="Follow the Carbon: one glucose, followed carbon by carbon through cellular respiration: glycolysis, pyruvate oxidation, the citric acid cycle, and the electron carriers that power most of the ATP. Only three things are tracked: carbon, ATP and electron carriers, with a running ledger beside every step. DE Biology 101, Campbell Chapters 7 and 8. Nothing is saved or submitted.">
+<meta name="description" content="Follow the Carbon: six carbons followed out of one glucose through cellular respiration (glycolysis, pyruvate oxidation, the citric acid cycle, and the carriers that power most of the ATP), then back in through photosynthesis (the light reactions and the Calvin cycle on six CO2). Only three things are tracked: carbon, ATP and electron carriers, with a running ledger beside every step. DE Biology 101, Campbell Chapters 7 and 8. Nothing is saved or submitted.">
 <meta name="author" content="J. R. Schwebach">
 <meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
-<title>Follow the Carbon: carbon, ATP and electron carriers through cellular respiration | Science One-Pagers</title>
+<title>Follow the Carbon: carbon, ATP and electron carriers through cellular respiration and photosynthesis | Science One-Pagers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -106,6 +106,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dtab tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .sop-foot{margin-top:1.6rem;padding-top:.7rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.8rem;line-height:1.5;color:var(--ink-soft)}
 .sop-foot a{color:inherit}
+.ledgers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.7rem;align-items:start}
+.ledgers .ledger{position:static}
+.ledgers .lrows{display:block}
+.gf{border:1.5px solid var(--rule);border-radius:8px;padding:.7rem .75rem .8rem;margin-top:.6rem;display:grid;gap:.4rem}
+.gf .choices{margin-top:0}
+.gf .choice{font-size:.98rem}
 #teacher{margin-top:1rem;background:var(--gold-soft);border:1.5px solid var(--gold-ink);border-radius:8px;padding:.8rem .9rem;font-size:.95rem}
 #teacher h2{margin-top:0}
 #teacher li{margin-bottom:.3rem}
@@ -114,14 +120,14 @@ button{font:inherit;cursor:pointer;color:inherit}
   .ledger{position:static}
   .lrows{display:grid;grid-template-columns:repeat(2,1fr);gap:0 .9rem}
 }
-@media (max-width:700px){.choices{grid-template-columns:1fr}.secbar a,.secbar span{font-size:.86rem}}
+@media (max-width:700px){.ledgers{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.secbar a,.secbar span{font-size:.86rem}}
 @media (max-width:460px){.lrows{grid-template-columns:1fr}}
 html.proj .say{font-size:1.4rem}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Science One-Pagers">
-<meta property="og:title" content="Follow the Carbon: carbon, ATP and electron carriers through cellular respiration">
-<meta property="og:description" content="One glucose, followed carbon by carbon through glycolysis, pyruvate oxidation and the citric acid cycle, with a running ledger of carbon, ATP and electron carriers.">
+<meta property="og:title" content="Follow the Carbon: carbon, ATP and electron carriers through cellular respiration and photosynthesis">
+<meta property="og:description" content="Six carbons followed out of one glucose through cellular respiration and back in through the Calvin cycle, with a running ledger of carbon, ATP and electron carriers.">
 <meta property="og:url" content="https://scienceonepagers.org/biology/tools/follow-the-carbon.html">
 <meta property="og:image" content="https://scienceonepagers.org/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -140,14 +146,14 @@ html.proj .say{font-size:1.4rem}
   </div>
   <nav class="secbar" aria-label="Sections">
     <a href="#respiration" aria-current="true">1 &middot; Cellular respiration<small>one glucose, six carbons out</small></a>
-    <span>2 &middot; Photosynthesis<small>coming 12/14</small></span>
+    <a href="#photosynthesis">2 &middot; Photosynthesis<small>six CO&#8322;, six carbons back in</small></a>
   </nav>
 
   <section class="panel"><div id="root"><noscript>JavaScript needs to be turned on for the carbon model to run.</noscript></div></section>
 
   <div id="teacher" class="hidden"></div>
 
-  <footer class="sop-foot">Bio Tool #48 &middot; DE Biology 101 Units 7&ndash;8 &middot; Campbell Ch. 7&ndash;8 &middot; SOL BIO.2e &middot; AP Bio Topics 3.4&ndash;3.5 (3.4.A&ndash;B, 3.5.A&ndash;B) &middot; nothing is saved or submitted. ATP counts follow Campbell, <i>Biology in Focus</i>, Concepts 7.2&ndash;7.4. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>.</footer>
+  <footer class="sop-foot">Bio Tool #48 &middot; DE Biology 101 Units 7&ndash;8 &middot; Campbell Ch. 7&ndash;8 &middot; SOL BIO.2e &middot; AP Bio Topics 3.4&ndash;3.5 (3.4.A&ndash;B, 3.5.A&ndash;B) &middot; nothing is saved or submitted. Counts follow Campbell, <i>Biology in Focus</i>, Concepts 7.2&ndash;7.4 and 8.1&ndash;8.3. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>.</footer>
 </div>
 <script>
 (function(){
@@ -158,8 +164,9 @@ html.proj .say{font-size:1.4rem}
      ATP               = star (ADP: the same star, empty, dashed outline)
      NAD+ / NADH       = hexagon, empty / filled with two white dots
      FAD / FADH2       = square,  empty / filled with two white dots
+     NADP+ / NADPH     = triangle, empty / filled with two white dots (photosynthesis)
    Everything else about a molecule is left out on purpose. */
-const INK="#1D1A15",SOFT="#5A544A",BOND="#1F7A8C",BONDS="#DEEBEE",GOLD="#7A5212",SHELL="#D2CCC0",BODY="#EDE8DD",MATRIX="#F7F3EA",STAR="#F2B01E",FADC="#7B4FA8",TRACK="#DCD5C5";
+const INK="#1D1A15",SOFT="#5A544A",BOND="#1F7A8C",BONDS="#DEEBEE",GOLD="#7A5212",SHELL="#D2CCC0",BODY="#EDE8DD",MATRIX="#F7F3EA",STAR="#F2B01E",FADC="#7B4FA8",TRACK="#DCD5C5",GREEN="#3F7A55",LEAF="#E2EDE6",STROMA="#F1F6F2";
 let Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:()=>null};}
 const PROJ=Q.get("projector")==="1",TEACHER=Q.get("teacher")==="1";
 if(PROJ)document.documentElement.classList.add("proj");
@@ -191,6 +198,22 @@ const KEYOF=k=>k==="cac1"||k==="cac2"?"cac":k;
 function ledgerAt(key,p){return apply(BASE[key],EV[KEYOF(key)],p);}
 const TOTAL={direct:END.cac2.made-END.cac2.spent,carriers:END.oxp.ox,all:END.cac2.made-END.cac2.spent+END.oxp.ox};
 
+/* ================= the model: six CO2, the same six carbons coming back =================
+   cin = CO2 still to come in, fix = carbons fixed in molecules, made/spent = ATP, nadph/nused = NADPH,
+   o2 = O2 released, sugar = carbons that have left the cycle as sugar. Same rule: one event list per box. */
+const P0={cin:6,fix:0,made:0,spent:0,nadph:0,nused:0,o2:0,sugar:0};
+const r3=v=>Math.round(v*1000)/1000;
+EV.lr=[{at:.22,d:{o2:6}}];
+for(let i=0;i<18;i++)EV.lr.push({at:r3(.30+.02*i),d:{made:1}});
+for(let i=0;i<12;i++)EV.lr.push({at:r3(.68+.02*i),d:{nadph:1}});
+EV.fix=[];for(let i=0;i<6;i++)EV.fix.push({at:r3(.12+.14*i),d:{cin:-1,fix:1}});
+EV.red=[];for(let j=0;j<12;j++){EV.red.push({at:r3(.10+.065*j),d:{spent:1}});EV.red.push({at:r3(.13+.065*j),d:{nused:1}});}
+EV.out=[{at:.30,d:{sugar:6}}];for(let j=0;j<6;j++)EV.out.push({at:r3(.52+.05*j),d:{spent:1}});
+EV.link=[];
+END.ps0=P0;END.lr=apply(END.ps0,EV.lr,1);END.fix=apply(END.lr,EV.fix,1);END.red=apply(END.fix,EV.red,1);END.out=apply(END.red,EV.out,1);
+BASE.lr=END.ps0;BASE.fix=END.lr;BASE.red=END.fix;BASE.out=END.red;BASE.link={};
+const TOTALP={atp:END.out.spent,nadph:END.out.nused,co2:END.out.fix,o2:END.out.o2};
+
 /* ================= shapes ================= */
 let UID=0;
 function ball(x,y,o){o=o||{};const r=o.r||13;return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${o.h?"#fff":INK}" stroke="${INK}" stroke-width="${o.h?3:1.5}"${o.op!=null?` opacity="${r1(o.op)}"`:""}/>`;}
@@ -208,6 +231,9 @@ function hex(x,y,R,ch,o){o=o||{};const d=hexPath(x,y,R);ch=ch==null?1:cl(ch);
   return `<g${o.op!=null?` opacity="${r1(o.op)}"`:""}><path d="${d}" fill="#fff" stroke="${BOND}" stroke-width="3" stroke-linejoin="round"/>`+(ch>0?`<path d="${d}" fill="${BOND}" opacity="${r1(ch)}"/>`+(ch>.6?dotsIn(x,y,R):""):"")+`</g>`;}
 function sqr(x,y,R,ch,o){o=o||{};ch=ch==null?1:cl(ch);const b=`x="${r1(x-R)}" y="${r1(y-R)}" width="${2*R}" height="${2*R}" rx="4"`;
   return `<g${o.op!=null?` opacity="${r1(o.op)}"`:""}><rect ${b} fill="#fff" stroke="${FADC}" stroke-width="3"/>`+(ch>0?`<rect ${b} fill="${FADC}" opacity="${r1(ch)}"/>`+(ch>.6?dotsIn(x,y,R):""):"")+`</g>`;}
+function triPath(x,y,R){return `M${r1(x)},${r1(y-R)}L${r1(x+R*.95)},${r1(y+R*.72)}L${r1(x-R*.95)},${r1(y+R*.72)}Z`;}
+function tri(x,y,R,ch,o){o=o||{};const d=triPath(x,y,R);ch=ch==null?1:cl(ch);
+  return `<g${o.op!=null?` opacity="${r1(o.op)}"`:""}><path d="${d}" fill="#fff" stroke="${GREEN}" stroke-width="3" stroke-linejoin="round"/>`+(ch>0?`<path d="${d}" fill="${GREEN}" opacity="${r1(ch)}"/>`+(ch>.6?dotsIn(x,y+R*.3,R*.86):""):"")+`</g>`;}
 function wordchip(x,y,str,o){o=o||{};const w=o.w||(str.length*11+20);
   return `<g${o.op!=null?` opacity="${r1(o.op)}"`:""}><rect x="${r1(x-w/2)}" y="${r1(y-16)}" width="${w}" height="32" rx="8" fill="${o.fill||"#fff"}" stroke="${INK}" stroke-width="2"/>`+tx(x,y+6.5,18,str,{f:o.f||INK})+`</g>`;}
 const SP=32,RING=SP/(Math.PI/3);                        /* chain spacing; ring radius that gives the same spacing along the arc */
@@ -217,7 +243,19 @@ function arcPts(n,cx,ytop,kappa){const a=[];for(let k=0;k<n;k++){const s=(k-(n-1
 function ringDraw(cx,cy,o){const pts=arcPts(6,cx,cy-RING,1/RING);let h=bond(pts[5],pts[0]);return h+drawChain(pts,o);}
 
 /* ================= the cell map ================= */
+function mapPS(place){
+  const lit=k=>place===k;
+  const pill=(x,y,s,on)=>{const w=s.length*10.4+22;return (on?`<rect x="${r1(x-w/2)}" y="${y-16}" width="${r1(w)}" height="32" rx="8" fill="${INK}"/>`:"")+tx(x,y+6,18,s,{f:on?"#fff":SOFT,w:on?700:600});};
+  let h=`<svg viewBox="0 0 700 104" role="img" aria-label="Chloroplast map. Lit: ${place==="thylakoid"?"the thylakoids":place==="stroma"?"the stroma":"nothing yet"}.">`;
+  h+=`<rect x="5" y="5" width="690" height="94" rx="42" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
+  h+=`<rect x="196" y="13" width="372" height="78" rx="39" fill="${lit("stroma")?BONDS:LEAF}" stroke="${INK}" stroke-width="2.5"/>`;
+  [240,296,352].forEach(gx=>{[28,45,62].forEach(gy=>{h+=`<rect x="${gx-23}" y="${gy}" width="46" height="13" rx="6.5" fill="${lit("thylakoid")?BOND:"#fff"}" stroke="${INK}" stroke-width="2"/>`;});});
+  h+=pill(104,52,"thylakoid",lit("thylakoid"))+`<line x1="164" y1="52" x2="215" y2="52" stroke="${lit("thylakoid")?INK:SOFT}" stroke-width="2"/>`;
+  h+=pill(470,52,"stroma",lit("stroma"));
+  h+=tx(630,58,18,"plant cell",{f:SOFT,w:600});
+  return h+`</svg>`;}
 function mapSVG(place){
+  if(place==="thylakoid"||place==="stroma")return mapPS(place);
   const lit=k=>place===k;
   const pill=(x,y,lines,on)=>{const w=Math.max.apply(null,lines.map(s=>s.length))*10.4+22,hh=lines.length*22+10;
     let h=on?`<rect x="${r1(x-w/2)}" y="${r1(y-hh/2)}" width="${r1(w)}" height="${hh}" rx="8" fill="${INK}"/>`:"";
@@ -240,7 +278,8 @@ const ICO={
   co2:`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5" fill="${INK}"/></svg>`,
   star:f=>`<svg viewBox="0 0 20 20" aria-hidden="true">${star(10,10.5,9.5,f)}</svg>`,
   hex:`<svg viewBox="0 0 20 20" aria-hidden="true">${hex(10,10,9,1)}</svg>`,
-  sqr:`<svg viewBox="0 0 20 20" aria-hidden="true">${sqr(10,10,8,1)}</svg>`};
+  sqr:`<svg viewBox="0 0 20 20" aria-hidden="true">${sqr(10,10,8,1)}</svg>`,
+  tri:f=>`<svg viewBox="0 0 20 20" aria-hidden="true">${tri(10,10.5,9,f)}</svg>`};
 const rep=(s,n)=>{let h="";for(let i=0;i<n;i++)h+=s;return h;};
 const num=v=>Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):v.toFixed(1);
 function atpText(L){const net=L.made-L.spent;
@@ -248,16 +287,25 @@ function atpText(L){const net=L.made-L.spent;
   return {n:(L.spent||L.made)?"net "+(net<0?"&minus;"+(-net):net):"0",sub:(L.spent||L.made)?`spent ${L.spent} &middot; made ${L.made}`:"&nbsp;"};}
 function atpIcons(L){const net=L.made-L.spent;let h=net<0?rep(ICO.star(0),-net):rep(ICO.star(1),net);
   const whole=Math.floor(L.ox+1e-9),part=L.ox-whole;h+=rep(ICO.star(1),whole);if(part>1e-9)h+=ICO.star(part);return h;}
-function ledgerHTML(L,prev){const a=atpText(L),hit=k=>prev&&prev[k]!==L[k]?" hit":"",hitA=prev&&(prev.spent!==L.spent||prev.made!==L.made||prev.ox!==L.ox)?" hit":"";
-  return `<h3>Ledger &middot; one glucose</h3><div class="lrows">
+function ledgerHTML(L,prev,title){const a=atpText(L),hit=k=>prev&&prev[k]!==L[k]?" hit":"",hitA=prev&&(prev.spent!==L.spent||prev.made!==L.made||prev.ox!==L.ox)?" hit":"";
+  return `<h3>${title||"Ledger &middot; one glucose"}</h3><div class="lrows">
   <div class="lrow${hit("c")}" data-row="c"><span class="lab">Carbons still in molecules</span><span class="n">${L.c}</span><span class="ico">${rep(ICO.c,L.c)}</span></div>
   <div class="lrow${hit("co2")}" data-row="co2"><span class="lab">CO&#8322; out</span><span class="n">${L.co2}</span><span class="ico">${rep(ICO.co2,L.co2)}</span></div>
   <div class="lrow${hitA}" data-row="atp"><span class="lab">ATP</span><span class="n">${a.n}</span><span class="sub">${a.sub}</span><span class="ico">${atpIcons(L)}</span></div>
   <div class="lrow${hit("nadh")}" data-row="nadh"><span class="lab">NADH, charged</span><span class="n">${L.nadh}</span><span class="ico">${rep(ICO.hex,L.nadh)}</span></div>
   <div class="lrow${hit("fadh2")}" data-row="fadh2"><span class="lab">FADH&#8322;, charged</span><span class="n">${L.fadh2}</span><span class="ico">${rep(ICO.sqr,L.fadh2)}</span></div>
   </div><div class="lsum" data-sum="${L.c+L.co2}"><b>${L.c} + ${L.co2} = ${L.c+L.co2}</b><span>carbons in molecules + CO&#8322; out</span></div>`;}
+function ledgerPS(L,prev,title){const hit=k=>prev&&prev[k]!==L[k]?" hit":"",atp=L.made-L.spent,nad=L.nadph-L.nused;
+  const hitA=prev&&(prev.made!==L.made||prev.spent!==L.spent)?" hit":"",hitN=prev&&(prev.nadph!==L.nadph||prev.nused!==L.nused)?" hit":"";
+  return `<h3>${title||"Ledger &middot; six CO&#8322;"}</h3><div class="lrows">
+  <div class="lrow${hit("cin")}" data-row="cin"><span class="lab">CO&#8322; still to come in</span><span class="n">${L.cin}</span><span class="ico">${rep(ICO.co2,L.cin)}</span></div>
+  <div class="lrow${hit("fix")||hit("sugar")}" data-row="fix"><span class="lab">Carbons fixed in molecules</span><span class="n">${L.fix}</span><span class="sub">${L.sugar?L.sugar+" have left the cycle as sugar":"&nbsp;"}</span><span class="ico">${rep(ICO.c,L.fix)}</span></div>
+  <div class="lrow${hitA}" data-row="atp"><span class="lab">ATP, charged</span><span class="n">${atp}</span><span class="sub">${L.made?`made ${L.made} &middot; spent ${L.spent}`:"&nbsp;"}</span><span class="ico">${rep(ICO.star(1),atp)+rep(ICO.star(0),L.spent)}</span></div>
+  <div class="lrow${hitN}" data-row="nadph"><span class="lab">NADPH, charged</span><span class="n">${nad}</span><span class="sub">${L.nadph?`made ${L.nadph} &middot; spent ${L.nused}`:"&nbsp;"}</span><span class="ico">${rep(ICO.tri(1),nad)+rep(ICO.tri(0),L.nused)}</span></div>
+  </div><div class="lsum" data-sum="${L.fix+L.cin}"><b>${L.fix} + ${L.cin} = ${L.fix+L.cin}</b><span>carbons fixed + CO&#8322; still to come in</span></div>`;}
+const LH=(L,prev)=>S.tab==="photosynthesis"?ledgerPS(L,prev):ledgerHTML(L,prev);
 let LAST=null;
-function paintLedger(L){const el=document.getElementById("ledger");if(!el)return;const s=JSON.stringify(L);if(LAST&&LAST.s===s)return;el.innerHTML=ledgerHTML(L,LAST?LAST.L:null);LAST={s:s,L:L};}
+function paintLedger(L){const el=document.getElementById("ledger");if(!el)return;const s=JSON.stringify(L);if(LAST&&LAST.s===s)return;el.innerHTML=LH(L,LAST?LAST.L:null);LAST={s:s,L:L};}
 
 /* ================= stage 0 · what each shape means ================= */
 function drawKey(){
@@ -430,7 +478,7 @@ function predMount(st,key){$$(`[data-pred="${key}"]`).forEach(b=>b.onclick=()=>{
 function predFb(st,key,P){const v=st.pred[key];return `<p class="fb ok">You predicted <b>${P.opts[v]}</b>. ${v===P.ok?"Right. ":""}${P.after}</p>`;}
 function capAt(list,p){let s=list[0][1];list.forEach(c=>{if(p>=c[0])s=c[1];});return s;}
 function bench(place,stage,L,cap){
-  return `<div class="bench"><div class="benchmain">${place?`<div class="map">${mapSVG(place)}</div>`:""}${stage}${cap!=null?`<p class="cap" id="cap" aria-live="polite">${cap}</p>`:""}</div><aside class="ledger" id="ledger" aria-label="Ledger">${ledgerHTML(L)}</aside></div>`;}
+  return `<div class="bench"><div class="benchmain">${place?`<div class="map">${mapSVG(place)}</div>`:""}${stage}${cap!=null?`<p class="cap" id="cap" aria-live="polite">${cap}</p>`:""}</div><aside class="ledger" id="ledger" aria-label="Ledger">${LH(L)}</aside></div>`;}
 function stageBox(vb,aria,inner){return `<div class="stage"><svg id="stage" viewBox="0 0 ${vb}" role="img" aria-label="${aria}">${inner}</svg></div>`;}
 function more(html){return `<p class="more">${html}</p>`;}
 const ext=(href,label)=>`<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
@@ -468,7 +516,7 @@ const C2A={opts:["4: 3 NADH and 1 FADH&#8322;","6: all of them NADH","8: 6 NADH 
 const C2B={opts:["8: 6 NADH and 2 FADH&#8322;","10: 8 NADH and 2 FADH&#8322;","12: 10 NADH and 2 FADH&#8322;","12: 8 NADH and 4 FADH&#8322;"],ok:2,
   fb:{0:"Not this one. That is the cycle alone. Add the carriers charged in the two earlier steps.",1:"Not this one. One earlier step is missing: glycolysis and pyruvate oxidation each charged carriers.",3:"Not this one. The total is right. FAD is charged only in the citric acid cycle, once per turn."},
   right:"<b>12: 10 NADH and 2 FADH&#8322;.</b> Glycolysis 2 NADH, pyruvate oxidation 2 NADH, the citric acid cycle 6 NADH and 2 FADH&#8322;."};
-const LINK={pfk:"enzyme-regulation.html?level=de#collective",etc:"mechanism-reel.html?anim=etc",check:"respiration-check-diagnostic.html",patch:"organelles-energy.html"};
+const LINK={pfk:"enzyme-regulation.html?level=de#collective",etc:"mechanism-reel.html?anim=etc",check:"respiration-check-diagnostic.html",pcheck:"photosynthesis-check-diagnostic.html",patch:"organelles-energy.html"};
 
 function runRow(st,keys,labels,can){
   let h=`<div class="btnrow run">`;
@@ -555,33 +603,371 @@ function SCREENS(st){
       </div><aside class="ledger" id="ledger" aria-label="Ledger">${ledgerHTML(END.oxp)}</aside></div>
       ${more(`<b>Ready to test yourself on the whole chapter?</b> ${ext(LINK.check,"Respiration Check")}: twenty-four questions on Chapter 7.`)}
       ${more(`<b>Going further.</b> ${ext(LINK.patch,"The Energy Patch")} shows the mitochondrion and the chloroplast in full detail.`)}
-      <div class="note"><b>Photosynthesis, coming 12/14.</b> Six CO&#8322; have left the cell. A chloroplast brings those same six carbons back into a sugar.</div>`,
-    ready:()=>false,next:`<button type="button" class="btn go" id="again">Start again</button>`});
+      <div class="note"><b>Next: photosynthesis.</b> Six CO&#8322; have left the cell. A chloroplast brings six carbons back in and builds a sugar from them.</div>`,
+    ready:()=>false,next:`<button type="button" class="btn" id="again">Start again</button><a class="btn go nextup" href="#photosynthesis">On to photosynthesis &rarr;</a>`});
+  return L;}
+
+/* ================================================================================================
+   PHOTOSYNTHESIS · the same six carbons, brought back into a sugar
+   The Calvin cycle holds 36 carbons at once, so its balls are drawn smaller. A black ball is a carbon
+   that came in as CO2 on this run; an open ball is a carbon that was already in the cycle.
+   Scope: no photosystem, electron transport chain, H+ gradient or ATP synthase is drawn. Only the count.
+   ================================================================================================ */
+const SQ=26,RB=11,XB=292,ROWY=i=>70+58*i,XH=k=>318+SQ*k;
+const sb=(q,hollow,r)=>ball(q[0],q[1],{h:hollow,r:r||RB});
+const sbond=(a,b,op)=>bond(a,b,op,4);
+const mv=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+function stromaBg(hh,x0){x0=x0||6;return `<rect width="700" height="${hh}" fill="#fff"/><rect x="${x0}" y="6" width="${694-x0}" height="${hh-12}" rx="56" fill="${STROMA}" stroke="${INK}" stroke-width="2"/>`+tx(650,hh-22,18,"stroma",{a:"end",f:SOFT});}
+function ray(x1,y1,x2,y2,f){if(f<=0)return "";const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;let d="";
+  for(let s=0;s<=len*f;s+=3){const w=7*Math.sin(s/6);d+=(s?"L":"M")+r1(x1+ux*s-uy*w)+","+r1(y1+uy*s+ux*w);}
+  return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${STAR}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;}
+const arrowR=(x1,x2,y,col,w)=>`<path d="M${x1},${y} H${x2} m-11,-9 l11,9 l-11,9" fill="none" stroke="${col||INK}" stroke-width="${w||3.5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const arrowL=(x1,x2,y,col,w)=>`<path d="M${x2},${y} H${x1} m11,-9 l-11,9 l11,9" fill="none" stroke="${col||INK}" stroke-width="${w||3.5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/* ---------- stage 0 · what each shape means ---------- */
+function drawKeyPS(){
+  let h=`<rect width="700" height="300" fill="#fff"/>`;
+  h+=ball(80,82)+tx(80,152,18,"CO&#8322;")+tx(80,174,18,"1 new carbon",{f:SOFT,w:600});
+  h+=drawChain(chainPts(5,250,82),{h:1})+tx(250,152,18,"RuBP")+tx(250,174,18,"5 carbons, in the cycle",{f:SOFT,w:600});
+  h+=drawChain(chainPts(3,452,82))+tx(452,152,18,"G3P")+tx(452,174,18,"3-carbon sugar",{f:SOFT,w:600});
+  h+=ringDraw(612,82)+tx(612,152,18,"glucose")+tx(612,174,18,"6 carbons",{f:SOFT,w:600});
+  const arrow=(x,y)=>`<path d="M${x-13},${y} h22 m-8,-7 l8,7 l-8,7" fill="none" stroke="${SOFT}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  h+=`<line x1="20" y1="196" x2="680" y2="196" stroke="${SHELL}" stroke-width="1.5"/>`;
+  h+=star(60,238,21,0)+arrow(110,238)+star(160,238,21,1)+tx(60,284,18,"ADP")+tx(160,284,18,"ATP");
+  h+=tri(290,240,22,0)+arrow(340,238)+tri(390,240,22,1)+tx(290,284,18,"NADP&#8314;")+tx(390,284,18,"NADPH");
+  h+=ball(516,238)+tx(516,284,18,"from CO&#8322;")+ball(626,238,{h:1})+tx(626,284,18,"in the cycle");
+  return h;}
+
+/* ---------- stage 1 · the light reactions (one short run) ---------- */
+function drawLR(p){
+  let h=`<rect width="700" height="400" fill="#fff"/>`+tx(16,30,18,"inside a chloroplast",{a:"start",f:SOFT});
+  /* a thylakoid: a closed sac. Nothing is drawn in its membrane. */
+  h+=`<rect x="96" y="150" width="300" height="130" rx="65" fill="${LEAF}" stroke="${INK}" stroke-width="3"/><rect x="109" y="163" width="274" height="104" rx="52" fill="#fff" stroke="${INK}" stroke-width="2"/>`+tx(246,222,18,"thylakoid");
+  const lf=seg(p,.04,.14);
+  if(lf>0)h+=ray(78,52,138,148,lf)+ray(128,52,188,148,lf)+ray(178,52,238,148,lf)+tx(22,74,18,"light",{a:"start",op:lf});
+  const tw=ease(lf);if(tw>0)h+=wordchip(lerp(-40,50,tw),215,"H&#8322;O",{w:66});
+  const to=ease(seg(p,.16,.28));
+  if(p>=.16)h+=wordchip(lerp(300,318,to),lerp(190,104,to),"6 O&#8322;",{w:74,op:cl(seg(p,.16,.19))})+tx(318,74,18,"out to the air",{op:seg(p,.26,.30)});
+  h+=arrowR(404,432,215,SOFT,3);
+  let atp=0,nad=0;
+  for(let i=0;i<18;i++){const ta=EV.lr[1+i].at,f=seg(p,ta-.02,ta);if(p>=ta)atp++;h+=star(452+42*(i%6),64+44*Math.floor(i/6),15,f>=1?1:f);}
+  for(let i=0;i<12;i++){const ta=EV.lr[19+i].at;if(p>=ta)nad++;h+=tri(452+42*(i%6),238+46*Math.floor(i/6),16,seg(p,ta-.02,ta));}
+  h+=tx(557,196,18,atp===18?"18 ATP":atp===0?"18 ADP":atp+" ATP, "+(18-atp)+" ADP");
+  h+=tx(557,332,18,nad===12?"12 NADPH":nad===0?"12 NADP&#8314;":nad+" NADPH, "+(12-nad)+" NADP&#8314;");
+  if(p>=.97)h+=tx(16,384,20,"Ready for the Calvin cycle: 18 ATP and 12 NADPH",{a:"start",f:BOND});
+  return h;}
+const CAP_LR=[[0,"A thylakoid, one of the stacked sacs inside a chloroplast."],[.04,"Light and water come in."],[.16,"Water is split, and its oxygen leaves as O&#8322;: 6 O&#8322; on this run."],[.28,"Light energy charges ADP to ATP."],[.66,"The electrons taken from water end up on NADP&#8314;, making NADPH."],[.97,"6 O&#8322; out. <b>18 ATP and 12 NADPH</b> are ready for the Calvin cycle. No carbon has moved yet."]];
+
+/* ---------- stage 2 · Calvin cycle, fixation ---------- */
+function drawFix(p){
+  let h=stromaBg(440,90),rem=0;
+  for(let i=0;i<6;i++){const y=ROWY(i),tj=EV.fix[i].at,a=ease(seg(p,tj-.08,tj)),s=ease(seg(p,tj+.02,tj+.08)),joined=p>=tj;
+    if(!joined)rem++;
+    const hx=k=>XH(k)+(k<2?-30:30)*s,bx=joined?XB-30*s:lerp(44,XB,a);
+    const rop=joined?1-seg(p,tj,tj+.02):cl(a*5);
+    if(rop>0)h+=wordchip(186,y,"rubisco",{op:rop});
+    if(joined)h+=sbond([bx,y],[hx(0),y]);
+    for(let k=0;k<4;k++)h+=sbond([hx(k),y],[hx(k+1),y],k===1?1-seg(p,tj+.02,tj+.04):1);
+    for(let k=0;k<5;k++)h+=sb([hx(k),y],1);
+    h+=sb([bx,y],0);
+    if(!joined)h+=tx(XH(4)+26,y+6,18,"RuBP",{a:"start"});}
+  if(rem)h+=tx(44,40,18,rem+" CO&#8322;");
+  if(p>=.92)h+=tx(585,170,18,"12 molecules,")+tx(585,194,18,"3 carbons each")+wordchip(585,240,"C3",{w:64,fill:BONDS})+tx(585,290,18,"3-phosphoglycerate",{f:SOFT,w:600});
+  return h;}
+const CAP_FIX=[[0,"Six RuBP wait in the stroma. Each one has five carbons that are already in the cycle."],[.04,"A CO&#8322; comes in. The enzyme <b>rubisco</b> joins it to RuBP, and the six-carbon product splits at once into two three-carbon molecules."],[.34,"Every CO&#8322; is fixed the same way: 1 carbon + 5 carbons, then 3 + 3."],[.92,"6 CO&#8322; fixed. The first product has three carbons, which is why this is called <b>C3 photosynthesis</b>."]];
+
+/* ---------- stage 3 · Calvin cycle, reduction ---------- */
+function calvinChains(){const a=[];for(let i=0;i<6;i++){a.push({y:ROWY(i),x:[262,288,314],blk:1});a.push({y:ROWY(i),x:[400,426,452],blk:0});}return a;}
+function drawRed(p){
+  let h=stromaBg(440),atp=0,nad=0,g3p=0;
+  calvinChains().forEach((c,j)=>{const ta=EV.red[2*j].at,tn=EV.red[2*j+1].at,side=j%2,f=1-seg(p,ta-.025,ta);
+    if(p<ta)atp++;if(p<tn)nad++;else g3p++;
+    h+=star(80+44*side,c.y,15,f<=0?0:f>=1?1:f)+tri(580+44*side,c.y+2,16,1-seg(p,tn-.025,tn));
+    const cap=seg(p,tn,tn+.03);
+    if(cap>0)h+=`<rect x="${c.x[0]-17}" y="${c.y-17}" width="${c.x[2]-c.x[0]+34}" height="34" rx="17" fill="#fff" stroke="${BOND}" stroke-width="3" opacity="${r1(cap)}"/>`;
+    h+=sbond([c.x[0],c.y],[c.x[1],c.y])+sbond([c.x[1],c.y],[c.x[2],c.y]);
+    c.x.forEach((x,k)=>h+=sb([x,c.y],!(c.blk&&k===0)));});
+  h+=tx(102,44,18,atp===12?"12 ATP":atp===0?"12 ADP":atp+" ATP, "+(12-atp)+" ADP");
+  h+=tx(357,44,18,g3p?"G3P: "+g3p+" of 12":"12 three-carbon molecules");
+  h+=tx(596,44,18,nad===12?"12 NADPH":nad===0?"12 NADP&#8314;":nad+" NADPH, "+(12-nad)+" NADP&#8314;");
+  for(let k=0;k<6;k++)h+=star(80+44*k,410,15,1);
+  h+=tx(326,416,18,"6 ATP wait for the next step",{a:"start"});
+  return h;}
+const CAP_RED=[[0,"Twelve three-carbon molecules. None of them is a sugar yet."],[.07,"Each one takes energy from one ATP and electrons from one NADPH, and becomes <b>G3P</b>, a three-carbon sugar."],[.50,"The ATP goes back to ADP and the NADPH goes back to NADP&#8314;. Both return to the light reactions to be charged again."],[.90,"12 ATP and 12 NADPH spent. Twelve G3P made. 6 ATP are still charged."]];
+
+/* ---------- stage 4 · Calvin cycle, sugar out and RuBP rebuilt ---------- */
+function drawOut(p){
+  let h=stromaBg(440);
+  const ta=ease(seg(p,.06,.28)),tr=ease(seg(p,.30,.42)),tb=ease(seg(p,.50,.80)),oldB=1-seg(p,.44,.50),newB=seg(p,.80,.86);
+  /* 30 open balls: where each sits as G3P (a), and where it ends up in a rebuilt RuBP (b) */
+  const hol=[];
+  for(let i=0;i<6;i++){hol.push({a:mv([400+SQ*(i%3),ROWY(4+Math.floor(i/3))],[262,ROWY(i)],ta),b:[XH(0),ROWY(i)]});
+    hol.push({a:[288,ROWY(i)],b:[XH(1),ROWY(i)]});hol.push({a:[314,ROWY(i)],b:[XH(2),ROWY(i)]});}
+  for(let i=0;i<4;i++){hol.push({a:[400,ROWY(i)],b:[XH(3),ROWY(i)]});hol.push({a:[426,ROWY(i)],b:[XH(4),ROWY(i)]});
+    hol.push({a:[452,ROWY(i)],b:[XH(3+i%2),ROWY(4+Math.floor(i/2))]});}
+  const pos=hol.map(o=>mv(o.a,o.b,tb));
+  if(oldB>0){const swap=cl(1-seg(p,.06,.10)+seg(p,.24,.28));
+    for(let i=0;i<6;i++){h+=sbond(pos[3*i],pos[3*i+1],swap*oldB)+sbond(pos[3*i+1],pos[3*i+2],oldB);}
+    for(let i=0;i<4;i++){const b=18+3*i;h+=sbond(pos[b],pos[b+1],oldB)+sbond(pos[b+1],pos[b+2],oldB);}
+    const go=1-seg(p,.06,.10);[0,1,3,4].forEach(f=>h+=sbond(pos[3*f],pos[3*(f+1)],go));}
+  if(newB>0){const rows=[[],[],[],[],[],[]];hol.forEach((o,n)=>{rows[Math.round((o.b[1]-70)/58)][Math.round((o.b[0]-318)/SQ)]=n;});
+    rows.forEach(r=>{for(let k=0;k<4;k++)h+=sbond(pos[r[k]],pos[r[k+1]],newB);});}
+  pos.forEach(q=>h+=sb(q,1));
+  /* the six black carbons gather into the two G3P that leave, and the two G3P join into a ring of six */
+  const RC=[600,205],ringP=i=>{const s=i<3?-1:1,k=i%3;return [RC[0]+s*(k===1?RING:RING/2),RC[1]+(k-1)*RING*.866];};
+  const blk=[];for(let i=0;i<6;i++)blk.push(mv(mv([262,ROWY(i)],[i<3?566:634,173+32*(i%3)],ta),ringP(i),tr));
+  const cb=seg(p,.26,.30),rb=seg(p,.38,.42);
+  h+=bond(blk[0],blk[1],cb)+bond(blk[1],blk[2],cb)+bond(blk[3],blk[4],cb)+bond(blk[4],blk[5],cb)+bond(blk[0],blk[3],rb)+bond(blk[2],blk[5],rb);
+  blk.forEach(q=>h+=sb(q,0,r1(lerp(RB,13,ta))));
+  if(p>=.06)h+=tx(600,128,18,"out of the cycle",{f:SOFT,w:600,op:seg(p,.06,.12)});
+  if(p>=.28)h+=p<.42?tx(600,286,18,"2 G3P"):tx(600,286,18,"glucose")+tx(600,308,18,"6 carbons",{f:SOFT,w:600});
+  h+=tx(357,44,18,p<.06?"12 G3P: 36 carbons":p<.44?"10 G3P stay, 2 G3P leave":p<.86?"10 G3P are rearranged into 6 RuBP":"6 RuBP, rebuilt");
+  let left=0;
+  for(let k=0;k<6;k++){const ts=EV.out[1+k].at,f=1-seg(p,ts-.03,ts);if(p<ts)left++;h+=star(80+44*k,410,15,f<=0?0:f>=1?1:f);}
+  h+=tx(326,416,18,left===6?"6 ATP":left===0?"6 ATP spent rebuilding RuBP":left+" ATP, "+(6-left)+" ADP",{a:"start"});
+  return h;}
+const CAP_OUT=[[0,"Twelve G3P hold 36 carbons."],[.05,"Six carbons came in as CO&#8322;, so six carbons can leave: <b>two G3P</b>."],[.29,"Two G3P can be joined into one six-carbon sugar, glucose."],[.44,"The other ten G3P, 30 carbons, are rearranged into six RuBP. That costs 6 more ATP."],[.92,"Six carbons left as sugar. Six RuBP are back, ready for six more CO&#8322;. All 18 ATP and all 12 NADPH are spent."]];
+
+/* ---------- the route so far (checkpoint screen) ---------- */
+function drawRoutePS(){
+  let h=`<rect width="700" height="170" fill="#fff"/>`;
+  const box=(x,w,label)=>`<rect x="${x}" y="22" width="${w}" height="126" rx="12" fill="${STROMA}" stroke="${INK}" stroke-width="2"/>`+tx(x+w/2,50,18,label);
+  h+=box(14,290,"light reactions")+star(66,104,20,1)+tx(94,111,18,"ATP",{a:"start"})+tri(172,106,20,1)+tx(200,111,18,"NADPH",{a:"start"});
+  h+=arrowR(316,372,85);
+  h+=box(386,300,"Calvin cycle")+`<circle cx="452" cy="104" r="26" fill="none" stroke="${TRACK}" stroke-width="12"/>`+ball(452,104,{r:9})+tx(500,111,18,"CO&#8322; &rarr; sugar",{a:"start"});
+  return h;}
+
+/* ---------- going further · photorespiration, C4 and CAM (three small pictures, nothing more) ---------- */
+function drawGFp(p){
+  let h=`<rect width="700" height="250" fill="#fff"/>`+tx(16,30,18,"a hot, dry day: the stomata are closed",{a:"start",f:SOFT});
+  h+=ball(70,84,{r:RB})+tx(70,120,18,"CO&#8322; runs low");
+  [[560,70],[628,96],[572,128]].forEach(q=>h+=wordchip(q[0],q[1],"O&#8322;",{w:50}));
+  h+=tx(600,172,18,"O&#8322; builds up");
+  h+=wordchip(330,70,"rubisco");
+  const s=ease(seg(p,.36,.50)),t=ease(seg(p,.56,.84)),y=124,hx=k=>252+SQ*k+(k<3?-22:22)*s;
+  const o=ease(seg(p,.08,.30));
+  if(p<.36)h+=wordchip(lerp(500,406,o),lerp(100,124,o),"O&#8322;",{w:50,op:1-seg(p,.30,.36)});
+  for(let k=0;k<4;k++){if(k===3&&p>=.56)continue;h+=sbond([hx(k),y],[hx(k+1),y],k===2?1-seg(p,.36,.40):1);}
+  for(let k=0;k<4;k++)h+=sb([hx(k),y],1);
+  const q=mv([hx(4),y],[440,-30],t);
+  if(t<1)h+=sb(q,1)+(p>=.56?tx(q[0]+20,q[1]+6,18,"CO&#8322;",{a:"start",halo:true}):"");
+  if(p<.36)h+=tx(304,160,18,"RuBP");
+  const f=1-seg(p,.62,.70);h+=star(250,200,15,f<=0?0:f>=1?1:f)+tx(274,206,18,p>=.70?"ATP spent":"ATP",{a:"start"});
+  if(p>=.90)h+=tx(684,236,18,"A carbon is lost, and no sugar is made.",{a:"end",f:BOND});
+  return h;}
+const CAP_GFP=[[0,"With the stomata closed, O&#8322; builds up inside the leaf and CO&#8322; runs low."],[.08,"Rubisco grabs an O&#8322; where a CO&#8322; should go."],[.36,"RuBP is broken, and one of its carbons is released as CO&#8322;."],[.90,"<b>Photorespiration:</b> ATP is spent and carbon is released, and nothing is fixed."]];
+function drawGFc4(p){
+  let h=`<rect width="700" height="250" fill="#fff"/><rect x="10" y="10" width="330" height="230" rx="26" fill="${STROMA}" stroke="${INK}" stroke-width="2"/><rect x="360" y="10" width="330" height="230" rx="26" fill="${STROMA}" stroke="${INK}" stroke-width="2"/>`;
+  h+=tx(175,40,18,"outer cell (mesophyll)")+tx(525,40,18,"inner cell (bundle sheath)");
+  h+=wordchip(175,76,"PEP carboxylase");
+  const a=ease(seg(p,.04,.18)),go=ease(seg(p,.26,.50)),back=ease(seg(p,.62,.86)),dx=356*go,y=124,joined=p>=.18,rel=ease(seg(p,.56,.66)),on=ease(seg(p,.66,.78));
+  const hdx=356*(go-back),hxs=[146,172,198].map(x=>x+hdx);
+  h+=sbond([hxs[0],y],[hxs[1],y])+sbond([hxs[1],y],[hxs[2],y]);
+  h+=wordchip(490,196,"rubisco")+`<circle cx="620" cy="196" r="24" fill="none" stroke="${TRACK}" stroke-width="11"/>`+tx(620,150,18,"Calvin cycle");
+  let b=joined?[120+dx,y]:mv([-20,90],[120,y],a);
+  if(p>=.56)b=mv(mv([476,y],[490,170],rel),[596,196],on);
+  if(joined&&p<.56)h+=sbond(b,[hxs[0],y]);
+  hxs.forEach(x=>h+=sb([x,y],1));h+=sb(b,0);
+  if(joined&&p<.56)h+=tx(159+dx,y+38,18,"4 carbons");
+  if(!joined)h+=tx(b[0]+2,b[1]-18,18,"CO&#8322;",{halo:true});
+  return h;}
+const CAP_GFC4=[[0,"A C4 leaf uses two kinds of cells for the two steps."],[.04,"In an outer cell, PEP carboxylase catches CO&#8322; into a four-carbon compound. This enzyme does not grab O&#8322;."],[.26,"The four-carbon compound carries the carbon to an inner cell."],[.56,"There the CO&#8322; is released right beside rubisco, and the Calvin cycle runs as usual."],[.88,"<b>C4: separated in space.</b> Rubisco still fixes the carbon."]];
+function drawGFcam(p){
+  const day=seg(p,.46,.54);
+  let h=`<rect width="700" height="250" fill="#fff"/><rect x="10" y="8" width="680" height="40" rx="10" fill="${INK}" opacity="${r1(1-day)}"/><rect x="10" y="8" width="680" height="40" rx="10" fill="#FBF0DA" stroke="${INK}" stroke-width="2" opacity="${r1(day)}"/>`;
+  h+=day<.5?tx(350,35,18,"night: the stomata are open",{f:"#fff"}):tx(350,35,18,"day: the stomata are closed");
+  h+=`<rect x="60" y="62" width="580" height="178" rx="26" fill="${STROMA}" stroke="${INK}" stroke-width="2"/>`;
+  const a=ease(seg(p,.06,.20)),joined=p>=.20,rel=ease(seg(p,.60,.82)),y=140;
+  h+=sbond([134,y],[160,y])+sbond([160,y],[186,y]);
+  h+=wordchip(372,y,"rubisco")+`<circle cx="540" cy="${y}" r="24" fill="none" stroke="${TRACK}" stroke-width="11"/>`+tx(540,y+56,18,"Calvin cycle");
+  let b=joined?[212,y]:mv([212,58],[212,y],a);
+  if(p>=.60)b=mv([212,y],[516,y],rel);
+  if(joined&&p<.60)h+=sbond([186,y],b);
+  [134,160,186].forEach(x=>h+=sb([x,y],1));if(joined||a>0)h+=sb(b,0);
+  if(joined&&p<.60)h+=tx(173,y+40,18,"organic acid")+tx(173,y+62,18,p<.50?"stored overnight":"waiting",{f:SOFT,w:600});
+  if(!joined&&a>0)h+=tx(b[0]+22,b[1]+6,18,"CO&#8322;",{a:"start",halo:true});
+  return h;}
+const CAP_GFCAM=[[0,"A CAM plant opens its stomata at night, when less water is lost."],[.06,"CO&#8322; comes in and is stored in an organic acid."],[.46,"In the daytime the stomata close, and the light reactions supply ATP and NADPH."],[.60,"The stored CO&#8322; is released to rubisco, and the Calvin cycle runs."],[.86,"<b>CAM: separated in time.</b> Rubisco still fixes the carbon."]];
+const GF={
+  p:{b:"The problem: photorespiration",draw:drawGFp,caps:CAP_GFP,dur:9000,aria:"Photorespiration. On a hot, dry day rubisco grabs oxygen where carbon dioxide should go. RuBP is broken, a carbon is released as carbon dioxide, ATP is spent and no sugar is made.",
+     t:"<b>Photorespiration.</b> Rubisco can grab O&#8322; where CO&#8322; should go. When it does, the plant spends ATP and releases carbon, and no carbon is fixed."},
+  c4:{b:"C4: separated in space",draw:drawGFc4,caps:CAP_GFC4,dur:10000,aria:"C4 photosynthesis. In an outer cell, PEP carboxylase joins carbon dioxide to a three-carbon compound to make a four-carbon compound. It moves to an inner cell and releases the carbon dioxide beside rubisco and the Calvin cycle.",
+     t:"<b>C4 plants</b> (corn, sugarcane). A different enzyme, PEP carboxylase, catches the CO&#8322; first, in an outer cell. The carbon rides a four-carbon compound to an inner cell, where rubisco is kept."},
+  cam:{b:"CAM: separated in time",draw:drawGFcam,caps:CAP_GFCAM,dur:10000,aria:"CAM photosynthesis. At night the stomata are open and carbon dioxide is stored in an organic acid. In the daytime the stomata close and the stored carbon dioxide is released to rubisco and the Calvin cycle.",
+     t:"<b>CAM plants</b> (pineapple, cacti). CO&#8322; comes in at night and is parked in organic acids. It is released to rubisco the next day."}};
+function gfHTML(st){const sel=st.gf.sel,g=GF[sel];
+  return `<div class="gf"><p class="say" style="margin-top:0">On a hot, dry day a leaf closes its stomata to save water. What happens to the carbon then?</p>
+    <div class="choices">${Object.keys(GF).map(k=>`<button type="button" class="choice${k===sel?" pick":""}" data-gf="${k}">${GF[k].b}</button>`).join("")}</div>
+    ${stageBox("700 250",g.aria,g.draw(1)).replace('id="stage"','id="gfstage"')}
+    <p class="cap" id="gfcap" aria-live="polite">${capAt(g.caps,1)}</p>
+    <div class="btnrow run"><button type="button" class="btn act" id="gfplay">Replay &#9654;</button></div>
+    <p style="margin:.6rem 0 0">${g.t}</p>
+    <div class="note">C4 and CAM plants both still use rubisco and the Calvin cycle. What changes is how the CO&#8322; reaches rubisco.</div></div>`;}
+function gfRun(st){const g=GF[st.gf.sel],stage=document.getElementById("gfstage"),cap=document.getElementById("gfcap");if(!stage)return;let last="";
+  play(g.dur*(PROJ?1.25:1),p=>{stage.innerHTML=g.draw(p);const c=capAt(g.caps,p);if(c!==last){cap.innerHTML=c;last=c;}},()=>{stage.innerHTML=g.draw(1);cap.innerHTML=capAt(g.caps,1);});}
+
+/* ---------- the link · one plant cell, both organelles ---------- */
+function drawLink(p){
+  let h=`<rect width="700" height="430" fill="#fff"/><rect x="6" y="6" width="688" height="418" rx="56" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`+tx(400,38,18,"one plant cell",{f:SOFT});
+  h+=`<rect x="26" y="70" width="236" height="250" rx="70" fill="${LEAF}" stroke="${INK}" stroke-width="3"/>`+tx(144,102,18,"chloroplast");
+  h+=mito(438,70,236,250)+tx(556,102,18,"mitochondrion");
+  h+=ray(62,10,88,68,1)+ray(104,10,130,68,1)+tx(152,38,18,"light",{a:"start"});
+  /* made and spent inside each organelle: these never cross */
+  const pulse=ph=>cl(.5+.8*Math.cos(2*Math.PI*(3*p+ph)));
+  [[90,0],[144,.33],[198,.66]].forEach(q=>{const f=pulse(q[1]);h+=star(q[0],164,17,f>=1?1:f);});
+  [[116,.5],[172,.17]].forEach(q=>h+=tri(q[0],216,17,pulse(q[1])));
+  h+=tx(144,262,18,"ATP and NADPH:")+tx(144,284,18,"made and spent here");
+  h+=hex(504,164,18,pulse(.1))+hex(556,164,18,pulse(.43))+sqr(608,164,15,pulse(.76));
+  h+=tx(556,210,18,"NADH and FADH&#8322;:")+tx(556,232,18,"charged and used here");
+  /* the mitochondrion's ATP goes out to the rest of the cell, never to the chloroplast */
+  if(p>0){h+=`<path d="M486,328 L436,354 m12,-14 l-12,14 l18,2" fill="none" stroke="${SOFT}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="${r1(seg(p,0,.04))}"/>`;
+    for(let k=0;k<3;k++){const t=ease(seg(p,.06+.28*k,.26+.28*k));if(t>0)h+=star(lerp(520,392-42*k,t),lerp(292,366,t),14,1);}
+    h+=tx(350,404,18,"ATP for the cell's work",{op:seg(p,0,.04)});}
+  /* lane 1: sugar. The ring leaves the chloroplast and is split in the cytosol; the pyruvates go on to the mitochondrion. */
+  if(p>=.04){const c=[lerp(232,296,ease(seg(p,.06,.16))),132],x0=lerp(296,396,ease(seg(p,.18,.30))),op=seg(p,.18,.22);
+    h+=tx(350,92,18,"sugar",{op:seg(p,.04,.08)})+`<circle cx="${r1(c[0])}" cy="132" r="20" fill="none" stroke="${INK}" stroke-width="3"/>`;
+    for(let k=0;k<6;k++){const a=(k*60-90)*Math.PI/180;h+=`<circle cx="${r1(c[0]+20*Math.cos(a))}" cy="${r1(132+20*Math.sin(a))}" r="8" fill="${INK}"/>`;}
+    if(op>0){h+=`<g opacity="${r1(op)}">`+arrowR(330,354,132);
+      [121,143].forEach(y=>{h+=`<line x1="${r1(x0-19)}" y1="${y}" x2="${r1(x0+19)}" y2="${y}" stroke="${INK}" stroke-width="3"/>`;[-19,0,19].forEach(d=>h+=`<circle cx="${r1(x0+d)}" cy="${y}" r="8" fill="${INK}"/>`);});
+      h+=`</g>`;}}
+  /* lane 2: the O2 the chloroplast released */
+  if(p>=.38)h+=arrowR(272,428,218,SOFT,3)+wordchip(lerp(262,350,ease(seg(p,.38,.54))),218,"6 O&#8322;",{w:74});
+  /* lane 3: the six CO2 come back */
+  if(p>=.62){h+=tx(350,274,18,"6 CO&#8322;",{op:seg(p,.62,.66)})+arrowL(272,428,298,SOFT,3);
+    for(let i=0;i<6;i++){const t=ease(seg(p,.62+.04*i,.76+.04*i));if(t>0)h+=ball(lerp(446,302+22*i,t),298,{r:9});}}
+  return h;}
+const CAP_LINK=[[0,"One plant cell holds both organelles."],[.04,"Sugar leaves the chloroplast. Glycolysis splits it in the cytosol, and the pyruvates enter the mitochondrion."],[.38,"The O&#8322; the chloroplast released is the O&#8322; the mitochondrion uses."],[.62,"The six CO&#8322; that leave the mitochondrion are the six the chloroplast fixes."],[.94,"Sugar, O&#8322; and CO&#8322; cross. The chloroplast's ATP and NADPH are spent inside it, in its own Calvin cycle. ATP for the rest of the cell comes from the mitochondrion."]];
+
+/* ---------- the photosynthesis screens ---------- */
+const PL={opts:["Water","CO&#8322;","Glucose"],ok:0,after:"The O&#8322; comes from water, which is split in the light reactions."};
+const PF={opts:["2","3","6"],ok:1,after:"1 + 5 = 6, and the six-carbon product splits into two three-carbon molecules."};
+const PR={opts:["ATP and NADPH from the light reactions","More CO&#8322;","Light shining on the stroma"],ok:0,after:"ATP supplies the energy and NADPH supplies the electrons. Light's energy reaches the Calvin cycle only as ATP and NADPH."};
+const PO={opts:["2","6","12"],ok:0,after:"Six RuBP need 30 carbons, which is ten G3P. That leaves two G3P, six carbons: the same number that came in as CO&#8322;."};
+const PK={opts:["Sugar and O&#8322;","ATP and NADPH","All four"],ok:0,after:"Sugar and O&#8322; go across, and CO&#8322; comes back. The chloroplast spends its own ATP and NADPH in the Calvin cycle."};
+const CK={opts:["12 ATP and 12 NADPH","18 ATP and 12 NADPH","18 ATP and 18 NADPH","6 ATP and 12 NADPH"],ok:1,
+  fb:{0:"Not this one. That is the reduction step alone. Check the ledger: were any stars spent after that?",2:"Not this one. The ATP count is right. Count the triangles in the ledger.",3:"Not this one. The NADPH count is right. Rebuilding RuBP is one of two steps that spend ATP."},
+  right:"<b>18 ATP and 12 NADPH.</b> Reduction spends 12 ATP and 12 NADPH, and rebuilding the six RuBP spends 6 more ATP. That is everything the light reactions made."};
+
+function SCREENS_PS(st){
+  const L=[];
+  L.push({id:"ps-key",title:"A chloroplast builds one six-carbon sugar from six CO&#8322;",time:60,
+    html:()=>`<p class="say">Respiration ended with six CO&#8322; leaving the cell. A chloroplast takes six CO&#8322; and builds a sugar from them. Follow the six carbons in, and count the ATP and NADPH it costs.</p>
+      ${bench(null,stageBox("700 300","What each shape means. A black ball is a carbon that came in as carbon dioxide. Open balls are carbons already in the cycle: RuBP is a chain of five. G3P is a chain of three, and glucose is a ring of six. A star is ATP, and an empty star is ADP. A triangle is NADP plus, filled when it becomes NADPH.",drawKeyPS()),END.ps0,"A black ball is a carbon that came in as CO&#8322;. An open ball is a carbon that was already in the cycle. ATP and NADPH fill in when they are charged.")}
+      <div class="talk">Talk first: A tree can weigh many tons. Where did most of that mass come from: the soil, the water or the air? Say why before you start.</div>`,
+    ready:()=>true});
+
+  L.push({id:"light-reactions",box:1,place:"thylakoid",chip:"Light reactions",title:"Light and water in; O&#8322;, ATP and NADPH out",time:90,
+    html:()=>{const ran=st.ran.lr;
+      return `<p class="say">The <b>light reactions</b> happen in the thylakoids. A plant gives off O&#8322;. Which molecule does that oxygen come from?</p>
+      ${predHTML(st,"lr",PL,ran)}
+      ${runRow(st,["lr"],["Run the light reactions"],()=>st.pred.lr!=null)}
+      ${bench("thylakoid",stageBox("700 400","The light reactions at a thylakoid. Light and water come in. Six O2 leave. Eighteen ADP are charged to ATP and twelve NADP plus become NADPH.",drawLR(ran?1:0)),ran?END.lr:END.ps0,capAt(CAP_LR,ran?1:0))}
+      ${ran?predFb(st,"lr",PL)+`<div class="talk">Table talk: The light reactions made no sugar. What did they make that the Calvin cycle cannot run without?</div>`:""}`;},
+    ready:()=>!!st.ran.lr,
+    mount(){predMount(st,"lr");$$("[data-run]").forEach(b=>b.onclick=()=>runBox({st:st,key:"lr",dur:10000,draw:drawLR,caps:CAP_LR}));}});
+
+  L.push({id:"calvin-fixation",box:2,place:"stroma",chip:"Calvin cycle: fixation",title:"Rubisco joins each CO&#8322; to a five-carbon RuBP",time:150,
+    html:()=>{const ran=st.ran.fix;
+      return `<p class="say">The <b>Calvin cycle</b> happens in the stroma. One CO&#8322; joins a five-carbon RuBP, and the product splits in two. How many carbons are in each piece?</p>
+      ${predHTML(st,"fix",PF,ran)}
+      ${runRow(st,["fix"],["Run carbon fixation"],()=>st.pred.fix!=null)}
+      ${bench("stroma",stageBox("700 440","Carbon fixation in the stroma. Six carbon dioxide molecules come in one at a time. Rubisco joins each to a five-carbon RuBP, and each six-carbon product splits into two three-carbon molecules: twelve in all.",drawFix(ran?1:0)),ran?END.fix:END.lr,capAt(CAP_FIX,ran?1:0))}
+      <p class="fine" style="margin:.5rem 0 0">Open balls are carbons already in the cycle. Black balls are the six carbons that came in as CO&#8322;.</p>
+      ${ran?predFb(st,"fix",PF)+`<div class="talk">Table talk: All six CO&#8322; are fixed, and no ATP or NADPH has been spent. What do you expect the next step to cost?</div>`:""}`;},
+    ready:()=>!!st.ran.fix,
+    mount(){predMount(st,"fix");$$("[data-run]").forEach(b=>b.onclick=()=>runBox({st:st,key:"fix",dur:15000,draw:drawFix,caps:CAP_FIX}));}});
+
+  L.push({id:"calvin-reduction",box:3,place:"stroma",chip:"Calvin cycle: reduction",title:"ATP and NADPH turn the three-carbon molecules into G3P",time:150,
+    html:()=>{const ran=st.ran.red;
+      return `<p class="say">The carbon is fixed, but a three-carbon molecule is not a sugar yet. What turns it into one?</p>
+      ${predHTML(st,"red",PR,ran)}
+      ${runRow(st,["red"],["Run the reduction"],()=>st.pred.red!=null)}
+      ${bench("stroma",stageBox("700 440","Reduction in the stroma. Each of the twelve three-carbon molecules takes one ATP and one NADPH and becomes G3P, a three-carbon sugar. Twelve ATP and twelve NADPH are spent, and six ATP remain.",drawRed(ran?1:0)),ran?END.red:END.fix,capAt(CAP_RED,ran?1:0))}
+      ${ran?predFb(st,"red",PR)+`<div class="talk">Table talk: 12 ATP and 12 NADPH are spent, and 6 ATP are left. What is still left to pay for?</div>`:""}`;},
+    ready:()=>!!st.ran.red,
+    mount(){predMount(st,"red");$$("[data-run]").forEach(b=>b.onclick=()=>runBox({st:st,key:"red",dur:14000,draw:drawRed,caps:CAP_RED}));}});
+
+  L.push({id:"calvin-sugar-out",box:4,place:"stroma",chip:"Calvin cycle: sugar out",title:"Two G3P leave as sugar, and ten rebuild the RuBP",time:180,
+    html:()=>{const ran=st.ran.out;
+      return `<p class="say">Twelve G3P hold 36 carbons. The six RuBP have to be rebuilt, and each needs five carbons. How many G3P can leave as sugar?</p>
+      ${predHTML(st,"out",PO,ran)}
+      ${runRow(st,["out"],["Run the last step"],()=>st.pred.out!=null)}
+      ${bench("stroma",stageBox("700 440","The last step of the Calvin cycle. Two G3P, six carbons, leave the cycle and join into a six-carbon sugar. The other ten G3P are rearranged into six RuBP, which costs six ATP.",drawOut(ran?1:0)),ran?END.out:END.red,capAt(CAP_OUT,ran?1:0))}
+      ${ran?predFb(st,"out",PO)+`<div class="talk">Table talk: If the light went out, what would the Calvin cycle run out of first? What would happen to the CO&#8322; coming in?</div>`:""}`;},
+    ready:()=>!!st.ran.out,
+    mount(){predMount(st,"out");$$("[data-run]").forEach(b=>b.onclick=()=>runBox({st:st,key:"out",dur:16000,draw:drawOut,caps:CAP_OUT}));}});
+
+  L.push({id:"ps-checkpoint",place:"stroma",chip:"Checkpoint",title:"Checkpoint &middot; What the Calvin cycle spends",time:60,
+    html:()=>`<p class="say">How much ATP and NADPH does the Calvin cycle spend to turn 6 CO&#8322; into sugar?</p>
+      ${bench(null,stageBox("700 170","The route so far: the light reactions make ATP and NADPH, and the Calvin cycle uses them to turn carbon dioxide into sugar.",drawRoutePS())+mcHTML(st,"ck",CK),END.out,null)}
+      ${done(st,"ck")?`<table class="dtab"><tr><th>Calvin cycle step</th><th>ATP spent</th><th>NADPH spent</th></tr><tr><td>Fixation</td><td>0</td><td>0</td></tr><tr><td>Reduction</td><td>${END.red.spent}</td><td>${END.red.nused}</td></tr><tr><td>Rebuilding RuBP</td><td>${END.out.spent-END.red.spent}</td><td>0</td></tr></table>`:""}`,
+    ready:()=>done(st,"ck"),mount(){mcMount(st,"ck",CK);}});
+
+  const row=(name,c,atp,car)=>`<tr><td>${name}</td><td>${c}</td><td>${atp}</td><td>${car}</td></tr>`;
+  L.push({id:"ps-summary",place:null,chip:"Summary",title:"Six CO&#8322; cost 18 ATP and 12 NADPH to build into one sugar",time:90,
+    html:()=>`<div class="bench" style="margin-top:.2rem"><div class="benchmain">
+      <p class="eq">6 CO&#8322; + 6 H&#8322;O + light &rarr; C&#8326;H&#8321;&#8322;O&#8326; + 6 O&#8322;</p>
+      <table class="dtab"><tr><th>Step</th><th>Carbon</th><th>ATP</th><th>NADPH</th></tr>
+      ${row("Light reactions","&ndash;",`make ${END.lr.made}`,`make ${END.lr.nadph}; ${END.lr.o2} O&#8322; out`)}
+      ${row("Calvin cycle: fixation",`${END.fix.fix} CO&#8322; + 6 RuBP &rarr; 12 &times; 3 C`,"0","0")}
+      ${row("Calvin cycle: reduction","12 &times; 3 C &rarr; 12 G3P",`spend ${END.red.spent}`,`spend ${END.red.nused}`)}
+      ${row("Calvin cycle: sugar out",`2 G3P leave (${END.out.sugar} C); 10 G3P &rarr; 6 RuBP`,`spend ${END.out.spent-END.red.spent}`,"0")}
+      <tr class="tot"><td>Total</td><td>${END.out.fix} CO&#8322; &rarr; one glucose's worth</td><td>make ${END.out.made}, spend ${END.out.spent}</td><td>make ${END.out.nadph}, spend ${END.out.nused}</td></tr></table>
+      </div><aside class="ledger" id="ledger" aria-label="Ledger">${ledgerPS(END.out)}</aside></div>
+      ${more(`<b>Ready to test yourself on the whole chapter?</b> ${ext(LINK.pcheck,"Photosynthesis Check")}: twenty-four questions on Chapter 8.`)}
+      ${more(`<b>Every part drawn.</b> ${ext(LINK.patch,"The Energy Patch")} shows the chloroplast and the mitochondrion in full detail.`)}
+      <div class="btnrow"><button type="button" class="btn" id="gfbtn" aria-expanded="${st.gf?"true":"false"}">${st.gf?"Close &ldquo;Going further&rdquo;":"Going further: C4 and CAM plants"}</button></div>
+      ${st.gf?gfHTML(st):""}`,
+    ready:()=>true,
+    mount(){$("#gfbtn").onclick=()=>{st.gf=st.gf?null:{sel:"p",play:true};render();};
+      $$("[data-gf]").forEach(b=>b.onclick=()=>{st.gf={sel:b.dataset.gf,play:true};render();});
+      const rp=$("#gfplay");if(rp)rp.onclick=()=>gfRun(st);
+      if(st.gf&&st.gf.play){st.gf.play=false;gfRun(st);}}});
+
+  L.push({id:"link",place:null,chip:"The two together",title:"Sugar, O&#8322; and CO&#8322; pass between the two organelles. ATP and NADPH do not.",time:150,
+    html:()=>{const ran=st.ran.link;
+      return `<p class="say">A plant cell has chloroplasts and mitochondria. Which of these does a chloroplast pass to a mitochondrion?</p>
+      ${predHTML(st,"link",PK,ran)}
+      ${runRow(st,["link"],["Run both organelles"],()=>st.pred.link!=null)}
+      <div class="benchmain" style="margin-top:.6rem">${stageBox("700 430","One plant cell with a chloroplast and a mitochondrion. Sugar and six O2 pass from the chloroplast to the mitochondrion, and six carbon dioxide pass back. ATP and NADPH stay inside the chloroplast. NADH and FADH2 stay inside the mitochondrion, and its ATP goes out to the rest of the cell.",drawLink(ran?1:0))}
+      <p class="cap" id="cap" aria-live="polite">${capAt(CAP_LINK,ran?1:0)}</p></div>
+      ${ran?predFb(st,"link",PK):""}
+      <div class="ledgers"><aside class="ledger" aria-label="Respiration ledger">${ledgerHTML(END.oxp,null,"Respiration released &middot; one glucose")}</aside>
+      <aside class="ledger" aria-label="Photosynthesis ledger">${ledgerPS(END.out,null,"Photosynthesis spent &middot; six CO&#8322;")}</aside></div>
+      ${ran?`<div class="talk">Table talk: A plant cell makes its own sugar. Why does it still need mitochondria?</div>`:""}`;},
+    ready:()=>false,next:`<a class="btn" href="#respiration">Back to cellular respiration</a><button type="button" class="btn go" id="again">Start again</button>`,
+    mount(){predMount(st,"link");$$("[data-run]").forEach(b=>b.onclick=()=>runBox({st:st,key:"link",dur:14000,draw:drawLink,caps:CAP_LINK}));}});
   return L;}
 
 /* ================= frame ================= */
-function fresh(){return {i:0,q:{},pred:{},ran:{}};}
-const S={tab:"respiration",st:fresh()};
+function fresh(){return {i:0,q:{},pred:{},ran:{},gf:null};}
+const TABS={respiration:{n:1,label:"Cellular respiration",boxes:4,screens:SCREENS},photosynthesis:{n:2,label:"Photosynthesis",boxes:4,screens:SCREENS_PS}};
+const tabFromHash=()=>(location.hash||"").replace("#","")==="photosynthesis"?"photosynthesis":"respiration";
+const S={tab:tabFromHash(),st:{respiration:fresh(),photosynthesis:fresh()}};
 let SC=[];
+function paintTabs(){document.querySelectorAll(".secbar a").forEach(a=>{if(a.getAttribute("href")==="#"+S.tab)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});}
 function render(){
   stopAnim();LAST=null;
-  const st=S.st;SC=SCREENS(st);if(st.i>=SC.length)st.i=SC.length-1;
+  const T=TABS[S.tab],st=S.st[S.tab];SC=T.screens(st);if(st.i>=SC.length)st.i=SC.length-1;
   const s=SC[st.i];
-  root.innerHTML=`<div class="stepline"><span class="chip">1 &middot; Cellular respiration</span>${s.box?`<span class="chip place">Box ${s.box} of 4 &middot; ${s.chip}</span>`:s.chip?`<span class="chip place">${s.chip}</span>`:""}<span class="chip">${st.i+1} of ${SC.length}</span><span class="dots" aria-hidden="true">${SC.map((_,k)=>`<i class="${k<=st.i?"on":""}"></i>`).join("")}</span></div>
+  root.innerHTML=`<div class="stepline"><span class="chip">${T.n} &middot; ${T.label}</span>${s.box?`<span class="chip place">Box ${s.box} of ${T.boxes} &middot; ${s.chip}</span>`:s.chip?`<span class="chip place">${s.chip}</span>`:""}<span class="chip">${st.i+1} of ${SC.length}</span><span class="dots" aria-hidden="true">${SC.map((_,k)=>`<i class="${k<=st.i?"on":""}"></i>`).join("")}</span></div>
     <h2>${s.title}</h2>${s.html()}
     <div class="btnrow"><button type="button" class="btn" id="back" ${st.i===0?"disabled":""}>&larr; Back</button>
     ${s.next||`<button type="button" class="btn go${s.ready()?" nextup":""}" id="next" ${s.ready()?"":"disabled"}>Next &rarr;</button>`}</div>`;
   if(s.mount)s.mount();
   $("#back").onclick=()=>go(st.i-1);
   const n=$("#next");if(n)n.onclick=()=>go(st.i+1);
-  const a=$("#again");if(a)a.onclick=()=>{S.st=fresh();render();try{root.scrollIntoView({block:"start"});}catch(e){}};
+  const a=$("#again");if(a)a.onclick=()=>{S.st[S.tab]=fresh();render();toTop();};
 }
-function go(i){const st=S.st;if(i<0||i>=SC.length)return;st.i=i;render();try{root.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}
-render();
+function toTop(smooth){try{root.scrollIntoView(smooth?{block:"start",behavior:"smooth"}:{block:"start"});}catch(e){}}
+function go(i){const st=S.st[S.tab];if(i<0||i>=SC.length)return;st.i=i;render();toTop(true);}
+function setTab(t){if(t===S.tab)return;S.tab=t;paintTabs();render();toTop();}
+window.addEventListener("hashchange",()=>setTab(tabFromHash()));
+paintTabs();render();
 
 if(TEACHER){const t=document.getElementById("teacher");t.classList.remove("hidden");
-  t.innerHTML=`<h2>Teacher key</h2><ul>
-  <li><b>What it is.</b> A prelude for DE Biology 101, Units 7 and 8: one glucose followed through cellular respiration, tracking only carbon, ATP and electron carriers. One level. About ${Math.round(SCREENS(fresh()).reduce((a,s)=>a+s.time,0)/60)} minutes at a talking pace. Add <code>?projector=1</code> for the board.</li>
+  t.innerHTML=`<h2>Teacher key</h2><h3>1 &middot; Cellular respiration</h3><ul>
+  <li><b>What it is.</b> A prelude for DE Biology 101, Units 7 and 8: six carbons followed out of one glucose through cellular respiration, then back in through photosynthesis, tracking only carbon, ATP and electron carriers. One level. About ${Math.round(SCREENS(fresh()).reduce((a,s)=>a+s.time,0)/60)} minutes for respiration and about ${Math.round(SCREENS_PS(fresh()).reduce((a,s)=>a+s.time,0)/60)} for photosynthesis, at a talking pace. Add <code>?projector=1</code> for the board, and <code>#photosynthesis</code> to open on the second half.</li>
   <li><b>Predictions</b> (commit only, answered by the run). Glycolysis: 6. Pyruvate oxidation: the third carbon leaves as CO&#8322;. Citric acid cycle: 0 left. Carriers: most of the energy is on the 12 charged carriers.</li>
   <li><b>Checkpoint 1.</b> The citric acid cycle: 4 of the 6 CO&#8322;. Pyruvate oxidation releases 2, glycolysis none.</li>
   <li><b>Checkpoint 2.</b> Citric acid cycle: 8 carriers, 6 NADH and 2 FADH&#8322;. All of respiration so far: 12 carriers, 10 NADH and 2 FADH&#8322;.</li>
@@ -589,13 +975,27 @@ if(TEACHER){const t=document.getElementById("teacher");t.classList.remove("hidde
   <li><b>The black balls track the count, not the exact atoms.</b> In a turn of the citric acid cycle, the two carbons that leave as CO&#8322; are not the two that just entered with the acetyl group (Campbell's Fig. 7.11 caption says so); the acetyl carbons leave on later turns. The per-glucose count shown is right either way. Open balls stand for oxaloacetate's four carbons.</li>
   <li><b>Glucose is drawn as a ring of six carbons on purpose.</b> The real ring holds five carbons and one oxygen, with the sixth carbon attached outside the ring.</li>
   <li><b>Left out on purpose.</b> No electron transport chain protein, H&#8314; gradient, chemiosmosis or ATP synthase is drawn; that part is taught in lecture. Fermentation and anaerobic respiration are not covered. Water, phosphate, H&#8314; and the oxygen and hydrogen atoms of each molecule are not drawn. The GTP made in the cycle in many animal cells is counted as ATP.</li>
-  <li><b>Table talk.</b> Glycolysis: net 2 ATP and 2 NADH, with all six carbons still in pyruvate. Pyruvate oxidation: the electrons, on 2 NADH. Citric acid cycle: oxaloacetate has to be there to take the next acetyl group. Carriers: with no O&#8322; to take the electrons, the carriers stay charged, NAD&#8314; and FAD are not regenerated, and the earlier steps stop for lack of them.</li></ul>`;}
+  <li><b>Table talk.</b> Glycolysis: net 2 ATP and 2 NADH, with all six carbons still in pyruvate. Pyruvate oxidation: the electrons, on 2 NADH. Citric acid cycle: oxaloacetate has to be there to take the next acetyl group. Carriers: with no O&#8322; to take the electrons, the carriers stay charged, NAD&#8314; and FAD are not regenerated, and the earlier steps stop for lack of them.</li></ul>
+  <h3>2 &middot; Photosynthesis</h3><ul>
+  <li><b>Predictions</b> (commit only, answered by the run). Light reactions: the O&#8322; comes from water. Fixation: 3 carbons in each piece. Reduction: ATP and NADPH from the light reactions. Sugar out: 2 G3P can leave. The two organelles: sugar and O&#8322; cross; ATP and NADPH do not.</li>
+  <li><b>Checkpoint.</b> The Calvin cycle spends 18 ATP and 12 NADPH on 6 CO&#8322;: 12 ATP and 12 NADPH in reduction, 6 ATP rebuilding RuBP.</li>
+  <li><b>Numbers, per 6 CO&#8322;</b> (Campbell, <i>Biology in Focus</i>, Concepts 8.1 to 8.3). Light reactions: 18 ATP and 12 NADPH made, 6 O&#8322; out. These are the amounts the Calvin cycle needs; how the light reactions balance their ATP is left out (no cyclic electron flow, no Z-scheme). Calvin cycle: 6 CO&#8322; + 6 RuBP give twelve 3-phosphoglycerate; 12 ATP and 12 NADPH make twelve G3P; two G3P leave; ten G3P and 6 ATP rebuild six RuBP. Campbell's figure is drawn for 3 CO&#8322; (9 ATP, 6 NADPH, one G3P out); every number here is doubled so the carbon matches one glucose.</li>
+  <li><b>Water.</b> The summary equation is the net one. Twelve water molecules are split to load 12 NADPH and release 6 O&#8322;, and six are formed again in the Calvin cycle, a net of six. The light-reactions stage shows H&#8322;O with no number for that reason.</li>
+  <li><b>The black balls track the count, not the exact atoms.</b> In the last Calvin step the six black carbons are gathered into the two G3P that leave, and open carbons take their places. In a real chloroplast the G3P that leaves carries a mix of new and old carbons, and the atoms are shuffled through regeneration. Six carbons in, six carbons out is right either way.</li>
+  <li><b>Two G3P to one glucose</b> is the bookkeeping. In a leaf, most G3P is exported to the cytosol and built into sucrose, or kept in the chloroplast as starch.</li>
+  <li><b>Going further</b> stays behind its button and covers only photorespiration, C4 and CAM. Both C4 and CAM plants still use rubisco and the Calvin cycle. Students may arrive believing C4 plants do not use rubisco; one Checkpoint Chapter 8 item is keyed that way.</li>
+  <li><b>The two organelles.</b> Glucose does not enter the mitochondrion; glycolysis splits it in the cytosol and the pyruvates go in, as in Box 1 of respiration. The chloroplast's ATP and NADPH are spent in its own Calvin cycle. The mitochondrion's NADH and FADH&#8322; are used inside it, and its ATP goes out to the rest of the cell.</li>
+  <li><b>Left out on purpose.</b> No photosystem, electron transport chain, H&#8314; gradient or ATP synthase is drawn. Oxygen, hydrogen and phosphate atoms are not drawn.</li>
+  <li><b>Table talk.</b> Opening: most of a tree's dry mass is carbon from CO&#8322; in the air. Light reactions: ATP and NADPH. Fixation: energy and electrons, as ATP and NADPH. Reduction: rebuilding the six RuBP. Sugar out: with no light there is no new ATP or NADPH, so reduction stops and CO&#8322; can no longer be turned into sugar. The two organelles: the chloroplast's ATP stays in the chloroplast, so the cell's work runs on ATP from respiration, day and night.</li></ul>`;}
 
 /* for the automated tests: the model, and a way to drive the screens */
-window.FTC={L0:L0,EV:EV,END:END,TOTAL:TOTAL,RATIO:RATIO,ledgerAt:ledgerAt,state:S,screens:()=>SC.map(s=>s.id),
-  go:id=>{const k=SC.findIndex(s=>s.id===id);if(k>=0){S.st.i=k;render();}},
-  set:(pred,ran,q)=>{Object.assign(S.st.pred,pred||{});Object.assign(S.st.ran,ran||{});Object.keys(q||{}).forEach(k=>{Qs(S.st,k).done=true;});render();},
-  frame:(key,p)=>{const d={gly:drawGly,pox:drawPox,cac1:x=>drawCac(1,x),cac2:x=>drawCac(2,x),oxp:drawOxp}[key];document.getElementById("stage").innerHTML=d(p);LAST=null;paintLedger(ledgerAt(key,p));},
+const DRAW={gly:drawGly,pox:drawPox,cac1:x=>drawCac(1,x),cac2:x=>drawCac(2,x),oxp:drawOxp,lr:drawLR,fix:drawFix,red:drawRed,out:drawOut,link:drawLink};
+window.FTC={L0:L0,P0:P0,EV:EV,END:END,TOTAL:TOTAL,TOTALP:TOTALP,RATIO:RATIO,ledgerAt:ledgerAt,state:S,GF:GF,screens:()=>SC.map(s=>s.id),
+  tab:t=>{if(TABS[t]){S.tab=t;paintTabs();render();}return S.tab;},
+  go:id=>{const k=SC.findIndex(s=>s.id===id);if(k>=0){S.st[S.tab].i=k;render();}},
+  set:(pred,ran,q,gf)=>{const st=S.st[S.tab];Object.assign(st.pred,pred||{});Object.assign(st.ran,ran||{});Object.keys(q||{}).forEach(k=>{Qs(st,k).done=true;});if(gf!==undefined)st.gf=gf?{sel:gf,play:false}:null;render();},
+  frame:(key,p)=>{document.getElementById("stage").innerHTML=DRAW[key](p);LAST=null;paintLedger(ledgerAt(key,p));},
+  gfFrame:(sel,p)=>{document.getElementById("gfstage").innerHTML=GF[sel].draw(p);},
   skip:()=>{if(anim)anim.skip();}};
 })();
 </script>
