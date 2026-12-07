@@ -27,7 +27,10 @@ var V=[
  {id:'which-paw',tool:'Bio Tool #16',name:'Which Paw? Sixteen Scientists and the Four Paws',page:'chip-scientists.html',yt:'bfGPQsNin9Q',len:'3¾ min',
   title:'Read, place, bet, defend: how to play Which Paw? in advisory',
   note:'<b>For advisory teachers:</b> play it for the room before your first round. It covers the rules, the bets, and why talking over someone scores no points.',
-  canvas:{}}
+  canvas:{}},
+ {id:'tree-of-life',tool:'Bio Tool #1',name:'The Tree of Life',page:'../tree-of-life.html',yt:'3KQ-2yluVAU',len:'3¼ min',
+  title:'Watch me read the Tree of Life, ending on round 1 of Who is closer?',
+  canvas:{bio:'Module 7 → Additional Study Materials → Watch first: how to read the Tree of Life (3 min) — also in Module 8'}}
 ];
 window.SOP_VIDEOS=V;
 var WARN='<b>At Battlefield, or on any Prince William County iPad or network,</b> watch it in Mr. Schwebach’s Canvas, where it plays from Canvas Studio.';
