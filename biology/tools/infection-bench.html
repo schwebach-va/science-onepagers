@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/infection-bench.html">
+<meta name="description" content="The Infection Bench: sort everyday infections onto the tree of life, make four calls on eleven cases of getting sick (cause, antibiotic, how you would know, what helps), then eight SOL-style questions. Virginia Biology SOL BIO.4a-e. Standard and Simple wording, read aloud. Nothing is saved or submitted.">
+<meta name="author" content="J. R. Schwebach">
+<meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
+<title>The Infection Bench: Who Made You Sick, and How Would You Know? | Science One-Pagers</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="The Infection Bench: Who Made You Sick, and How Would You Know?">
+<meta property="og:description" content="Sort infections onto the tree of life, make four calls on eleven cases of getting sick, then eight SOL-style questions. Virginia Biology SOL BIO.4a-e.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/infection-bench.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--shell:#D2CCC0;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#2F7D4A;--solid-soft:#E3F1E7;
+  --gold:#C98A2E;--gold-soft:#FBF0DA;--gold-ink:#7A5212;
+  --next:#B8E600;
+  --bac:#0f766e;--arc:#b45309;--stem:#475569;--pro:#6d28d9;--sar:#be185d;--fun:#a16207;--ani:#1d4ed8;--root:#334155;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:60rem;margin:0 auto;padding:.7rem 1rem 3rem}
+html.proj body{font-size:23px}
+html.proj .wrap{max-width:none}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.1rem,2.7vw,1.42rem);line-height:1.14;letter-spacing:-0.015em;margin:0}
+h2{font-family:var(--sans);font-weight:700;font-size:1.22rem;line-height:1.2;letter-spacing:-0.01em;margin:.45rem 0 .35rem}
+h3{font-family:var(--sans);font-weight:700;font-size:1.1rem;line-height:1.2;margin:0 0 .3rem}
+p{margin:0 0 .65rem}
+a{color:var(--bond)}
+.fine{font-size:.86rem;color:var(--ink-soft);line-height:1.45}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{margin:0 0 .5rem}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem;margin:0 0 .3rem}
+.sop-back{display:inline-flex;align-items:center;min-height:44px;margin:0 .9rem 0 0;font-family:var(--sans);font-size:.86rem;font-weight:600;color:var(--bond);text-decoration:none}
+.sop-eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .15rem}
+.switches{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.swlab{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-right:.25rem}
+.seg{display:inline-flex;border:1.5px solid var(--shell);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;font-family:var(--sans);font-size:.84rem;font-weight:700;padding:.5rem .7rem;min-height:44px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:#fff}
+.secbar{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:0 0 .6rem}
+.secbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:.3rem .25rem;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.84rem;font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none}
+.secbar a[aria-current="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.secbar a.coming{color:var(--ink-soft);border-style:dashed}
+.secbar a small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-ink);margin-top:.1rem}
+.panel{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:.75rem .9rem .9rem}
+.stepline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-family:var(--sans);margin:0 0 .35rem}
+.chip{font-size:.8rem;font-weight:700;padding:.2rem .55rem;border-radius:4px;background:var(--bond-soft);color:var(--bond);white-space:nowrap}
+.chip.dark{background:var(--ink);color:var(--paper)}
+.chip.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.chip.time{background:var(--paper);color:var(--ink-soft);border:1px solid var(--rule)}
+.dots{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--shell)}
+.dots i.on{background:var(--bond)}
+.dots i.cur{outline:2px solid var(--ink);outline-offset:1px}
+.say{font-family:var(--sans);font-weight:600;font-size:1.12rem;line-height:1.35;margin:0 0 .5rem;max-width:44rem}
+.fb{font-family:var(--sans);font-size:1rem;line-height:1.4;min-height:1.4rem;margin:.5rem 0 .2rem;color:var(--ink)}
+.fb.box{background:var(--paper);border-radius:8px;padding:.5rem .7rem}
+.fb .ok{color:var(--solid);font-weight:700}
+.fb .no{color:var(--flag);font-weight:700}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:50px;padding:.5rem 1rem;border-radius:8px;border:1.5px solid var(--shell);background:var(--card);color:var(--ink);text-decoration:none}
+.btn.go{margin-left:auto;background:var(--next);border-color:#8FB300;color:#1D1A15;padding:.5rem 1.4rem}
+.btn.go:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+.btn.small{min-height:44px;font-size:.9rem;padding:.3rem .75rem}
+.btn.link{border-color:var(--bond);color:var(--bond)}
+.read{font-family:var(--sans);font-size:.84rem;font-weight:700;background:var(--card);border:1.5px solid var(--bond);border-radius:8px;color:var(--bond);padding:.3rem .7rem;min-height:44px;min-width:44px;float:right;margin:0 0 .3rem .6rem}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+.choices.one{grid-template-columns:1fr}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+.choices.four{grid-template-columns:repeat(4,1fr)}
+.choice{display:flex;align-items:center;gap:.6rem;text-align:left;min-height:52px;padding:.45rem .75rem;border-radius:8px;border:2px solid var(--shell);background:var(--card);font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.25}
+.choice .let{flex:0 0 1.7rem;height:1.7rem;border-radius:50%;border:1.5px solid var(--ink-soft);display:flex;align-items:center;justify-content:center;font-size:.86rem}
+.choice.right{border-color:var(--solid);background:var(--solid-soft)}
+.choice.sel{border-color:var(--bond);background:var(--bond-soft)}
+.choice.wrong{border-color:var(--flag);background:var(--flag-soft);opacity:.72}
+.choice:disabled{cursor:default;color:var(--ink)}
+.done{font-family:var(--sans);font-weight:700;color:var(--solid);margin:.4rem 0}
+.soon{font-family:var(--sans);color:var(--ink-soft);padding:1.2rem 0}
+/* tree */
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "t" "o";gap:.5rem .7rem}
+.tc{grid-area:c}.tt{grid-area:t}.to{grid-area:o}
+@media (min-width:900px){.tgrid{grid-template-columns:19.5rem minmax(0,1fr);grid-template-areas:"c t" "o t";grid-template-rows:auto 1fr;align-items:start}.tgrid .offrow{margin-left:0}.tgrid .offlab{margin-left:0}}
+.icard{border:2px solid var(--ink);border-radius:8px;background:var(--gold-soft);padding:.6rem .75rem .65rem;min-height:7.4rem}
+.icard .num{font-family:var(--sans);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.icard p{margin:0;font-family:var(--sans);font-size:1.02rem;line-height:1.35}
+.icard .tag{display:inline-block;margin-top:.35rem;font-family:var(--sans);font-size:.78rem;font-weight:700;border:1.5px solid var(--ink);border-radius:4px;padding:.05rem .4rem}
+.tree{display:grid;grid-template-columns:190px minmax(0,1fr);position:relative}
+.tree svg{display:block;width:190px}
+.tips{display:flex;flex-direction:column;gap:3px}
+.tip{display:flex;align-items:center;gap:.5rem;text-align:left;height:44px;min-height:44px;min-width:0;overflow:hidden;padding:.1rem .55rem;border:1.5px solid var(--shell);border-left:7px solid var(--g,#888);border-radius:6px;background:var(--card);font-family:var(--sans);line-height:1.12;width:100%}
+.tip .nm{flex:1 1 auto;min-width:0}
+.tip b{display:block;font-size:.95rem;color:var(--g,#111)}
+.tip small{display:block;font-size:.76rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip .got{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:.2rem;justify-content:flex-end;max-width:52%}
+.pill{font-family:var(--sans);font-size:.72rem;font-weight:700;padding:.08rem .4rem;border-radius:999px;background:var(--solid-soft);border:1px solid var(--solid);color:#17432a;white-space:nowrap}
+.pill.new{animation:spop .35s}
+.tip.no{border-color:var(--flag);background:var(--flag-soft);animation:sshake .35s}
+.tip.show{box-shadow:0 0 0 3px var(--next)}
+.tip.off{border-style:dashed;border-left-style:solid;flex-wrap:wrap;height:auto;min-height:44px;padding:.25rem .55rem;gap:.15rem .5rem}
+.tip.off .got{max-width:100%;justify-content:flex-start}
+.tip.off .nm{flex:1 1 12rem}
+.tip:disabled{cursor:default;color:inherit}
+.offrow{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin:.3rem 0 0 190px}
+.offlab{margin:.5rem 0 0 190px;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+@keyframes sshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes spop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.tip.no,.pill.new{animation:none}}
+@media (max-width:560px){.tree{grid-template-columns:96px minmax(0,1fr)}.tree svg{width:96px}.offrow,.offlab{margin-left:0}.tip small{display:none}}
+/* bench */
+.case{border:1.5px solid var(--rule);border-radius:8px;padding:.6rem .8rem .65rem;background:var(--card)}
+.case .story{margin:.2rem 0 .45rem;font-size:1.02rem;line-height:1.45}
+.clues{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .2rem;padding:0;list-style:none}
+.clues li{font-family:var(--sans);font-size:.82rem;background:var(--bond-soft);border-radius:999px;padding:.18rem .6rem}
+.calls{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0 0}
+.calls span{font-family:var(--sans);font-size:.8rem;font-weight:700;border:1.5px solid var(--solid);background:var(--solid-soft);border-radius:6px;padding:.15rem .5rem}
+.calls span.shown{border-color:var(--gold);background:var(--gold-soft)}
+.q{font-family:var(--sans);font-weight:700;font-size:1.08rem;margin:.6rem 0 .1rem}
+.q .n{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--bond);color:#fff;font-size:.88rem;margin-right:.4rem}
+.why{background:var(--paper);border-radius:8px;padding:.55rem .75rem;margin:.55rem 0 0;font-size:.98rem;line-height:1.45}
+.why b:first-child{font-family:var(--sans)}
+details.whyd{margin:.4rem 0 0}details.whyd summary{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .8rem;border:1.5px solid var(--shell);border-radius:8px;font-family:var(--sans);font-weight:700;font-size:.92rem;cursor:pointer;color:var(--bond)}
+.ask{font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin:.45rem 0 0}
+.koch{border-left:4px solid var(--gold);background:var(--gold-soft);color:var(--gold-ink);font-family:var(--sans);font-size:.94rem;line-height:1.35;padding:.4rem .6rem;border-radius:0 6px 6px 0;margin:.45rem 0 0}
+ol.calllist{margin:.3rem 0 .4rem;padding-left:1.4rem;font-family:var(--sans);font-size:1.04rem;line-height:1.4}
+ol.calllist li{margin:.3rem 0}
+ul.plain{padding-left:1.2rem;margin:.3rem 0 .5rem}ul.plain li{margin:.3rem 0}
+.big{font-family:var(--sans);font-weight:700;font-size:clamp(2rem,7vw,3rem);line-height:1;margin:.3rem 0 .4rem;color:var(--bond)}
+/* check */
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem 1rem}
+@media (min-width:900px){.qgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.qgrid .choices{margin-top:0}}
+table.data{border-collapse:collapse;margin:.4rem 0 .2rem;font-family:var(--sans);font-size:.94rem}
+table.data th,table.data td{border:1px solid var(--shell);padding:.28rem .6rem;text-align:left}
+table.data th{background:var(--paper)}
+.src{display:block;font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);margin-top:.4rem}
+/* teacher */
+table.key{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.84rem;margin:.5rem 0}
+table.key th,table.key td{border:1px solid var(--rule);padding:.3rem .45rem;text-align:left;vertical-align:top}
+table.key th{background:var(--paper)}
+#teacher h2{margin-top:.2rem}
+#teacher h3{margin-top:1rem}
+code{font-size:.88em;background:var(--paper);padding:.05rem .3rem;border-radius:4px}
+.sop-foot{margin-top:1.4rem;padding-top:.7rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.8rem;line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+.pvbar{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.84rem;border-radius:8px;padding:.45rem .7rem;margin:0 0 .6rem}
+.pvbar b{letter-spacing:.04em}
+.pvbar button{min-height:44px;border-radius:6px;border:1.5px solid #8a8578;background:none;color:var(--paper);font-weight:700;font-size:.84rem;padding:.3rem .7rem}
+.pvbar button[aria-pressed="true"]{background:var(--next);border-color:var(--next);color:#1D1A15}
+html.proj .say{font-size:1.25rem}html.proj .choice,html.proj .tip b{font-size:1.1rem}
+@media (max-width:620px){.secbar a{font-size:.7rem}.choices,.choices.three,.choices.four{grid-template-columns:1fr}}
+@media (min-width:900px) and (max-height:800px){.top{margin-bottom:.4rem}.secbar{margin-bottom:.45rem}.secbar a{min-height:46px}.panel{padding:.6rem .8rem .7rem}}
+@media print{.switches,.secbar,.read,.btnrow,.pvbar{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="pvbar" class="pvbar hidden"></div>
+  <div class="top">
+    <div class="toprow">
+      <a class="sop-back" id="backlink" href="../classroom-tools.html#unit-9">&larr; Biology Classroom Tools</a>
+      <div class="switches">
+        <div id="levelwrap" class="hidden"><span class="swlab">Level</span><div class="seg" id="levelsw" role="group" aria-label="Level">
+          <button type="button" data-level="general" aria-pressed="false">SOL General</button>
+          <button type="button" data-level="advanced" aria-pressed="false">SOL Advanced</button>
+          <button type="button" data-level="de" aria-pressed="false">DE Bio</button>
+        </div></div>
+        <div><span class="swlab">Words</span><div class="seg" id="wordsw" role="group" aria-label="Words">
+          <button type="button" data-words="std" aria-pressed="true">Standard</button>
+          <button type="button" data-words="simple" aria-pressed="false">Simple</button>
+        </div></div>
+      </div>
+    </div>
+    <p class="sop-eyebrow" id="eyebrow">Bio Tool #49 &middot; Unit 9 &middot; Interactive &middot; nothing submitted</p>
+    <h1>The Infection Bench: Who Made You Sick, and How Would You Know?</h1>
+  </div>
+  <nav class="secbar" id="secbar" aria-label="Stations">
+    <a href="#tree" data-sec="tree"><span>1 &middot; Who&rsquo;s Making You Sick?</span></a>
+    <a href="#bench" data-sec="bench"><span>2 &middot; The Doctor&rsquo;s Bench</span></a>
+    <a href="#ticks" data-sec="ticks" class="coming"><span>3 &middot; The Tick and the Mosquito</span><small>coming</small></a>
+    <a href="#helpers" data-sec="helpers" class="coming"><span>4 &middot; Microbes on Our Side</span><small>coming</small></a>
+    <a href="#check" data-sec="check"><span>5 &middot; Which One?</span></a>
+  </nav>
+
+  <section class="panel sec" id="sec-tree"><div id="treeroot"><noscript>This tool needs JavaScript turned on.</noscript></div></section>
+  <section class="panel sec hidden" id="sec-bench"><div id="benchroot"></div></section>
+  <section class="panel sec hidden" id="sec-ticks"><div id="ticksroot"></div></section>
+  <section class="panel sec hidden" id="sec-helpers"><div id="helpersroot"></div></section>
+  <section class="panel sec hidden" id="sec-check"><div id="checkroot"></div></section>
+
+  <div id="teacher" class="hidden"></div>
+
+  <footer class="sop-foot"><span id="footcourse">Biology &middot; Unit 9 Bacteria &amp; Viruses &middot; SOL BIO.4a&ndash;e</span> &middot; Bio Tool #49 &middot; Not medical advice: decisions about your own care belong to you, your family and your doctor. &middot; Nothing is saved or submitted; only the level and words choice stay on this device. &middot; Original activity written to the Virginia 2018 Biology SOL; not produced or endorsed by the Virginia Department of Education. The people in the cases are made up. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a> &middot; <a id="homelink" href="../../index.html">scienceonepagers.org</a></footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* ================= DATA ================= */
+/* A Standard / Simple pair. Every string a student reads is one of these. */
+function P(s,m){return {s:s,m:m};}
+
+var LEVELS={
+  general:{label:"SOL General",predict:false,twist:false,counts:true,reason:true,names:true,de:false},
+  advanced:{label:"SOL Advanced",predict:true,twist:true,counts:false,reason:false,names:false,de:false},
+  de:{label:"DE Bio",predict:true,twist:true,counts:false,reason:false,names:false,de:true}
+};
+var PLAN={tree:10,bench:20,ticks:15,helpers:10,check:10};
+
+/* ---------- Station 1: the pathogen tree ---------- */
+var GROUPS={bac:"#0f766e",arc:"#b45309",pro:"#6d28d9",sar:"#be185d",fun:"#a16207",ani:"#1d4ed8"};
+var DOMAIN={bac:"Bacteria",arc:"Archaea",pro:"Eukarya",sar:"Eukarya",fun:"Eukarya",ani:"Eukarya"};
+/* Branch names and one-line traits follow Bio Tool #1 (tree-of-life.html). go = the ?go= name on #1. */
+var TIPS=[
+ {id:"strep",g:"bac",n:"<i>Streptococcus</i>",t:"Streptococcus",d:P("round cells in chains","round cells in chains"),go:"Streptococcus"},
+ {id:"myco",g:"bac",n:"<i>Mycobacterium</i>",t:"Mycobacterium",d:P("rods with a waxy wall","rods with a waxy wall"),go:"Mycobacterium"},
+ {id:"spiro",g:"bac",n:"Spirochetes",t:"Spirochetes",d:P("corkscrew-shaped swimmers","corkscrew shape"),go:"Spirochaetota"},
+ {id:"ecoli",g:"bac",n:"<i>E. coli</i>",t:"E. coli",d:P("rod-shaped gut bacteria","rods from the gut"),go:"Escherichia coli"},
+ {id:"alpha",g:"bac",n:"Alphaproteobacteria",t:"Alphaproteobacteria",d:P("some live only inside other cells","some live only inside other cells"),go:"Rickettsia"},
+ {id:"arch",g:"arc",n:"Archaea",t:"Archaea",d:P("no nucleus; many love heat, salt or acid","no nucleus; many love heat or salt"),go:"Archaea"},
+ {id:"meta",g:"pro",n:"Metamonada",t:"Metamonada",d:P("whip-like tails; live without oxygen","single cells with tails; no oxygen"),go:"Metamonada"},
+ {id:"api",g:"sar",n:"SAR: Apicomplexa",t:"Apicomplexa",d:P("parasites that break into a host's cells","parasites that get inside cells"),go:"Apicomplexa"},
+ {id:"asco",g:"fun",n:"Fungi: Ascomycota",t:"Ascomycota",d:P("sac fungi: yeasts and molds","yeasts and molds"),go:"Ascomycota"},
+ {id:"ani",g:"ani",n:"Animals: Arthropoda",t:"Arthropoda",d:P("jointed legs, outer skeleton","jointed legs; a hard outside"),go:"Arachnida"}
+];
+var OFFTIPS=[
+ {id:"virus",n:"Viruses",d:P("genes in a protein coat; not a cell","genes in a coat; not a cell")},
+ {id:"prion",n:"Prions",d:P("a misfolded protein; no genes","a protein folded wrong; no genes")}
+];
+/* g = SOL General card (names the microbe); a = SOL Advanced and DE card (traits only). */
+var CARDS=[
+ {id:"strep",to:"strep",k:"bac",n:P("Strep throat","Strep throat"),
+  g:P("The cause is <i>Streptococcus</i>: round bacteria that grow in chains.","<b>Streptococcus</b> causes it. It is a round bacterium. It grows in chains."),
+  a:P("Under the microscope: round cells with no nucleus, linked in chains.","The germ is a round cell. It has no nucleus. It grows in chains."),
+  fb:P("Bacteria, on the <i>Streptococcus</i> branch. Some of its relatives live harmlessly in the mouth.","A <b>bacterium</b>. Some of its cousins live in your mouth. They do no harm."),
+  go:[["Streptococcus","Streptococcus"]]},
+ {id:"flu",to:"virus",k:"vir",n:P("The flu","The flu"),
+  g:P("The cause is influenza virus: genes in a protein coat, with no cell of its own.","A <b>virus</b> causes it. A virus is genes in a coat. It is not a cell."),
+  a:P("The cause is genes wrapped in a protein coat. It has no ribosomes and copies itself only inside a host cell.","The cause is genes in a coat. It has no ribosomes. It copies itself only inside a cell."),
+  fb:P("Off the tree. A virus has no cells and no ribosomes of its own, so it has no branch.","Off the tree. A virus is not a cell. It has no branch."),
+  de:P("Influenza virus carries its genes as RNA.","Flu virus has RNA genes."),tag:"RNA virus"},
+ {id:"uti",to:"ecoli",k:"bac",n:P("A bladder infection (UTI)","A bladder infection (UTI)"),
+  g:P("The usual cause is <i>E. coli</i>: rod-shaped bacteria that normally live in the gut.","<b>E. coli</b> usually causes it. It is a rod-shaped bacterium from the gut."),
+  a:P("A lab grows the cause in a dish: rod-shaped cells with no nucleus that normally live in the gut.","A lab grows the germ. It is a rod with no nucleus. It lives in the gut."),
+  fb:P("Bacteria, on the <i>E. coli</i> branch. In the gut it is a normal resident; in the bladder it causes disease.","A <b>bacterium</b>. In the gut it is normal. In the bladder it makes you sick."),
+  go:[["Escherichia coli","E. coli"]]},
+ {id:"malaria",to:"api",k:"euk",n:P("Malaria","Malaria"),
+  g:P("The cause is <i>Plasmodium</i>: a single-celled parasite with a nucleus that breaks into red blood cells.","<b>Plasmodium</b> causes it. It is one cell with a nucleus. It gets inside red blood cells."),
+  a:P("The cause is a single cell with a nucleus. It breaks into red blood cells and multiplies there.","The germ is one cell with a nucleus. It gets inside red blood cells."),
+  fb:P("Eukarya, in the Apicomplexa. <i>Plasmodium</i> is a protist: a single cell with a nucleus.","A <b>protist</b>. It has a nucleus, so it is in Eukarya."),
+  go:[["Apicomplexa","Apicomplexa"]]},
+ {id:"cold",to:"virus",k:"vir",n:P("The common cold","The common cold"),
+  g:P("More than 200 viruses can cause a cold. Rhinoviruses are the most common.","More than 200 <b>viruses</b> can cause a cold."),
+  a:P("More than 200 different agents cause it. None is a cell, and none grows outside a host cell.","More than 200 things can cause it. None is a cell. None grows alone."),
+  fb:P("Off the tree. Every cold virus needs your cells to copy itself, and none is a cell.","Off the tree. A cold virus is not a cell. It needs your cells."),
+  de:P("Rhinoviruses carry RNA too. A DNA virus for contrast: the chickenpox virus.","Cold viruses have RNA genes. Chickenpox virus has DNA genes."),tag:"RNA virus"},
+ {id:"lyme",to:"spiro",k:"bac",n:P("Lyme disease","Lyme disease"),
+  g:P("The cause is <i>Borrelia</i>: a corkscrew-shaped bacterium that a tick carries.","<b>Borrelia</b> causes it. It is a corkscrew-shaped bacterium. A tick carries it."),
+  a:P("A tick passes it along: a corkscrew-shaped cell with no nucleus.","A tick carries the germ. It is a corkscrew-shaped cell with no nucleus."),
+  fb:P("Bacteria, with the spirochetes: corkscrew-shaped cells that swim by twisting.","A <b>bacterium</b>. It is a spirochete. It has a corkscrew shape."),
+  go:[["Spirochaetota","the spirochetes"]]},
+ {id:"foot",to:"asco",k:"euk",n:P("Athlete's foot and yeast infections","Athlete's foot and yeast infections"),
+  g:P("The causes are fungi: skin molds and <i>Candida</i> yeast, both sac fungi.","<b>Fungi</b> cause them: a skin mold and a yeast."),
+  a:P("The causes have a nucleus and a cell wall. They feed by absorbing, as molds and yeasts do.","The germs have a nucleus and a cell wall. They are molds and yeasts."),
+  fb:P("Eukarya, with the sac fungi. On the tree, fungi sit closer to animals than to plants.","<b>Fungi</b>. They have a nucleus, so they are in Eukarya."),
+  go:[["Ascomycota","the sac fungi"]]},
+ {id:"covid",to:"virus",k:"vir",n:P("COVID-19","COVID-19"),
+  g:P("The cause is a virus, SARS-CoV-2. It copies itself only inside your cells.","A <b>virus</b> causes it. It copies itself only inside your cells."),
+  a:P("The cause has no metabolism of its own. Your cells build every new copy of it.","The cause cannot make energy or proteins alone. Your cells make its copies."),
+  fb:P("Off the tree. It is built from genes and protein, and only a host cell can copy it.","Off the tree. It is not a cell. Only a host cell can copy it."),
+  de:P("SARS-CoV-2 carries its genes as RNA.","This virus has RNA genes."),tag:"RNA virus"},
+ {id:"tb",to:"myco",k:"bac",n:P("Tuberculosis (TB)","Tuberculosis (TB)"),
+  g:P("The cause is <i>Mycobacterium</i>: a rod-shaped bacterium with a waxy wall.","<b>Mycobacterium</b> causes it. It is a rod-shaped bacterium with a waxy wall."),
+  a:P("The cause is a rod-shaped cell with a waxy wall and no nucleus.","The germ is a rod with a waxy wall. It has no nucleus."),
+  fb:P("Bacteria, on the <i>Mycobacterium</i> branch.","A <b>bacterium</b>, on the Mycobacterium branch."),
+  go:[["Mycobacterium","Mycobacterium"]]},
+ {id:"giardia",to:"meta",k:"euk",n:P("Giardia infection","Giardia infection"),
+  g:P("The cause is <i>Giardia</i>: a single cell with a nucleus and whip-like tails, swallowed in unclean water.","<b>Giardia</b> causes it. It is one cell with a nucleus and tails. It comes from unclean water."),
+  a:P("Swallowed in unclean water: a single cell with a nucleus and whip-like tails that lives without oxygen.","It comes from unclean water. It is one cell with a nucleus and tails."),
+  fb:P("Eukarya, in the Metamonada: a different protist branch from malaria's. Protists are several branches.","A <b>protist</b>, but on a different branch from malaria. Protists are many branches."),
+  go:[["Metamonada","Metamonada"]]},
+ {id:"noro",to:"virus",k:"vir",n:P("The stomach bug","The stomach bug"),
+  g:P("The cause is norovirus: a bare protein coat around its genes.","A <b>virus</b> causes it: norovirus. It is genes in a coat."),
+  a:P("The cause is a bare protein coat around its genes. It cannot grow in a dish of nutrients.","The cause is genes in a coat. It cannot grow alone in a dish."),
+  fb:P("Off the tree. No cell and no metabolism: only a host cell can copy it.","Off the tree. It is not a cell."),
+  de:P("Norovirus carries its genes as RNA.","Norovirus has RNA genes."),tag:"RNA virus"},
+ {id:"fever",to:"alpha",k:"bac",n:P("Two Virginia tick fevers","Two Virginia tick fevers"),
+  g:P("Rocky Mountain spotted fever and ehrlichiosis. The causes, <i>Rickettsia</i> and <i>Ehrlichia</i>, are tiny bacteria that live inside your cells.","<b>Rickettsia</b> and <b>Ehrlichia</b> cause them. They are tiny bacteria. They live inside your cells."),
+  a:P("Rocky Mountain spotted fever and ehrlichiosis. The causes are tiny cells with no nucleus that live only inside a host's cells.","The germs are tiny cells with no nucleus. They live only inside other cells."),
+  fb:P("Bacteria, in the Alphaproteobacteria. An ancient member of this group became the mitochondrion.","<b>Bacteria</b>, in the Alphaproteobacteria."),
+  go:[["Rickettsia","Rickettsia"]]},
+ {id:"cjd",to:"prion",k:"pri",n:P("CJD, a very rare brain disease","CJD, a very rare brain disease"),
+  g:P("The cause is a prion: a protein folded the wrong way. It has no genes.","A <b>prion</b> causes it. A prion is a protein folded the wrong way. It has no genes."),
+  a:P("The cause is a single kind of protein, folded the wrong way. It carries no genes at all.","The cause is a protein folded the wrong way. It has no genes."),
+  fb:P("Off the tree: a prion has no genes. It is rarely caught. About 85% of CJD cases start on their own.","Off the tree. A prion has no genes. It is very rare."),
+  de:P("CDC puts CJD at about 1 to 2 deaths per million people a year.","CJD: about 1 to 2 deaths in a million people each year.")},
+ {id:"vector",to:"ani",k:"euk",n:P("The tick and the mosquito","The tick and the mosquito"),
+  g:P("They carry microbes from one host to the next. Both are animals with jointed legs and an outer skeleton.","They carry germs from host to host. They are animals with jointed legs."),
+  a:P("The carriers themselves: living things with jointed legs and an outer skeleton.","The carriers. They are alive. They have jointed legs."),
+  fb:P("Eukarya, with the animals. A tick is an arachnid and a mosquito is an insect: both arthropods.","<b>Animals</b>. A tick is an arachnid. A mosquito is an insect."),
+  go:[["Arachnida","the tick's branch"],["Diptera","the mosquito's branch"]]}
+];
+var THINT={
+ bac:P("No nucleus, and it makes people sick: look in Bacteria, the top five branches. Match its shape.","No nucleus. Look in Bacteria, the top five branches. Match the shape."),
+ euk:P("A nucleus puts it in Eukarya, the lower four branches. Match the description.","A nucleus = Eukarya. Look at the lower four branches."),
+ vir:P("It is not a cell. Only cells sit on the branches.","It is not a cell. Only cells go on branches."),
+ pri:P("A lone protein with no genes cannot sit on a tree built from genes.","It is only a protein. It has no genes. Look off the tree.")
+};
+var TUI={
+ predQ:P("Life has three domains: Bacteria, Archaea and Eukarya. In how many has a microbe been shown to make people sick?","Life has three domains. In how many is there a germ that makes people sick?"),
+ predO:[P("One","One"),P("Two","Two"),P("Three","Three")],
+ sortSay:P("Tap the branch of the microbe that causes it. Some causes have no branch.","Tap the branch where the germ belongs. Some causes have no branch."),
+ placed:P("Placed.","Placed."),
+ twistQ:P("Ticks and mosquitoes pass microbes to people. Is the tick itself on the tree of life?","A tick carries germs. Is the tick on the tree of life?"),
+ twistO:[P("Yes","Yes"),P("No","No")],
+ twistFb:P("Yes. A tick is an animal, and every living thing has a branch.","Yes. A tick is an animal. Animals are on the tree."),
+ twistHint:P("A tick eats, grows and lays eggs.","A tick is alive."),
+ archQ:P("One branch is still empty. Which domain has no microbe known to cause a human disease?","One branch has no card. Which domain has no germ known to make people sick?"),
+ archO:[P("Bacteria","Bacteria"),P("Archaea","Archaea"),P("Eukarya","Eukarya")],
+ archFb:P("Archaea. They are a normal part of the microbes living in people, yet none has been shown to cause a human disease.","Archaea. Some live in people. None is known to make people sick."),
+ archHint:P("Look for the branch with no infection on it.","Which branch has no card?"),
+ predBack:P("Your prediction: ","You said: "),
+ doneH:P("Every cell has a branch; viruses and prions have none","Cells have branches. Viruses and prions do not."),
+ doneP:P("Bacteria and Eukarya both hold microbes that make people sick. Archaea hold none that we know of. Viruses and prions sit off the tree.","Bacteria and Eukarya have germs that make people sick. Archaea have none that we know. Viruses and prions are off the tree."),
+ first:P("Placed on the first try: ","Right on the first try: "),
+ see:P("See it on the full tree","See it on the full tree")
+};
+
+/* ---------- Station 2: the Doctor's Bench ---------- */
+/* The nine cases of Bio Tool #46, copied from sick-with-what.html and not re-written. */
+var CASES46=[
+{t:"A sore throat that came on fast",
+ s:"Maya, 15, woke up with a throat so sore it hurts to swallow. She has a fever. She is not coughing and has no runny nose. Her tonsils are red and swollen. The rapid strep test at the clinic comes back positive.",
+ m:"Maya's throat hurts a lot. She has a fever. No cough. No runny nose. The quick strep test says <b>positive</b>.",
+ clues:["fever","no cough","rapid strep: positive"],
+ cause:0, abx:0,
+ help:["Antibiotic, taken exactly as prescribed","Rest and wait it out","Cough medicine only"], h:0,
+ why:"Strep throat is caused by a bacterium, group A <i>Streptococcus</i>. The positive test is the evidence. Antibiotics help people with strep feel better faster and stop them spreading it. Most sore throats are not strep: viruses cause most of them, and only about 3 in 10 children and 1 in 10 adults with a sore throat have strep.",
+ whyS:"The test found <b>bacteria</b> (strep). Antibiotics kill bacteria. So the antibiotic helps. Most sore throats are viruses, not strep.",
+ ask:"Ask: \"Did the test show strep?\""},
+{t:"A sore throat with a cough and a runny nose",
+ s:"Jordan has a scratchy throat, a runny nose and a cough. His voice is hoarse. He feels tired but has only a low fever. His rapid strep test is negative.",
+ m:"Jordan's throat is scratchy. He has a runny nose and a cough. The strep test says <b>negative</b>.",
+ clues:["cough","runny nose","rapid strep: negative"],
+ cause:1, abx:1,
+ help:["Rest, fluids and time","An antibiotic left over from last year","A tetanus shot"], h:0,
+ why:"A cough, a runny nose and a hoarse voice together point to a cold, which is caused by a virus. The negative strep test rules out the common bacterial cause. Antibiotics attack bacterial parts, like the cell wall and bacterial ribosomes, and a virus has neither. Taking one anyway only gives resistant bacteria in his body an advantage.",
+ whyS:"A cold comes from a <b>virus</b>. A virus has no cell wall. It has no ribosomes of its own. Antibiotics have nothing to attack. Rest and time help.",
+ ask:"Ask: \"What signs mean I should come back?\""},
+{t:"Fever and body aches in January",
+ s:"In January, Ana suddenly gets a high fever, chills, body aches and a dry cough. Half her class is out. A flu test at urgent care is positive.",
+ m:"Ana gets sick fast in January. High fever. Aches. Cough. The flu test says <b>positive</b>.",
+ clues:["sudden fever","aches","flu test: positive"],
+ cause:1, abx:1,
+ help:["Rest and fluids; a doctor may prescribe an antiviral medicine","An antibiotic","Hand sanitizer"], h:0,
+ why:"Influenza is a virus. An antibiotic does nothing to it. An antiviral medicine attacks one of the flu virus's own proteins, and a doctor decides whether it will help, usually if it is started early. The yearly flu vaccine is the tool that works before you get sick, by preparing the immune system to recognize the virus.",
+ whyS:"Flu is a <b>virus</b>. Antibiotics do not work on it. A doctor may give an <b>antiviral</b>. A flu <b>vaccine</b> helps before you get sick.",
+ ask:"Ask: \"Would an antiviral help me, and is it too late to start?\""},
+{t:"A positive home test",
+ s:"Leo has a sore throat, a stuffy nose and a fever. His home COVID test shows two lines.",
+ m:"Leo has a sore throat and a fever. His home COVID test is <b>positive</b>.",
+ clues:["fever","COVID test: positive"],
+ cause:1, abx:1,
+ help:["Rest, stay away from others, and call a doctor if it gets worse","An antibiotic","An antifungal cream"], h:0,
+ why:"COVID-19 is caused by a virus, SARS-CoV-2, which carries its genes as RNA. Antibiotics cannot touch it. Rest helps, and so does keeping it from spreading. For people at higher risk, a doctor may prescribe an antiviral medicine.",
+ whyS:"COVID is a <b>virus</b>. Antibiotics do not help. Rest. Stay away from others. Call a doctor if it gets worse.",
+ ask:"Ask: \"Am I at higher risk, and would an antiviral help?\""},
+{t:"A rash after a weekend in the woods",
+ s:"In June, Sam goes camping in Prince William Forest Park. Two days later he finds a tiny tick stuck on the back of his knee. It had been there a while. A week later a red, spreading rash shows up around the bite, and he feels achy and tired.",
+ m:"Sam camped in the woods in June. He found a <b>tick</b> on his knee. A week later he has a red rash near the bite. He feels tired.",
+ clues:["tick bite","spreading rash","Virginia, June"],
+ cause:0, abx:0,
+ help:["See a doctor: an antibiotic treats it","Wait for it to go away on its own","Hand sanitizer on the bite"], h:0,
+ why:"Lyme disease is caused by a bacterium, <i>Borrelia burgdorferi</i>, passed to people only by the bite of an infected blacklegged tick. It is the most common tick-borne illness in Virginia, and it peaks in May and June. Oral antibiotics treat it. The best protection is checking yourself for ticks after time outdoors and removing any you find fast: the tick usually has to be attached for a day or more to pass the bacteria (CDC: more than 24 hours in most cases).",
+ whyS:"Lyme disease comes from <b>bacteria</b>. A tick carries them. Antibiotics treat it. Check for ticks after being outside. Remove ticks fast.",
+ ask:"Ask: \"Could this be Lyme? I found a tick.\""},
+{t:"The stomach bug going around school",
+ s:"Overnight, Priya starts vomiting and has diarrhea. Three friends had the same thing earlier in the week. She feels terrible for a day and a half, then gets better.",
+ m:"Priya throws up and has diarrhea. Her friends had it too. She is better in about two days.",
+ clues:["vomiting","spreads fast","better in 1–3 days"],
+ cause:1, abx:1,
+ help:["Drink plenty of fluids; wash hands with soap and water","An antibiotic","Hand sanitizer only"], h:0,
+ why:"This sounds like norovirus, the stomach bug. It is a virus, so antibiotics will not help, and there is no drug to treat it. Drinking fluids prevents dehydration. Washing with soap and water matters here, because alcohol hand sanitizer alone does not work well against norovirus.",
+ whyS:"The stomach bug is a <b>virus</b> (norovirus). Antibiotics do not help. Drink fluids. Wash hands with <b>soap and water</b>. Hand sanitizer does not work well on this virus.",
+ ask:"Ask: \"How do I know if I am getting dehydrated?\""},
+{t:"It burns when she pees",
+ s:"Ms. R. has a burning feeling when she urinates and has to go often. Her doctor checks a urine sample and sends it to a lab to grow whatever is in it.",
+ m:"It burns when Ms. R. pees. The doctor tests her urine. The lab grows what is in it.",
+ clues:["burning","urine test","the lab can grow it"],
+ cause:0, abx:0,
+ help:["An antibiotic chosen from the lab results","Rest only","A flu vaccine"], h:0,
+ why:"A urinary tract infection is most often caused by bacteria, usually <i>E. coli</i>. A clue: the lab can grow it in a dish of nutrients. Bacteria are living cells and grow on their own; viruses grow only inside living cells. Growing it also lets the lab test which antibiotics will kill it.",
+ whyS:"A UTI is usually <b>bacteria</b>. The lab can <b>grow</b> them in a dish. Viruses cannot grow alone. The lab finds the antibiotic that works.",
+ ask:"Ask: \"Which antibiotic did the lab say will work?\""},
+{t:"Itchy, peeling skin between the toes",
+ s:"After a season of sharing the locker room shower, Chris has itchy, peeling skin between his toes.",
+ m:"Chris's feet itch. The skin between his toes peels. He uses the locker room shower.",
+ clues:["itchy","peeling","damp locker rooms"],
+ cause:2, abx:1,
+ help:["An antifungal cream; keep feet dry","An antibiotic","A flu vaccine"], h:0,
+ why:"Athlete's foot is caused by a fungus. Fungi are eukaryotes, with a nucleus like our own cells, so antibiotics made for bacteria do not work on them. Antifungal medicine does. Not every infection is a bacterium or a virus.",
+ whyS:"Athlete's foot is a <b>fungus</b>. Antibiotics do not work on fungi. An <b>antifungal</b> cream works. Keep feet dry.",
+ ask:"Ask: \"Which antifungal cream should I use?\""},
+{t:"A stuffy head that won't quit",
+ s:"Four days after a cold started, Dev's sinuses still feel packed and his face aches. He asks the doctor for an antibiotic. The doctor says most of these get better on their own and asks him to come back if it lasts more than about ten days or gets worse.",
+ m:"Dev has had a stuffy head for four days. He wants an antibiotic. The doctor says to wait and see.",
+ clues:["started as a cold","day 4","doctor: wait and watch"],
+ cause:1, abx:1,
+ help:["Wait and watch with the doctor; come back if it gets worse","Insist on an antibiotic now","Take a friend's leftover pills"], h:0,
+ why:"Most sinus infections that follow a cold are caused by the cold virus itself, and they clear up without antibiotics. Waiting and watching is a real medical plan. The doctor is weighing the evidence and keeping an antibiotic for the case that actually needs one. Antibiotics taken when they are not needed help resistant bacteria spread.",
+ whyS:"This usually comes from the cold <b>virus</b>. It gets better alone. The doctor waits and watches. That is a good plan.",
+ ask:"Ask: \"What would make you decide it needs an antibiotic?\""}
+];
+/* Two new cases, written to the same shape. */
+var NEWCASES=[
+{t:"The rash came, the test said no",
+ s:"In June, Riley pulls a tiny tick off her ankle after a hike at Bull Run. A week later a red rash is spreading around the bite. The clinic's Lyme antibody blood test comes back negative. The doctor looks at the rash, asks about the tick, and treats her for Lyme anyway.",
+ m:"Riley found a <b>tick</b> on her ankle in June. A week later a red rash is spreading. Her Lyme blood test says <b>negative</b>. The doctor treats her for Lyme anyway.",
+ clues:["tick bite","spreading rash","antibody test: negative"],
+ cause:0, abx:0,
+ help:["Start the antibiotic the doctor prescribed","Wait for a positive test before treating","Skip treatment, because the test was negative"], h:0,
+ why:"This is still Lyme disease, caused by the bacterium <i>Borrelia burgdorferi</i>. The blood test looks for her antibodies, and the body needs several weeks to make enough of them to detect, so an early test can come back negative. A spreading rash after a tick bite, in a place where Lyme is common, is enough for a doctor to diagnose it and start an antibiotic.",
+ whyS:"It is still Lyme. Lyme comes from <b>bacteria</b>. The blood test looks for <b>antibodies</b>. Your body needs weeks to make them. The rash and the tick bite are enough. The antibiotic helps.",
+ ask:"Ask: \"The test was negative. Could it still be Lyme?\""},
+{t:"Fever and chills after a trip",
+ s:"After a trip to visit family in a country where malaria spreads, Alex gets a high fever, shaking chills and sweats. The doctor asks where Alex has traveled and orders a blood smear. Under the microscope, the lab sees parasites inside red blood cells.",
+ m:"Alex came home from a trip. Malaria spreads in that country. Now Alex has a high fever and chills. The lab looks at Alex's blood. It sees <b>parasites</b> in the red blood cells.",
+ clues:["fever and chills","recent travel","blood smear: parasites seen"],
+ cause:3, abx:1,
+ help:["Antimalarial medicine from a doctor, started right away","An antibiotic left over from strep","Rest and wait a week"], h:0,
+ why:"Malaria is caused by <i>Plasmodium</i>, a single-celled parasite. It is a protist: a eukaryote, with a nucleus, unlike a bacterium or a virus. A female <i>Anopheles</i> mosquito passes it from person to person. The parasite multiplies in the liver and then inside red blood cells, which is where the lab sees it on a blood smear. Antimalarial medicine kills it. Malaria is an emergency, so treatment starts fast. In the United States almost every case follows travel.",
+ whyS:"Malaria comes from a <b>protist</b> called Plasmodium. It has a nucleus. A mosquito carries it. It lives in red blood cells. The lab can see it there. <b>Antimalarial</b> medicine kills it. See a doctor fast.",
+ ask:"Ask: \"I traveled recently. Could this be malaria?\""}
+];
+var CAUSE=[P("Bacterium","Bacterium"),P("Virus","Virus"),P("Fungus","Fungus"),P("Protist","Protist")];
+var ABX=[P("Yes, an antibiotic helps","Yes. An antibiotic helps."),P("No, an antibiotic will not help","No. An antibiotic will not help.")];
+var KNOW=[P("Rapid antigen test","Rapid test (antigen)"),P("PCR (molecular) test","PCR test"),P("Culture (grow it)","Culture: grow it"),P("Antibody blood test","Antibody blood test"),P("Blood smear under a microscope","Blood smear: look at the blood"),P("Exam and history, no test needed","Exam and history. No test needed.")];
+var KNOWSHORT=["Rapid antigen test","PCR test","Culture","Antibody test","Blood smear","Exam and history"];
+var CALLQ=[P("What is causing it?","What causes it?"),P("Will an antibiotic help?","Does an antibiotic help?"),P("How would you know?","How would you know?"),P("What helps most?","What helps most?")];
+var CALLSHORT=["Cause","Antibiotic","Known by","Helps most"];
+var CALLHINT=[
+ P("Find the test result or the strongest clue. Which kind of microbe does it point to?","Look at the clues. What kind of germ is it?"),
+ P("Antibiotics attack parts that only bacteria have.","Antibiotics only hurt bacteria."),
+ P("Is a test named in the story? If none is, the doctor used the exam and the history.","Is a test named? If not, the doctor looked and asked."),
+ P("Match the medicine to the kind of microbe.","Match the medicine to the germ.")
+];
+/* Additions per case, in bench order (cases 1 to 9 as in #46, then the two new ones).
+   tS, helpS, askS: Simple partners for #46 strings that had one wording. know: index into KNOW, or a list where two answers fit.
+   r: a one-line reason for each call (SOL General shows it after the call). kh: a hint for the "How would you know?" call. */
+var ADD=[
+ {tS:"A sore throat, fast",helpS:["An antibiotic. Take it the way the doctor says.","Rest and wait.","Only cough medicine."],askS:"Ask: \"Did the test show strep?\"",know:0,
+  r:[P("The rapid test found strep bacteria.","The test found strep. Strep is a bacterium."),
+     P("Strep is a bacterium, and antibiotics kill bacteria.","Antibiotics kill bacteria."),
+     P("A rapid strep test finds a piece of the bacterium, an antigen, in minutes.","The quick test finds a piece of the germ."),
+     P("The antibiotic kills the strep, so she feels better sooner and spreads it less.","The antibiotic kills the strep.")]},
+ {tS:"A sore throat with a cough",helpS:["Rest, drinks and time.","An old antibiotic from last year.","A tetanus shot."],askS:"Ask: \"When should I come back?\"",know:5,
+  kh:P("The strep test said what it is not. What pointed to a virus?","The test said: not strep. What shows it is a virus?"),
+  r:[P("A cough, a runny nose and a hoarse voice together point to a cold virus.","Cough + runny nose = a cold virus."),
+     P("A virus has no cell wall and no ribosomes of its own for an antibiotic to attack.","Antibiotics do not hurt viruses."),
+     P("The symptoms told the doctor. The strep test only ruled strep out.","The doctor knew from the symptoms."),
+     P("Rest and fluids help while the body clears the virus.","Rest and drinks help. The body beats the virus.")]},
+ {tS:"Fever and aches in January",helpS:["Rest and drinks. A doctor may give an antiviral.","An antibiotic.","Hand sanitizer."],askS:"Ask: \"Would an antiviral help me?\"",know:[0,1],
+  r:[P("The flu test was positive, and influenza is a virus.","The flu test was positive. Flu is a virus."),
+     P("Antibiotics work only on bacteria.","Antibiotics only work on bacteria."),
+     P("A flu test finds a piece of the virus (an antigen test) or its genes (a PCR test).","A flu test finds a piece of the virus or its genes."),
+     P("An antiviral attacks one of the flu virus's own proteins; a doctor decides whether it will help.","A doctor may give an antiviral.")]},
+ {tS:"A positive home test",helpS:["Rest. Stay away from others. Call a doctor if it gets worse.","An antibiotic.","An antifungal cream."],askS:"Ask: \"Am I at higher risk?\"",know:0,
+  kh:P("A home test that shows lines in minutes looks for a piece of the virus.","A home test finds a piece of the virus."),
+  r:[P("The home test found SARS-CoV-2, a virus.","The test found the COVID virus."),
+     P("An antibiotic cannot touch a virus.","Antibiotics do not hurt viruses."),
+     P("A home COVID test is a rapid antigen test: it finds a piece of the virus.","A home test is a rapid antigen test."),
+     P("Rest helps him, and staying away keeps others from catching it.","Rest helps. Staying away protects others.")]},
+ {tS:"A rash after the woods",helpS:["See a doctor. An antibiotic treats it.","Wait for it to go away.","Hand sanitizer on the bite."],askS:"Ask: \"Could this be Lyme? I found a tick.\"",know:5,
+  kh:P("No lab test is in the story. What did the doctor see and hear?","There is no test here. What did the doctor see?"),
+  r:[P("Lyme disease is caused by <i>Borrelia</i>, a bacterium that a tick passes on.","Lyme comes from a bacterium. A tick carries it."),
+     P("Lyme is bacterial, so an antibiotic treats it.","Lyme is bacteria. An antibiotic treats it."),
+     P("A spreading rash after a tick bite is enough for a doctor to diagnose Lyme.","The rash and the tick bite are enough."),
+     P("The doctor's antibiotic clears the bacteria.","The antibiotic kills the bacteria.")]},
+ {tS:"The stomach bug at school",helpS:["Drink a lot. Wash hands with soap and water.","An antibiotic.","Only hand sanitizer."],askS:"Ask: \"How do I know if I need more fluids?\"",know:5,
+  r:[P("A stomach bug that sweeps through friends and passes quickly is norovirus.","A fast stomach bug that spreads is norovirus."),
+     P("Norovirus is a virus, so an antibiotic does nothing.","It is a virus. Antibiotics do not help."),
+     P("Doctors usually know norovirus from the symptoms and from who else is sick.","Doctors know it from the symptoms."),
+     P("Fluids replace the water she lost; soap and water wash the virus off.","Drinks replace lost water. Soap washes the virus off.")]},
+ {tS:"It burns when she pees",helpS:["An antibiotic the lab picked.","Only rest.","A flu vaccine."],askS:"Ask: \"Which antibiotic will work?\"",know:2,
+  koch:P("Koch's test for a germ: find the microbe in the sick, grow it alone, and show it causes the disease.","Koch's test: find the germ in sick people. Grow it alone. Show it causes the sickness."),
+  r:[P("The lab can grow it in a dish, so it is a living cell: a bacterium.","The lab can grow it. It is a living cell: a bacterium."),
+     P("A UTI is usually <i>E. coli</i>, a bacterium.","A UTI is usually bacteria."),
+     P("Growing the microbe, a culture, shows what it is and which drug kills it.","Growing the germ shows what it is."),
+     P("The lab results show which antibiotic kills these bacteria.","The lab finds the antibiotic that works.")]},
+ {tS:"Itchy, peeling toes",helpS:["An antifungal cream. Keep feet dry.","An antibiotic.","A flu vaccine."],askS:"Ask: \"Which cream should I use?\"",know:5,
+  r:[P("Itchy, peeling skin between the toes is athlete's foot, a fungus.","Itchy, peeling toes = a fungus."),
+     P("A fungus is a eukaryote; antibiotics made for bacteria do not work on it.","Antibiotics do not work on a fungus."),
+     P("A doctor can usually tell by looking; a skin scraping under a microscope can confirm it.","A doctor can tell by looking."),
+     P("Antifungal cream kills the fungus, and dry feet slow it.","Antifungal cream kills the fungus.")]},
+ {tS:"A stuffy head for days",helpS:["Wait and watch. Come back if it gets worse.","Demand an antibiotic now.","Take a friend's old pills."],askS:"Ask: \"When would I need an antibiotic?\"",know:5,
+  r:[P("Most sinus infections that follow a cold come from the cold virus.","It usually comes from the cold virus."),
+     P("It is most likely a virus, so an antibiotic would not help.","It is likely a virus. Antibiotics do not help."),
+     P("The doctor reads the story: how it began and how long it has lasted.","The doctor asks how it began and how long it has lasted."),
+     P("Watching and waiting saves the antibiotic for a case that needs one.","Wait and watch. Save antibiotics for when they are needed.")]},
+ {tS:"A rash, but a negative test",helpS:["Start the antibiotic from the doctor.","Wait for a positive test.","Skip treatment. The test was negative."],askS:"Ask: \"The test was negative. Could it still be Lyme?\"",know:5,
+  kh:P("The antibody test came back negative here. What evidence did the doctor use?","The blood test said no. What did the doctor see?"),
+  r:[P("A tick bite and a spreading rash point to Lyme bacteria.","Tick bite + spreading rash = Lyme bacteria."),
+     P("Lyme is bacterial, so an antibiotic treats it.","Lyme is bacteria. An antibiotic treats it."),
+     P("The rash and the tick bite are the evidence. Antibodies take weeks to show on a test.","The rash and the bite are the evidence. Antibodies take weeks."),
+     P("Treating early clears the bacteria before they spread through the body.","Early treatment kills the bacteria.")],
+  twist:{q:P("Suppose nobody saw the rash, and Riley came in six weeks later, still sick. Which test would most likely find Lyme then?","Nobody saw the rash. Riley is still sick six weeks later. Which test would find Lyme now?"),
+         a:3,
+         hint:P("By then her body has had weeks to respond.","Her body has had weeks to make something."),
+         fb:P("The antibody blood test. After 4 to 6 weeks the body has made enough antibodies for the test to find.","The antibody test. After 4 to 6 weeks the body has made enough antibodies.")}},
+ {tS:"Fever after a trip",helpS:["Antimalarial medicine from a doctor, right away.","An old antibiotic from strep.","Rest and wait a week."],askS:"Ask: \"I traveled. Could this be malaria?\"",know:4,
+  deNote:P("DE: one antibiotic, doxycycline, also kills malaria parasites and is used alongside quinine. The SOL answer stands: malaria is treated with antimalarial medicine.","DE: one antibiotic, doxycycline, also kills malaria parasites. Doctors still use antimalarial medicine."),
+  r:[P("The lab saw <i>Plasmodium</i>, a protist: a single cell with a nucleus.","The lab saw Plasmodium. It is a protist."),
+     P("Malaria needs an antimalarial, a medicine made for this parasite.","Malaria needs antimalarial medicine."),
+     P("On a blood smear, the lab sees the parasite inside red blood cells.","The lab sees the parasite in the blood."),
+     P("Malaria is an emergency, and antimalarial medicine kills the parasite.","Antimalarial medicine kills the parasite. Go fast.")]}
+];
+var BUI={
+ introH:P("Four calls on every case","Four calls on every case"),
+ calls:[
+  P("<b>What is causing it?</b> A bacterium, a virus, a fungus or a protist.","<b>What causes it?</b> A bacterium, a virus, a fungus or a protist."),
+  P("<b>Will an antibiotic help?</b> Antibiotics attack parts only bacteria have.","<b>Does an antibiotic help?</b> Antibiotics only hurt bacteria."),
+  P("<b>How would you know?</b> Name the evidence: a test, or the exam and the patient's story.","<b>How would you know?</b> A test. Or the doctor looks and asks."),
+  P("<b>What helps most?</b> Pick the best next step.","<b>What helps most?</b> Pick the best next step.")],
+ predQ:P("Eleven people got sick. For how many will an antibiotic be the right medicine?","11 people got sick. How many need an antibiotic?"),
+ predO:["2","4","7","10"],
+ why:P("Why:","Why:"),
+ nextCall:P("Next call","Next call"),
+ seeWhy:P("See why","See why"),
+ tallyH:P("Antibiotics fit only the bacterial cases","Antibiotics only help with bacteria"),
+ tallyBig:P("4 of 11","4 of 11"),
+ tallyP:P("An antibiotic was the right medicine in 4 of the 11 cases: strep throat, the UTI and both Lyme cases.","Antibiotics helped in 4 of 11 cases. All 4 were bacteria."),
+ tallyP2:P("The other 7 were five viruses, a fungus and a protist.","The other 7 were five viruses, a fungus and a protist."),
+ whole:P("Read the whole why","Read the whole why"),
+ tallyK:P("In 6 of the 11 cases the exam and the patient's story were enough. A test settled the other 5.","In 6 cases the doctor looked and asked. In 5 cases a test was needed."),
+ soFar:P("Antibiotic helped: ","Antibiotic helped: "),
+ detectH:P("Each test looks for something different","Each test looks for something different"),
+ detectQ:P("What does this test detect?","What does this test find?"),
+ askH:P("Questions worth asking a doctor","Questions to ask a doctor"),
+ askL:P(["Do you think this is a virus or bacteria? What makes you think so?","Is there a test that would tell us, like a rapid strep test or a urine test?","Will an antibiotic help this? What happens if we wait a few days?","What signs mean I should come back?"],
+        ["Is it a virus or bacteria?","Is there a test?","Will an antibiotic help?","When should I come back?"]),
+ askFine:P("Decisions about your own care belong to you, your family and your doctor.","You, your family and your doctor decide about your care."),
+ doneMsg:P("Doctor's Bench done.","Doctor's Bench done.")
+};
+/* DE Bio: what each test detects. */
+var DETECT_O=[P("A piece of the microbe (an antigen)","A piece of the germ (an antigen)"),P("The microbe's genes (DNA or RNA)","The germ's genes (DNA or RNA)"),P("Living cells that grow","Living cells that grow"),P("Your own antibodies","Your own antibodies"),P("The parasite itself, seen","The parasite itself, seen")];
+var DETECT=[
+ {n:P("Rapid antigen test","Rapid antigen test"),a:0,r:P("Antibodies fixed in the test strip catch a molecule from the microbe.","The strip catches a piece of the germ.")},
+ {n:P("PCR (molecular) test","PCR test"),a:1,r:P("PCR copies a stretch of the microbe's DNA or RNA until there is enough to detect.","PCR copies the germ's genes until they can be found.")},
+ {n:P("Culture","Culture"),a:2,r:P("Only living cells multiply in a dish of nutrients, so a culture cannot find a virus this way.","Only living cells grow in a dish.")},
+ {n:P("Antibody blood test","Antibody blood test"),a:3,r:P("It measures the patient's response, which takes weeks to build. It can miss an early infection.","It finds your body's response. That takes weeks.")},
+ {n:P("Blood smear","Blood smear"),a:4,r:P("Stained blood under a microscope shows the parasite inside red blood cells.","A microscope shows the parasite in the blood.")}
+];
+
+/* ---------- Station 5: Which One? ---------- */
+/* Eight original SOL-style items. o = options, a = the right one, w = why for each option. q/o/w are Standard / Simple pairs. */
+var ITEMS=[
+{sol:"BIO.4b",
+ q:P("Two samples are counted every 30 minutes. Sample Y was put in a dish of living host cells. Which sample is the virus, and what is the evidence?","Two samples are counted every 30 minutes. Sample Y is in a dish of living cells. Which sample is the virus? How do you know?"),
+ table:[["Minutes","Sample X","Sample Y"],["0","100","100"],["30","200","100"],["60","400","100"],["90","800","9,000"]],
+ o:[P("Sample X, because its number doubles at every count","Sample X. It doubles each time."),
+    P("Sample Y, because nothing changes and then many new copies appear at once","Sample Y. Nothing changes. Then many appear at once."),
+    P("Sample X, because it grows faster at first","Sample X. It grows faster at first."),
+    P("Sample Y, because it ends with the larger number","Sample Y. It ends with more.")],
+ a:1,
+ w:[P("Doubling at every count is binary fission: each cell splits into two. That is the bacterium.","Doubling is binary fission. One cell splits into two. That is the bacterium."),
+    P("Right. A virus is copied inside host cells. For a while no new viruses appear; then the cells release many at once. A bacterium doubles step by step.","Right. A virus is copied inside cells. Then the cells let out many new viruses at once."),
+    P("Speed does not tell them apart. The pattern does: steady doubling is cells dividing.","Speed does not tell you. The pattern does. Steady doubling means cells are dividing."),
+    P("The final count depends on when you stop counting. The evidence is the pattern: flat, then a burst.","The last number is not the evidence. The pattern is: flat, then a burst.")],
+ src:"BIO.4b; IG: most bacteria reproduce asexually by binary fission; in the lytic cycle the host cell makes, assembles and releases new viruses. Data invented for this question."},
+{sol:"BIO.4b",
+ q:P("One bacterium divides by binary fission until there are millions. Nearly all are genetically identical. A few carry a new trait. What is the most likely source of the new trait?","One bacterium divides until there are millions. Almost all are the same. A few have a new trait. Where did the new trait most likely come from?"),
+ o:[P("A mistake made while DNA was being copied before a cell divided (a mutation)","A mistake in copying DNA (a mutation)"),
+    P("Two parent cells mixing their chromosomes to make each new cell","Two parent cells mixing their DNA"),
+    P("The cells choosing to change when they needed a new trait","The cells chose to change"),
+    P("Viruses turning into bacteria","Viruses turned into bacteria")],
+ a:0,
+ w:[P("Right. Binary fission copies one cell's DNA and divides it between two cells, so the offspring match the parent. A rare copying mistake, a mutation, gives a cell a new trait.","Right. Binary fission copies one cell's DNA. A rare copying mistake, a mutation, makes a new trait."),
+    P("Binary fission has one parent. Each new cell gets a copy of that one cell's DNA.","Binary fission has one parent, not two."),
+    P("Cells cannot choose a mutation. Changes happen by chance, and the environment selects among them.","Cells cannot choose. Mutations happen by chance."),
+    P("A virus cannot become a cell.","A virus cannot become a cell.")],
+ src:"BIO.4b; IG: most bacteria reproduce asexually by binary fission. BIO.7b: genetic variation."},
+{sol:"BIO.4a",
+ q:P("A dish holds human cells, a bacterium and a virus. A chemical is added that stops only the human cells' ribosomes. Which of the two microbes can still make more of itself?","A dish has human cells, a bacterium and a virus. A chemical stops only the human ribosomes. Which germ can still make more of itself?"),
+ o:[P("The bacterium, because it has its own ribosomes","The bacterium. It has its own ribosomes."),
+    P("The virus, because it carries its own ribosomes","The virus. It has its own ribosomes."),
+    P("Both, because neither one needs proteins","Both. They do not need proteins."),
+    P("Neither, because all ribosomes are the same","Neither. All ribosomes are the same.")],
+ a:0,
+ w:[P("Right. A bacterium is a cell with its own ribosomes and its own metabolism. A virus has none: it depends on the host cell's ribosomes to build its proteins, so it is stuck.","Right. A bacterium has its own ribosomes. A virus has none. It needs the host's ribosomes, so it is stuck."),
+    P("A virus has no ribosomes. It uses the host cell's.","A virus has no ribosomes. It uses the host's."),
+    P("Both need proteins. Only the bacterium can make them by itself.","Both need proteins. Only the bacterium can make them alone."),
+    P("Bacterial ribosomes differ from ours, which is why some antibiotics stop bacteria without stopping our cells.","Bacterial ribosomes are different from ours.")],
+ src:"BIO.4a; IG: viruses do not carry out metabolic processes on their own and require a host cell to replicate."},
+{sol:"BIO.4c",
+ q:P("A lab finds <i>Plasmodium</i>, the cause of malaria, inside a patient's red blood cells. Each <i>Plasmodium</i> is one cell with a nucleus. Why is it classified as a protist and not as a bacterium?","A lab finds Plasmodium in a patient's red blood cells. Plasmodium causes malaria. It is one cell with a nucleus. Why is it a protist and not a bacterium?"),
+ o:[P("It has a nucleus, and bacteria do not","It has a nucleus. Bacteria do not."),
+    P("It is too small to be a bacterium","It is too small to be a bacterium."),
+    P("It causes disease, and bacteria do not","It causes disease. Bacteria do not."),
+    P("It is not made of cells","It is not made of cells.")],
+ a:0,
+ w:[P("Right. A nucleus makes it a eukaryote. Bacteria are prokaryotes, with no nucleus. That difference is also why medicine made for bacteria is not the treatment for malaria.","Right. A nucleus makes it a eukaryote. Bacteria have no nucleus."),
+    P("<i>Plasmodium</i> is larger than most bacteria, and size is not how cells are classified.","Plasmodium is bigger than most bacteria. Size is not the reason."),
+    P("Many bacteria cause disease: strep throat and Lyme disease are two.","Many bacteria cause disease, like strep and Lyme."),
+    P("It is a cell. Viruses are the ones not made of cells.","It is a cell. Viruses are not cells.")],
+ src:"BIO.4c; BIO.6: classification. CDC: malaria parasites belong to the genus Plasmodium."},
+{sol:"BIO.4d",
+ q:P("A farmer grows soybeans in two fields with the same soil. In Field 1 the roots carry <i>Rhizobium</i> bacteria in small bumps called nodules. In Field 2 they do not. What do the data show the bacteria are doing?","A farmer grows soybeans in two fields. In Field 1 the roots have Rhizobium bacteria. In Field 2 they do not. What are the bacteria doing?"),
+ table:[["","Field 1 (Rhizobium in roots)","Field 2 (no Rhizobium)"],["Nitrogen fertilizer added","none","none"],["Leaf color","dark green","pale yellow"],["Beans per plant","48","19"]],
+ o:[P("Changing nitrogen gas in the air into compounds the plant can take up","Changing nitrogen in the air so the plant can use it"),
+    P("Infecting the roots and stunting the plant","Making the plant sick"),
+    P("Making sugar for the plant by photosynthesis","Making sugar for the plant"),
+    P("Decomposing the plant's roots","Breaking down the roots")],
+ a:0,
+ w:[P("Right. Neither field got fertilizer, and only the plants with <i>Rhizobium</i> had enough nitrogen. The bacteria fix nitrogen: they change nitrogen gas into compounds a plant can build proteins from.","Right. No field got fertilizer. Only the plants with bacteria had enough nitrogen. The bacteria fix nitrogen."),
+    P("The plants with the bacteria grew better, the opposite of a harmful infection.","The plants with bacteria grew better."),
+    P("The plant makes its own sugar. What the Field 2 plants lacked was nitrogen.","The plant makes its own sugar. Field 2 needed nitrogen."),
+    P("Decomposers break down dead material. These roots are alive and the plants are thriving.","Decomposers break down dead things. These roots are alive.")],
+ src:"BIO.4d; IG: bacteria fix nitrogen. Data invented for this question."},
+{sol:"BIO.4d",
+ q:P("A class adds a spoonful of live yogurt, which contains <i>Lactobacillus</i> bacteria, to warm milk. A second jar of milk gets none. Which conclusion do the data support?","A class adds live yogurt to warm milk. Yogurt has Lactobacillus bacteria. A second jar gets none. What do the data show?"),
+ table:[["Hours","Jar 1 pH (yogurt added)","Jar 2 pH (none added)"],["0","6.6","6.6"],["4","5.2","6.6"],["8","4.4","6.5"],["Texture at 8 hours","thick","liquid"]],
+ o:[P("The bacteria changed milk sugar into acid, which thickened the milk","The bacteria made acid. The acid made the milk thick."),
+    P("The milk in Jar 1 spoiled, because bacteria always ruin food","Jar 1 spoiled. Bacteria always ruin food."),
+    P("The bacteria made the milk less acidic","The bacteria made the milk less acidic."),
+    P("The bacteria had no effect; milk thickens by itself in 8 hours","The bacteria did nothing. Milk gets thick alone.")],
+ a:0,
+ w:[P("Right. The pH fell only where bacteria were added. <i>Lactobacillus</i> ferments the sugar in milk into lactic acid, and the acid thickens milk into yogurt. People use these bacteria to make food.","Right. The pH dropped only in Jar 1. The bacteria turn milk sugar into acid. Acid makes yogurt."),
+    P("Some bacteria spoil food. These are added on purpose to make it.","Some bacteria spoil food. These make food."),
+    P("A lower pH means more acid. Jar 1 fell from 6.6 to 4.4.","Lower pH means more acid. Jar 1 went from 6.6 to 4.4."),
+    P("Jar 2 had no bacteria added and stayed liquid at nearly the same pH.","Jar 2 had no bacteria. It stayed liquid.")],
+ src:"BIO.4d: bacteria have a role in other organisms and the environment. FDA yogurt standard (21 CFR 131.200): made by culturing milk with lactic acid-producing bacteria. Data invented for this question."},
+{sol:"BIO.4d",
+ q:P("<i>E. coli</i> lives in the human intestine without causing harm. The same species is the most common cause of bladder infections. What does this show?","E. coli lives in your gut and does no harm. E. coli also causes most bladder infections. What does this show?"),
+ o:[P("Whether a bacterium helps or harms can depend on where in the body it is","A bacterium can help or harm. It depends on where it is."),
+    P("<i>E. coli</i> is a virus in the bladder and a bacterium in the gut","E. coli is a virus in the bladder."),
+    P("All bacteria in the body cause disease sooner or later","All bacteria make you sick in the end."),
+    P("Bladder infections are not caused by living things","Bladder infections do not come from living things.")],
+ a:0,
+ w:[P("Right. In the gut, <i>E. coli</i> is a normal resident. Moved into the urinary tract, the same bacteria cause an infection. A microbe's role depends on where it lives.","Right. In the gut E. coli is normal. In the bladder it causes an infection. Place matters."),
+    P("It is the same kind of cell in both places. A bacterium cannot become a virus.","It is the same cell in both places. A bacterium cannot become a virus."),
+    P("Many bacteria live in and on us without causing disease, and many help.","Many bacteria live in us and do no harm. Many help."),
+    P("A UTI is caused by bacteria, which are living cells. A lab can grow them.","Bacteria cause a UTI. Bacteria are alive.")],
+ src:"BIO.4d; IG: many bacteria are helpful. CDC, Clinical Overview of Urinary Tract Infections: E. coli causes most UTIs."},
+{sol:"BIO.4e",
+ q:P("Before germ theory, many people blamed disease on bad air. In one town everyone breathes the same air, but people draw water from two wells. Which explanation do the data support?","Long ago, people blamed sickness on bad air. In one town, everyone breathes the same air. People drink from two wells. What do the data show?"),
+ table:[["","Drank from Well A","Drank from Well B"],["People","50","50"],["Got sick","38","2"]],
+ o:[P("Something in Well A's water, such as a microbe, is causing the illness","Something in Well A's water, like a germ, causes it."),
+    P("Bad air is causing the illness","Bad air causes it."),
+    P("Nothing in the town is causing the illness","Nothing in the town causes it."),
+    P("Well B's water is causing the illness","Well B's water causes it.")],
+ a:0,
+ w:[P("Right. The air was the same for everyone, so air cannot explain the difference. Illness followed the water from one well. Evidence like this supports germ theory: a specific microbe, passed in a specific way, causes a specific disease.","Right. Everyone had the same air. Sickness followed the water from Well A. This supports germ theory."),
+    P("Both groups breathed the same air, yet one group got sick far more often.","Both groups had the same air. One group got sick much more."),
+    P("38 of 50 against 2 of 50 is a pattern too strong to be chance.","38 of 50 and 2 of 50 are too different to be chance."),
+    P("Only 2 of the 50 people who drank from Well B got sick.","Only 2 of 50 Well B drinkers got sick.")],
+ src:"BIO.4e; IG: the germ theory of infectious disease is supported by evidence. Data invented for this question."}
+];
+var CUI={
+ say:P("Tap an answer. Every answer is explained.","Tap an answer. You will see why."),
+ not:P("Not this one.","Not this one."),
+ again:P("Try again.","Try again."),
+ doneH:P("Eight questions done","Eight questions done"),
+ first:P("Right on the first try: ","Right on the first try: ")
+};
+var UI={
+ back:P("← Back","← Back"),next:P("Next →","Next →"),done:P("Done","Done"),showme:P("Show me","Show me"),read:P("Read aloud","Read aloud"),
+ again:P("Start over","Start over"),
+ nextSt:P("Next station","Next station"),
+ comingTicks:P("Coming with the full bench: a blacklegged tick to turn in 3D, the tick's life cycle, the attachment clock, and Lyme beside malaria.","Coming soon: a 3D tick, the tick's life, and Lyme beside malaria."),
+ comingHelpers:P("Coming with the full bench: a job board that matches microbes to the work they do for us, from nitrogen fixing to yogurt.","Coming soon: the jobs microbes do for us."),
+ time:P("Time: ","Time: "),plan:P("plan ","plan ")
+};
+
+/* Sources for the teacher key (spec section 6, plus facts sourced at build). */
+var SOURCES=[
+ ["Strep throat is caused by group A <i>Streptococcus</i>; about 3 in 10 children and 1 in 10 adults with a sore throat have it; cough, runny nose and hoarseness point to a virus and need no strep test; a rapid antigen test or throat culture confirms strep","CDC, About Strep Throat; Clinical Guidance for Group A Streptococcal Pharyngitis","https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"],
+ ["Lyme: <i>Borrelia burgdorferi</i>, blacklegged tick only; peak May and June; most common tick-borne illness in Virginia; rash in over 75%, 3 to 30 days after the bite; diagnosis mainly from signs and symptoms; early blood tests can miss it; doxycycline","Virginia Department of Health, Lyme Disease fact sheet (updated August 7, 2025)","https://www.vdh.virginia.gov/epidemiology/epidemiology-fact-sheets/lyme-disease/"],
+ ["Tick attachment before Lyme transmission: “more than 24 hours” in most cases (the wording on CDC’s page as read December 9, 2026). VDH’s fact sheet says “at least 30 hours”; VDH’s tick chart says 36 hours","CDC, How Lyme Disease Spreads (reviewed November 2, 2026)","https://www.cdc.gov/lyme/causes/index.html"],
+ ["Lyme antibody tests can be falsely negative in the first few weeks; antibodies take several weeks; good sensitivity after 4 to 6 weeks","CDC, Lyme Disease: Diagnosis and Testing","https://www.cdc.gov/lyme/diagnosis-testing/index.html"],
+ ["A patient with an erythema migrans rash and exposure risk can be diagnosed without a lab test; two-tier testing is 30 to 40% sensitive early","CDC, Emerging Infectious Diseases 2016;22(7): Current Guidelines, Common Clinical Pitfalls, and Future Directions for Laboratory Diagnosis of Lyme Disease","https://wwwnc.cdc.gov/eid/article/22/7/15-1694"],
+ ["Malaria: parasites of the genus <i>Plasmodium</i>; passed by female <i>Anopheles</i> mosquitoes; grow first in liver cells, then in red blood cells","CDC, Malaria: Biology","https://www.cdc.gov/malaria/about/biology/"],
+ ["Blood smear microscopy is the gold standard for confirming malaria; about 2,000 cases a year in the U.S., nearly all after travel; malaria is a medical emergency","CDC, Malaria Diagnostic Tests; CDC Health Alert Network HAN-00494","https://www.cdc.gov/malaria/hcp/diagnosis-testing/malaria-diagnostic-tests.html"],
+ ["DE note: doxycycline is an antibiotic that also kills malaria parasites and is used with quinine","CDC, Treatment of Uncomplicated Malaria","https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-uncomplicated-malaria.html"],
+ ["Flu tests: rapid tests detect viral antigens; molecular assays detect viral RNA. Home COVID-19 tests are usually antigen tests; PCR tests detect viral RNA","CDC, Overview of Influenza Testing Methods; CDC, Testing and Respiratory Viruses","https://www.cdc.gov/respiratory-viruses/prevention/testing.html"],
+ ["Norovirus: most people get better in 1 to 3 days; generally diagnosed from symptoms; soap and water, since hand sanitizer alone works poorly","CDC, About Norovirus; CDC Yellow Book, Norovirus","https://www.cdc.gov/norovirus/about/index.html"],
+ ["UTIs: most are bacterial, and <i>E. coli</i> causes most of them; bacteria enter the urinary tract from other areas of the body","CDC, Clinical Overview of Urinary Tract Infections","https://www.cdc.gov/uti/hcp/clinical-overview/index.html"],
+ ["Athlete’s foot is ringworm of the foot, caused by dermatophyte fungi; treated with antifungal medicine; a skin scraping under a microscope can confirm it","CDC, Ringworm Basics; Clinical Overview of Ringworm","https://www.cdc.gov/ringworm/about/index.html"],
+ ["Tuberculosis is caused by the bacterium <i>Mycobacterium tuberculosis</i>","CDC, About Tuberculosis","https://www.cdc.gov/tb/about/index.html"],
+ ["Yeast infections are caused by <i>Candida</i>, a yeast; athlete\u2019s-foot fungi (dermatophytes such as <i>Trichophyton</i>) and <i>Candida</i> both belong to the phylum Ascomycota","CDC, Candidiasis Basics; NCBI Taxonomy, <i>Trichophyton</i> (lineage: Fungi; Ascomycota)","https://www.cdc.gov/candidiasis/about/index.html"],
+ ["Sinus infections: viruses cause most; see a provider if symptoms last more than 10 days; watchful waiting","CDC, Sinus Infection Basics","https://www.cdc.gov/sinus-infection/about/index.html"],
+ ["More than 200 viruses can cause a cold; rhinoviruses are the most common","CDC, About Common Cold","https://www.cdc.gov/common-cold/about/index.html"],
+ ["<i>Giardia</i> is a parasite spread through contaminated water, food, surfaces or from person to person","CDC, About Giardia Infection","https://www.cdc.gov/giardia/about/index.html"],
+ ["Rocky Mountain spotted fever (<i>Rickettsia</i>) and ehrlichiosis (<i>Ehrlichia</i>) are caused by bacteria of the order Rickettsiales that live only inside host cells","CDC, MMWR Recommendations and Reports 2016;65(RR-2); CDC Yellow Book, Rickettsial Diseases","https://www.cdc.gov/mmwr/volumes/65/rr/rr6502a1.htm"],
+ ["CJD is caused by a prion, a misfolded protein; about 85% of cases are sporadic; about 1 to 2 deaths per million people a year","CDC, About Creutzfeldt-Jakob Disease","https://www.cdc.gov/creutzfeldt-jakob/about/index.html"],
+ ["No archaeon has been identified as a human pathogen, although archaea are a normal part of the human microbiota","Cavicchioli and others, BioEssays 2003;25:1119 (doi:10.1002/bies.10354); Eckburg, Lepp and Relman, Infection and Immunity 2003;71:591 (doi:10.1128/IAI.71.2.591-596.2003)","https://doi.org/10.1002/bies.10354"],
+ ["DE: influenza, SARS-CoV-2, norovirus and rhinoviruses are RNA viruses; varicella-zoster (chickenpox) virus is a DNA virus","CDC Pink Book, chapters 12 and 22; CDC Yellow Book, Norovirus and COVID-19; CDC Emerging Infectious Diseases 2008;14(6) (rhinoviruses)","https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-22-varicella.html"],
+ ["Koch’s postulates: find the microbe in the diseased, grow it in pure culture, show it causes the disease","Segre, Journal of Investigative Dermatology 2013;133:2141 (NIH) (doi:10.1038/jid.2013.260)","https://doi.org/10.1038/jid.2013.260"],
+ ["Yogurt is made by culturing milk with lactic acid-producing bacteria and has a pH of 4.6 or lower","FDA, 21 CFR 131.200","https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfcfr/CFRSearch.cfm?CFRPart=131"],
+ ["Branch names, groups, colors and the one-line traits on the tree (round cells in chains, waxy wall, corkscrew swimmers, whip-like tails without oxygen, fungi closer to animals than plants, mitochondria from the Alphaproteobacteria)","Bio Tool #1, the Tree of Life, on this site","https://scienceonepagers.org/biology/tree-of-life.html"],
+ ["SOL wording: viruses need a host cell and do not carry out metabolism on their own; lytic cycle; binary fission; bacteria decompose, fix nitrogen and help digestion; germ theory is supported by evidence","VDOE, Instructional Guide to Support the 2018 Biology Standards of Learning (BIO.4a–e)",""]
+];
+
+/* ================= ENGINE ================= */
+var Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:function(){return null;}};}
+var FLAGS={proj:Q.get("projector")==="1",teacher:Q.get("teacher")==="1",timer:Q.get("teacher")==="1"||Q.get("timer")==="1"};
+var LEVEL="advanced",SIMPLE=false;
+function keep(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function kept(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+(function(){var l=Q.get("level"),w=Q.get("words"),s;
+  if(LEVELS[l])LEVEL=l;else{s=kept("ib-level");if(LEVELS[s])LEVEL=s;}
+  if(w==="simple")SIMPLE=true;else if(w==="standard"||w==="std")SIMPLE=false;else SIMPLE=kept("ib-words")==="simple";})();
+var SITE=window.IB_SITE||"";
+function site(rel){if(!SITE)return rel;try{return new URL(rel,SITE).href;}catch(e){return rel;}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function W(p){if(p==null)return "";if(typeof p==="string")return p;return SIMPLE?p.m:p.s;}
+function plain(h){var d=document.createElement("div");d.innerHTML=String(h).replace(/<br\s*\/?>/g," ");return (d.textContent||"").replace(/\s+/g," ").trim();}
+function fmt(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function L(){return LEVELS[LEVEL];}
+function B_(act,label,cls,extra){return '<button type="button" class="btn '+(cls||"")+'" data-act="'+act+'" '+(extra||"")+'>'+label+'</button>';}
+function seeded(n){var x=n*9301+49297;return function(){x=(x*9301+49297)%233280;return x/233280;};}
+function shuffleWithAnswer(opts,ans,extra,seed){var r=seeded(seed),idx=opts.map(function(_,i){return i;});
+  for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
+  return {o:idx.map(function(i){return opts[i];}),a:idx.indexOf(ans),x:extra?idx.map(function(i){return extra[i];}):null};}
+
+/* Read aloud: the device's own voice, started only by a tap. */
+var READ={};
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+function hush(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+function readBtn(){return '<button type="button" class="read" data-act="read">'+W(UI.read)+'</button>';}
+
+/* One multiple-choice step: a miss marks the option, a hint shows after one miss, Show me after two. */
+var REG={};
+function mcs(store,key){return store[key]||(store[key]={tries:0,wrong:{},done:false,shown:false,pick:null});}
+function isRight(right,k){return Array.isArray(right)?right.indexOf(k)>=0:right===k;}
+function choices(key,opts,st,right,cls,letters){
+  REG[key]={st:st,right:right};
+  var h='<div class="choices '+(cls||"")+'">';
+  opts.forEach(function(o,k){var c="choice",dis=false;
+    if(st.wrong[k]){c+=" wrong";dis=true;}
+    if(st.done){dis=true;if(isRight(right,k)&&(st.shown||st.pick===k))c+=" right";}
+    h+='<button type="button" class="'+c+'" data-act="pick" data-mc="'+key+'" data-k="'+k+'"'+(dis?" disabled":"")+'>'+(letters?'<span class="let">'+"ABCDEF".charAt(k)+'</span>':'')+'<span>'+W(o)+'</span></button>';});
+  return h+'</div>';
+}
+function dots(n,cur,isOn){var h='<span class="dots" aria-hidden="true">';for(var i=0;i<n;i++)h+='<i class="'+(isOn(i)?"on":"")+(i===cur?" cur":"")+'"></i>';return h+'</span>';}
+function timeChip(st,sec){if(!FLAGS.timer)return "";var t=st.t0?((st.t1||Date.now())-st.t0):0;return '<span class="chip time" id="tm-'+sec+'">'+W(UI.time)+fmt(t)+' &middot; '+W(UI.plan)+PLAN[sec]+':00</span>';}
+
+/* ---------- Station 1 ---------- */
+var T,troot=document.getElementById("treeroot");
+function card(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
+function treeScreens(){var a=[];if(L().predict)a.push("predict");CARDS.forEach(function(c){if(c.id==="vector"&&L().twist)a.push("twist");a.push("card:"+c.id);});a.push("arch","done");return a;}
+function treeReset(){T={i:0,mc:{},pl:{},pred:null,t0:0,t1:0,fin:false,lastNo:null};T.screens=treeScreens();}
+function placedCount(){var n=0;CARDS.forEach(function(c){if(T.pl[c.id]&&T.pl[c.id].done)n++;});return n;}
+function firstCount(){var n=0;CARDS.forEach(function(c){var s=T.pl[c.id];if(s&&s.done&&!s.shown&&s.tries===0)n++;});return n;}
+function branchSVG(){
+  var P_=47,H=10*P_-3,y=function(i){return 22+P_*i;},s='',W_=190;
+  function ln(x1,y1,x2,y2,c){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round" fill="none"/>';}
+  function lab(x,yy,t,c){return '<text x="'+x+'" y="'+yy+'" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".6" fill="'+c+'">'+t+'</text>';}
+  var bac=GROUPS.bac,arc=GROUPS.arc,stem="#475569",root="#334155";
+  var yB=y(2),yFA=(y(8)+y(9))/2,yE=(y(6)+yFA)/2,yAE=(y(5)+yE)/2,yR=(yB+yAE)/2,yP=(y(3)+y(4))/2;
+  s+=ln(4,yR,16,yR,root)+ln(16,yB,16,yAE,root);
+  /* Bacteria */
+  s+=ln(16,yB,88,yB,bac)+ln(88,y(0),88,yP,bac);
+  [0,1,2].forEach(function(i){s+=ln(88,y(i),W_,y(i),bac);});
+  s+=ln(88,yP,140,yP,bac)+ln(140,y(3),140,y(4),bac)+ln(140,y(3),W_,y(3),bac)+ln(140,y(4),W_,y(4),bac);
+  /* Archaea, with Eukarya branching from inside it, as on Bio Tool #1 */
+  s+=ln(16,yAE,44,yAE,arc)+ln(44,y(5),44,yE,arc)+ln(44,y(5),W_,y(5),arc);
+  s+=ln(44,yE,108,yE,stem)+ln(108,y(6),108,yFA,stem);
+  s+=ln(108,y(6),W_,y(6),GROUPS.pro)+ln(108,y(7),W_,y(7),GROUPS.sar);
+  s+=ln(108,yFA,150,yFA,stem)+ln(150,y(8),150,y(9),stem)+ln(150,y(8),W_,y(8),GROUPS.fun)+ln(150,y(9),W_,y(9),GROUPS.ani);
+  s+='<circle cx="16" cy="'+yR+'" r="5" fill="'+root+'"/>';
+  s+=lab(22,yB-8,"BACTERIA",bac)+lab(50,y(5)-8,"ARCHAEA",arc)+lab(50,yE-8,"EUKARYA",stem);
+  return '<svg viewBox="0 0 '+W_+' '+H+'" height="'+H+'" preserveAspectRatio="none" role="img" aria-label="A tree of life with three domains: Bacteria, Archaea and Eukarya. Eukarya branches from inside Archaea.">'+s+'</svg>';
+}
+function pills(tipId,curId){var h='';CARDS.forEach(function(c){var s=T.pl[c.id];if(c.to===tipId&&s&&s.done)h+='<span class="pill'+(c.id===curId?" new":"")+'">'+plain(W(c.n)).replace(/, a very rare brain disease| \(UTI\)| \(TB\)| and yeast infections/,"")+'</span>';});return h;}
+function treeHTML(cur,armed,showId){
+  var st=cur?mcs(T.pl,cur.id):null;
+  function tip(t,off){var cls="tip"+(off?" off":""),dis=!armed;
+    if(st&&st.wrong[t.id]&&!st.done){cls+=" no";dis=true;}
+    if(showId===t.id)cls+=" show";
+    return '<button type="button" class="'+cls+'" style="--g:'+(off?"#5A544A":GROUPS[t.g])+'" data-act="tip" data-tip="'+t.id+'"'+(dis?" disabled":"")+'><span class="nm"><b>'+t.n+'</b><small>'+W(t.d)+'</small></span><span class="got">'+pills(t.id,cur&&st.done?cur.id:null)+'</span></button>';}
+  return {tree:'<div class="tree">'+branchSVG()+'<div class="tips'+(armed?" arm":"")+'">'+TIPS.map(function(t){return tip(t,false);}).join("")+'</div></div>',
+          off:'<p class="offlab">'+(SIMPLE?"Not on the tree":"Not on the tree of life")+'</p><div class="offrow'+(armed?" arm":"")+'">'+OFFTIPS.map(function(t){return tip(t,true);}).join("")+'</div>'};
+}
+function tgrid(left,tr){return '<div class="tgrid"><div class="tc">'+left+'<!--BTN--></div><div class="tt">'+tr.tree+'</div><div class="to">'+tr.off+'</div></div>';}
+function goLinks(c){if(!c.go)return "";return '<div class="btnrow" style="margin-top:.35rem">'+c.go.map(function(g){return '<a class="btn small link" target="_blank" rel="noopener" href="'+site("../tree-of-life.html?go="+encodeURIComponent(g[0]))+'">'+W(TUI.see)+(c.go.length>1?": "+g[1]:"")+' &#8599;</a>';}).join("")+'</div>';}
+function treeHead(label){var n=CARDS.length;
+  return '<div class="stepline"><span class="chip dark">'+label+'</span>'+(L().counts?'<span class="chip gold">'+placedCount()+' of '+n+' placed</span>':'')+timeChip(T,"tree")+dots(n,-1,function(i){var s=T.pl[CARDS[i].id];return !!(s&&s.done);})+'</div>';}
+function trender(){
+  var scr=T.screens[T.i],h="",c,st,nextOK=true,showme=false,read="";
+  REG={};
+  if(scr==="predict"){
+    h=treeHead("Predict")+readBtn()+'<p class="say">'+W(TUI.predQ)+'</p><div class="choices three">'+TUI.predO.map(function(o,k){return '<button type="button" class="choice'+(T.pred===k?" sel":"")+'" data-act="pred" data-k="'+k+'">'+W(o)+'</button>';}).join("")+'</div>';
+    read=W(TUI.predQ);nextOK=T.pred!=null;
+  }else if(scr.indexOf("card:")===0){
+    c=card(scr.slice(5));st=mcs(T.pl,c.id);
+    var idx=CARDS.indexOf(c)+1,clue=W(L().names?c.g:c.a),fb="";
+    if(st.done){fb='<span class="ok">&#10003;</span> '+W(c.fb)+(L().de&&c.de?' '+W(c.de):'');}
+    else if(st.tries>=1){fb='<span class="no">'+(SIMPLE?"Not there.":"Not that branch.")+'</span> '+W(THINT[c.k]);showme=st.tries>=2;}
+    h=treeHead("Card "+idx+" of "+CARDS.length)+tgrid('<div class="icard">'+readBtn()+'<h3>'+W(c.n)+'</h3><p>'+clue+'</p>'+(L().de&&c.tag?'<span class="tag">'+c.tag+'</span>':'')+'</div>'+
+      '<p class="say" style="margin-top:.5rem;font-size:1rem">'+(st.done?W(TUI.placed):W(TUI.sortSay))+'</p><div class="fb box" aria-live="polite">'+fb+'</div>'+(st.done?goLinks(c):""),treeHTML(c,!st.done,st.done&&st.shown?c.to:null));
+    read=plain(W(c.n))+". "+plain(clue)+(st.done?" "+plain(W(c.fb)):" "+plain(W(TUI.sortSay)));nextOK=st.done;
+  }else if(scr==="twist"){
+    st=mcs(T.mc,"twist");
+    h=treeHead("Twist")+readBtn()+'<p class="say">'+W(TUI.twistQ)+'</p>'+choices("twist",TUI.twistO,st,0,"")+'<div class="fb" aria-live="polite">'+(st.done?'<span class="ok">&#10003;</span> '+W(TUI.twistFb):(st.tries?W(TUI.twistHint):""))+'</div>';
+    read=W(TUI.twistQ)+(st.done?" "+W(TUI.twistFb):"");nextOK=st.done;showme=!st.done&&st.tries>=2;
+  }else if(scr==="arch"){
+    st=mcs(T.mc,"arch");
+    h=treeHead("One branch is empty")+tgrid(readBtn()+'<p class="say">'+W(TUI.archQ)+'</p>'+choices("arch",TUI.archO,st,1,"one")+'<div class="fb box" aria-live="polite">'+(st.done?'<span class="ok">&#10003;</span> '+W(TUI.archFb)+(T.pred!=null?' <span class="fine">'+W(TUI.predBack)+W(TUI.predO[T.pred])+'.</span>':''):(st.tries?W(TUI.archHint):""))+'</div>'+(st.done?goLinks({go:[["Archaea","Archaea"]]}):""),treeHTML(null,false,st.done?"arch":null));
+    read=W(TUI.archQ)+(st.done?" "+W(TUI.archFb):"");nextOK=st.done;showme=!st.done&&st.tries>=2;
+  }else{
+    if(!T.t1)T.t1=Date.now();T.fin=true;
+    h=treeHead("Station 1 done")+readBtn()+'<h2>'+W(TUI.doneH)+'</h2><p class="say" style="font-weight:500">'+W(TUI.doneP)+'</p>'+(L().counts?'<p class="done">'+W(TUI.first)+firstCount()+' of '+CARDS.length+'</p>':'')+(FLAGS.timer?'<p class="fine">'+W(UI.time)+fmt(T.t1-T.t0)+' ('+W(UI.plan)+PLAN.tree+':00)</p>':'')+(function(){var tr=treeHTML(null,false,null);return '<div style="max-width:36rem">'+tr.tree+tr.off+'</div>';})();
+    read=W(TUI.doneH)+". "+W(TUI.doneP);
+  }
+  var btn='<div class="btnrow">'+B_("back",W(UI.back),"",T.i===0?"disabled":"")+(showme?B_("showme",W(UI.showme),"small"):"");
+  if(scr==="done")btn+=B_("again",W(UI.again),"small")+'<a class="btn go" href="#bench">'+W(UI.nextSt)+' &rarr;</a>';
+  else btn+=B_("next",W(UI.next),"go",nextOK?"":"disabled");
+  btn+='</div>';
+  h=h.indexOf("<!--BTN-->")>=0?h.replace("<!--BTN-->",btn):h+btn;
+  READ.tree=read;troot.innerHTML=h;
+}
+function tact(act,b){
+  var scr=T.screens[T.i],c,st,r;
+  if(act==="next"){if(T.i<T.screens.length-1){T.i++;T.lastNo=null;}}
+  else if(act==="back"){if(T.i>0){T.i--;T.lastNo=null;}}
+  else if(act==="again"){treeReset();T.t0=Date.now();}
+  else if(act==="pred"){T.pred=+b.getAttribute("data-k");}
+  else if(act==="tip"&&scr.indexOf("card:")===0){c=card(scr.slice(5));st=mcs(T.pl,c.id);if(st.done)return;
+    if(b.getAttribute("data-tip")===c.to){st.done=true;}else{st.tries++;st.wrong[b.getAttribute("data-tip")]=true;}}
+  else if(act==="showme"){if(scr.indexOf("card:")===0){st=mcs(T.pl,scr.slice(5));}else st=mcs(T.mc,scr);st.done=true;st.shown=true;}
+  else if(act==="pick"){r=REG[b.getAttribute("data-mc")];if(!r||r.st.done)return;var k=+b.getAttribute("data-k");if(isRight(r.right,k)){r.st.done=true;r.st.pick=k;}else{r.st.tries++;r.st.wrong[k]=true;}}
+  else return;
+  hush();trender();
+}
+
+/* ---------- Station 2 ---------- */
+var BCASES=(function(){
+  var all=CASES46.map(function(c){var o={},k;for(k in c)o[k]=c[k];return o;}).concat(NEWCASES);
+  all.forEach(function(c,i){var a=ADD[i],k,s=shuffleWithAnswer(c.help,c.h,a.helpS,i+3);
+    c.help=s.o.map(function(o,j){return P(esc(o),s.x[j]);});c.h=s.a;
+    for(k in a)if(k!=="helpS")c[k]=a[k];});
+  return all;
+})();
+var Bn,broot=document.getElementById("benchroot");
+function benchScreens(){var a=["intro"];if(L().predict)a.push("predict");BCASES.forEach(function(c,i){a.push("case:"+i);});a.push("tally");if(L().de)a.push("detect");a.push("ask");return a;}
+function benchReset(){Bn={i:0,cs:BCASES.map(function(){return {step:0,mc:{}};}),pred:null,det:{step:0,mc:{}},t0:0,t1:0,fin:false};Bn.screens=benchScreens();}
+function callsFor(c){
+  var a=[
+   {q:CALLQ[0],o:CAUSE,right:c.cause,cls:"four",hint:CALLHINT[0],r:c.r[0],lab:function(){return CALLSHORT[0]+": "+W(CAUSE[c.cause]);}},
+   {q:CALLQ[1],o:ABX,right:c.abx,cls:"",hint:CALLHINT[1],r:c.r[1],lab:function(){return CALLSHORT[1]+": "+(c.abx===0?"yes":"no");}},
+   {q:CALLQ[2],o:KNOW,right:c.know,cls:"three",hint:c.kh||CALLHINT[2],r:c.r[2],lab:function(st){var k=Array.isArray(c.know)?(st.pick!=null?st.pick:c.know[0]):c.know;return CALLSHORT[2]+": "+KNOWSHORT[k].toLowerCase();}},
+   {q:CALLQ[3],o:c.help,right:c.h,cls:"one",hint:CALLHINT[3],r:c.r[3],lab:function(){return CALLSHORT[3];}}];
+  if(L().twist&&c.twist)a.push({q:c.twist.q,o:KNOW,right:c.twist.a,cls:"three",hint:c.twist.hint,r:c.twist.fb,always:true,tw:true,lab:function(){return "Six weeks later: "+KNOWSHORT[c.twist.a].toLowerCase();}});
+  return a;
+}
+/* SOL General reads a reason after every call, so the case is finished when the last call is made; the long Why sits behind a tap. */
+function caseDone(i){var c=BCASES[i],cs=Bn.cs[i],n=callsFor(c).length,last;if(cs.step>=n)return true;if(L().reason&&cs.step===n-1){last=cs.mc["c"+(n-1)];return !!(last&&last.done);}return false;}
+function abxTally(){var x=0,y=0;BCASES.forEach(function(c,i){if(caseDone(i)){y++;if(c.abx===0)x++;}});return [x,y];}
+function stepper(cs,calls,prefix){
+  /* the call now open, with summary chips for the calls already made */
+  var h='<div class="calls">',k,st,cl,j,read="";
+  for(j=0;j<Math.min(cs.step,calls.length);j++){st=mcs(cs.mc,"c"+j);h+='<span class="'+(st.shown?"shown":"")+'">'+calls[j].lab(st)+(st.shown?"":" &#10003;")+'</span>';}
+  h+='</div>';
+  if(cs.step<calls.length){k=cs.step;cl=calls[k];st=mcs(cs.mc,"c"+k);
+    h+='<p class="q"><span class="n">'+(cl.tw?"+":(k+1))+'</span>'+W(cl.q)+'</p>'+choices(prefix+k,cl.o,st,cl.right,cl.cls);
+    read=plain(W(cl.q))+" "+cl.o.map(function(o){return plain(W(o));}).join(". ")+".";
+    if(st.done){h+='<div class="fb box" aria-live="polite"><span class="ok">&#10003;</span> '+W(cl.r)+'</div>';read=plain(W(cl.r));}
+    else if(st.tries>=1)h+='<div class="fb box" aria-live="polite"><span class="no">'+(SIMPLE?"Not that one.":"Not that one.")+'</span> '+W(cl.hint)+'</div>';
+    else h+='<div class="fb" aria-live="polite"></div>';
+  }
+  return {html:h,read:read};
+}
+function brender(){
+  var scr=Bn.screens[Bn.i],h="",nextOK=true,showme=false,stepBtn=false,read="",n=BCASES.length,t;
+  REG={};
+  function head(label){t=abxTally();return '<div class="stepline"><span class="chip dark">'+label+'</span>'+(L().counts&&t[1]&&scr.indexOf("case:")===0?'<span class="chip gold">'+W(BUI.soFar)+t[0]+' of '+t[1]+' so far</span>':'')+timeChip(Bn,"bench")+dots(n,scr.indexOf("case:")===0?+scr.slice(5):-1,caseDone)+'</div>';}
+  if(scr==="intro"){
+    h=head("Station 2")+readBtn()+'<h2>'+W(BUI.introH)+'</h2><ol class="calllist">'+BUI.calls.map(function(c){return '<li>'+W(c)+'</li>';}).join("")+'</ol>';
+    read=W(BUI.introH)+". "+BUI.calls.map(function(c){return plain(W(c));}).join(" ");
+  }else if(scr==="predict"){
+    h=head("Predict")+readBtn()+'<p class="say">'+W(BUI.predQ)+'</p><div class="choices four">'+BUI.predO.map(function(o,k){return '<button type="button" class="choice'+(Bn.pred===k?" sel":"")+'" style="justify-content:center;font-size:1.5rem" data-act="pred" data-k="'+k+'">'+o+'</button>';}).join("")+'</div>';
+    read=W(BUI.predQ);nextOK=Bn.pred!=null;
+  }else if(scr.indexOf("case:")===0){
+    var i=+scr.slice(5),c=BCASES[i],cs=Bn.cs[i],calls=callsFor(c),sp,st;
+    var story=SIMPLE?c.m:esc(c.s),title=SIMPLE?c.tS:esc(c.t);
+    h=head("Case "+(i+1)+" of "+n)+'<div class="case">'+readBtn()+'<h2 style="margin-top:0">'+title+'</h2><p class="story">'+story+'</p><ul class="clues">'+c.clues.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>';
+    sp=stepper(cs,calls,"c"+i+"-");h+=sp.html;
+    read=plain(title)+". "+plain(story)+" "+sp.read;
+    var whyBox='<div class="why"><b>'+W(BUI.why)+'</b> '+(SIMPLE?c.whyS:c.why)+'</div>',tail=(c.koch?'<p class="koch">'+W(c.koch)+'</p>':'')+(L().de&&c.deNote?'<p class="koch">'+W(c.deNote)+'</p>':'')+'<p class="ask">'+(SIMPLE?esc(c.askS):esc(c.ask))+'</p>';
+    if(cs.step<calls.length){st=mcs(cs.mc,"c"+cs.step);
+      if(caseDone(i)){h+=tail+'<details class="whyd"><summary>'+W(BUI.whole)+'</summary>'+whyBox+'</details>';read+=(c.koch?" "+plain(W(c.koch)):"")+" "+plain(SIMPLE?c.askS:c.ask);}
+      else{nextOK=false;if(st.done)stepBtn=true;else showme=st.tries>=2;}
+    }else{
+      h+=whyBox+tail;
+      read=plain(title)+". "+plain(SIMPLE?c.whyS:c.why)+(c.koch?" "+plain(W(c.koch)):"");
+    }
+  }else if(scr==="tally"){
+    h=head("The tally")+readBtn()+'<h2>'+W(BUI.tallyH)+'</h2><p class="big">'+W(BUI.tallyBig)+'</p><p class="say" style="font-weight:500">'+W(BUI.tallyP)+'</p><p class="say" style="font-weight:500">'+W(BUI.tallyP2)+'</p>'+(Bn.pred!=null?'<p class="fine">'+W(TUI.predBack)+BUI.predO[Bn.pred]+'.</p>':'')+'<p class="say" style="font-weight:500">'+W(BUI.tallyK)+'</p>';
+    read=W(BUI.tallyH)+". "+W(BUI.tallyP)+" "+W(BUI.tallyP2)+" "+W(BUI.tallyK);
+  }else if(scr==="detect"){
+    var d=Bn.det,dcalls=DETECT.map(function(x){return {q:P("<b>"+x.n.s+".</b> "+BUI.detectQ.s,"<b>"+x.n.m+".</b> "+BUI.detectQ.m),o:DETECT_O,right:x.a,cls:"one",hint:P("Think about what goes into the test and what comes out.","What does the test look at?"),r:x.r,lab:function(){var t=plain(W(DETECT_O[x.a]));return plain(W(x.n))+": "+t.charAt(0).toLowerCase()+t.slice(1);}};});
+    var dp=stepper(d,dcalls,"d-");
+    h=head("DE Bio")+readBtn()+'<h2>'+W(BUI.detectH)+'</h2>'+dp.html;read=W(BUI.detectH)+". "+dp.read;
+    if(d.step<dcalls.length){var ds=mcs(d.mc,"c"+d.step);nextOK=false;if(ds.done)stepBtn=true;else showme=ds.tries>=2;}
+  }else{
+    h=head("Before you go")+readBtn()+'<h2>'+W(BUI.askH)+'</h2><ul class="plain">'+W(BUI.askL).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><p class="fine">'+W(BUI.askFine)+'</p><p><a class="btn small link" target="_blank" rel="noopener" href="'+site("../viral-vs-bacterial-infections.html")+'">Biology #4: Virus or Bacteria? How Doctors Tell the Difference &#8599;</a></p>';
+    if(Bn.fin)h+='<p class="done">&#10003; '+W(BUI.doneMsg)+(FLAGS.timer?' '+W(UI.time)+fmt(Bn.t1-Bn.t0)+' ('+W(UI.plan)+PLAN.bench+':00)':'')+'</p>';
+    read=W(BUI.askH)+". "+W(BUI.askL).join(" ");
+  }
+  h+='<div class="btnrow">'+B_("back",W(UI.back),"",Bn.i===0?"disabled":"")+(showme?B_("showme",W(UI.showme),"small"):"");
+  if(scr==="ask"){h+=Bn.fin?B_("again",W(UI.again),"small")+'<a class="btn go" href="#check">'+W(UI.nextSt)+' &rarr;</a>':B_("done",W(UI.done),"go");}
+  else if(stepBtn){var cs2=curStepper(),last2=scr.indexOf("case:")===0&&cs2.step===callsFor(BCASES[+scr.slice(5)]).length-1;h+=B_("step",W(last2?BUI.seeWhy:BUI.nextCall)+" &rarr;","go");}
+  else h+=B_("next",W(UI.next),"go",nextOK?"":"disabled");
+  h+='</div>';
+  READ.bench=read;broot.innerHTML=h;
+}
+function curStepper(){var scr=Bn.screens[Bn.i];if(scr.indexOf("case:")===0)return Bn.cs[+scr.slice(5)];if(scr==="detect")return Bn.det;return null;}
+function bact(act,b){
+  var cs=curStepper(),r,k,st;
+  if(act==="next"){if(Bn.i<Bn.screens.length-1)Bn.i++;}
+  else if(act==="back"){if(Bn.i>0)Bn.i--;}
+  else if(act==="again"){benchReset();Bn.t0=Date.now();}
+  else if(act==="done"){Bn.fin=true;if(!Bn.t1)Bn.t1=Date.now();}
+  else if(act==="pred"){Bn.pred=+b.getAttribute("data-k");}
+  else if(act==="step"){if(cs)cs.step++;}
+  else if(act==="showme"){if(!cs)return;st=mcs(cs.mc,"c"+cs.step);st.done=true;st.shown=true;if(!L().reason&&!curAlways(cs))cs.step++;}
+  else if(act==="pick"){r=REG[b.getAttribute("data-mc")];if(!r||r.st.done||!cs)return;k=+b.getAttribute("data-k");
+    if(isRight(r.right,k)){r.st.done=true;r.st.pick=k;if(!L().reason&&!curAlways(cs))cs.step++;}else{r.st.tries++;r.st.wrong[k]=true;}}
+  else return;
+  hush();brender();
+}
+/* a twist call and the DE test calls always show their reason before moving on */
+function curAlways(cs){var scr=Bn.screens[Bn.i];if(scr==="detect")return true;var c=BCASES[+scr.slice(5)],calls=callsFor(c);return !!(calls[cs.step]&&calls[cs.step].always);}
+
+/* ---------- Station 5 ---------- */
+var QITEMS=ITEMS.map(function(it,i){var s=shuffleWithAnswer(it.o,it.a,it.w,i*7+5);return {sol:it.sol,q:it.q,table:it.table,o:s.o,a:s.a,w:s.x,src:it.src};});
+var Ck,croot=document.getElementById("checkroot");
+function checkReset(){Ck={i:0,mc:{},t0:0,t1:0,fin:false,last:{}};}
+function ckFirst(){var n=0;QITEMS.forEach(function(it,i){var s=Ck.mc["q"+i];if(s&&s.done&&!s.shown&&s.tries===0)n++;});return n;}
+function crender(){
+  var n=QITEMS.length,h="",read="",nextOK=true,showme=false;REG={};
+  function head(label){return '<div class="stepline"><span class="chip dark">'+label+'</span>'+(L().counts?'<span class="chip gold">'+ckFirst()+' right on the first try</span>':'')+timeChip(Ck,"check")+dots(n,Ck.i<n?Ck.i:-1,function(i){var s=Ck.mc["q"+i];return !!(s&&s.done);})+'<button type="button" class="read" style="float:none;margin:0 0 0 .5rem" data-act="read">'+W(UI.read)+'</button></div>';}
+  if(Ck.i<n){
+    var it=QITEMS[Ck.i],st=mcs(Ck.mc,"q"+Ck.i),last=Ck.last[Ck.i],fb="";
+    var qh='<p class="say" style="font-weight:500;font-family:var(--serif);font-size:1.08rem">'+W(it.q)+'</p>',ch;
+    read=plain(W(it.q));
+    if(it.table){qh+='<table class="data">'+it.table.map(function(r,ri){return '<tr>'+r.map(function(c,ci){return (ri&&ci)?'<td>'+esc(c)+'</td>':'<th>'+esc(c)+'</th>';}).join("")+'</tr>';}).join("")+'</table>';
+      read+=" "+it.table.slice(1).map(function(r){return r.map(function(c,ci){return (ci&&it.table[0][ci]?it.table[0][ci]+": ":"")+c;}).join(", ");}).join(". ")+".";}
+    ch=choices("q"+Ck.i,it.o,st,it.a,"one",true);
+    h=head("Question "+(Ck.i+1)+" of "+n)+(it.table?'<div class="qgrid"><div>'+qh+'</div><div>'+ch+'</div></div>':qh+ch);
+    read+=" "+it.o.map(function(o,k){return "ABCD".charAt(k)+". "+plain(W(o));}).join(". ")+".";
+    if(st.done){fb=(st.shown?"":'<span class="ok">&#10003;</span> ')+W(it.w[it.a])+'<span class="src">Written from: '+esc(it.src)+'</span>';read=plain(W(it.w[it.a]));}
+    else if(last!=null){fb='<span class="no">'+W(CUI.not)+'</span> '+W(it.w[last])+' '+W(CUI.again);read=plain(W(it.w[last]))+" "+W(CUI.again);showme=st.tries>=2;}
+    else fb='<span class="fine">'+W(CUI.say)+'</span>';
+    h+='<div class="fb box" aria-live="polite">'+fb+'</div>';nextOK=st.done;
+  }else{
+    if(!Ck.t1)Ck.t1=Date.now();Ck.fin=true;
+    h=head("Station 5 done")+'<h2>'+W(CUI.doneH)+'</h2><p class="done">'+W(CUI.first)+ckFirst()+' of '+n+'</p>'+(FLAGS.timer?'<p class="fine">'+W(UI.time)+fmt(Ck.t1-Ck.t0)+' ('+W(UI.plan)+PLAN.check+':00)</p>':'');
+    read=W(CUI.doneH)+". "+W(CUI.first)+ckFirst()+" of "+n+".";
+  }
+  h+='<div class="btnrow">'+B_("back",W(UI.back),"",Ck.i===0?"disabled":"")+(showme?B_("showme",W(UI.showme),"small"):"");
+  h+=Ck.i<n?B_("next",W(UI.next),"go",nextOK?"":"disabled"):B_("again",W(UI.again),"small");
+  h+='</div>';
+  READ.check=read;croot.innerHTML=h;
+}
+function cact(act,b){
+  var n=QITEMS.length,r,k;
+  if(act==="next"){if(Ck.i<n)Ck.i++;}
+  else if(act==="back"){if(Ck.i>0)Ck.i--;}
+  else if(act==="again"){checkReset();Ck.t0=Date.now();}
+  else if(act==="showme"){r=mcs(Ck.mc,"q"+Ck.i);r.done=true;r.shown=true;}
+  else if(act==="pick"){r=REG[b.getAttribute("data-mc")];if(!r||r.st.done)return;k=+b.getAttribute("data-k");
+    if(isRight(r.right,k)){r.st.done=true;r.st.pick=k;}else{r.st.tries++;r.st.wrong[k]=true;Ck.last[Ck.i]=k;}}
+  else return;
+  hush();crender();
+}
+
+/* ---------- Stations 3 and 4: built in the second run ---------- */
+function soon(id,title,txt,sec){READ[sec]=title+". "+plain(W(txt));document.getElementById(id).innerHTML='<div class="stepline"><span class="chip dark">Coming</span></div>'+readBtn()+'<h2>'+title+'</h2><p class="soon">'+W(txt)+'</p>';}
+
+/* ---------- teacher key: ?teacher=1 ---------- */
+function teacherKey(){
+  var t=document.getElementById("teacher"),h="",was=SIMPLE;SIMPLE=false;
+  h+='<div class="panel" style="margin-top:1rem"><h2>For teachers: key, sources and times</h2>';
+  h+='<p class="fine">Links: <code>?level=general</code>, <code>?level=advanced</code> (the default) or <code>?level=de</code>; <code>?words=simple</code>; <code>?projector=1</code> for larger type; <code>?timer=1</code> shows a clock on each station without this key; <code>?case=7</code> opens the Doctor&rsquo;s Bench at that case. Stations open at <code>#tree</code>, <code>#bench</code>, <code>#ticks</code>, <code>#helpers</code> and <code>#check</code>. The Level switch shows only with <code>?teacher=1</code>, so a student stays on the level the link sets. Nothing is saved except the level and the words choice, on the device.</p>';
+  h+='<h3>Time per station</h3><table class="key"><tr><th>Station</th><th>Plan</th><th>What students do</th></tr>'+
+    '<tr><td>1 &middot; Who&rsquo;s Making You Sick?</td><td>10 min</td><td>Sort 14 infections onto a 10-branch tree; 5 causes sit off the tree</td></tr>'+
+    '<tr><td>2 &middot; The Doctor&rsquo;s Bench</td><td>20 min</td><td>11 cases, four calls on each</td></tr>'+
+    '<tr><td>3 &middot; The Tick and the Mosquito</td><td>15 min</td><td>coming</td></tr><tr><td>4 &middot; Microbes on Our Side</td><td>10 min</td><td>coming</td></tr>'+
+    '<tr><td>5 &middot; Which One?</td><td>10 min</td><td>8 SOL-style questions, every answer explained</td></tr></table>';
+  h+='<h3>Levels</h3><table class="key"><tr><th>Level</th><th>Station 1</th><th>Station 2</th><th>Station 5</th></tr>'+
+    '<tr><td>SOL General</td><td>Each card names its microbe; a count of cards placed</td><td>A one-line reason after every call; a running antibiotic count</td><td>A first-try count</td></tr>'+
+    '<tr><td>SOL Advanced</td><td>Predict first; cards give traits only; a twist: is the tick on the tree?</td><td>Predict first; no reasons between calls; a twist on case 10</td><td>Same eight items</td></tr>'+
+    '<tr><td>DE Bio</td><td>As Advanced, plus DNA or RNA on each virus card and the CJD rate</td><td>As Advanced, plus what each test detects and a doxycycline note on case 11</td><td>Same eight items</td></tr></table>';
+  h+='<h3>Station 1 key</h3><p class="fine">Predict (Advanced, DE): two domains, Bacteria and Eukarya. Twist: yes, the tick is on the tree, with the animals. Last question: Archaea.</p><table class="key"><tr><th>#</th><th>Card</th><th>Belongs on</th><th>Domain</th><th>Opens on Bio Tool #1</th></tr>';
+  CARDS.forEach(function(c,i){var tip=null;TIPS.concat(OFFTIPS).forEach(function(x){if(x.id===c.to)tip=x;});
+    h+='<tr><td>'+(i+1)+'</td><td>'+W(c.n)+'</td><td>'+(tip.g?tip.n:"Not on the tree: "+tip.n.toLowerCase())+'</td><td>'+(tip.g?DOMAIN[tip.g]:"none")+'</td><td>'+(c.go?c.go.map(function(g){return '<a target="_blank" rel="noopener" href="'+site("../tree-of-life.html?go="+encodeURIComponent(g[0]))+'">?go='+esc(g[0])+'</a>';}).join(", "):"none: not on the tree")+'</td></tr>';});
+  h+='<tr><td></td><td>(no card)</td><td>Archaea</td><td>Archaea</td><td><a target="_blank" rel="noopener" href="'+site("../tree-of-life.html?go=Archaea")+'">?go=Archaea</a></td></tr></table>';
+  h+='<h3>Station 2 key</h3><p class="fine">Cases 1 to 9 are the nine cases of Bio Tool #46, copied. Cases 10 and 11 are new. Predict (Advanced, DE): 4. Tally: an antibiotic in 4 of 11; exam and history in 6 of 11, a test in 5.</p><table class="key"><tr><th>Case</th><th>Cause</th><th>Antibiotic?</th><th>How would you know?</th><th>What helps most</th></tr>';
+  BCASES.forEach(function(c,i){var kn=Array.isArray(c.know)?c.know.map(function(k){return KNOW[k].s;}).join(" <i>or</i> "):KNOW[c.know].s;
+    h+='<tr><td><b>'+(i+1)+'</b> '+esc(c.t)+'</td><td>'+CAUSE[c.cause].s+'</td><td>'+(c.abx===0?"Yes":"No")+'</td><td>'+kn+'</td><td>'+c.help[c.h].s+'</td></tr>';});
+  h+='</table><p class="fine">Twist on case 10 (Advanced, DE): six weeks later, the antibody blood test. Koch note: shown with case 7. DE test steps: rapid antigen test, a piece of the microbe (an antigen); PCR, its genes; culture, living cells that grow; antibody test, the patient&rsquo;s own antibodies; blood smear, the parasite itself.</p>';
+  h+='<h3>Station 5 key</h3><table class="key"><tr><th>#</th><th>Standard</th><th>Answer</th><th>Written from</th></tr>';
+  QITEMS.forEach(function(it,i){h+='<tr><td>'+(i+1)+'</td><td>'+it.sol+'</td><td><b>'+"ABCD".charAt(it.a)+'</b> '+it.o[it.a].s+(it.table?'<br><span class="fine">Data (invented): '+it.table.map(function(r){return r.filter(function(x){return x!=="";}).join(" | ");}).join("; ")+'</span>':'')+'</td><td>'+esc(it.src)+'</td></tr>';});
+  h+='</table><p class="fine">The eight items are original and share no scenario with Bio Tool #46&rsquo;s six questions or the OB-U09 practice bank. The numbers in items 1, 5, 6 and 8 are invented for the questions.</p>';
+  h+='<h3>Every number on screen, and where it comes from</h3><table class="key"><tr><th>On screen</th><th>Where</th><th>Source</th></tr>'+
+   '<tr><td>3 in 10 children, 1 in 10 adults</td><td>Case 1</td><td>CDC, About Strep Throat (as in Bio Tool #46)</td></tr>'+
+   '<tr><td>May and June</td><td>Case 5</td><td>VDH Lyme disease fact sheet</td></tr>'+
+   '<tr><td>a day or more; more than 24 hours</td><td>Case 5</td><td>CDC, How Lyme Disease Spreads</td></tr>'+
+   '<tr><td>a rash a week after the bite</td><td>Cases 5 and 10</td><td>Story detail; the rash appears 3 to 30 days after the bite (VDH; CDC)</td></tr>'+
+   '<tr><td>better in 1 to 3 days; a day and a half</td><td>Case 6</td><td>CDC, About Norovirus</td></tr>'+
+   '<tr><td>day 4; about ten days</td><td>Case 9</td><td>Story detail; CDC, Sinus Infection Basics (more than 10 days)</td></tr>'+
+   '<tr><td>several weeks; six weeks; 4 to 6 weeks</td><td>Case 10 and its twist</td><td>CDC, Lyme Disease: Diagnosis and Testing</td></tr>'+
+   '<tr><td>4 of 11; 6 of 11; 5; 7</td><td>Station 2 tally</td><td>Counts of the cases themselves</td></tr>'+
+   '<tr><td>more than 200 viruses</td><td>Station 1, the common cold</td><td>CDC, About Common Cold</td></tr>'+
+   '<tr><td>about 85%; 1 to 2 deaths per million a year (DE)</td><td>Station 1, CJD</td><td>CDC, About Creutzfeldt-Jakob Disease</td></tr>'+
+   '<tr><td>three domains; two; ten branches; top five; lower four</td><td>Station 1</td><td>Counts of the tree as drawn; domains as on Bio Tool #1</td></tr>'+
+   '<tr><td>ages (Maya, 15), months and days in the stories; the tables in Station 5</td><td>Stations 2 and 5</td><td>Invented; the people are made up</td></tr></table>';
+  h+='<h3>Sources</h3><table class="key"><tr><th>Fact</th><th>Source</th></tr>';
+  SOURCES.forEach(function(s){h+='<tr><td>'+s[0]+'</td><td>'+(s[2]?'<a target="_blank" rel="noopener" href="'+s[2]+'">'+s[1]+'</a>':s[1])+'</td></tr>';});
+  h+='</table><p class="fine"><b>Simple words and Read aloud.</b> Simple keeps every case, decision and answer, with shorter sentences and the key word first. Read aloud uses the iPad&rsquo;s own voice and starts only from a tap.</p></div>';
+  SIMPLE=was;t.innerHTML=h;t.classList.remove("hidden");
+}
+
+/* ---------- shell ---------- */
+var SECS=["tree","bench","ticks","helpers","check"],SEC="tree";
+var ST={tree:function(){return T;},bench:function(){return Bn;},check:function(){return Ck;}};
+function renderSec(){
+  var st=ST[SEC]?ST[SEC]():null;if(st&&!st.t0)st.t0=Date.now();
+  if(SEC==="tree")trender();else if(SEC==="bench")brender();else if(SEC==="check")crender();
+  else if(SEC==="ticks")soon("ticksroot","The Tick and the Mosquito",UI.comingTicks,"ticks");
+  else soon("helpersroot","Microbes on Our Side",UI.comingHelpers,"helpers");
+}
+function showSec(){
+  var h=(location.hash||"").replace("#","");SEC=SECS.indexOf(h)>=0?h:"tree";
+  SECS.forEach(function(s){document.getElementById("sec-"+s).classList.toggle("hidden",s!==SEC);});
+  Array.prototype.forEach.call(document.querySelectorAll("#secbar a"),function(a){a.setAttribute("aria-current",String(a.getAttribute("data-sec")===SEC));});
+  hush();renderSec();
+}
+function paint(){
+  Array.prototype.forEach.call(document.querySelectorAll("#levelsw button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-level")===LEVEL));});
+  Array.prototype.forEach.call(document.querySelectorAll("#wordsw button"),function(b){b.setAttribute("aria-pressed",String((b.getAttribute("data-words")==="simple")===SIMPLE));});
+  document.body.classList.toggle("simple",SIMPLE);
+  document.documentElement.classList.toggle("proj",FLAGS.proj);
+  document.getElementById("levelwrap").classList.toggle("hidden",!FLAGS.teacher); /* students stay on the level their link sets */
+  var t=document.getElementById("teacher");if(FLAGS.teacher)teacherKey();else{t.classList.add("hidden");t.innerHTML="";}
+}
+function resetAll(){treeReset();benchReset();checkReset();}
+document.getElementById("levelsw").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;LEVEL=b.getAttribute("data-level");keep("ib-level",LEVEL);resetAll();paint();renderSec();});
+document.getElementById("wordsw").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;SIMPLE=b.getAttribute("data-words")==="simple";keep("ib-words",SIMPLE?"simple":"std");hush();paint();renderSec();});
+document.querySelector(".wrap").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-act]"):null;if(!b||b.disabled)return;
+  var act=b.getAttribute("data-act");
+  if(act==="read"){say(READ[SEC]||"");return;}
+  if(SEC==="tree")tact(act,b);else if(SEC==="bench")bact(act,b);else if(SEC==="check")cact(act,b);
+  if(act==="next"||act==="back"||act==="again"){try{document.getElementById("sec-"+SEC).scrollIntoView({block:"nearest"});}catch(err){}}
+});
+window.addEventListener("hashchange",showSec);
+if(FLAGS.timer||window.IB_PREVIEW)setInterval(function(){if(!FLAGS.timer)return;var st=ST[SEC]?ST[SEC]():null,el=document.getElementById("tm-"+SEC);if(st&&el&&st.t0&&!st.t1)el.innerHTML=W(UI.time)+fmt(Date.now()-st.t0)+' &middot; '+W(UI.plan)+PLAN[SEC]+':00';},1000);
+/* links that leave the page resolve against the site */
+document.getElementById("backlink").setAttribute("href",site("../classroom-tools.html#unit-9"));
+document.getElementById("homelink").setAttribute("href",site("../../index.html"));
+resetAll();
+(function(){var want=parseInt(Q.get("case"),10);if(want>=1&&want<=BCASES.length){var k=Bn.screens.indexOf("case:"+(want-1));if(k>=0)Bn.i=k;}})();
+if(SIMPLE&&Q.get("words")==="simple")keep("ib-words","simple");
+paint();showSec();
+window.__ib={
+  get level(){return LEVEL;},get simple(){return SIMPLE;},get sec(){return SEC;},
+  state:function(){return {T:T,B:Bn,C:Ck};},read:function(){return READ[SEC]||"";},
+  set:function(o){if(o.level&&LEVELS[o.level]){LEVEL=o.level;resetAll();}if(o.simple!=null)SIMPLE=!!o.simple;["proj","teacher","timer"].forEach(function(k){if(o[k]!=null)FLAGS[k]=!!o[k];});paint();renderSec();},
+  flags:FLAGS,data:{CARDS:CARDS,TIPS:TIPS,OFFTIPS:OFFTIPS,BCASES:BCASES,CASES46:CASES46,NEWCASES:NEWCASES,ADD:ADD,ITEMS:ITEMS,QITEMS:QITEMS,KNOW:KNOW,CAUSE:CAUSE,ABX:ABX,DETECT:DETECT,DETECT_O:DETECT_O,TUI:TUI,BUI:BUI,CUI:CUI,UI:UI,THINT:THINT,CALLQ:CALLQ,CALLHINT:CALLHINT,SOURCES:SOURCES,LEVELS:LEVELS,PLAN:PLAN}
+};
+
+})();
+</script>
+</body>
+</html>
