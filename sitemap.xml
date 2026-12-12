@@ -392,9 +392,15 @@
   </url>
   <url>
     <loc>https://scienceonepagers.org/teaching/classroom-tools-note-to-teachers.html</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/teaching/using-simple-words.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://scienceonepagers.org/teaching/sams-version-two.html</loc>
@@ -608,19 +614,19 @@
   </url>
   <url>
     <loc>https://scienceonepagers.org/biology/tools/sol-review/bacteria-viruses.html</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://scienceonepagers.org/biology/tools/sick-with-what.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://scienceonepagers.org/biology/tools/infection-bench.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

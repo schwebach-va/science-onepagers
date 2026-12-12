@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <link rel="canonical" href="https://scienceonepagers.org/biology/tools/infection-bench.html">
-<meta name="description" content="The Infection Bench: sort everyday infections onto the tree of life, make four calls on eleven cases of getting sick (cause, antibiotic, how you would know, what helps), then eight SOL-style questions. Virginia Biology SOL BIO.4a-e. Standard and Simple wording, read aloud. Nothing is saved or submitted.">
+<meta name="description" content="The Infection Bench, five stations for Virginia Biology SOL BIO.4a-e: sort infections onto the tree of life; make four calls on eleven cases from strep throat, flu, COVID-19, norovirus, a UTI and athlete's foot to Lyme disease and malaria (virus or bacteria, will an antibiotic help, which test); turn a 3D blacklegged tick and read how long a tick must stay attached; match helpful microbes to their jobs, from nitrogen fixation and decomposers to phages; then eight SOL-style questions. Standard and Simple wording, read aloud, a printable Station Record. Nothing is saved or submitted.">
 <meta name="author" content="J. R. Schwebach">
 <meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
 <title>The Infection Bench: Who Made You Sick, and How Would You Know? | Science One-Pagers</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Science One-Pagers">
 <meta property="og:title" content="The Infection Bench: Who Made You Sick, and How Would You Know?">
-<meta property="og:description" content="Sort infections onto the tree of life, make four calls on eleven cases of getting sick, then eight SOL-style questions. Virginia Biology SOL BIO.4a-e.">
+<meta property="og:description" content="Sort infections onto the tree of life, make four calls on eleven cases of getting sick, turn a 3D tick, match helpful microbes to their jobs, then eight SOL-style questions. Virginia Biology SOL BIO.4a-e.">
 <meta property="og:url" content="https://scienceonepagers.org/biology/tools/infection-bench.html">
 <meta property="og:image" content="https://scienceonepagers.org/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,7 +58,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .secbar{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:0 0 .6rem}
 .secbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:.3rem .25rem;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.84rem;font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none}
 .secbar a[aria-current="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
-.secbar a.coming{color:var(--ink-soft);border-style:dashed}
 .secbar a small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-ink);margin-top:.1rem}
 .panel{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:.75rem .9rem .9rem}
 .stepline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-family:var(--sans);margin:0 0 .35rem}
@@ -166,7 +165,116 @@ code{font-size:.88em;background:var(--paper);padding:.05rem .3rem;border-radius:
 html.proj .say{font-size:1.25rem}html.proj .choice,html.proj .tip b{font-size:1.1rem}
 @media (max-width:620px){.secbar a{font-size:.7rem}.choices,.choices.three,.choices.four{grid-template-columns:1fr}}
 @media (min-width:900px) and (max-height:800px){.top{margin-bottom:.4rem}.secbar{margin-bottom:.45rem}.secbar a{min-height:46px}.panel{padding:.6rem .8rem .7rem}}
-@media print{.switches,.secbar,.read,.btnrow,.pvbar{display:none!important}}
+
+/* ===== Stations 3 and 4 ===== */
+.btn.on{background:var(--bond-soft);border-color:var(--bond);color:var(--bond)}
+.sub{font-family:var(--sans);font-weight:700;font-size:1rem;margin:.8rem 0 .2rem}
+.q.extra{margin-top:.9rem}
+.two{display:grid;gap:.4rem 1.2rem}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.t3wrap{display:grid;gap:.6rem;margin:.3rem 0 .4rem}
+@media (min-width:760px){.t3wrap{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+.t3box{position:relative;width:100%;height:clamp(260px,42vh,360px);border:1.5px solid var(--rule);border-radius:8px;background:linear-gradient(#EFE9DB,#E2DAC6);overflow:hidden}
+.t3host{position:absolute;inset:0}
+.t3d-canvas{width:100%;height:100%;display:block;outline-offset:-3px}
+.t3d-labels{position:absolute;inset:0;pointer-events:none}
+.t3d-lab{position:absolute;display:none;font-family:var(--sans);font-weight:700;font-size:.78rem;line-height:1.1;background:#fff;border:1px solid #8B8372;border-radius:4px;padding:.12rem .4rem;transform:translate(8px,-50%);white-space:nowrap}
+.t3d-lab[data-side="l"]{transform:translate(calc(-100% - 8px),-50%)}
+.t3d-lab[data-side="b"]{transform:translate(-50%,10px)}
+.t3load{padding:1rem}
+.t3flat{display:block;width:100%;height:100%}
+.t3row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0}
+.t3ctl .btn.small{min-height:46px}
+.clk{margin:.5rem 0}
+.clk-cap{font-family:var(--sans);font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.clk-grid{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);gap:.28rem .6rem;align-items:center;padding-right:4.6rem}
+.clk-lab{font-family:var(--sans);font-weight:600;font-size:.9rem;line-height:1.15}
+.clk-lab small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-soft)}
+.clk-track{position:relative;height:26px;border-radius:4px;background:linear-gradient(to right,transparent calc(60% - 1px),#B3261E calc(60% - 1px),#B3261E calc(60% + 1px),transparent calc(60% + 1px)),var(--paper)}
+.clk-bar{position:absolute;left:0;top:4px;bottom:4px;background:var(--bond);border-radius:3px}
+.clk-bar.rng{background:var(--gold)}
+.clk-val{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--sans);font-weight:700;font-size:.8rem;white-space:nowrap}
+.clk-val.in{transform:translate(-50%,-50%);color:#3A2A08}
+.clk-axis{position:relative;height:1.3rem}
+.clk-axis span{position:absolute;font-family:var(--sans);font-weight:600;font-size:.76rem;transform:translateX(-30%)}
+.clk-cdc-note{margin:.45rem 0 .25rem;font-family:var(--sans);font-weight:700;font-size:.95rem;line-height:1.35}
+.ringrow{display:grid;gap:.6rem 1.2rem;margin:.4rem 0}
+@media (min-width:700px){.ringrow{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}}
+.ringfig{margin:0}
+.ring{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.ringfig figcaption{font-family:var(--sans);font-weight:700;font-size:.86rem;text-align:center;margin-top:.2rem;line-height:1.3}
+.ringfig figcaption span{font-weight:400;color:var(--ink-soft)}
+.stagelist{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-family:var(--sans)}
+.stagelist li{display:grid;grid-template-columns:14px 1fr;column-gap:.55rem;align-items:start;border:1.5px solid var(--rule);border-radius:8px;padding:.4rem .6rem;line-height:1.3}
+.stagelist i{grid-row:1 / span 2;width:14px;height:100%;min-height:2.2rem;border-radius:3px}
+.stagelist b{font-size:.98rem}
+.stagelist span{font-size:.92rem}
+.delead{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;padding:.45rem .7rem;margin:.9rem 0 .2rem;font-family:var(--sans);font-size:.95rem;line-height:1.4}
+.delead h3{margin:0 0 .15rem}
+.delead p{margin:0}
+.bodyrow{display:grid;grid-template-columns:118px 1fr;column-gap:.6rem;align-items:center}
+.bodymap{width:118px;height:auto;display:block}
+.bodyrow ol.plain{margin-left:1.3rem}
+.bodyrow ol.plain li{margin:.12rem 0}
+.tweez{display:block;width:100%;max-width:230px;height:auto;border:1.5px solid var(--rule);border-radius:8px;background:#F7F4EC;margin:.1rem 0 .35rem}
+.clk-key{font-family:var(--sans);font-weight:700;font-size:.8rem;color:#8A1C16;display:flex;align-items:center;gap:.4rem}
+.clk-key i{display:inline-block;width:2px;height:1.1rem;background:#B3261E}
+.clk-axis span.cdc{color:#8A1C16}
+table.cmp{width:100%}
+table.cmp th:first-child{width:8.5rem}
+table.cmp td{line-height:1.3}
+.vacards{display:grid;gap:.5rem;margin:.4rem 0}
+@media (min-width:760px){.vacards{grid-template-columns:repeat(3,1fr)}}
+.vacard{border:1.5px solid var(--rule);border-radius:8px;padding:.5rem .65rem;font-family:var(--sans);font-size:.92rem;line-height:1.35}
+.vacard b{display:block;margin-bottom:.15rem}
+.vacc{background:var(--gold-soft);border-radius:8px;padding:.5rem .7rem;font-family:var(--sans);font-weight:600;margin:.4rem 0}
+.boardhead{font-family:var(--sans);font-weight:700;font-size:.95rem;margin:.4rem 0 0}
+ul.plain,ol.plain{font-family:var(--sans);font-size:.95rem;line-height:1.4;margin:.2rem 0 .3rem 1.1rem;padding:0}
+.draft{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);font-family:var(--sans);font-weight:700;font-size:.8rem;padding:.1rem .45rem;border-radius:4px}
+/* ===== Station Record: ?print=record ===== */
+#record{display:none}
+body.recmode .wrap{display:none}
+body.recmode #record{display:block}
+body.recmode{background:#fff}
+@page{size:letter;margin:.45in}
+.rec{font-family:var(--sans);font-size:11pt;line-height:1.25;color:#000;width:7.6in;max-width:100%;margin:0 auto;padding:.2in 0}
+.rec-page{break-after:page;page-break-after:always;padding-bottom:.1in}
+.rec-page:last-of-type{break-after:auto;page-break-after:auto}
+.rec-top{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;flex-wrap:wrap}
+.rec-top span{font-size:11pt}
+.rec h1{font-size:15pt;margin:0}
+.rec h2{font-size:12.5pt;margin:8pt 0 2pt}
+.rec p{margin:0 0 3pt}
+.rec .lead{font-size:11pt;margin-bottom:4pt}
+.rec table{border-collapse:collapse;width:100%;font-size:11pt}
+.rec td,.rec th{border:1px solid #333;padding:2.5pt 5pt;text-align:left;vertical-align:top}
+.rec th{background:#EEE;font-weight:700}
+.rec table.log td{height:19pt}
+.rec table.log th{font-size:10.5pt}
+.rec td.yn{text-align:center;vertical-align:middle}
+.rec table.clock td{vertical-align:middle;padding:3pt 5pt}
+.rec table.clock td span{font-size:10pt}
+.rec table.clock th .axis{font-weight:400}
+.rec table.cmp td{height:23pt}
+.rec table.cmp th{vertical-align:middle}
+.rec .bank{font-size:11pt;border:1px solid #333;padding:3pt 6pt;margin-top:4pt}
+.rec .treebox{display:grid;grid-template-columns:190px 2.3in 1fr;column-gap:8pt}
+.rec .treebox svg{width:190px;height:237px;display:block}
+.rec .rlines div{height:24px;border-bottom:1px solid #000}
+.rec .rlines{padding-top:6px}
+.rec .offbox{display:grid;gap:6pt;align-content:start;font-size:11pt}
+.rec .offbox div{border:1px solid #333;padding:3pt 6pt}
+.rec .offbox span{display:block;height:17pt;border-bottom:1px solid #000;margin-top:2pt}
+.rec .offbox .dom{border:0;padding:0;line-height:1.75}
+.rec .trk{height:14px;position:relative;border:1px solid #333;background:repeating-linear-gradient(to right,#fff 0,#fff calc(25% - 1px),#999 calc(25% - 1px),#999 25%)}
+.rec .axis{display:flex;justify-content:space-between;font-size:9pt;margin-top:1pt}
+.rec .write{margin:4pt 0 0;line-height:1.7}
+.rec .item{margin-top:4pt}
+.rec .opts div{margin-left:26pt;text-indent:-13pt}
+.rec .foot{font-size:9pt;margin-top:7pt;border-top:1px solid #777;padding-top:2pt}
+.rec .noprint{margin:0 0 10pt;display:flex;gap:8pt;align-items:center;flex-wrap:wrap;font-size:1rem}
+.rec .noprint button{min-height:44px;font-weight:700;font-size:1rem;padding:.3rem 1rem;border-radius:8px;border:1.5px solid #333;background:#F3EFE6;cursor:pointer}
+@media print{.rec .noprint,.pvbar{display:none!important}.rec{padding:0;width:auto}}
 </style>
 </head>
 <body>
@@ -193,8 +301,8 @@ html.proj .say{font-size:1.25rem}html.proj .choice,html.proj .tip b{font-size:1.
   <nav class="secbar" id="secbar" aria-label="Stations">
     <a href="#tree" data-sec="tree"><span>1 &middot; Who&rsquo;s Making You Sick?</span></a>
     <a href="#bench" data-sec="bench"><span>2 &middot; The Doctor&rsquo;s Bench</span></a>
-    <a href="#ticks" data-sec="ticks" class="coming"><span>3 &middot; The Tick and the Mosquito</span><small>coming</small></a>
-    <a href="#helpers" data-sec="helpers" class="coming"><span>4 &middot; Microbes on Our Side</span><small>coming</small></a>
+    <a href="#ticks" data-sec="ticks"><span>3 &middot; The Tick and the Mosquito</span></a>
+    <a href="#helpers" data-sec="helpers"><span>4 &middot; Microbes on Our Side</span></a>
     <a href="#check" data-sec="check"><span>5 &middot; Which One?</span></a>
   </nav>
 
@@ -208,6 +316,7 @@ html.proj .say{font-size:1.25rem}html.proj .choice,html.proj .tip b{font-size:1.
 
   <footer class="sop-foot"><span id="footcourse">Biology &middot; Unit 9 Bacteria &amp; Viruses &middot; SOL BIO.4a&ndash;e</span> &middot; Bio Tool #49 &middot; Not medical advice: decisions about your own care belong to you, your family and your doctor. &middot; Nothing is saved or submitted; only the level and words choice stay on this device. &middot; Original activity written to the Virginia 2018 Biology SOL; not produced or endorsed by the Virginia Department of Education. The people in the cases are made up. <a href="?teacher=1">For teachers</a> &middot; &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a> &middot; <a id="homelink" href="../../index.html">scienceonepagers.org</a></footer>
 </div>
+<div id="record"></div>
 <script>
 (function(){
 "use strict";
@@ -221,6 +330,8 @@ var LEVELS={
   de:{label:"DE Bio",predict:true,twist:true,counts:false,reason:false,names:false,de:true}
 };
 var PLAN={tree:10,bench:20,ticks:15,helpers:10,check:10};
+/* ONE SETTING: how many Doctor's Bench cases SOL General does. 11 = all of them. If Reid's own General run with ?timer=1 passes 22 minutes, change this to 9 (the nine cases of Bio Tool #46); the screens, the dots, the tally sentences and the key follow. */
+var GENERAL_CASES=11;
 
 /* ---------- Station 1: the pathogen tree ---------- */
 var GROUPS={bac:"#0f766e",arc:"#b45309",pro:"#6d28d9",sar:"#be185d",fun:"#a16207",ani:"#1d4ed8"};
@@ -681,8 +792,6 @@ var UI={
  back:P("← Back","← Back"),next:P("Next →","Next →"),done:P("Done","Done"),showme:P("Show me","Show me"),read:P("Read aloud","Read aloud"),
  again:P("Start over","Start over"),
  nextSt:P("Next station","Next station"),
- comingTicks:P("Coming with the full bench: a blacklegged tick to turn in 3D, the tick's life cycle, the attachment clock, and Lyme beside malaria.","Coming soon: a 3D tick, the tick's life, and Lyme beside malaria."),
- comingHelpers:P("Coming with the full bench: a job board that matches microbes to the work they do for us, from nitrogen fixing to yogurt.","Coming soon: the jobs microbes do for us."),
  time:P("Time: ","Time: "),plan:P("plan ","plan ")
 };
 
@@ -709,7 +818,7 @@ var SOURCES=[
  ["In the gut <i>Giardia</i> is a trophozoite with two nuclei and flagella; the swallowed cyst has four nuclei","CDC DPDx, Giardiasis","https://www.cdc.gov/dpdx/giardiasis/index.html"],
  ["Rocky Mountain spotted fever (<i>Rickettsia</i>) and ehrlichiosis (<i>Ehrlichia</i>) are caused by bacteria of the order Rickettsiales that live only inside host cells","CDC, MMWR Recommendations and Reports 2016;65(RR-2); CDC Yellow Book, Rickettsial Diseases","https://www.cdc.gov/mmwr/volumes/65/rr/rr6502a1.htm"],
  ["CJD is caused by a prion, a misfolded protein; about 85% of cases are sporadic; about 1 to 2 deaths per million people a year","CDC, About Creutzfeldt-Jakob Disease","https://www.cdc.gov/creutzfeldt-jakob/about/index.html"],
- ["No archaeon has been identified as a human pathogen, although archaea are a normal part of the human microbiota","Cavicchioli and others, BioEssays 2003;25:1119 (doi:10.1002/bies.10354); Eckburg, Lepp and Relman, Infection and Immunity 2003;71:591 (doi:10.1128/IAI.71.2.591-596.2003); Mohammadzadeh and others, Curr Opin Microbiol 2022;67:102146 (doi:10.1016/j.mib.2022.102146: no archaeal pathogen has been reported); Duller and Moissl-Eichinger, Emerg Infect Dis 2024;30:1505 (doi:10.3201/eid3008.240181: archaea are generally considered nonpathogenic)","https://doi.org/10.1002/bies.10354"],
+ ["No archaeon has been identified as a human pathogen, although archaea are a normal part of the human microbiota. Reviews of archaea in health and disease report associations with some conditions, and say their role is not fully worked out; none names a proven archaeal pathogen","Cavicchioli and others, BioEssays 2003;25:1119 (doi:10.1002/bies.10354); Eckburg, Lepp and Relman, Infection and Immunity 2003;71:591 (doi:10.1128/IAI.71.2.591-596.2003); Mohammadzadeh and others, Curr Opin Microbiol 2022;67:102146 (doi:10.1016/j.mib.2022.102146: no archaeal pathogen has been reported); Duller and Moissl-Eichinger, Emerg Infect Dis 2024;30:1505 (doi:10.3201/eid3008.240181: archaea are generally considered nonpathogenic)","https://doi.org/10.1002/bies.10354"],
  ["DE: influenza, SARS-CoV-2, norovirus and rhinoviruses are RNA viruses; varicella-zoster (chickenpox) virus is a DNA virus","CDC Pink Book, chapters 12 and 22; CDC Yellow Book, Norovirus and COVID-19; CDC Emerging Infectious Diseases 2008;14(6) (rhinoviruses)","https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-22-varicella.html"],
  ["Koch’s postulates: find the microbe in the diseased, grow it in pure culture, show it causes the disease","Segre, Journal of Investigative Dermatology 2013;133:2141 (NIH) (doi:10.1038/jid.2013.260)","https://doi.org/10.1038/jid.2013.260"],
  ["Item 1’s flat count, then a burst, is the latent period of a one-step growth curve counted by plaques; the drop called the eclipse appears only when infected cells are broken open early","Ellis and Delbrück, J Gen Physiol 1939;22:365 (doi:10.1085/jgp.22.3.365)","https://doi.org/10.1085/jgp.22.3.365"],
@@ -718,6 +827,274 @@ var SOURCES=[
  ["Branch names, groups, colors and the one-line traits on the tree (round cells in chains, waxy wall, corkscrew swimmers, whip-like tails without oxygen, fungi closer to animals than plants, mitochondria from the Alphaproteobacteria)","Bio Tool #1, the Tree of Life, on this site","https://scienceonepagers.org/biology/tree-of-life.html"],
  ["SOL wording: viruses need a host cell and do not carry out metabolism on their own; lytic cycle; binary fission; bacteria decompose, fix nitrogen and help digestion; germ theory is supported by evidence","VDOE, Instructional Guide to Support 2018 Biology Standards of Learning (2026), BIO.4","https://www.doe.virginia.gov/home/showpublisheddocument/77084/639233296604300000"]
 ];
+/* ================= DATA: Stations 3 and 4 (Run 2) =================
+   Every fact here was read at its source on Sat Dec 12, 2026; the sources are the rows pushed onto SOURCES at the end. */
+
+/* ---------- Station 3: the tick and the mosquito ---------- */
+var TKUI={
+  stage:{larva:P("Larva","Larva"),nymph:P("Nymph","Nymph"),adult:P("Adult female","Adult female")},
+  fed:P("After a blood meal","After a blood meal"),flat:P("Before feeding","Before feeding"),
+  close:P("Close up","Close up"),finger:P("On a fingertip","On a fingertip"),
+  seedOn:P("Show a seed beside it","Show a seed"),seedOff:P("Hide the seed","Hide the seed"),
+  left:P("Turn left","Turn left"),right:P("Turn right","Turn right"),up:P("Tip up","Tip up"),down:P("Tip down","Tip down"),reset:P("Reset view","Reset view"),
+  lab:{mouth:P("Mouthparts","Mouthparts"),scutum:P("Dark shield (scutum)","Dark shield"),rear:P("Orange-red body","Orange-red body"),poppy:P("Poppy seed","Poppy seed"),sesame:P("Sesame seed","Sesame seed")},
+  loading:P("Loading the 3D tick…","Loading the tick…"),
+  flatNote:P("3D did not start on this iPad, so the tick is drawn flat, seen from above.","3D did not start. The tick is drawn flat, from above."),
+  turnNote:P("Drag the tick to turn it, or use the buttons.","Drag the tick, or use the buttons."),
+  vdhChart:P("VDH chart: minimum feeding time for disease transmission","VDH chart: shortest feeding time to pass each illness"),
+  yearCap:P("When each stage is active in Virginia (VDH)","When each stage is out in Virginia (VDH)"),
+  yearKey:P("Solid: common. Pale: few ticks, or not well known.","Solid: common. Pale: few, or not known."),
+  cdcMark:P("CDC, Lyme: more than 24 hours","CDC, Lyme: more than 24 hours"),
+  cdcClock:P("CDC: in most cases a tick must be attached more than 24 hours to pass Lyme bacteria. Check every day. Remove a tick fast.","CDC: a tick must be on more than 24 hours to pass Lyme, in most cases. Check every day. Take a tick off fast."),
+  unknownHead:P("Listed as “Unknown” on VDH’s chart","“Unknown” on VDH’s chart"),
+  doneH:P("Removing a tick within a day greatly lowers the risk of Lyme","Take a tick off within a day and the risk of Lyme drops"),
+  doneP:P("A tick carries Lyme bacteria from a small animal to a person. A mosquito carries malaria parasites, and antibiotics are not the treatment for those.","A tick carries Lyme bacteria from a small animal to you. A mosquito carries malaria parasites. Antibiotics do not treat malaria."),
+  first:P("Right on the first try: ","Right the first time: ")
+};
+
+/* The VDH chart rows: illness, vector tick species and minimum feeding time, copied from the "Chart of Tick Species and Tick-borne Diseases"
+   on VDH's flyer "Ticks and Tick-borne Diseases of Virginia" (May 2019). Read from the PDF itself on Dec 12, 2026.
+   x, lo and hi only place the bar; h is what students read. Rocky Mountain spotted fever is one merged cell, "2-20 hours", across its three ticks. */
+var VDHCHART=[
+  {n:"Powassan virus",tick:"Blacklegged tick",h:"15 minutes",x:0.25},
+  {n:"Rocky Mountain spotted fever",tick:"American dog, brown dog and lone star ticks",h:"2-20 hours",x:2,lo:2,hi:20},
+  {n:"Anaplasmosis",tick:"Blacklegged tick",h:"24 hours",x:24},
+  {n:"<i>Borrelia miyamotoi</i> disease",tick:"Blacklegged tick",h:"24 hours",x:24},
+  {n:"Ehrlichiosis",tick:"Lone star tick",h:"24 hours",x:24},
+  {n:"Babesiosis",tick:"Blacklegged tick",h:"36 hours",x:36},
+  {n:"Lyme disease",tick:"Blacklegged tick",h:"36 hours",x:36}
+];
+var VDHUNKNOWN=["Acquired red meat allergy","Heartland virus","<i>Rickettsia parkeri</i> disease","Southern tick associated rash illness (STARI)","Tularemia"];
+/* Months read from VDH's "Times of Year When Tick Stages in Virginia are Active", blacklegged tick row:
+   [from, to, solid?] on a 0 to 12 scale (0 = January 1). Read to the nearest half month. */
+var VDHYEAR=[
+  {k:"adult",n:P("Adult","Adult"),c:"#B3261E",bars:[[0,3.0,1],[3.0,5.0,0],[8.5,9.0,0],[9.0,12,1]]},
+  {k:"nymph",n:P("Nymph","Nymph"),c:"#D77A12",bars:[[3.0,4.0,0],[4.0,7.5,1],[7.5,9.0,0]]},
+  {k:"larva",n:P("Larva","Larva"),c:"#2B6CB0",bars:[[5.0,6.0,0],[6.0,8.0,1],[8.0,9.0,0]]}
+];
+var TKQ={
+  leg:{q:P("Pick the larva and tap “Close up.” How many legs do you count?","Pick the larva. Tap “Close up.” Count its legs."),o:["4","6","8","10"],a:1,fixed:true,
+    hint:P("Count the legs on one side, then double it.","Count one side. Then double it."),
+    fb:P("Six. A larva has six legs. A nymph and an adult have eight.","Six. A nymph and an adult have eight.")},
+  fed:{q:P("Tap “After a blood meal.” Which part of the tick grew?","Tap “After a blood meal.” What got bigger?"),
+    o:[P("The body behind the dark shield","The body behind the dark shield"),P("The legs","The legs"),P("The mouthparts","The mouthparts")],a:0,
+    hint:P("Compare the legs and the mouthparts before and after.","Look at the legs and the mouth, before and after."),
+    fb:P("The body swells as it fills with blood. How swollen a tick is tells a doctor how long it fed (CDC).","The body swells with blood. A swollen tick has fed for a long time.")},
+  young:{q:P("A larva hatches with no Lyme bacteria. Where can it get them?","A larva hatches with no Lyme bacteria. Where can it get them?"),
+    o:[P("From its mother, inside the egg","From its mother, in the egg"),P("From the blood of an infected small animal, usually a rodent","From the blood of a sick small animal, usually a rodent"),P("From the soil where it hatched","From the soil")],a:1,
+    hint:P("Think about what a young tick eats.","What does a young tick eat?"),
+    fb:P("A young tick picks up the bacteria from the blood of an infected animal, usually a rodent. Mother ticks do not pass them on.","It gets them from a sick animal’s blood, usually a rodent. Mother ticks do not pass them on.")},
+  when:{q:P("Nymphs cause most Lyme infections. In which months are nymphs most common in Virginia?","Nymphs cause most Lyme. When are nymphs most common in Virginia?"),
+    o:[P("May to mid-August","May to mid-August"),P("October to March","October to March"),P("Every month of the year","Every month")],a:0,
+    hint:P("Follow the solid orange arc around the year.","Follow the solid orange arc."),
+    fb:P("The solid orange arc runs from May to mid-August. Lyme cases in Virginia peak in May and June (VDH).","Nymphs are most common from May to mid-August. Most Lyme cases come in May and June.")},
+  deer:{q:P("Deer are an important source of blood for ticks. Do deer give ticks the Lyme bacteria?","Many ticks feed on deer. Do deer give ticks the Lyme bacteria?"),
+    o:[P("Yes. Deer are where the bacteria come from.","Yes. The bacteria come from deer."),P("No. Deer are not infected. They feed ticks and carry them to new places.","No. Deer are not infected. They feed ticks and carry them around.")],a:1,
+    hint:P("A host can feed a tick without infecting it.","An animal can feed a tick and not infect it."),
+    fb:P("Deer are not infected with Lyme bacteria and do not infect ticks. They matter because they feed ticks and move them (CDC).","Deer do not have Lyme bacteria. They feed ticks and move them to new places.")},
+  host:{q:P("A reservoir host carries a microbe and passes it to the vectors that feed on it. Which animal is that for Lyme bacteria?","A reservoir host carries a microbe and passes it on. Which animal does that for Lyme?"),
+    o:[P("A small rodent","A small rodent"),P("A deer","A deer"),P("The tick’s mother","The tick’s mother")],a:0,
+    hint:P("Which host can infect a feeding larva?","Which animal can infect a young tick?"),
+    fb:P("A rodent can carry the bacteria and infect a feeding tick. A deer feeds ticks without infecting them, and a mother tick does not pass the bacteria on.","A rodent can infect a feeding tick. A deer cannot. A mother tick cannot.")},
+  pred:{q:P("Predict: how long must a blacklegged tick be attached before it can pass Lyme bacteria?","Guess: how long must a tick be on to pass Lyme?"),o:[P("Under an hour","Under an hour"),P("About a day","About a day"),P("About a week","About a week")]},
+  longest:{q:P("Which two illnesses on VDH’s chart need the longest feeding time?","Which two illnesses need the longest time?"),
+    o:[P("Lyme disease and babesiosis","Lyme disease and babesiosis"),P("Powassan virus and Lyme disease","Powassan virus and Lyme disease"),P("Anaplasmosis and ehrlichiosis","Anaplasmosis and ehrlichiosis"),P("Powassan virus and Rocky Mountain spotted fever","Powassan virus and Rocky Mountain spotted fever")],a:0,
+    hint:P("Find the two bars that reach farthest right.","Find the two longest bars."),
+    fb:P("Lyme disease and babesiosis, 36 hours each on VDH’s chart. Powassan virus is the quickest, at 15 minutes.","Lyme and babesiosis, 36 hours each. Powassan is the fastest: 15 minutes.")},
+  twoNums:{q:P("For Lyme, VDH’s chart says 36 hours and CDC says more than 24 hours. What should a hiker do with two numbers?","For Lyme, VDH says 36 hours. CDC says more than 24. What should a hiker do?"),
+    o:[P("Check for ticks every day and remove any tick right away","Check every day. Take any tick off right away."),P("Leave a tick on until hour 36, then remove it","Leave a tick on until hour 36"),P("Split the difference and remove it at hour 30","Take it off at hour 30")],a:0,
+    hint:P("Look at the Powassan bar too.","Look at the Powassan bar too."),
+    fb:P("Both numbers are a day or more, and Powassan virus can pass in minutes. A daily check with fast removal covers all of them.","Both are a day or more. Powassan is much faster. Check every day and take ticks off fast.")},
+  pep:{q:P("Which bite fits every part of that rule?","Which bite fits every part of the rule?"),
+    o:[P("A swollen blacklegged tick, attached about two days, removed 20 hours ago, where Lyme is common","A swollen blacklegged tick, on about two days, taken off 20 hours ago, where Lyme is common"),
+       P("A flat blacklegged tick, attached 5 hours, removed today, where Lyme is common","A flat blacklegged tick, on 5 hours, taken off today, where Lyme is common"),
+       P("A swollen blacklegged tick, attached about two days, removed 5 days ago, where Lyme is common","A swollen blacklegged tick, on about two days, taken off 5 days ago, where Lyme is common"),
+       P("A swollen lone star tick, attached about two days, removed today","A swollen lone star tick, on about two days, taken off today")],a:0,
+    hint:P("Check four things: the kind of tick, the time attached, the time since removal, and the place.","Check the kind of tick, the time on, the time since it came off, and the place."),
+    fb:P("Only this bite passes all four checks. Each of the others fails one: time attached, time since removal, or the kind of tick.","Only this bite passes all four checks. Each other bite fails one check.")},
+  way:{q:P("Which way of removing a tick does CDC recommend?","How does CDC say to take a tick off?"),
+    o:[P("Grip it close to the skin with fine-tipped tweezers and pull away with steady, even pressure","Use tweezers close to the skin. Pull with slow, steady pressure."),P("Twist it as you pull","Twist it as you pull"),P("Cover it with petroleum jelly or nail polish so it lets go","Cover it with petroleum jelly or nail polish")],a:0,
+    hint:P("Twisting can break off the mouthparts.","Twisting can break the mouthparts off."),
+    fb:P("Steady, even pressure. Twisting or jerking can break off the mouthparts. Jelly, heat or nail polish can make the tick release infected fluid.","Slow, steady pressure. Twisting can break the mouthparts off. Jelly, heat or nail polish can make things worse.")},
+  mouth:{q:P("The mouthparts break off and stay in the skin. What does CDC say to do?","The mouthparts break off and stay in the skin. What now?"),
+    o:[P("Dig them out with a needle","Dig them out with a needle"),P("If tweezers cannot lift them out easily, leave them alone","If tweezers cannot get them out easily, leave them"),P("Burn the spot with a match","Burn the spot")],a:1,
+    hint:P("Skin heals around small things left in it.","Skin heals around small things."),
+    fb:P("The body pushes the mouthparts out as the skin heals. Clean the bite and your hands afterward.","The skin pushes them out as it heals. Then clean the bite and your hands.")},
+  both:{q:P("Which statement is true of both Lyme disease and malaria?","Which sentence is true for both Lyme and malaria?"),
+    o:[P("A small animal that feeds on blood carries the microbe to people","A small animal that feeds on blood carries the microbe to people"),P("Both are caused by bacteria","Both are caused by bacteria"),P("An antibiotic is the usual treatment for both","An antibiotic is the usual treatment for both"),P("Both spread when a sick person coughs","Both spread by coughing")],a:0,
+    hint:P("Think about the tick and the mosquito.","Think about the tick and the mosquito."),
+    fb:P("A tick carries the Lyme bacterium. A mosquito carries the malaria parasite, a protist, so an antibiotic is not its treatment.","A tick carries the Lyme bacterium. A mosquito carries the malaria parasite. Malaria is not caused by bacteria.")},
+  stage:{q:P("A mosquito bites a person who has malaria. Which stage does it take up with the blood?","A mosquito bites a person with malaria. Which stage does it take up?"),
+    o:[P("Sporozoites","Sporozoites"),P("Merozoites","Merozoites"),P("Gametocytes","Gametocytes")],a:2,
+    hint:P("The sexual stages form inside the mosquito.","The sexual stages form in the mosquito."),
+    fb:P("Gametocytes. The sexual stages form in the mosquito, and new sporozoites reach the next person at a later bite (CDC).","Gametocytes. The sexual stages form in the mosquito. Later, sporozoites pass to the next person.")},
+  alpha:{q:P("A lone star tick bite can lead to alpha-gal syndrome. What kind of illness is that?","A lone star tick bite can cause alpha-gal syndrome. What is it?"),
+    o:[P("An allergy to red meat","An allergy to red meat"),P("An infection with bacteria","An infection with bacteria"),P("An infection with a virus","An infection with a virus")],a:0,
+    hint:P("VDH’s chart lists it as “acquired red meat allergy.”","VDH calls it a red meat allergy."),
+    fb:P("An allergy. Alpha-gal is a sugar that most mammals make, and it is also in the saliva of some ticks (CDC).","An allergy. Alpha-gal is a sugar most mammals make. It is also in some ticks’ saliva.")},
+  cells:{q:P("<i>Ehrlichia</i> grow inside white blood cells. Which treatment does CDC name as the drug of choice?","<i>Ehrlichia</i> grow inside white blood cells. Which drug does CDC choose?"),
+    o:[P("Doxycycline","Doxycycline"),P("A penicillin-type antibiotic (a beta-lactam)","A penicillin-type antibiotic"),P("No drug, because the cause is a virus","No drug. The cause is a virus.")],a:0,
+    hint:P("CDC names one drug for every tick-borne rickettsial disease.","CDC names one drug for all of these illnesses."),
+    fb:P("Doxycycline, for patients of all ages. CDC says beta-lactams and several other antibiotic classes are not effective against these bacteria (MMWR 2016).","Doxycycline, at any age. CDC says penicillin-type drugs do not work on these bacteria.")}
+};
+/* the screens' fixed text */
+var TKT={
+  tickH:P("A nymph is the size of a poppy seed","A nymph is as small as a poppy seed"),
+  tickSay:P("Turn the tick. Switch between larva, nymph and adult. This is its true size on a fingertip.","Turn the tick. Switch its stage. This is its true size on a fingertip."),
+  ringH:P("Three blood meals in two to three years","Three blood meals in two to three years"),
+  ringSay:P("After hatching, a blacklegged tick needs blood three times: as a larva, a nymph and an adult. Each stage is out in different months.","A tick needs blood three times: as a larva, a nymph and an adult. Each stage is out in different months."),
+  stages:[
+    {k:"egg",c:"#8B8372",t:P("Egg","Egg"),d:P("Laid in spring. No bacteria inside.","Laid in spring. No bacteria inside.")},
+    {k:"larva",c:"#2B6CB0",t:P("Larva · 6 legs","Larva · 6 legs"),d:P("First blood meal. It can pick up Lyme bacteria from a rodent.","First blood meal. It can pick up Lyme bacteria from a rodent.")},
+    {k:"nymph",c:"#D77A12",t:P("Nymph · 8 legs","Nymph · 8 legs"),d:P("Second blood meal. Tiny and hard to see.","Second blood meal. Tiny and hard to see.")},
+    {k:"adult",c:"#B3261E",t:P("Adult · 8 legs","Adult · 8 legs"),d:P("Third blood meal. The female then lays eggs.","Third blood meal. Then the female lays eggs.")}
+  ],
+  predH:P("Predict the attachment time","Guess the time"),
+  clockH:P("The longer a tick stays on, the greater the risk","The longer a tick stays on, the bigger the risk"),
+  clockSay:P("VDH’s chart gives the shortest feeding time before a tick can pass each illness.","VDH’s chart shows the shortest time a tick must feed to pass each illness."),
+  pepH:P("Doctors use 36 hours for a different decision","Doctors use 36 hours for a different choice"),
+  pepSay:P("After a bite, a doctor may give one dose of doxycycline when all of these are true: the tick was a blacklegged (<i>Ixodes</i>) tick; it was attached 36 hours or more, judged by how swollen it is; it came off within the last 72 hours; and Lyme is common where the bite happened. That 36 decides treatment. It does not measure how fast a tick passes bacteria (CDC; IDSA, AAN and ACR 2020 guideline).","After a bite, a doctor may give one dose of doxycycline when all of these are true: it was a blacklegged tick; it was on 36 hours or more; it came off in the last 72 hours; Lyme is common there. That 36 is about treatment. It is not how fast a tick passes bacteria."),
+  removeH:P("Check your whole body, then pull a tick straight out","Check your whole body. Pull a tick straight out."),
+  checkHead:P("Where ticks hide (CDC)","Where ticks hide (CDC)"),
+  places:[P("In and around the hair","In and around the hair"),P("In and around the ears","In and around the ears"),P("Under the arms","Under the arms"),P("Inside the belly button","Inside the belly button"),P("Around the waist","Around the waist"),P("Between the legs","Between the legs"),P("Back of the knees","Back of the knees")],
+  checkNote:P("A shower within two hours of coming indoors lowers the risk of Lyme disease (CDC).","A shower within two hours of coming inside lowers the risk of Lyme (CDC)."),
+  stepsHead:P("Taking a tick off (CDC)","Taking a tick off (CDC)"),
+  steps:[P("Grip the tick close to the skin with fine-tipped tweezers. Do not squeeze its body.","Grip the tick close to the skin with tweezers. Do not squeeze its body."),P("Pull away from the skin with steady, even pressure. No twisting or jerking.","Pull with slow, steady pressure. No twisting."),P("Seal it in a container, wrap it in tape, flush it, or put it in alcohol. Never crush it with your fingers.","Seal it up, tape it, flush it, or put it in alcohol. Do not crush it."),P("Clean the bite and your hands with soap and water, rubbing alcohol or hand sanitizer.","Clean the bite and your hands.")],
+  afterNote:P("A rash or fever within several weeks means a doctor visit. Say when the bite happened and where.","A rash or fever in the next few weeks means a doctor visit. Say when and where the bite was."),
+  compareH:P("Both come from a bite, but only Lyme is bacterial","Both come from a bite. Only Lyme is from bacteria."),
+  cmpHead:[P("Lyme disease","Lyme disease"),P("Malaria","Malaria")],
+  cmpRows:[
+    [P("Carried by","Carried by"),P("The blacklegged tick","The blacklegged tick"),P("The female <i>Anopheles</i> mosquito","The female <i>Anopheles</i> mosquito")],
+    [P("Microbe","Microbe"),P("<i>Borrelia burgdorferi</i>, a bacterium","A bacterium"),P("<i>Plasmodium</i>, a protist","A protist")],
+    [P("What the carrier does","What the carrier does"),P("Picks up the bacteria from an infected small animal and passes them at a later meal","Gets the bacteria from a small animal. Passes them at a later meal."),P("The parasite reproduces sexually inside the mosquito","The parasite reproduces inside the mosquito")],
+    [P("How a doctor knows","How a doctor knows"),P("The rash plus a likely tick bite. An antibody test turns positive weeks later.","The rash and a likely tick bite. A blood test works weeks later."),P("Parasites seen in a blood smear under a microscope","Parasites seen in blood under a microscope")],
+    [P("Treatment","Treatment"),P("An antibiotic","An antibiotic"),P("Antimalarial medicine","Antimalarial medicine")],
+    [P("In Virginia","In Virginia"),P("The most common tick-borne illness (VDH)","The most common illness from ticks (VDH)"),P("Almost always follows travel. One case was caught locally in Maryland near D.C. in August 2023 (CDC).","Almost always comes after travel. One case was caught in Maryland near D.C. in August 2023.")]
+  ],
+  cmpDE:P("DE: the mosquito injects sporozoites. They infect liver cells, which release merozoites. Merozoites infect red blood cells, and some become gametocytes (CDC).","DE: the mosquito injects sporozoites. They go to the liver. Merozoites come out and infect red blood cells. Some become gametocytes."),
+  vaH:P("The lone star tick bites people most often in Virginia","The lone star tick bites people most in Virginia"),
+  vaSay:P("Virginia has 16 tick species. Only a few commonly bite people (VDH).","Virginia has 16 kinds of tick. Only a few often bite people (VDH)."),
+  vaCards:[
+    {t:P("Lone star tick","Lone star tick"),d:P("Ehrlichiosis: bacteria that infect white blood cells. A bite can also lead to a red meat allergy.","Ehrlichiosis: bacteria that infect white blood cells. A bite can also cause a red meat allergy.")},
+    {t:P("Blacklegged tick","Blacklegged tick"),d:P("Lyme disease, anaplasmosis, babesiosis and Powassan virus","Lyme disease, anaplasmosis, babesiosis and Powassan virus")},
+    {t:P("American dog tick","American dog tick"),d:P("Rocky Mountain spotted fever. Only the adult is known to bite people.","Rocky Mountain spotted fever. Only the adult bites people.")}
+  ],
+  cellsLead:P("DE: inside or outside your cells? <i>Ehrlichia</i> and <i>Rickettsia</i> are obligate intracellular bacteria: they grow only inside host cells. <i>Ehrlichia chaffeensis</i> infects white blood cells called monocytes (CDC, MMWR 2016).","DE: inside or outside your cells? <i>Ehrlichia</i> and <i>Rickettsia</i> grow only inside host cells. <i>Ehrlichia</i> infects white blood cells."),
+  vaccine:P("As of December 12, 2026, no Lyme vaccine is approved for people. One, from Pfizer and Valneva, is under review at the European Medicines Agency.","As of December 12, 2026, there is no approved Lyme vaccine for people. One is under review in Europe."),
+  linksH:P("For families","For families"),
+  links:[["tick-chart",P("VDH flyer: Ticks and Tick-borne Diseases of Virginia, with the tick chart","VDH flyer and tick chart"),"https://www.vdh.virginia.gov/content/uploads/sites/90/2020/10/Ticks-and-Tick-borne-Diseases-in-Virginia-Flyer.pdf"],
+    ["tick-id",P("VDH: identify a tick","VDH: identify a tick"),"https://www.vdh.virginia.gov/ticks/tick-identification/"],
+    ["tick-survey",P("Virginia Tick Survey: mail in a tick to be identified","Virginia Tick Survey: mail in a tick"),"https://www.vdh.virginia.gov/ticks/tick-identification/virginia-tick-survey/"]]
+};
+
+/* ---------- Station 4: microbes on our side ---------- */
+var HPUI={
+  boardH:P("Seven microbes, seven jobs we depend on","Seven microbes, seven jobs we need"),
+  boardSay:P("Match each microbe to its job.","Match each microbe to its job."),
+  jobBoard:P("Jobs filled","Jobs filled"),
+  withoutH:P("Remove a microbe and its job stops","Take a microbe away and its job stops"),
+  twistH:P("One species can help in one place and harm in another","One species can help in one place and harm in another"),
+  linksH:P("Go further","Go further"),
+  doneH:P("Many bacteria are beneficial; some cause disease","Many bacteria help us. Some cause disease."),
+  doneP:P("Bacteria play key roles in decomposition, nitrogen fixation and digestion. Other microbes make oxygen, medicines and lab tools.","Bacteria break down dead things, fix nitrogen and help digestion. Other microbes make oxygen, medicines and lab tools."),
+  nextCall:P("Next microbe","Next microbe"),
+  first:P("Right on the first try: ","Right the first time: ")
+};
+var HJ={ /* one job per microbe; the board offers four at a time */
+  decomp:P("Break down dead plants and animals","Break down dead plants and animals"),
+  fix:P("Turn nitrogen from the air into a form plants can use","Turn nitrogen from the air into a form plants can use"),
+  yog:P("Turn milk into yogurt","Turn milk into yogurt"),
+  oxy:P("Release oxygen by photosynthesis","Make oxygen by photosynthesis"),
+  abx:P("Make many of the antibiotics doctors use","Make many of the antibiotics doctors use"),
+  taq:P("Supply the heat-proof enzyme used in PCR","Supply the heat-proof enzyme used in PCR"),
+  phage:P("Kill huge numbers of ocean microbes, which keeps nutrients cycling","Kill huge numbers of ocean microbes, so nutrients keep cycling")
+};
+var HELPERS=[
+  {id:"decomp",hint:P("Dead leaves on a forest floor are gone in a few years.","Dead leaves on a forest floor go away over time."),n:P("Decomposer bacteria","Decomposer bacteria"),
+    clue:P("They live in soil and on dead leaves.","They live in soil and on dead leaves."),
+    r:P("Decomposers break down dead plants and animals. That returns nutrients to the ecosystem.","Decomposers break down dead things. The nutrients get used again.")},
+  {id:"fix",hint:P("The root lumps are where nitrogen from the air is captured.","The root lumps catch nitrogen from the air."),n:P("<i>Rhizobium</i>","<i>Rhizobium</i>"),
+    clue:P("It lives in small lumps on the roots of beans and clover.","It lives in lumps on bean and clover roots."),
+    r:P("<i>Rhizobium</i> in the root nodules of beans and clover fixes nitrogen from the air for the plant.","<i>Rhizobium</i> lives on bean and clover roots. It takes nitrogen from the air for the plant.")},
+  {id:"yog",hint:P("Lactic acid makes milk sour and thick.","Lactic acid makes milk sour and thick."),n:P("<i>Lactobacillus</i>","<i>Lactobacillus</i>"),
+    clue:P("It makes lactic acid.","It makes lactic acid."),
+    r:P("Yogurt is milk cultured with lactic acid-producing bacteria, including a <i>Lactobacillus</i> (FDA).","Yogurt is milk plus lactic acid bacteria. One is a <i>Lactobacillus</i>.")},
+  {id:"oxy",hint:P("Photosynthesis gives off a gas.","Photosynthesis gives off a gas."),n:P("Cyanobacteria","Cyanobacteria"),
+    clue:P("They are bacteria that photosynthesize.","They are bacteria that photosynthesize."),
+    r:P("Cyanobacteria release oxygen. They began changing Earth’s air about 2.4 billion years ago.","Cyanobacteria make oxygen. They began changing Earth’s air about 2.4 billion years ago.")},
+  {id:"abx",hint:P("Streptomycin is named for it.","Streptomycin is named for it."),n:P("<i>Streptomyces</i>","<i>Streptomyces</i>"),
+    clue:P("Many kinds live in soil.","Many kinds live in soil."),
+    r:P("<i>Streptomyces</i> provide many of the world’s clinical antibiotics. Streptomycin came from one in 1943.","<i>Streptomyces</i> make many antibiotics. Streptomycin came from one in 1943.")},
+  {id:"taq",hint:P("A microbe from a hot spring has enzymes that survive heat.","A hot-spring microbe has enzymes that survive heat."),n:P("<i>Thermus aquaticus</i>","<i>Thermus aquaticus</i>"),
+    clue:P("It was found in a Yellowstone hot spring.","It was found in a hot spring in Yellowstone."),
+    r:P("Its enzyme, Taq polymerase, withstands the heat of PCR, the method that copies DNA.","Its enzyme, Taq, can take the heat of PCR.")},
+  {id:"phage",hint:P("In the lytic cycle a virus breaks its host cell open.","A virus can break its host cell open."),n:P("Phages and other ocean viruses","Phages and other ocean viruses"),
+    clue:P("They need a host cell, and phages use bacteria.","They need a host cell. Phages use bacteria."),
+    r:P("Viral infections are a major cause of death for ocean microbes and a major force behind nutrient cycles (Suttle 2007).","Viruses kill huge numbers of ocean microbes. That keeps nutrients moving.")}
+];
+var HQ={
+  without:{q:P("Every decomposer vanishes from a forest. What would pile up?","Every decomposer in a forest is gone. What piles up?"),
+    o:[P("Dead leaves and animals, with their nutrients locked inside","Dead leaves and animals, with the nutrients locked inside"),P("Oxygen in the soil","Oxygen in the soil"),P("New green growth on the trees","New green growth on the trees")],a:0,
+    hint:P("Follow one dead leaf that nothing breaks down.","Think of a dead leaf that nothing breaks down."),
+    fb:P("Dead material would pile up, and its nutrients would stop returning for plants to use.","Dead things would pile up. Their nutrients would stop coming back to plants.")},
+  without2:{q:P("A bean field loses all of its <i>Rhizobium</i>. Which would the bean plants run short of?","A bean field loses its <i>Rhizobium</i>. What would the plants run short of?"),
+    o:[P("Nitrogen in a form they can use","Nitrogen they can use"),P("Sunlight","Sunlight"),P("Carbon dioxide","Carbon dioxide")],a:0,
+    hint:P("Name the job done inside the root nodules.","What job is done in the root lumps?"),
+    fb:P("<i>Rhizobium</i> fixes nitrogen for the plant. Without it, the beans depend on nitrogen already in the soil.","<i>Rhizobium</i> gives the plant nitrogen. Without it, the beans have only what is in the soil.")},
+  ecoli:{q:P("Most <i>E. coli</i> are harmless and part of a healthy gut. What can happen when <i>E. coli</i> reach the urinary tract?","Most <i>E. coli</i> are harmless in the gut. What can happen if they reach the urinary tract?"),
+    o:[P("They can cause an infection there","They can cause an infection there"),P("They turn into viruses","They turn into viruses"),P("Nothing, because they are helpful everywhere","Nothing. They help everywhere.")],a:0,
+    hint:P("Station 2 had a case caused by <i>E. coli</i>.","Station 2 had a case caused by <i>E. coli</i>."),
+    fb:P("<i>E. coli</i> that reach the urinary tract can cause an infection there. Where a microbe lives changes what it does to you.","<i>E. coli</i> in the urinary tract can cause an infection. Where a microbe lives matters.")}
+};
+var HLINKS=[
+  {u:"../cer-u2-lt2-2-lake-anna-cyanobacteria.html",t:P("Biology #15: What Turns Lake Anna Green","Biology #15: What Turns Lake Anna Green")},
+  {u:"toolbox.html",t:P("Bio Tool #39: The Toolbox, where Taq copies DNA in PCR","Bio Tool #39: The Toolbox (PCR)")}
+];
+
+/* ---------- Station Record (paper) ---------- */
+var REC={
+  title:"The Infection Bench: Station Record",
+  code:"Code name ______________________   Period ______   Date ____________",
+  tipsLead:"Write each word-bank name on its branch. In the two boxes, write what has no branch.",
+  logLead:"One line per case. Write the cause, circle Y or N for an antibiotic, and write what would tell you.",
+  clockLead:"From VDH’s chart: shade each bar to the feeding time and write the time. Then draw CDC’s line for Lyme.",
+  cmpLead:"Fill in each box.",
+  items:[
+    {q:"A hiker finds a blacklegged tick attached to her ankle and removes it with tweezers within a few hours. Which is the best next step?",
+      o:["Take an antibiotic that night, because every tick bite needs one","Do nothing more, because a tick needs a full week to pass any microbe","Check her whole body for other ticks, and watch for a rash or fever over the next weeks","Throw away the tweezers and her hiking shoes"]},
+    {q:"A student writes: “Malaria and Lyme disease are both caused by bacteria, so doctors treat both with antibiotics.” Which correction is best?",
+      o:["Lyme disease is caused by a virus, so antibiotics do not work on it","Malaria is caused by a protist and is treated with antimalarial medicine; Lyme disease is bacterial and is treated with an antibiotic","Both are caused by protists, so neither one is treated with medicine","Ticks spread malaria and mosquitoes spread Lyme disease, so the treatments are the same"]}
+  ],
+  foot:"© J. R. Schwebach, CC BY-NC 4.0 · scienceonepagers.org · Bio Tool #49"
+};
+
+/* ---------- sources added in Run 2 (each read at the source on Dec 12, 2026) ---------- */
+SOURCES.push(
+ ["Minimum feeding time for disease transmission, as on VDH’s chart: Powassan virus 15 minutes; Rocky Mountain spotted fever 2-20 hours (one entry for the American dog, brown dog and lone star ticks); anaplasmosis, <i>Borrelia miyamotoi</i> disease and ehrlichiosis 24 hours; babesiosis and Lyme disease 36 hours; “Unknown” for acquired red meat allergy, Heartland virus, <i>Rickettsia parkeri</i> disease, STARI and tularemia. Only the adult American dog tick is known to bite people","VDH, Ticks and Tick-borne Diseases of Virginia, “Chart of Tick Species and Tick-borne Diseases” (flyer dated May 2019)","https://www.vdh.virginia.gov/content/uploads/sites/90/2020/10/Ticks-and-Tick-borne-Diseases-in-Virginia-Flyer.pdf"],
+ ["Months when each blacklegged-tick stage is active in Virginia: adults solid January to March and October to December; nymphs solid May to mid-August; larvae solid July and August; faded bars (low or unknown density) at the edges. Read from the chart to the nearest half month","VDH, same flyer, “Times of Year When Tick Stages in Virginia are Active”","https://www.vdh.virginia.gov/content/uploads/sites/90/2020/10/Ticks-and-Tick-borne-Diseases-in-Virginia-Flyer.pdf"],
+ ["The 3D tick’s sizes: adult female about 1/8 inch (3 mm), nymph about 1/16 inch (1.5 mm), larva under 1/16 inch, read against the ruler on VDH’s Tick Identification Chart; the adult female’s orange-red body and dark shield follow the same drawing. The fingertip is drawn about 17 mm wide (the model’s own choice)","VDH, same flyer, “Tick Identification Chart” (image by Litwak for CDC)","https://www.vdh.virginia.gov/content/uploads/sites/90/2020/10/Ticks-and-Tick-borne-Diseases-in-Virginia-Flyer.pdf"],
+ ["Blacklegged ticks have a 2-to-3-year life cycle; a nymph is about the size of a poppy seed and an adult about a sesame seed; larvae and nymphs become infected feeding on an infected wildlife host, usually a rodent; deer are a blood source important to tick survival and movement but are not infected and do not infect ticks; infected females do not pass the infection to their offspring; removing a tick within 24 hours greatly reduces the risk","CDC, How Lyme Disease Spreads (reviewed Nov 2, 2026)","https://www.cdc.gov/lyme/causes/index.html"],
+ ["Four life stages: egg, six-legged larva, eight-legged nymph, adult; after hatching a tick must eat blood at every stage; blacklegged tick eggs are laid in spring, larvae hatch in summer, nymphs feed the next spring, adults appear in fall","CDC, Tick Lifecycles (reviewed Oct 11, 2024)","https://www.cdc.gov/ticks/about/tick-lifecycles.html"],
+ ["Larval ticks have six legs; nymphal and adult ticks have eight","Culp, Am Fam Physician 1987;36(3):121 (PMID 3630877); Stafford, Tick Management Handbook (CDC Stacks 11444)","https://pubmed.ncbi.nlm.nih.gov/3630877/"],
+ ["Tick removal: fine-tipped tweezers close to the skin, without squeezing the body; steady, even pressure, no twisting or jerking; mouthparts that will not come out easily are left, and the body pushes them out as the skin heals; dispose of the tick in a sealed container, tape, the toilet or alcohol, never crushed with fingers; clean the bite and hands; no petroleum jelly, heat or nail polish (they may make the tick force infected fluid into the skin); see a doctor for a rash or fever within several weeks","CDC, What to Do After a Tick Bite (Jun 9, 2026)","https://www.cdc.gov/ticks/after-a-tick-bite/index.html"],
+ ["Tick check: under the arms, in and around the ears, inside the belly button, back of the knees, in and around the hair, between the legs, around the waist; showering within two hours of coming indoors has been shown to reduce the risk of Lyme disease","CDC, Preventing Tick Bites (reviewed Dec 10, 2026)","https://www.cdc.gov/ticks/prevention/index.html"],
+ ["DE, the doxycycline rule: a single dose can lower the risk of Lyme disease when the bite happened where Lyme is common, the tick was an adult or nymphal blacklegged (Ixodes) tick, the estimated attachment was 36 hours or more (judged by engorgement or time of exposure), and the dose can start within 72 hours of removal. A treatment criterion, not a transmission time. The bites in the question (two days, 20 hours, 5 hours, 5 days) are invented","CDC, Guidance for Clinicians: Caring for Patients after a Tick Bite (Dec 14, 2021; CDC Stacks 119584); also named on screen: Lantos and others, IDSA, AAN and ACR 2020 guideline, Clin Infect Dis 2021;72(1):e1 (doi:10.1093/cid/ciaa1215)","https://stacks.cdc.gov/view/cdc/119584"],
+ ["DE: <i>Ehrlichia</i> and <i>Rickettsia</i> are obligate intracellular bacteria; <i>E. chaffeensis</i> infects monocytes; doxycycline is the drug of choice for all tickborne rickettsial diseases at all ages; beta-lactams, macrolides, aminoglycosides and sulfonamides are not effective. The report does not say why, so the page states these facts side by side and does not claim the drug works because it enters cells","Biggs and others, CDC, MMWR Recomm Rep 2016;65(RR-2):1 (doi:10.15585/mmwr.rr6502a1)","https://www.cdc.gov/mmwr/volumes/65/rr/rr6502a1.htm"],
+ ["Lone star ticks are the most common tick to bite people in Virginia; ehrlichiosis bacteria infect white blood cells; the tick must be attached at least 24 hours","VDH, Ehrlichiosis fact sheet (updated Aug 6, 2025)","https://www.vdh.virginia.gov/epidemiology/epidemiology-fact-sheets/ehrlichiosis/"],
+ ["Alpha-gal syndrome is an allergy; alpha-gal is a sugar made by most mammals and found in the saliva of some ticks; in the U.S. it is most often associated with the lone star tick","CDC, About Alpha-gal Syndrome (reviewed Jan 5, 2026)","https://www.cdc.gov/alpha-gal-syndrome/about/index.html"],
+ ["Among the 16 tick species in Virginia, only a few commonly bite people; the Virginia Tick Survey identifies mailed-in ticks","VDH, Tick Identification; VDH, Virginia Tick Survey","https://www.vdh.virginia.gov/ticks/tick-identification/"],
+ ["Malaria: sexual stages form in the <i>Anopheles</i> mosquito (the sporogonic cycle); the mosquito injects sporozoites, which infect liver cells; merozoites infect red blood cells; some become gametocytes, which a mosquito takes up; blood-smear microscopy is the standard for diagnosis","CDC DPDx, Malaria","https://www.cdc.gov/dpdx/malaria/index.html"],
+ ["Malaria is not endemic in the United States; about 2,000 cases in a typical year, most in returning travelers. One locally acquired <i>P. falciparum</i> case, Maryland National Capital Region, August 2023, in a patient with no travel","CDC, About Malaria (reviewed Nov 30, 2026); CDC, MMWR 2023;72(41), Notes from the Field","https://www.cdc.gov/mmwr/volumes/72/wr/mm7241a3.htm"],
+ ["Lyme vaccine status on Dec 12, 2026: no approved human Lyme vaccine; the European Medicines Agency validated the application for Pfizer and Valneva’s candidate PF-07307405 (VLA15) on Aug 14, 2026, and its review is under way. VDH: no vaccine is currently available. Reread this line each year","Pfizer and Valneva, press release, Aug 14, 2026; Valneva, Lyme Disease (LB6V/VLA15) page; VDH Lyme fact sheet","https://www.pfizer.com/news/press-release/press-release-detail/pfizer-and-valnevas-lyme-disease-vaccine-candidate"],
+ ["Most <i>E. coli</i> are harmless and part of a healthy intestinal tract; some kinds cause illness, including urinary tract infections","CDC, About Escherichia coli Infection (reviewed Dec 3, 2026)","https://www.cdc.gov/ecoli/about/index.html"],
+ ["<i>Rhizobium leguminosarum</i> bv. <i>trifolii</i> is the nitrogen-fixing root-nodule symbiont of white clover","Delestre and others, Stand Genomic Sci 2015;10:121 (doi:10.1186/s40793-015-0110-1)","https://doi.org/10.1186/s40793-015-0110-1"],
+ ["The Great Oxygenation Event, about 2.4 billion years ago, and the cyanobacteria behind it","Olejarz and others, Nat Commun 2021;12:3985 (doi:10.1038/s41467-021-23286-7)","https://doi.org/10.1038/s41467-021-23286-7"],
+ ["<i>Streptomyces</i> provides many of the world’s clinical antibiotics, most from soil-living kinds; streptomycin was discovered in 1943 from <i>Streptomyces griseus</i>","Quinn and others, J Med Microbiol 2020;69:1040 (PMC7642979)","https://pmc.ncbi.nlm.nih.gov/articles/PMC7642979/"],
+ ["<i>Thermus aquaticus</i> was isolated from a Yellowstone hot spring in the 1960s (Thomas Brock); its enzyme Taq polymerase withstands the heat of PCR","National Park Service, Bioprospecting and Benefits Sharing in Yellowstone","https://www.nps.gov/yell/learn/nature/bioprospecting.htm"],
+ ["Viral infections are a major source of mortality in the oceans and a major force behind biogeochemical cycles","Suttle, Nat Rev Microbiol 2007;5:801 (doi:10.1038/nrmicro1750)","https://doi.org/10.1038/nrmicro1750"]
+);
+
+
 
 /* ================= ENGINE ================= */
 var Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:function(){return null;}};}
@@ -770,8 +1147,8 @@ function treeScreens(){var a=[];if(L().predict)a.push("predict");CARDS.forEach(f
 function treeReset(){T={i:0,mc:{},pl:{},pred:null,t0:0,t1:0,fin:false,lastNo:null};T.screens=treeScreens();}
 function placedCount(){var n=0;CARDS.forEach(function(c){if(T.pl[c.id]&&T.pl[c.id].done)n++;});return n;}
 function firstCount(){var n=0;CARDS.forEach(function(c){var s=T.pl[c.id];if(s&&s.done&&!s.shown&&s.tries===0)n++;});return n;}
-function branchSVG(){
-  var P_=47,H=10*P_-3,y=function(i){return 22+P_*i;},s='',W_=190;
+function branchSVG(pp){
+  var P_=pp||47,H=10*P_-3,y=function(i){return 22+P_*i;},s='',W_=190;
   function ln(x1,y1,x2,y2,c){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round" fill="none"/>';}
   function lab(x,yy,t,c){return '<text x="'+x+'" y="'+yy+'" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".6" fill="'+c+'">'+t+'</text>';}
   var bac=GROUPS.bac,arc=GROUPS.arc,stem="#475569",root="#334155";
@@ -861,7 +1238,9 @@ var BCASES=(function(){
   return all;
 })();
 var Bn,broot=document.getElementById("benchroot");
-function benchScreens(){var a=["intro"];if(L().predict)a.push("predict");BCASES.forEach(function(c,i){a.push("case:"+i);});a.push("tally");if(L().de)a.push("detect");a.push("ask");return a;}
+/* how many cases this level does: all of them, except that SOL General stops at GENERAL_CASES (one setting in the data) */
+function nB(){return LEVEL==="general"?Math.max(1,Math.min(GENERAL_CASES,BCASES.length)):BCASES.length;}
+function benchScreens(){var a=["intro"];if(L().predict)a.push("predict");BCASES.slice(0,nB()).forEach(function(c,i){a.push("case:"+i);});a.push("tally");if(L().de)a.push("detect");a.push("ask");return a;}
 function benchReset(){Bn={i:0,cs:BCASES.map(function(){return {step:0,mc:{}};}),pred:null,det:{step:0,mc:{}},t0:0,t1:0,fin:false};Bn.screens=benchScreens();}
 function callsFor(c){
   var a=[
@@ -874,7 +1253,7 @@ function callsFor(c){
 }
 /* SOL General reads a reason after every call, so the case is finished when the last call is made; the long Why sits behind a tap. */
 function caseDone(i){var c=BCASES[i],cs=Bn.cs[i],n=callsFor(c).length,last;if(cs.step>=n)return true;if(L().reason&&cs.step===n-1){last=cs.mc["c"+(n-1)];return !!(last&&last.done);}return false;}
-function abxTally(){var x=0,y=0;BCASES.forEach(function(c,i){if(caseDone(i)){y++;if(c.abx===0)x++;}});return [x,y];}
+function abxTally(){var x=0,y=0;BCASES.slice(0,nB()).forEach(function(c,i){if(caseDone(i)){y++;if(c.abx===0)x++;}});return [x,y];}
 function stepper(cs,calls,prefix){
   /* the call now open, with summary chips for the calls already made */
   var h='<div class="calls">',k,st,cl,j,read="";
@@ -890,7 +1269,7 @@ function stepper(cs,calls,prefix){
   return {html:h,read:read};
 }
 function brender(){
-  var scr=Bn.screens[Bn.i],h="",nextOK=true,showme=false,stepBtn=false,read="",n=BCASES.length,t;
+  var scr=Bn.screens[Bn.i],h="",nextOK=true,showme=false,stepBtn=false,read="",n=nB(),t,TL=tallyText();
   REG={};
   function head(label){t=abxTally();return '<div class="stepline"><span class="chip dark">'+label+'</span>'+(L().counts&&t[1]&&scr.indexOf("case:")===0?'<span class="chip gold">'+W(BUI.soFar)+t[0]+' of '+t[1]+' so far</span>':'')+timeChip(Bn,"bench")+dots(n,scr.indexOf("case:")===0?+scr.slice(5):-1,caseDone)+'</div>';}
   if(scr==="intro"){
@@ -914,8 +1293,8 @@ function brender(){
       read=plain(title)+". "+plain(SIMPLE?c.whyS:c.why)+(c.koch?" "+plain(W(c.koch)):"");
     }
   }else if(scr==="tally"){
-    h=head("The tally")+readBtn()+'<h2>'+W(BUI.tallyH)+'</h2><p class="big">'+W(BUI.tallyBig)+'</p><p class="say" style="font-weight:500">'+W(BUI.tallyP)+'</p><p class="say" style="font-weight:500">'+W(BUI.tallyP2)+'</p>'+(Bn.pred!=null?'<p class="fine">'+W(TUI.predBack)+BUI.predO[Bn.pred]+'.</p>':'')+'<p class="say" style="font-weight:500">'+W(BUI.tallyK)+'</p>';
-    read=W(BUI.tallyH)+". "+W(BUI.tallyP)+" "+W(BUI.tallyP2)+" "+W(BUI.tallyK);
+    h=head("The tally")+readBtn()+'<h2>'+W(BUI.tallyH)+'</h2><p class="big">'+W(TL.tallyBig)+'</p><p class="say" style="font-weight:500">'+W(TL.tallyP)+'</p><p class="say" style="font-weight:500">'+W(TL.tallyP2)+'</p>'+(Bn.pred!=null?'<p class="fine">'+W(TUI.predBack)+BUI.predO[Bn.pred]+'.</p>':'')+'<p class="say" style="font-weight:500">'+W(TL.tallyK)+'</p>';
+    read=W(BUI.tallyH)+". "+W(TL.tallyP)+" "+W(TL.tallyP2)+" "+W(TL.tallyK);
   }else if(scr==="detect"){
     var d=Bn.det,dcalls=DETECT.map(function(x){return {q:P("<b>"+x.n.s+".</b> "+BUI.detectQ.s,"<b>"+x.n.m+".</b> "+BUI.detectQ.m),o:DETECT_O,right:x.a,cls:"one",hint:P("Think about what goes into the test and what comes out.","What does the test look at?"),r:x.r,lab:function(){var t=plain(W(DETECT_O[x.a]));return plain(W(x.n))+": "+t.charAt(0).toLowerCase()+t.slice(1);}};});
     var dp=stepper(d,dcalls,"d-");
@@ -932,6 +1311,16 @@ function brender(){
   else h+=B_("next",W(UI.next),"go",nextOK?"":"disabled");
   h+='</div>';
   READ.bench=read;broot.innerHTML=h;
+}
+/* The tally sentences. With all eleven cases they are the strings in BUI; with fewer they are counted from the cases done. */
+function tallyText(){
+  var n=nB();if(n===BCASES.length)return BUI;
+  var cs=BCASES.slice(0,n),ab=0,ex=0,kinds=[0,0,0,0],EXAM=KNOW.length-1;cs.forEach(function(c){if(c.abx===0)ab++;kinds[c.cause]++;var k=Array.isArray(c.know)?c.know:[c.know];if(k.indexOf(EXAM)>=0)ex++;});
+  function parts(){var a=[];if(kinds[1])a.push(kinds[1]+(kinds[1]===1?" virus":" viruses"));if(kinds[2])a.push(kinds[2]===1?"a fungus":kinds[2]+" fungi");if(kinds[3])a.push(kinds[3]===1?"a protist":kinds[3]+" protists");return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a.join("");}
+  return {tallyBig:P(ab+" of "+n,ab+" of "+n),
+    tallyP:P("An antibiotic was the right medicine in "+ab+" of the "+n+" cases, and all "+ab+" were caused by bacteria.","Antibiotics helped in "+ab+" of "+n+" cases. All "+ab+" were bacteria."),
+    tallyP2:P("The other "+(n-ab)+" were "+parts()+".","The other "+(n-ab)+" were "+parts()+"."),
+    tallyK:P("In "+ex+" of the "+n+" cases the exam and the patient's story were enough. A test settled the other "+(n-ex)+".","In "+ex+" cases the doctor looked and asked. In "+(n-ex)+" cases a test was needed.")};
 }
 function curStepper(){var scr=Bn.screens[Bn.i];if(scr.indexOf("case:")===0)return Bn.cs[+scr.slice(5)];if(scr==="detect")return Bn.det;return null;}
 function bact(act,b){
@@ -994,23 +1383,334 @@ function cact(act,b){
   hush();crender();
 }
 
-/* ---------- Stations 3 and 4: built in the second run ---------- */
-function soon(id,title,txt,sec){READ[sec]=title+". "+plain(W(txt));document.getElementById(id).innerHTML='<div class="stepline"><span class="chip dark">Coming</span></div>'+readBtn()+'<h2>'+title+'</h2><p class="soon">'+W(txt)+'</p>';}
+/* ---------- Stations 3 and 4 (Run 2) ---------- */
+/* a multiple-choice question from TKQ / HQ, shuffled the same way every time */
+var QCACHE={};
+function qprep(grp,key,def,seedAdd){var id=grp+key;
+  if(!QCACHE[id]){if(def.fixed){QCACHE[id]={o:def.o,a:def.a};}else{var o=def.o.map(function(x){return x;}),s=shuffleWithAnswer(o,def.a,null,seedAdd+key.length*13+key.charCodeAt(0));QCACHE[id]={o:s.o,a:s.a};}}
+  return QCACHE[id];}
+/* a set of questions on one screen: the next one appears when the one before is answered. lead = text shown just above a question. */
+function qblock(st,list,out){
+  var h="",allDone=true,open=null,read="";
+  list.forEach(function(it){
+    if(!allDone)return;
+    var s=mcs(st,it.key),p=it.prep;
+    if(it.lead){h+=it.lead.html;read+=it.lead.read+" ";}
+    h+='<p class="q'+(it.extra?' extra':'')+'">'+W(it.def.q)+'</p>'+choices(it.key,p.o,s,p.a,it.cls||"one");
+    read+=plain(W(it.def.q))+" "+p.o.map(function(o){return plain(W(o));}).join(". ")+". ";
+    if(s.done){h+='<div class="fb box" aria-live="polite"><span class="ok">&#10003;</span> '+W(it.def.fb)+'</div>';read+=plain(W(it.def.fb))+" ";}
+    else{h+='<div class="fb box" aria-live="polite">'+(s.tries>=1?'<span class="no">Not that one.</span> '+W(it.def.hint):'')+'</div>';allDone=false;open=s;}
+  });
+  out.read=read;out.allDone=allDone;out.open=open;return h;
+}
+function mkq(grp,key,def,extra,lead){return {key:key,def:def,prep:qprep(grp,key,def,grp==="t"?31:59),extra:extra,lead:lead||null};}
+function leadBox(head,txt){return {html:'<div class="delead">'+(head?'<h3 class="sub">'+W(head)+'</h3>':'')+'<p>'+W(txt)+'</p></div>',read:(head?plain(W(head))+". ":"")+plain(W(txt))};}
+
+/* ===== the 3D viewer: one persistent box that is moved into each new screen ===== */
+var T3={box:null,host:null,api:null,mode:"idle"};
+function t3Labels(){var o={};["mouth","scutum","rear","poppy","sesame"].forEach(function(k){o[k]=W(TKUI.lab[k]);});return o;}
+function t3Flat(){
+  if(T3.api){try{T3.api.destroy();}catch(e){}T3.api=null;}
+  T3.mode="flat";if(T3.box){T3.box.innerHTML="";T3.host=null;}
+  if(SEC==="ticks"&&Tk&&Tk.screens[Tk.i]==="tick")renderSec();
+}
+/* The flat drawing used when WebGL is missing: the same tick seen from above, at the same sizes (millimetres) as the 3D model. */
+var FLATMM={larva:{L:0.75,W:0.55,leg:0.36,pairs:3,body:"#C4AE88",grow:[2.0,2.6]},nymph:{L:1.45,W:1.0,leg:0.70,pairs:4,body:"#8D5C3C",grow:[2.0,2.8]},adult:{L:3.0,W:2.1,leg:1.35,pairs:4,body:"#C4502A",grow:[3.4,3.6]}};
+function tickSVG(stage,fed,close,seed){
+  var S=FLATMM[stage],VW=440,VH=280,L=S.L*(fed?S.grow[0]:1),Wd=S.W*(fed?S.grow[1]:1);
+  var span=L+S.L*0.4+(seed?4.2:0),tall=Math.max(Wd+S.leg*1.9,seed?2.2:0);
+  var k=close?Math.min((VW-150)/span,(VH-70)/tall):13,s="",F='font-family="Archivo,Helvetica,Arial,sans-serif"';
+  var cx=close?VW/2-(seed?2.1*k:0)+ (fed?(L-S.L)*k*0.25:0):250,cy=VH/2+(close?6:0);
+  function X(mm){return (cx+mm*k).toFixed(1);}function Y(mm){return (cy+mm*k).toFixed(1);}
+  if(!close){ /* the fingertip, about 17 mm wide, drawn to the same scale */
+    var r=8.5*k;s+='<path d="M-20 '+(cy-r).toFixed(1)+' H'+(cx+70)+' a'+r+' '+r+' 0 0 1 0 '+(2*r)+' H-20 Z" fill="#E6B79B" stroke="#C99C80" stroke-width="2"/>';
+    s+='<path d="M'+(cx+70+r*0.55).toFixed(1)+' '+(cy-r*0.55).toFixed(1)+' q'+(r*0.42).toFixed(1)+' '+(r*0.55).toFixed(1)+' 0 '+(r*1.1).toFixed(1)+'" fill="none" stroke="#F0CDC0" stroke-width="5" stroke-linecap="round"/>';
+  }
+  /* front of the tick is +x. The flat body's front edge stays put; a fed body swells backward. */
+  var front=S.L/2,bcx=front-L/2,ang=S.pairs===3?[38,0,-38]:[55,18,-18,-55],lw=Math.max(1.6,0.07*S.L*k);
+  [-1,1].forEach(function(side){ang.forEach(function(a,i){
+    var ax=S.L*(0.30-0.105*i),az=side*S.W*0.40,ph=a*Math.PI/180,l=S.leg,fx=Math.sin(ph),fz=Math.cos(ph);
+    s+='<path d="M'+X(ax)+' '+Y(az)+' L'+X(ax+fx*0.45*l)+' '+Y(az+side*fz*0.62*l)+' L'+X(ax+fx*0.92*l)+' '+Y(az+side*fz*1.18*l)+'" stroke="#231810" stroke-width="'+lw.toFixed(1)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';});});
+  s+='<ellipse cx="'+X(bcx)+'" cy="'+Y(0)+'" rx="'+(L/2*k).toFixed(1)+'" ry="'+(Wd/2*k).toFixed(1)+'" fill="'+(fed?"#8C93A0":S.body)+'" stroke="#5A3C28" stroke-width="1.5"/>';
+  var sl=S.L*0.40,sw=S.W*0.64,scx=front-sl/2-S.L*0.02;
+  s+='<ellipse cx="'+X(scx)+'" cy="'+Y(0)+'" rx="'+(sl/2*k).toFixed(1)+'" ry="'+(sw/2*k).toFixed(1)+'" fill="#231810"/>';
+  var mb=S.L*0.14,ml=S.L*0.30;
+  s+='<rect x="'+X(front-0.02*S.L)+'" y="'+Y(-S.L*0.10)+'" width="'+(mb*k).toFixed(1)+'" height="'+(S.L*0.20*k).toFixed(1)+'" fill="#231810"/>';
+  [-0.085,0,0.085].forEach(function(z){s+='<path d="M'+X(front+mb*0.8)+' '+Y(z*S.L)+' L'+X(front+mb+ml*(z?0.85:1))+' '+Y(z*S.L*1.2)+'" stroke="#231810" stroke-width="'+Math.max(1.4,0.05*S.L*k).toFixed(1)+'" stroke-linecap="round"/>';});
+  if(seed){var sesame=stage==="adult",sx=front+ml+mb+(sesame?2.6:1.3),srx=(sesame?1.6:0.5)*k,sry=(sesame?0.95:0.5)*k;
+    s+='<ellipse cx="'+X(sx)+'" cy="'+Y(0)+'" rx="'+srx.toFixed(1)+'" ry="'+sry.toFixed(1)+'" fill="'+(sesame?"#E8D8B0":"#3C4056")+'" stroke="#5A5347" stroke-width="1"/>';
+    if(close)s+='<text x="'+X(sx)+'" y="'+(parseFloat(Y(0))+sry+18).toFixed(1)+'" '+F+' font-size="13" font-weight="700" fill="#231810" text-anchor="middle">'+esc(W(sesame?TKUI.lab.sesame:TKUI.lab.poppy))+'</text>';}
+  if(close){ /* labels sit in the corners, with a thin leader to the part */
+    var mx=parseFloat(X(front+mb+ml*0.5)),my=parseFloat(Y(0)),qx=parseFloat(X(scx)),qy=parseFloat(Y(0));
+    s+='<path d="M'+mx+' '+(my-4)+' L'+(VW-112)+' 30" stroke="#231810" stroke-width="1"/><text x="'+(VW-10)+'" y="26" '+F+' font-size="14" font-weight="700" fill="#231810" text-anchor="end">'+esc(W(TKUI.lab.mouth))+'</text>';
+    s+='<path d="M'+qx+' '+(qy-2)+' L92 30" stroke="#231810" stroke-width="1"/><circle cx="'+qx+'" cy="'+(qy-2)+'" r="2.5" fill="#fff"/><text x="10" y="26" '+F+' font-size="14" font-weight="700" fill="#231810">'+esc(W(TKUI.lab.scutum))+'</text>';
+  }
+  return '<svg class="t3flat" viewBox="0 0 '+VW+' '+VH+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A flat drawing of a '+stage+' blacklegged tick seen from above, with '+(S.pairs*2)+' legs'+(fed?", swollen after a blood meal":"")+'">'+s+'</svg>';
+}
+function t3Start(){
+  if(T3.mode!=="idle")return;
+  if(Q.get("view")==="2d"){T3.mode="flat";return;}
+  T3.mode="loading";
+  function go(){
+    try{
+      if(!T3.box||!window.IBTick3D){t3Flat();return;}
+      T3.box.innerHTML="";T3.host=document.createElement("div");T3.host.className="t3host";T3.box.appendChild(T3.host);
+      var api=window.IBTick3D.create(T3.host,{labels:t3Labels(),onFail:function(){t3Flat();}});
+      if(!api){t3Flat();return;}
+      T3.api=api;T3.mode="3d";t3Sync();if(SEC==="ticks")renderSec();
+    }catch(e){t3Flat();}
+  }
+  if(window.IBTick3D){setTimeout(go,0);return;}
+  var s=document.createElement("script");s.src=site("infection-bench/tick3d.js");s.onload=go;s.onerror=function(){t3Flat();};document.head.appendChild(s);
+}
+function t3Sync(){
+  var a=T3.api;if(!a||!Tk)return;
+  var now=a.state(),v=Tk.v; /* tell the model only what changed, so a re-render never resets the view */
+  a.setLabels(t3Labels());
+  if(now.stage!==v.stage)a.setStage(v.stage);
+  if(!!now.engorged!==!!v.fed)a.setEngorged(!!v.fed);
+  if(now.close!==!!v.close)a.setCloseup(!!v.close);
+  if(now.seed!==!!v.seed)a.setSeed(!!v.seed);
+  a.setActive(SEC==="ticks"&&Tk.screens[Tk.i]==="tick");
+}
+function t3Active(on){if(T3.api)T3.api.setActive(!!on);}
+function t3Mount(){
+  var slot=document.getElementById("t3slot");if(!slot)return;
+  if(!T3.box){T3.box=document.createElement("div");T3.box.className="t3box";}
+  slot.appendChild(T3.box);
+  if(T3.mode==="idle"){T3.box.innerHTML='<p class="fine t3load">'+W(TKUI.loading)+'</p>';t3Start();}
+  if(T3.mode==="loading"&&!T3.api&&!T3.host)T3.box.innerHTML='<p class="fine t3load">'+W(TKUI.loading)+'</p>';
+  if(T3.mode==="flat"){T3.box.innerHTML=tickSVG(Tk.v.stage,Tk.v.fed,Tk.v.close,Tk.v.seed);}
+  if(T3.api){t3Sync();try{T3.api.renderNow();}catch(e){}}
+}
+function t3Controls(){
+  var v=Tk.v,h='<div class="t3ctl">';
+  function tog(act,val,label,on){return '<button type="button" class="btn small'+(on?" on":"")+'" data-act="'+act+'" data-v="'+val+'" aria-pressed="'+(on?"true":"false")+'">'+label+'</button>';}
+  h+='<div class="t3row" role="group" aria-label="Stage">';["larva","nymph","adult"].forEach(function(s){h+=tog("tstage",s,W(TKUI.stage[s]),v.stage===s);});h+='</div>';
+  if(L().predict)h+='<div class="t3row" role="group" aria-label="Feeding">'+tog("tfed","0",W(TKUI.flat),!v.fed)+tog("tfed","1",W(TKUI.fed),!!v.fed)+'</div>';
+  h+='<div class="t3row" role="group" aria-label="View">'+tog("tclose","0",W(TKUI.finger),!v.close)+tog("tclose","1",W(TKUI.close),!!v.close)+tog("tseed","1",W(v.seed?TKUI.seedOff:TKUI.seedOn),!!v.seed)+'</div>';
+  if(T3.mode==="3d")h+='<div class="t3row" role="group" aria-label="Turn">'+B_("tleft",W(TKUI.left),"small")+B_("tright",W(TKUI.right),"small")+B_("tup",W(TKUI.up),"small")+B_("tdown",W(TKUI.down),"small")+B_("treset",W(TKUI.reset),"small")+'</div><p class="fine">'+W(TKUI.turnNote)+'</p>';
+  else if(T3.mode==="flat")h+='<p class="fine">'+W(TKUI.flatNote)+'</p>';
+  return h+'</div>';
+}
+
+/* ===== Station 3 ===== */
+var Tk,tkroot=document.getElementById("ticksroot");
+function tkReset(){Tk={i:0,mc:{},pred:null,t0:0,t1:0,fin:false,v:{stage:"adult",fed:false,close:false,seed:false}};Tk.screens=["tick","ring"].concat(L().predict?["pred"]:[]).concat(["clock","remove","compare","va","done"]);}
+function tkQs(scr){
+  var a=[];
+  if(scr==="tick"){a.push(mkq("t","leg",TKQ.leg));if(L().predict)a.push(mkq("t","fed",TKQ.fed));}
+  else if(scr==="ring"){a.push(mkq("t","young",TKQ.young));a.push(mkq("t","when",TKQ.when));if(L().twist)a.push(mkq("t","deer",TKQ.deer));if(L().de)a.push(mkq("t","host",TKQ.host,true));}
+  else if(scr==="clock"){a.push(mkq("t","longest",TKQ.longest));a.push(mkq("t","twoNums",TKQ.twoNums));if(L().de)a.push(mkq("t","pep",TKQ.pep,true,leadBox(TKT.pepH,TKT.pepSay)));}
+  else if(scr==="remove"){a.push(mkq("t","way",TKQ.way));a.push(mkq("t","mouth",TKQ.mouth));}
+  else if(scr==="compare"){a.push(mkq("t","both",TKQ.both));if(L().de)a.push(mkq("t","stage",TKQ.stage,true,leadBox(null,TKT.cmpDE)));}
+  else if(scr==="va"){a.push(mkq("t","alpha",TKQ.alpha));if(L().de)a.push(mkq("t","cells",TKQ.cells,true,leadBox(null,TKT.cellsLead)));}
+  return a;
+}
+function tkFirst(){var n=0;Tk.screens.forEach(function(sc){tkQs(sc).forEach(function(it){var s=Tk.mc[it.key];if(s&&s.done&&!s.shown&&s.tries===0)n++;});});return n;}
+function tkTotal(){var n=0;Tk.screens.forEach(function(sc){n+=tkQs(sc).length;});return n;}
+function tkHead(label){var n=Tk.screens.length-1;
+  return '<div class="stepline"><span class="chip dark">'+label+'</span>'+(L().counts?'<span class="chip gold">'+tkFirst()+' right on the first try</span>':'')+timeChip(Tk,"ticks")+dots(n,Tk.i<n?Tk.i:-1,function(i){return i<Tk.i;})+'</div>';}
+/* The attachment clock: VDH's rows as bars on one 0-to-40-hour scale, with CDC's Lyme line drawn across them. */
+function clockHTML(){
+  var h='<div class="clk"><div class="clk-cap">'+W(TKUI.vdhChart)+'</div><div class="clk-grid" role="img" aria-label="'+esc(plain(W(TKUI.vdhChart)))+": "+VDHCHART.map(function(r){return plain(r.n)+" "+r.h;}).join("; ")+'">';
+  VDHCHART.forEach(function(r){
+    var bar=r.lo!=null?'<i class="clk-bar rng" style="left:'+(r.lo/40*100)+'%;width:'+((r.hi-r.lo)/40*100)+'%"></i>':'<i class="clk-bar" style="width:'+Math.max(0.8,r.x/40*100)+'%"></i>';
+    h+='<div class="clk-lab">'+r.n+'<small>'+esc(r.tick)+'</small></div><div class="clk-track">'+bar+(r.lo!=null?'<span class="clk-val in" style="left:'+((r.lo+r.hi)/2/40*100)+'%">'+r.h+'</span>':'<span class="clk-val" style="left:calc('+(r.x/40*100)+'% + 6px)">'+r.h+'</span>')+'</div>';});
+  h+='<div class="clk-lab"></div><div class="clk-axis"><span style="left:0">0</span><span style="left:30%">12</span><span style="left:60%" class="cdc">24</span><span style="left:90%">36 hours</span></div>';
+  h+='<div class="clk-lab"></div><div class="clk-key"><i></i>'+W(TKUI.cdcMark)+'</div></div>';
+  h+='<p class="clk-cdc-note">'+W(TKUI.cdcClock)+'</p>';
+  h+='<p class="fine"><b>'+W(TKUI.unknownHead)+':</b> '+VDHUNKNOWN.join("; ")+'.</p></div>';
+  return h;
+}
+/* The life-cycle ring: one Virginia year, January at the top, clockwise. Arcs are VDH's months for each stage. */
+function ringSVG(){
+  var C=150,s="",M="JFMAMJJASOND",F='font-family="Archivo,Helvetica,Arial,sans-serif"',R={adult:116,nymph:93,larva:70};
+  function pt(r,m){var a=(-90+m*30)*Math.PI/180;return [C+r*Math.cos(a),C+r*Math.sin(a)];}
+  function arc(r,m0,m1){var a=pt(r,m0),b=pt(r,m1);return 'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' A'+r+' '+r+' 0 '+((m1-m0)>6?1:0)+' 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1);}
+  ["adult","nymph","larva"].forEach(function(k){s+='<circle cx="'+C+'" cy="'+C+'" r="'+R[k]+'" fill="none" stroke="#ECE7DB" stroke-width="17"/>';});
+  VDHYEAR.forEach(function(r){r.bars.forEach(function(b){s+='<path d="'+arc(R[r.k],b[0],b[1])+'" fill="none" stroke="'+r.c+'" stroke-width="17" opacity="'+(b[2]?1:0.3)+'"/>';});});
+  for(var i=0;i<12;i++){var a=pt(127,i),b=pt(133,i),t=pt(142,i+0.5);
+    s+='<path d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' L'+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" stroke="#8B8372" stroke-width="1.5"/><text x="'+t[0].toFixed(1)+'" y="'+(t[1]+4.5).toFixed(1)+'" text-anchor="middle" '+F+' font-size="12.5" font-weight="700" fill="#231810">'+M.charAt(i)+'</text>';}
+  var top=pt(152,0.0);s+='<path d="M'+C+' 2 l5 7 h-10 z" fill="#231810"/>';
+  s+='<text x="'+C+'" y="'+(C-6)+'" text-anchor="middle" '+F+' font-size="13" font-weight="700" fill="#231810">'+esc(SIMPLE?"One year":"One year")+'</text><text x="'+C+'" y="'+(C+11)+'" text-anchor="middle" '+F+' font-size="11.5" fill="#5A5347">in Virginia</text>';
+  return '<svg class="ring" viewBox="-2 -2 304 304" role="img" aria-label="A ring for one year in Virginia, January at the top. Adult ticks are common from October through March, nymphs from May to mid-August, and larvae in July and August.">'+s+'</svg>';
+}
+function ringHTML(){
+  var h='<div class="ringrow"><figure class="ringfig">'+ringSVG()+'<figcaption>'+W(TKUI.yearCap)+'<br><span>'+W(TKUI.yearKey)+'</span></figcaption></figure><ol class="stagelist">';
+  TKT.stages.forEach(function(st){h+='<li><i style="background:'+st.c+'"></i><b>'+W(st.t)+'</b><span>'+W(st.d)+'</span></li>';});
+  return h+'</ol></div>';
+}
+/* Where to look: a body map with CDC's seven places, numbered to match the list beside it. */
+function bodySVG(){
+  var s='<g fill="none" stroke="#C9B9A0" stroke-linecap="round" stroke-linejoin="round"><path d="M52 66 L30 150" stroke-width="15"/><path d="M108 66 L130 150" stroke-width="15"/><path d="M66 150 L61 284" stroke-width="19"/><path d="M94 150 L99 284" stroke-width="19"/></g><rect x="50" y="56" width="60" height="100" rx="14" fill="#C9B9A0"/><circle cx="80" cy="30" r="21" fill="#C9B9A0"/>';
+  var D=[[80,9,1],[57,31,2],[103,31,2],[47,82,3],[113,82,3],[80,118,4],[54,140,5],[106,140,5],[80,164,6],[62,222,7],[98,222,7]];
+  D.forEach(function(d){s+='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="9.5" fill="#B3261E" stroke="#fff" stroke-width="1.5"/><text x="'+d[0]+'" y="'+(d[1]+4.2)+'" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#fff">'+d[2]+'</text>';});
+  return '<svg class="bodymap" viewBox="0 0 160 296" role="img" aria-label="A body outline with seven numbered places to check for ticks: hair, ears, under the arms, belly button, waist, between the legs, back of the knees.">'+s+'</svg>';
+}
+function tweezSVG(){
+  return '<svg class="tweez" viewBox="0 0 220 120" role="img" aria-label="Tweezers grip a tick where its mouthparts enter the skin. An arrow points straight away from the skin."><rect x="0" y="92" width="220" height="28" fill="#E6B79B"/><path d="M0 92 H220" stroke="#C99C80" stroke-width="2"/><rect x="106" y="84" width="8" height="16" fill="#231810"/><ellipse cx="110" cy="70" rx="24" ry="15" fill="#8D5C3C" stroke="#5A3C28" stroke-width="1.5"/><ellipse cx="110" cy="78" rx="11" ry="6" fill="#231810"/><path d="M52 14 L103 89 M168 14 L117 89" stroke="#7C8794" stroke-width="7" stroke-linecap="round"/><path d="M110 46 V12 M110 8 l-7 11 h14 z" stroke="#1F7A8C" stroke-width="4" fill="#1F7A8C" stroke-linejoin="round"/></svg>';
+}
+function tkrender(){
+  var scr=Tk.screens[Tk.i],h="",out={read:"",allDone:true,open:null},qs=tkQs(scr),q,nextOK=true,showme=false,read="";
+  REG={};
+  if(scr==="tick"){
+    q=qblock(Tk.mc,qs,out);
+    h=tkHead("Station 3")+readBtn()+'<h2>'+W(TKT.tickH)+'</h2><p class="say">'+W(TKT.tickSay)+'</p><div class="t3wrap"><div class="t3slot" id="t3slot"></div>'+t3Controls()+'</div>'+q;
+    read=W(TKT.tickH)+". "+plain(W(TKT.tickSay))+" "+out.read;
+  }else if(scr==="ring"){
+    q=qblock(Tk.mc,qs,out);
+    h=tkHead("The life cycle")+readBtn()+'<h2>'+W(TKT.ringH)+'</h2><p class="say">'+W(TKT.ringSay)+'</p>'+ringHTML()+q;
+    read=W(TKT.ringH)+". "+plain(W(TKT.ringSay))+" "+TKT.stages.map(function(s){return plain(W(s.t)).replace(" · ",", ")+". "+plain(W(s.d));}).join(" ")+" "+out.read;
+  }else if(scr==="pred"){
+    var pq=TKQ.pred;
+    h=tkHead("Predict")+readBtn()+'<h2>'+W(TKT.predH)+'</h2><p class="say">'+W(pq.q)+'</p><div class="choices three">'+pq.o.map(function(o,k){return '<button type="button" class="choice'+(Tk.pred===k?" sel":"")+'" data-act="pred" data-k="'+k+'">'+W(o)+'</button>';}).join("")+'</div>';
+    read=plain(W(pq.q))+" "+pq.o.map(function(o){return plain(W(o));}).join(". ");nextOK=Tk.pred!=null;
+  }else if(scr==="clock"){
+    q=qblock(Tk.mc,qs,out);
+    h=tkHead("The attachment clock")+readBtn()+'<h2>'+W(TKT.clockH)+'</h2><p class="say">'+W(TKT.clockSay)+'</p>'+clockHTML()+(Tk.pred!=null?'<p class="fine">'+W(TUI.predBack)+W(TKQ.pred.o[Tk.pred])+'.</p>':'')+q;
+    read=W(TKT.clockH)+". "+plain(W(TKT.clockSay))+" "+VDHCHART.map(function(r){return plain(r.n)+", "+r.h;}).join(". ")+". "+plain(W(TKUI.cdcClock))+" "+out.read;
+  }else if(scr==="remove"){
+    q=qblock(Tk.mc,qs,out);
+    h=tkHead("Check and remove")+readBtn()+'<h2>'+W(TKT.removeH)+'</h2><div class="two"><div><h3 class="sub">'+W(TKT.checkHead)+'</h3><div class="bodyrow">'+bodySVG()+'<ol class="plain">'+TKT.places.map(function(p){return '<li>'+W(p)+'</li>';}).join("")+'</ol></div><p class="fine">'+W(TKT.checkNote)+'</p></div><div><h3 class="sub">'+W(TKT.stepsHead)+'</h3>'+tweezSVG()+'<ol class="plain">'+TKT.steps.map(function(p){return '<li>'+W(p)+'</li>';}).join("")+'</ol><p class="fine">'+W(TKT.afterNote)+'</p></div></div>'+q;
+    read=W(TKT.removeH)+". "+W(TKT.checkHead)+": "+TKT.places.map(function(p){return plain(W(p));}).join(", ")+". "+plain(W(TKT.checkNote))+" "+W(TKT.stepsHead)+": "+TKT.steps.map(function(p){return plain(W(p));}).join(" ")+" "+plain(W(TKT.afterNote))+" "+out.read;
+  }else if(scr==="compare"){
+    q=qblock(Tk.mc,qs,out);
+    h=tkHead("Lyme and malaria")+readBtn()+'<h2>'+W(TKT.compareH)+'</h2><table class="data cmp"><tr><th></th><th>'+W(TKT.cmpHead[0])+'</th><th>'+W(TKT.cmpHead[1])+'</th></tr>'+TKT.cmpRows.map(function(r){return '<tr><th>'+W(r[0])+'</th><td>'+W(r[1])+'</td><td>'+W(r[2])+'</td></tr>';}).join("")+'</table>'+q;
+    read=W(TKT.compareH)+". "+TKT.cmpRows.map(function(r){return plain(W(r[0]))+". Lyme: "+plain(W(r[1]))+". Malaria: "+plain(W(r[2]));}).join(". ")+". "+out.read;
+  }else if(scr==="va"){
+    q=qblock(Tk.mc,qs,out);
+    h=tkHead("Virginia")+readBtn()+'<h2>'+W(TKT.vaH)+'</h2><p class="say">'+W(TKT.vaSay)+'</p><div class="vacards">'+TKT.vaCards.map(function(c){return '<div class="vacard"><b>'+W(c.t)+'</b><span>'+W(c.d)+'</span></div>';}).join("")+'</div><p class="vacc">'+W(TKT.vaccine)+'</p>'+q+'<h3 class="sub">'+W(TKT.linksH)+'</h3><div class="btnrow">'+TKT.links.map(function(l){return '<a class="btn small link" target="_blank" rel="noopener" href="'+l[2]+'">'+W(l[1])+' &#8599;</a>';}).join("")+'</div>';
+    read=W(TKT.vaH)+". "+plain(W(TKT.vaSay))+" "+TKT.vaCards.map(function(c){return plain(W(c.t))+": "+plain(W(c.d));}).join(". ")+". "+plain(W(TKT.vaccine))+" "+out.read;
+  }else{
+    if(!Tk.t1)Tk.t1=Date.now();Tk.fin=true;
+    h=tkHead("Station 3 done")+readBtn()+'<h2>'+W(TKUI.doneH)+'</h2><p class="say" style="font-weight:500">'+W(TKUI.doneP)+'</p>'+(L().counts?'<p class="done">'+W(TKUI.first)+tkFirst()+' of '+tkTotal()+'</p>':'')+(FLAGS.timer?'<p class="fine">'+W(UI.time)+fmt(Tk.t1-Tk.t0)+' ('+W(UI.plan)+PLAN.ticks+':00)</p>':'');
+    read=W(TKUI.doneH)+". "+plain(W(TKUI.doneP));
+  }
+  if(scr!=="pred"&&scr!=="done"){nextOK=out.allDone;showme=!!(out.open&&out.open.tries>=2);}
+  var btn='<div class="btnrow">'+B_("back",W(UI.back),"",Tk.i===0?"disabled":"")+(showme?B_("showme",W(UI.showme),"small"):"");
+  if(scr==="done")btn+=B_("again",W(UI.again),"small")+'<a class="btn go" href="#helpers">'+W(UI.nextSt)+' &rarr;</a>';
+  else btn+=B_("next",W(UI.next),"go",nextOK?"":"disabled");
+  h+=btn+'</div>';
+  READ.ticks=read;tkroot.innerHTML=h;
+  if(scr==="tick")t3Mount();else t3Active(false);
+}
+function tkact(act,b){
+  var scr=Tk.screens[Tk.i],r,k,v=Tk.v,a=T3.api;
+  if(act==="next"){if(Tk.i<Tk.screens.length-1)Tk.i++;}
+  else if(act==="back"){if(Tk.i>0)Tk.i--;}
+  else if(act==="again"){tkReset();Tk.t0=Date.now();}
+  else if(act==="pred"){Tk.pred=+b.getAttribute("data-k");}
+  else if(act==="tstage"){v.stage=b.getAttribute("data-v");}
+  else if(act==="tfed"){v.fed=b.getAttribute("data-v")==="1";}
+  else if(act==="tclose"){v.close=b.getAttribute("data-v")==="1";}
+  else if(act==="tseed"){v.seed=!v.seed;}
+  else if(act==="tleft"||act==="tright"||act==="tup"||act==="tdown"||act==="treset"){
+    if(!a)return;if(act==="tleft")a.rotate(-0.6,0);else if(act==="tright")a.rotate(0.6,0);else if(act==="tup")a.rotate(0,0.3);else if(act==="tdown")a.rotate(0,-0.3);else a.reset();return;}
+  else if(act==="showme"){var open=null;tkQs(scr).forEach(function(it){var s=mcs(Tk.mc,it.key);if(!open&&!s.done)open=s;});if(open){open.done=true;open.shown=true;}}
+  else if(act==="pick"){r=REG[b.getAttribute("data-mc")];if(!r||r.st.done)return;k=+b.getAttribute("data-k");if(isRight(r.right,k)){r.st.done=true;r.st.pick=k;}else{r.st.tries++;r.st.wrong[k]=true;}}
+  else return;
+  hush();tkrender();
+}
+
+/* ===== Station 4 ===== */
+var Hp,hproot=document.getElementById("helpersroot");
+var HSHORT={decomp:"breaks down the dead",fix:"fixes nitrogen",yog:"makes yogurt",oxy:"makes oxygen",abx:"makes antibiotics",taq:"enzyme for PCR",phage:"kill ocean microbes"};
+var HCALLS=HELPERS.map(function(m,i){
+  var others=HELPERS.filter(function(x){return x.id!==m.id;}).map(function(x){return x.id;}),r=seeded(i*17+3),pick=[],pool=others.slice();
+  while(pick.length<3){var j=Math.floor(r()*pool.length);pick.push(pool.splice(j,1)[0]);}
+  var ids=[m.id].concat(pick),s=shuffleWithAnswer(ids,0,null,i*11+7);
+  return {q:P("<b>"+m.n.s+".</b> "+m.clue.s,"<b>"+m.n.m+".</b> "+m.clue.m),o:s.o.map(function(id){return HJ[id];}),right:s.a,cls:"one",hint:m.hint,r:m.r,
+    lab:function(){return plain(W(m.n))+": "+HSHORT[m.id];}};
+});
+function hpReset(){Hp={i:0,cs:{step:0,mc:{}},mc:{},t0:0,t1:0,fin:false};Hp.screens=["board","without"].concat(L().twist?["twist"]:[]).concat(["done"]);}
+function hpQs(scr){
+  if(scr==="without")return [mkq("h","without",HQ.without),mkq("h","without2",HQ.without2)];
+  if(scr==="twist")return [mkq("h","ecoli",HQ.ecoli)];
+  return [];
+}
+function hpFirst(){var n=0;HCALLS.forEach(function(c,i){var s=Hp.cs.mc["c"+i];if(s&&s.done&&!s.shown&&s.tries===0)n++;});["without","without2","ecoli"].forEach(function(k){var s=Hp.mc[k];if(s&&s.done&&!s.shown&&s.tries===0)n++;});return n;}
+function hpTotal(){return HCALLS.length+2+(L().twist?1:0);}
+function hpHead(label){var n=Hp.screens.length-1;
+  return '<div class="stepline"><span class="chip dark">'+label+'</span>'+(L().counts?'<span class="chip gold">'+hpFirst()+' right on the first try</span>':'')+timeChip(Hp,"helpers")+dots(n,Hp.i<n?Hp.i:-1,function(i){return i<Hp.i;})+'</div>';}
+function hprender(){
+  var scr=Hp.screens[Hp.i],h="",out={read:"",allDone:true,open:null},nextOK=true,showme=false,read="",stepBtn=false,sp;
+  REG={};
+  if(scr==="board"){
+    sp=stepper(Hp.cs,HCALLS,"hb-");
+    h=hpHead("Station 4")+readBtn()+'<h2>'+W(HPUI.boardH)+'</h2><p class="say">'+W(HPUI.boardSay)+'</p><div class="boardhead">'+W(HPUI.jobBoard)+' <span class="chip">'+HCALLS.filter(function(c,i){var z=Hp.cs.mc["c"+i];return z&&z.done;}).length+' of '+HCALLS.length+'</span></div>'+sp.html;
+    read=W(HPUI.boardH)+". "+plain(W(HPUI.boardSay))+" "+sp.read;
+    if(Hp.cs.step<HCALLS.length){var s0=mcs(Hp.cs.mc,"c"+Hp.cs.step);nextOK=false;if(s0.done){if(Hp.cs.step===HCALLS.length-1)nextOK=true;else stepBtn=true;}else showme=s0.tries>=2;}
+  }else if(scr==="without"||scr==="twist"){
+    var q=qblock(Hp.mc,hpQs(scr),out);
+    h=hpHead(scr==="twist"?"Twist":"Without them")+readBtn()+'<h2>'+W(scr==="twist"?HPUI.twistH:HPUI.withoutH)+'</h2>'+q;
+    read=W(scr==="twist"?HPUI.twistH:HPUI.withoutH)+". "+out.read;nextOK=out.allDone;showme=!!(out.open&&out.open.tries>=2);
+  }else{
+    if(!Hp.t1)Hp.t1=Date.now();Hp.fin=true;
+    h=hpHead("Station 4 done")+readBtn()+'<h2>'+W(HPUI.doneH)+'</h2><p class="say" style="font-weight:500">'+W(HPUI.doneP)+'</p>'+(L().counts?'<p class="done">'+W(HPUI.first)+hpFirst()+' of '+hpTotal()+'</p>':'')+'<h3 class="sub">'+W(HPUI.linksH)+'</h3><div class="btnrow">'+HLINKS.map(function(l){return '<a class="btn small link" target="_blank" rel="noopener" href="'+site(l.u)+'">'+W(l.t)+' &#8599;</a>';}).join("")+'</div>'+(FLAGS.timer?'<p class="fine">'+W(UI.time)+fmt(Hp.t1-Hp.t0)+' ('+W(UI.plan)+PLAN.helpers+':00)</p>':'');
+    read=W(HPUI.doneH)+". "+plain(W(HPUI.doneP));
+  }
+  var btn='<div class="btnrow">'+B_("back",W(UI.back),"",Hp.i===0?"disabled":"")+(showme?B_("showme",W(UI.showme),"small"):"");
+  if(scr==="done")btn+=B_("again",W(UI.again),"small")+'<a class="btn go" href="#check">'+W(UI.nextSt)+' &rarr;</a>';
+  else if(stepBtn)btn+=B_("step",W(HPUI.nextCall)+" &rarr;","go");
+  else btn+=B_("next",W(UI.next),"go",nextOK?"":"disabled");
+  h+=btn+'</div>';
+  READ.helpers=read;hproot.innerHTML=h;
+}
+function hpact(act,b){
+  var scr=Hp.screens[Hp.i],r,k,s;
+  if(act==="next"){if(Hp.i<Hp.screens.length-1)Hp.i++;}
+  else if(act==="back"){if(Hp.i>0)Hp.i--;}
+  else if(act==="again"){hpReset();Hp.t0=Date.now();}
+  else if(act==="step"){if(Hp.cs.step<HCALLS.length-1)Hp.cs.step++;}
+  else if(act==="showme"){
+    if(scr==="board"){s=mcs(Hp.cs.mc,"c"+Hp.cs.step);s.done=true;s.shown=true;}
+    else{var open=null;hpQs(scr).forEach(function(it){var t=mcs(Hp.mc,it.key);if(!open&&!t.done)open=t;});if(open){open.done=true;open.shown=true;}}}
+  else if(act==="pick"){r=REG[b.getAttribute("data-mc")];if(!r||r.st.done)return;k=+b.getAttribute("data-k");if(isRight(r.right,k)){r.st.done=true;r.st.pick=k;}else{r.st.tries++;r.st.wrong[k]=true;}}
+  else return;
+  hush();hprender();
+}
+
+/* ---------- Station Record (paper): ?print=record ----------
+   One letter sheet, both sides. Front: the pathogen tree to label and the case log. Back: the tick clock, Lyme beside malaria, two SOL-style questions.
+   The answer key is a separate file that is never posted. */
+function recordHTML(){
+  var was=SIMPLE;SIMPLE=false;
+  function line(n){var s='';for(var i=0;i<n;i++)s+='<div></div>';return s;}
+  var bank=TIPS.map(function(t){return plain(t.n).replace(/^SAR: /,"");}).sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1;});
+  var h='<div class="rec"><div class="noprint">'+(window.IB_PREVIEW?'<button type="button" id="recback">Back to the bench</button> <span>Preview: printing works on the site, at ?print=record. Letter paper, both sides, one sheet.</span>':'<button type="button" id="recprint">Print this sheet</button> <span>Letter paper, both sides, one sheet.</span>')+'</div>';
+  h+='<div class="rec-page"><div class="rec-top"><h1>'+REC.title+'</h1><span>'+REC.code+'</span></div>';
+  h+='<h2>1. Who&rsquo;s making you sick? The pathogen tree</h2><p class="lead">'+REC.tipsLead+'</p><div class="treebox">'+branchSVG(24)+'<div class="rlines">'+line(10)+'</div><div class="offbox"><div><b>No branch:</b> no cells, no ribosomes of their own<span></span></div><div><b>No branch:</b> a misfolded protein, no genes<span></span></div><div class="dom"><b>Three domains:</b><br>B ______________<br>A ______________<br>E ______________</div></div></div><div class="bank"><b>Word bank:</b> '+bank.map(esc).join(" &middot; ")+' &middot; prions &middot; viruses</div>';
+  h+='<h2>2. The Doctor&rsquo;s Bench: case log</h2><p class="lead">'+REC.logLead+' Causes: bacterium, virus, fungus, protist.</p><table class="log"><tr><th style="width:39%">Case</th><th style="width:16%">Cause</th><th style="width:12%">Antibiotic?</th><th>What would tell you?</th></tr>';
+  BCASES.forEach(function(c,i){h+='<tr><td>'+(i+1)+'. '+esc(c.t)+'</td><td></td><td class="yn">Y &nbsp; N</td><td></td></tr>';});
+  h+='</table><div class="foot">'+REC.foot+' &middot; Station Record, front</div></div>';
+  h+='<div class="rec-page"><h2 style="margin-top:0">3. The tick clock</h2><p class="lead">'+REC.clockLead+'</p><table class="clock"><tr><th style="width:46%">Illness and its tick</th><th>Feeding time before the tick can pass it<div class="axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40 hours</span></div></th><th style="width:12%">Time</th></tr>';
+  VDHCHART.forEach(function(r){h+='<tr><td>'+r.n+' <span>('+esc(r.tick)+')</span></td><td><div class="trk"></div></td><td></td></tr>';});
+  h+='</table><p class="write">CDC&rsquo;s number for Lyme: more than ________ hours. What a hiker should do with two numbers: ______________________________________________</p>';
+  h+='<h2>4. Lyme beside malaria</h2><p class="lead">'+REC.cmpLead+'</p><table class="cmp"><tr><th style="width:22%"></th><th>Lyme disease</th><th>Malaria</th></tr>';
+  TKT.cmpRows.forEach(function(r){h+='<tr><th>'+r[0].s+'</th><td></td><td></td></tr>';});
+  h+='</table><h2>5. Two more questions</h2>';
+  REC.items.forEach(function(it,i){h+='<p class="item"><b>'+(i+1)+'.</b> '+it.q+'</p><div class="opts">'+it.o.map(function(o,k){return '<div>'+"ABCD".charAt(k)+'. '+o+'</div>';}).join("")+'</div>';});
+  h+='<div class="foot">'+REC.foot+' &middot; Station Record, back</div></div></div>';
+  SIMPLE=was;return h;
+}
+
 
 /* ---------- teacher key: ?teacher=1 ---------- */
+function W2(p){return typeof p==='string'?p:p.s;}
 function teacherKey(){
   var t=document.getElementById("teacher"),h="",was=SIMPLE;SIMPLE=false;
   h+='<div class="panel" style="margin-top:1rem"><h2>For teachers: key, sources and times</h2>';
   h+='<p class="fine">Links: <code>?level=general</code>, <code>?level=advanced</code> (the default) or <code>?level=de</code>; <code>?words=simple</code>; <code>?projector=1</code> for larger type; <code>?timer=1</code> shows a clock on each station without this key; <code>?case=7</code> opens the Doctor&rsquo;s Bench at that case. Stations open at <code>#tree</code>, <code>#bench</code>, <code>#ticks</code>, <code>#helpers</code> and <code>#check</code>. The Level switch shows only with <code>?teacher=1</code>, so a student stays on the level the link sets. Nothing is saved except the level and the words choice, on the device.</p>';
   h+='<h3>Time per station</h3><table class="key"><tr><th>Station</th><th>Plan</th><th>What students do</th></tr>'+
     '<tr><td>1 &middot; Who&rsquo;s Making You Sick?</td><td>10 min</td><td>Sort 14 infections onto a 10-branch tree; 5 causes sit off the tree</td></tr>'+
-    '<tr><td>2 &middot; The Doctor&rsquo;s Bench</td><td>20 min</td><td>11 cases, four calls on each</td></tr>'+
-    '<tr><td>3 &middot; The Tick and the Mosquito</td><td>15 min</td><td>coming</td></tr><tr><td>4 &middot; Microbes on Our Side</td><td>10 min</td><td>coming</td></tr>'+
+    '<tr><td>2 &middot; The Doctor&rsquo;s Bench</td><td>20 min</td><td>'+BCASES.length+' cases, four calls on each'+(GENERAL_CASES<BCASES.length?' (SOL General does cases 1 to '+GENERAL_CASES+')':'')+'</td></tr>'+
+    '<tr><td>3 &middot; The Tick and the Mosquito</td><td>15 min</td><td>Turn a 3D tick drawn at true size, read a year of tick activity, read VDH&rsquo;s feeding-time chart against CDC&rsquo;s number, learn the tick check and removal, set Lyme beside malaria, meet Virginia&rsquo;s ticks. 9 questions at SOL General, 11 at SOL Advanced, 15 at DE Bio</td></tr><tr><td>4 &middot; Microbes on Our Side</td><td>10 min</td><td>Match 7 microbes to 7 jobs, then remove two of them. SOL Advanced and DE add the <i>E. coli</i> twist: 9 questions, or 10 with the twist</td></tr>'+
     '<tr><td>5 &middot; Which One?</td><td>10 min</td><td>8 SOL-style questions, every answer explained</td></tr></table>';
-  h+='<h3>Levels</h3><table class="key"><tr><th>Level</th><th>Station 1</th><th>Station 2</th><th>Station 5</th></tr>'+
-    '<tr><td>SOL General</td><td>Each card names its microbe; a count of cards placed</td><td>A one-line reason after every call; a running antibiotic count</td><td>A first-try count</td></tr>'+
-    '<tr><td>SOL Advanced</td><td>Predict first; cards give traits only; a twist: is the tick on the tree?</td><td>Predict first; no reasons between calls; a twist on case 10</td><td>Same eight items</td></tr>'+
-    '<tr><td>DE Bio</td><td>As Advanced, plus DNA or RNA on each virus card and the CJD rate</td><td>As Advanced, plus what each test detects and a doxycycline note on case 11</td><td>Same eight items</td></tr></table>';
+  h+='<h3>Levels</h3><table class="key"><tr><th>Level</th><th>Station 1</th><th>Station 2</th><th>Station 3</th><th>Station 4</th><th>Station 5</th></tr>'+
+    '<tr><td>SOL General</td><td>Each card names its microbe; a count of cards placed</td><td>A one-line reason after every call; a running antibiotic count</td><td>Nine questions; a first-try count</td><td>Seven matches and two take-away questions; a first-try count</td><td>A first-try count</td></tr>'+
+    '<tr><td>SOL Advanced</td><td>Predict first; cards give traits only; a twist: is the tick on the tree?</td><td>Predict first; no reasons between calls; a twist on case 10</td><td>Adds the before-and-after-feeding view, the deer twist, and a prediction before the clock</td><td>As General, plus the <i>E. coli</i> twist; no counts</td><td>Same eight items</td></tr>'+
+    '<tr><td>DE Bio</td><td>As Advanced, plus DNA or RNA on each virus card and the CJD rate</td><td>As Advanced, plus what each test detects and a doxycycline note on case 11</td><td>As Advanced, plus the reservoir host, the 36-hour doxycycline rule, the malaria stages, and bacteria that grow inside cells</td><td>As Advanced</td><td>Same eight items</td></tr></table>';
   h+='<h3>Station 1 key</h3><p class="fine">Predict (Advanced, DE): two domains, Bacteria and Eukarya. Twist: yes, the tick is on the tree, with the animals. Last question: Archaea.</p><table class="key"><tr><th>#</th><th>Card</th><th>Belongs on</th><th>Domain</th><th>Opens on Bio Tool #1</th></tr>';
   CARDS.forEach(function(c,i){var tip=null;TIPS.concat(OFFTIPS).forEach(function(x){if(x.id===c.to)tip=x;});
     h+='<tr><td>'+(i+1)+'</td><td>'+W(c.n)+'</td><td>'+(tip.g?tip.n:"Not on the tree: "+tip.n.toLowerCase())+'</td><td>'+(tip.g?DOMAIN[tip.g]:"none")+'</td><td>'+(c.go?c.go.map(function(g){return '<a target="_blank" rel="noopener" href="'+site("../tree-of-life.html?go="+encodeURIComponent(g[0]))+'">?go='+esc(g[0])+'</a>';}).join(", "):"none: not on the tree")+'</td></tr>';});
@@ -1019,6 +1719,18 @@ function teacherKey(){
   BCASES.forEach(function(c,i){var kn=Array.isArray(c.know)?c.know.map(function(k){return KNOW[k].s;}).join(" <i>or</i> "):KNOW[c.know].s;
     h+='<tr><td><b>'+(i+1)+'</b> '+esc(c.t)+'</td><td>'+CAUSE[c.cause].s+'</td><td>'+(c.abx===0?"Yes":"No")+'</td><td>'+kn+'</td><td>'+c.help[c.h].s+'</td></tr>';});
   h+='</table><p class="fine">Twist on case 10 (Advanced, DE): six weeks later, the antibody blood test. Koch note: shown with case 7. DE test steps: rapid antigen test, a piece of the microbe (an antigen); PCR, its genes; culture, living cells that grow; antibody test, the patient&rsquo;s own antibodies; blood smear, the parasite itself.</p>';
+  h+='<h3>Station 3 key</h3><p class="fine">Predict (Advanced, DE): about a day. The 3D tick is modeled in millimetres: adult female 3.0, nymph 1.45, larva 0.75, on a fingertip about 17 wide; the seeds are a poppy seed about 1 across and a sesame seed about 3 long. The adult and nymph sizes follow the ruler on VDH&rsquo;s Tick Identification Chart, and the seed comparison is CDC&rsquo;s. Drag or use the buttons to turn it. The picture is drawn only when something changes and stops when the station is left. If 3D cannot start, the same tick is drawn flat; <code>?view=2d</code> forces the flat drawing. The Lyme vaccine line is dated December 12, 2026: reread it each year.</p><table class="key"><tr><th>Screen</th><th>Levels</th><th>Question</th><th>Answer</th><th>Why</th></tr>';
+  [["Tick","leg","All"],["Tick","fed","Advanced, DE"],["Life cycle","young","All"],["Life cycle","when","All"],["Life cycle","deer","Advanced, DE"],["Life cycle","host","DE"],["Clock","longest","All"],["Clock","twoNums","All"],["Clock","pep","DE"],["Check and remove","way","All"],["Check and remove","mouth","All"],["Lyme and malaria","both","All"],["Lyme and malaria","stage","DE"],["Virginia","alpha","All"],["Virginia","cells","DE"]].forEach(function(r){
+    var d=TKQ[r[1]];h+='<tr><td>'+r[0]+'</td><td>'+r[2]+'</td><td>'+d.q.s+'</td><td><b>'+W2(d.o[d.a])+'</b></td><td>'+d.fb.s+'</td></tr>';});
+  h+='</table><h3>Two sources, two numbers for Lyme</h3><table class="key"><tr><th>Illness</th><th>Vector tick (VDH)</th><th>Minimum feeding time for disease transmission (VDH)</th></tr>';
+  VDHCHART.forEach(function(r){h+='<tr><td>'+r.n+'</td><td>'+esc(r.tick)+'</td><td>'+r.h+'</td></tr>';});
+  h+='<tr><td>'+VDHUNKNOWN.join("; ")+'</td><td>various</td><td>Unknown</td></tr></table><p class="fine"><b>Whose number is whose.</b> The bars are VDH&rsquo;s chart, copied row for row (read from the flyer PDF on December 12, 2026; only the capital letters in &ldquo;Hours&rdquo; were evened out). VDH&rsquo;s chart prints <b>36 hours</b> for Lyme. The red line and the sentence under the chart are CDC&rsquo;s: a tick must be attached <b>more than 24 hours</b> in most cases. VDH&rsquo;s own Lyme fact sheet says &ldquo;at least 30 hours.&rdquo; None of the three is edited to match another; students see two sources and two numbers, and the second clock question asks what to do about that. The <b>36 hours or more</b> in the DE doxycycline rule is a different thing: a treatment criterion from CDC&rsquo;s tick-bite guidance and the 2020 IDSA, AAN and ACR guideline (an <i>Ixodes</i> tick, attached 36 hours or more as judged by engorgement, removed within 72 hours, where Lyme is common). It is left at 36. The axis marks 0, 12, 24 and 36 are only a scale.</p>';
+  h+='<p class="fine"><b>Lyme beside malaria.</b> '+TKT.cmpRows.map(function(r){return '<i>'+r[0].s+':</i> '+r[1].s+' / '+r[2].s;}).join(" &middot; ")+'</p>';
+  h+='<h3>Station 4 key</h3><table class="key"><tr><th>Microbe</th><th>Clue</th><th>Job</th><th>Why</th></tr>';
+  HELPERS.forEach(function(m){h+='<tr><td>'+m.n.s+'</td><td>'+m.clue.s+'</td><td><b>'+HJ[m.id].s+'</b></td><td>'+m.r.s+'</td></tr>';});
+  h+='</table><table class="key"><tr><th>Screen</th><th>Levels</th><th>Question</th><th>Answer</th><th>Why</th></tr>';
+  [["Without them","without","All"],["Without them","without2","All"],["Twist","ecoli","Advanced, DE"]].forEach(function(r){var d=HQ[r[1]];h+='<tr><td>'+r[0]+'</td><td>'+r[2]+'</td><td>'+d.q.s+'</td><td><b>'+d.o[d.a].s+'</b></td><td>'+d.fb.s+'</td></tr>';});
+  h+='</table><p class="fine">The last screen links Biology #15 (What Turns Lake Anna Green) and Bio Tool #39 (the Toolbox, for PCR). The spec&rsquo;s second twist, strep as a mouth resident, was left out for lack of a source.</p>';
   h+='<h3>Station 5 key</h3><table class="key"><tr><th>#</th><th>Standard</th><th>Answer</th><th>Written from</th></tr>';
   QITEMS.forEach(function(it,i){h+='<tr><td>'+(i+1)+'</td><td>'+it.sol+'</td><td><b>'+"ABCD".charAt(it.a)+'</b> '+it.o[it.a].s+(it.table?'<br><span class="fine">Data (invented): '+it.table.map(function(r){return r.filter(function(x){return x!=="";}).join(" | ");}).join("; ")+'</span>':'')+'</td><td>'+esc(it.src)+'</td></tr>';});
   h+='</table><p class="fine">The eight items are original and share no scenario with Bio Tool #46&rsquo;s six questions or the OB-U09 practice bank. The numbers in items 1, 5, 6 and 8 are invented for the questions.</p>';
@@ -1034,21 +1746,33 @@ function teacherKey(){
    '<tr><td>more than 200 viruses</td><td>Station 1, the common cold</td><td>CDC, About Common Cold</td></tr>'+
    '<tr><td>about 85%; 1 to 2 deaths per million a year (DE)</td><td>Station 1, CJD</td><td>CDC, About Creutzfeldt-Jakob Disease</td></tr>'+
    '<tr><td>three domains; two; ten branches; top five; lower four</td><td>Station 1</td><td>Counts of the tree as drawn; domains as on Bio Tool #1</td></tr>'+
+   '<tr><td>6 legs; 8 legs; leg-count choices 4, 6, 8, 10; three blood meals; two to three years</td><td>Station 3, tick and life cycle</td><td>CDC, Tick Lifecycles; CDC, How Lyme Disease Spreads; Culp 1987 (adult legs). The 4 and 10 are wrong choices</td></tr>'+
+   '<tr><td>May to mid-August; October to March; May and June</td><td>Station 3, life cycle</td><td>VDH chart of active months (read to the half month); VDH Lyme fact sheet (peak)</td></tr>'+
+   '<tr><td>15 minutes; 2-20 hours; 24 hours; 36 hours; axis marks 0, 12, 24, 36</td><td>Station 3, attachment clock</td><td>VDH chart, as printed (the axis marks are only a scale)</td></tr>'+
+   '<tr><td>more than 24 hours; within a day; hour 36 and hour 30 in the choices</td><td>Station 3, clock and last screen</td><td>CDC, How Lyme Disease Spreads (more than 24 hours; removal within 24 hours greatly reduces risk). Hour 30 and hour 36 are wrong choices</td></tr>'+
+   '<tr><td>36 hours or more; 72 hours; four checks; two days; 20 hours; 5 hours; 5 days (DE)</td><td>Station 3, the doxycycline rule</td><td>CDC tick-bite guidance; IDSA, AAN and ACR 2020 guideline (36 and 72). The bites are invented for the question</td></tr>'+
+   '<tr><td>two hours; several weeks; places numbered 1 to 7; steps 1 to 4</td><td>Station 3, check and remove</td><td>CDC, Preventing Tick Bites; CDC, What to Do After a Tick Bite</td></tr>'+
+   '<tr><td>one case, August 2023</td><td>Station 3, Lyme beside malaria</td><td>CDC, MMWR 2023;72(41)</td></tr>'+
+   '<tr><td>16 tick species</td><td>Station 3, Virginia</td><td>VDH, Tick Identification</td></tr>'+
+   '<tr><td>December 12, 2026</td><td>Station 3, Lyme vaccine status</td><td>Pfizer and Valneva, August 14, 2026; Valneva; VDH</td></tr>'+
+   '<tr><td>7 microbes and 7 jobs; about 2.4 billion years ago; 1943; Station 2</td><td>Station 4</td><td>Counts of the board; Olejarz and others 2021; Quinn and others 2020</td></tr>'+
+   '<tr><td>Biology #15; Bio Tool #39</td><td>Station 4 links</td><td>Catalog numbers on scienceonepagers.org</td></tr>'+
    '<tr><td>ages (Maya, 15), months and days in the stories; the tables in Station 5</td><td>Stations 2 and 5</td><td>Invented; the people are made up</td></tr></table>';
   h+='<h3>Sources</h3><table class="key"><tr><th>Fact</th><th>Source</th></tr>';
   SOURCES.forEach(function(s){h+='<tr><td>'+s[0]+'</td><td>'+(s[2]?'<a target="_blank" rel="noopener" href="'+s[2]+'">'+s[1]+'</a>':s[1])+'</td></tr>';});
-  h+='</table><p class="fine"><b>Simple words and Read aloud.</b> Simple keeps every case, decision and answer, with shorter sentences and the key word first. Read aloud uses the iPad&rsquo;s own voice and starts only from a tap.</p></div>';
+  h+='</table><h3>Using Simple <span class="draft">draft</span></h3><ul class="plain"><li><b>What it is.</b> Simple has the same cases, the same decisions and the same answers as Standard. The sentences are shorter and the key word comes first. A class can be split between the two and still discuss every case together.</li><li><b>When to switch it on.</b> For English learners, students who read slowly, and co-taught sections. In Canvas, link a section straight to it with <code>?words=simple</code>. Students can switch back to Standard at any time.</li><li><b>Read aloud.</b> Students tap Read aloud on any card and the iPad&rsquo;s own voice reads it. After a case is finished it reads the explanation too. Use headphones in class. If nothing plays, check the volume first.</li><li><b>What to say.</b> &ldquo;Simple has the same questions and the same answers. It just uses shorter sentences.&rdquo; &ldquo;Tap Read aloud if you want to hear it.&rdquo; &ldquo;You can switch any time.&rdquo;</li></ul><p class="fine">The same note as a page for colleagues: <a target="_blank" rel="noopener" href="'+site("../../teaching/using-simple-words.html")+'">Using Simple</a>.</p><h3>Station Record (paper)</h3><p class="fine">One sheet, both sides: <a target="_blank" rel="noopener" href="'+(window.IB_PREVIEW?"#":"?print=record")+'"'+(window.IB_PREVIEW?' data-rec="1"':'')+'>open the Station Record</a> and print it. Front: the pathogen tree to label and the case log. Back: the tick clock, Lyme beside malaria, and two SOL-style questions that are not in Station 5. Its answer key is not on this site.</p></div>';
   SIMPLE=was;t.innerHTML=h;t.classList.remove("hidden");
 }
 
 /* ---------- shell ---------- */
 var SECS=["tree","bench","ticks","helpers","check"],SEC="tree";
-var ST={tree:function(){return T;},bench:function(){return Bn;},check:function(){return Ck;}};
+var ST={tree:function(){return T;},bench:function(){return Bn;},ticks:function(){return Tk;},helpers:function(){return Hp;},check:function(){return Ck;}};
 function renderSec(){
   var st=ST[SEC]?ST[SEC]():null;if(st&&!st.t0)st.t0=Date.now();
+  if(SEC!=="ticks")t3Active(false);
   if(SEC==="tree")trender();else if(SEC==="bench")brender();else if(SEC==="check")crender();
-  else if(SEC==="ticks")soon("ticksroot","The Tick and the Mosquito",UI.comingTicks,"ticks");
-  else soon("helpersroot","Microbes on Our Side",UI.comingHelpers,"helpers");
+  else if(SEC==="ticks")tkrender();
+  else hprender();
 }
 function showSec(){
   var h=(location.hash||"").replace("#","");SEC=SECS.indexOf(h)>=0?h:"tree";
@@ -1064,14 +1788,14 @@ function paint(){
   document.getElementById("levelwrap").classList.toggle("hidden",!FLAGS.teacher); /* students stay on the level their link sets */
   var t=document.getElementById("teacher");if(FLAGS.teacher)teacherKey();else{t.classList.add("hidden");t.innerHTML="";}
 }
-function resetAll(){treeReset();benchReset();checkReset();}
+function resetAll(){treeReset();benchReset();tkReset();hpReset();checkReset();}
 document.getElementById("levelsw").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;LEVEL=b.getAttribute("data-level");keep("ib-level",LEVEL);resetAll();paint();renderSec();});
 document.getElementById("wordsw").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;SIMPLE=b.getAttribute("data-words")==="simple";keep("ib-words",SIMPLE?"simple":"std");hush();paint();renderSec();});
 document.querySelector(".wrap").addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-act]"):null;if(!b||b.disabled)return;
   var act=b.getAttribute("data-act");
   if(act==="read"){say(READ[SEC]||"");return;}
-  if(SEC==="tree")tact(act,b);else if(SEC==="bench")bact(act,b);else if(SEC==="check")cact(act,b);
+  if(SEC==="tree")tact(act,b);else if(SEC==="bench")bact(act,b);else if(SEC==="ticks")tkact(act,b);else if(SEC==="helpers")hpact(act,b);else if(SEC==="check")cact(act,b);
   if(act==="next"||act==="back"||act==="again"){try{document.getElementById("sec-"+SEC).scrollIntoView({block:"nearest"});}catch(err){}}
 });
 window.addEventListener("hashchange",showSec);
@@ -1080,14 +1804,17 @@ if(FLAGS.timer||window.IB_PREVIEW)setInterval(function(){if(!FLAGS.timer)return;
 document.getElementById("backlink").setAttribute("href",site("../classroom-tools.html#unit-9"));
 document.getElementById("homelink").setAttribute("href",site("../../index.html"));
 resetAll();
-(function(){var want=parseInt(Q.get("case"),10);if(want>=1&&want<=BCASES.length){var k=Bn.screens.indexOf("case:"+(want-1));if(k>=0)Bn.i=k;}})();
+(function(){var want=parseInt(Q.get("case"),10);if(want>=1&&want<=nB()){var k=Bn.screens.indexOf("case:"+(want-1));if(k>=0)Bn.i=k;}})();
 if(SIMPLE&&Q.get("words")==="simple")keep("ib-words","simple");
 paint();showSec();
+function recordMode(on){var r=document.getElementById("record");document.body.classList.toggle("recmode",!!on);if(on){hush();r.innerHTML=recordHTML();var pb=document.getElementById("recprint");if(pb)pb.addEventListener("click",function(){window.print();});var bk=document.getElementById("recback");if(bk)bk.addEventListener("click",function(){recordMode(false);});window.scrollTo(0,0);}else r.innerHTML="";}
+if(Q.get("print")==="record"){recordMode(true);document.title="The Infection Bench: Station Record";}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-rec]");if(a){e.preventDefault();recordMode(true);}});
 window.__ib={
   get level(){return LEVEL;},get simple(){return SIMPLE;},get sec(){return SEC;},
-  state:function(){return {T:T,B:Bn,C:Ck};},read:function(){return READ[SEC]||"";},
+  record:recordMode,nB:nB,state:function(){return {T:T,B:Bn,K:Tk,H:Hp,C:Ck};},reg:function(){return REG;},tick3d:function(){return {mode:T3.mode,api:!!T3.api,stats:T3.api?T3.api.stats():null,state:T3.api?T3.api.state():null,legs:T3.api?T3.api.legCount():null};},t3:function(){return T3.api;},read:function(){return READ[SEC]||"";},
   set:function(o){if(o.level&&LEVELS[o.level]){LEVEL=o.level;resetAll();}if(o.simple!=null)SIMPLE=!!o.simple;["proj","teacher","timer"].forEach(function(k){if(o[k]!=null)FLAGS[k]=!!o[k];});paint();renderSec();},
-  flags:FLAGS,data:{CARDS:CARDS,TIPS:TIPS,OFFTIPS:OFFTIPS,BCASES:BCASES,CASES46:CASES46,NEWCASES:NEWCASES,ADD:ADD,ITEMS:ITEMS,QITEMS:QITEMS,KNOW:KNOW,CAUSE:CAUSE,ABX:ABX,DETECT:DETECT,DETECT_O:DETECT_O,TUI:TUI,BUI:BUI,CUI:CUI,UI:UI,THINT:THINT,CALLQ:CALLQ,CALLHINT:CALLHINT,SOURCES:SOURCES,LEVELS:LEVELS,PLAN:PLAN}
+  flags:FLAGS,data:{GENERAL_CASES:GENERAL_CASES,TKQ:TKQ,TKT:TKT,TKUI:TKUI,HELPERS:HELPERS,HJ:HJ,HQ:HQ,HPUI:HPUI,HLINKS:HLINKS,VDHCHART:VDHCHART,VDHYEAR:VDHYEAR,REC:REC,CARDS:CARDS,TIPS:TIPS,OFFTIPS:OFFTIPS,BCASES:BCASES,CASES46:CASES46,NEWCASES:NEWCASES,ADD:ADD,ITEMS:ITEMS,QITEMS:QITEMS,KNOW:KNOW,CAUSE:CAUSE,ABX:ABX,DETECT:DETECT,DETECT_O:DETECT_O,TUI:TUI,BUI:BUI,CUI:CUI,UI:UI,THINT:THINT,CALLQ:CALLQ,CALLHINT:CALLHINT,SOURCES:SOURCES,LEVELS:LEVELS,PLAN:PLAN}
 };
 
 })();
