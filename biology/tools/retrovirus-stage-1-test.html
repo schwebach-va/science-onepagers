@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="J. R. Schwebach">
+<meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
+<meta name="description" content="Stage 1 device check for the Retrovirus Interactive Experience: receptor matching and membrane fusion, reverse transcription and integration, and the fate of resting and activated host cells. Nothing is saved or submitted.">
+<title>Retrovirus Interactive Experience · Stage 1 device check</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050811; --panel:#101726; --ink:#e0f2fe; --muted:#94a3b8; --rule:#26324d; --btn:#1a2540; --btn-edge:#6a80b3;
+  --focus:#38bdf8; --virus:#ff007f; --amber:#ffb300; --emerald:#00e676; --cyan:#00e5ff; --red:#ff1744; --violet:#c3b0ff;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 var(--sans);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--focus);color:#04121f;font-weight:700;padding:12px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#scene-heading:focus{outline:none}
+button{font:inherit;color:var(--ink);background:var(--btn);border:1.5px solid var(--btn-edge);border-radius:10px;min-height:44px;min-width:44px;padding:8px 14px;cursor:pointer;line-height:1.2;touch-action:manipulation}
+button:disabled{color:var(--muted);border-color:var(--rule);background:transparent;cursor:default}
+button[aria-disabled="true"]{opacity:.55;cursor:progress}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.title{margin-right:auto;min-width:0;max-width:11.5rem}
+.eyebrow{margin:0;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-size:.92rem;font-weight:700;line-height:1.15}
+.role{margin:0;padding:8px 12px;border:2px solid var(--virus);border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.seg{display:flex;gap:8px;align-items:center}
+.seg button,.bar>button{font-size:.8rem;font-weight:600;padding:8px 10px}
+.seg button[aria-pressed="true"]{background:#0f3350;border-color:var(--focus)}
+button[role="switch"]::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.5em;border:2px solid var(--muted);vertical-align:-.02em}
+button[role="switch"][aria-checked="true"]::before{background:var(--emerald);border-color:var(--emerald)}
+#audio[aria-pressed="true"]{background:#0f3350;border-color:var(--focus)}
+
+main{position:relative;flex:1 1 auto;min-height:250px}
+#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--bg);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;font-size:.82rem;font-weight:700;line-height:1.2;white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(5,8,17,.82);color:var(--ink);border:1.5px solid var(--muted);will-change:transform}
+.lab.v{border-color:var(--virus)} .lab.a{border-color:var(--amber)} .lab.e{border-color:var(--emerald)} .lab.c{border-color:var(--cyan)}
+.lab.r{border-color:var(--red)} .lab.n{border-color:#9a96ff} .lab.p{border-color:var(--violet)}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .175s linear}
+#fade.on{opacity:1}
+#report{position:absolute;left:10px;top:10px;max-width:min(34rem,calc(100% - 20px));background:rgba(16,23,38,.95);border:1px solid var(--btn-edge);border-radius:10px;padding:10px 12px}
+#report-text{margin:0 0 8px;font:.8rem/1.45 var(--mono);white-space:pre-wrap;color:var(--ink)}
+
+#drawer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:8px 18px;align-items:start;padding:8px 12px 6px;background:var(--panel);border-top:1px solid var(--rule)}
+#drawer:focus{outline:none}
+.count{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h2{margin:1px 0 5px;font-size:.96rem;font-weight:700;line-height:1.2}
+.teach{margin:0 0 4px;padding-left:10px;border-left:3px solid var(--amber);font-size:.86rem;line-height:1.32}
+.tags{margin:4px 0 0;font-size:.72rem;color:var(--muted)}
+.prompt{margin:0 0 4px;font-size:1rem;font-weight:700;line-height:1.3}
+.prompt.summary{padding-left:10px;border-left:3px solid var(--emerald);font-weight:600}
+.feedback{margin:0 0 8px;font-size:.86rem;line-height:1.32;color:var(--ink);min-height:1.32em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.primary{background:var(--focus);border-color:var(--focus);color:#04121f;font-weight:700;font-size:.95rem}
+.small{font-size:.86rem;padding:8px 12px}
+.navcol{display:flex;flex-direction:column;gap:8px;min-width:10.5rem}
+.nav.ready{border-color:var(--emerald);box-shadow:0 0 0 2px rgba(0,230,118,.35)}
+.foot{padding:2px 12px 5px;background:var(--panel);font-size:.72rem;color:var(--muted)}
+.foot p{margin:0}
+.foot button{font-size:.78rem;color:var(--muted)}
+.hearrow{display:flex;align-items:center;gap:12px;margin-top:4px}
+.hearrow .tags{margin:0}
+#hear{white-space:nowrap;flex:none}
+@media (min-width:821px){#drawer{height:13rem;overflow:auto}}
+#report-btn{position:absolute;right:10px;bottom:10px;background:rgba(16,23,38,.8)}
+@media (max-width:820px){
+  body{display:block}
+  main{height:48vh;min-height:260px}
+  #drawer{grid-template-columns:1fr}
+  .navcol{flex-direction:row;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){ #fade{transition-duration:.175s} }
+</style>
+</head>
+<body>
+<a class="skip" href="#drawer">Skip to scene controls</a>
+<header class="bar">
+  <div class="title">
+    <p class="eyebrow">Stage 1 preview · Scenes 1 to 3</p>
+    <h1>Retrovirus Interactive Experience</h1>
+  </div>
+  <p class="role" id="role" role="status">Perspective: Retrovirus</p>
+  <div class="seg" role="group" aria-label="Level">
+    <button type="button" id="tier-general" aria-pressed="true">General</button>
+    <button type="button" id="tier-advanced" aria-pressed="false" disabled title="Arrives in Stage 2">Advanced</button>
+    <button type="button" id="tier-de" aria-pressed="false" disabled title="Arrives in Stage 2">DE</button>
+  </div>
+  <button type="button" id="wording" role="switch" aria-checked="false" disabled title="Arrives in Stage 2">Simple words</button>
+  <button type="button" id="rm" role="switch" aria-checked="false">Reduced motion</button>
+  <button type="button" id="audio" aria-pressed="false" title="Tap to hear narration. Audio begins only when selected.">Narration: off</button>
+</header>
+<main id="main">
+  <div id="stage">
+    <canvas id="view" role="img" aria-label=""></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="fade" aria-hidden="true"></div>
+    <button type="button" id="report-btn" class="small" aria-expanded="false" aria-controls="report">Device report</button>
+    <div id="report" hidden>
+      <pre id="report-text"></pre>
+      <button type="button" id="to2d" class="small">Switch to 2D drawing</button>
+    </div>
+  </div>
+</main>
+<section id="drawer" aria-label="Scene controls" tabindex="-1">
+  <div>
+    <p class="count" id="count">Scene 1 of 3</p>
+    <h2 id="scene-heading" tabindex="-1"></h2>
+    <p class="teach" id="teach"></p>
+    <div class="hearrow"><button type="button" id="hear" class="small">Hear the key sentence</button><p class="tags" id="tags"></p></div>
+  </div>
+  <div>
+    <p class="prompt" id="prompt"></p>
+    <p class="feedback" id="feedback"></p>
+    <div class="acts">
+      <button type="button" id="act" class="primary"></button>
+      <button type="button" id="say" class="small">Read aloud</button>
+    </div>
+  </div>
+  <div class="navcol">
+    <button type="button" id="prev" class="nav">Previous scene</button>
+    <button type="button" id="next" class="nav">Next scene</button>
+    <button type="button" id="replay" class="nav">Start this scene again</button>
+  </div>
+</section>
+<div id="sr-scene-live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<footer class="foot"><p>Nothing is saved or submitted. &copy; J. R. Schwebach, CC BY-NC 4.0 &middot; scienceonepagers.org</p></footer>
+<script>
+(function () {
+'use strict';
+/* Retrovirus experience · Stage 1 (Scenes 1 to 3, General tier, Standard wording)
+   © J. R. Schwebach, CC BY-NC 4.0 · scienceonepagers.org
+   Every picture is drawn in code. No file, font, image or script is fetched from any host. */
+var TAU = Math.PI * 2;
+function $(id) { return document.getElementById(id); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
+function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function hex(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
+function mix3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+function norm3(v) { var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function fib(n) { var out = [], g = Math.PI * (3 - Math.sqrt(5)); for (var i = 0; i < n; i++) { var y = 1 - (i + 0.5) * 2 / n, r = Math.sqrt(1 - y * y), th = g * i; out.push([Math.cos(th) * r, y, Math.sin(th) * r]); } return out; }
+
+/* ---------- palette (spec 5.2) ---------- */
+var COL = {
+  bg: hex('#050811'), cyto: hex('#06141f'), nucBg: hex('#0a0b24'),
+  cell: hex('#00e5ff'), cellRim: hex('#80f2ff'),
+  virus: hex('#ff007f'), virusRim: hex('#ff9ccd'),
+  amber: hex('#ffb300'), emerald: hex('#00e676'), red: hex('#ff1744'), stream: hex('#00f0ff'),
+  cd8: hex('#7c4dff'), cd8Rim: hex('#c3b0ff'), nucleus: hex('#3d3ad1'), nucleusRim: hex('#9a96ff'),
+  white: [1, 1, 1], mote: hex('#5fb8d6')
+};
+
+/* ---------- matrices (column-major) ---------- */
+function mPerspective(fovy, aspect, near, far) {
+  var f = 1 / Math.tan(fovy / 2), o = new Float32Array(16);
+  o[0] = f / aspect; o[5] = f; o[10] = (far + near) / (near - far); o[11] = -1; o[14] = 2 * far * near / (near - far); return o;
+}
+function mLookAt(e, t, up) {
+  var z = norm3([e[0] - t[0], e[1] - t[1], e[2] - t[2]]), x = norm3(cross(up, z)), y = cross(z, x), o = new Float32Array(16);
+  o[0] = x[0]; o[1] = y[0]; o[2] = z[0]; o[4] = x[1]; o[5] = y[1]; o[6] = z[1]; o[8] = x[2]; o[9] = y[2]; o[10] = z[2];
+  o[12] = -dot(x, e); o[13] = -dot(y, e); o[14] = -dot(z, e); o[15] = 1; return o;
+}
+function mMul(a, b) {
+  var o = new Float32Array(16);
+  for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  return o;
+}
+/* translate · rotateZ · rotateY · uniform scale */
+function mModel(tx, ty, tz, s, rz, ry) {
+  var cz = Math.cos(rz || 0), sz = Math.sin(rz || 0), cy = Math.cos(ry || 0), sy = Math.sin(ry || 0), o = new Float32Array(16);
+  o[0] = cz * cy * s; o[1] = sz * cy * s; o[2] = -sy * s;
+  o[4] = -sz * s; o[5] = cz * s; o[6] = 0;
+  o[8] = cz * sy * s; o[9] = sz * sy * s; o[10] = cy * s;
+  o[12] = tx; o[13] = ty; o[14] = tz; o[15] = 1; return o;
+}
+function mPoint(m, x, y, z) { return [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14], m[3] * x + m[7] * y + m[11] * z + m[15]]; }
+
+/* ---------- application state (spec 5.4 schema) ---------- */
+var state = {
+  scene: 1,
+  perspective: 'virus',
+  transitioningPerspective: false,
+  tier: 'general',
+  wording: 'standard',
+  audioActive: false,
+  reducedMotion: false,
+  scene3Phase: 'idle',
+  treatmentDays: 0,
+  treatmentActive: false,
+  timelineYears: 0,
+  reboundTriggered: false,
+  reboundDays: 0,
+  webglActive: true
+};
+var STAGE_SCENES = 3;            /* Stage 1 builds Scenes 1 to 3 */
+var PREF_KEY = 'sop_retrovirus_prefs';
+var prefs = { reducedMotionUser: null };
+function loadPrefs() {
+  try {
+    var s = window.localStorage.getItem(PREF_KEY); if (!s) return;
+    var o = JSON.parse(s) || {};
+    if (o.tier === 'general') state.tier = o.tier;                 /* Advanced and DE arrive in Stage 2 */
+    if (o.wording === 'standard') state.wording = o.wording;       /* Simple arrives in Stage 2 */
+    if (o.reducedMotion === true || o.reducedMotion === false) prefs.reducedMotionUser = o.reducedMotion;
+  } catch (e) { /* private browsing, or storage blocked: preferences last for the visit only */ }
+}
+function savePrefs() {
+  try { window.localStorage.setItem(PREF_KEY, JSON.stringify({ tier: state.tier, wording: state.wording, reducedMotion: prefs.reducedMotionUser })); } catch (e) { }
+}
+
+/* ---------- copy: General tier, Standard wording ----------
+   heading, teach, line and tags come from the Pass 3 spec, word for word.
+   prompt / btn / done / say strings are build wording for Reid to edit. */
+var TXT = {
+  1: {
+    heading: 'Surface Proteins Must Match Host Receptors Before Entry',
+    teach: 'A virus cannot move on its own; infection requires an exact chemical match between viral surface proteins and host cell receptors.',
+    line: 'Align the viral surface spikes with the host cell receptor lock.',
+    tags: 'Virginia SOL BIO.4c with BIO.4a',
+    steps: [
+      { prompt: 'Drag the virus to the surface of the CD4 T cell.', btn: 'Move the virus to the cell', done: 'Body fluid carried the virus to the cell surface. The virus has no way to move itself.' },
+      { prompt: 'Turn the virus until a spike faces the amber CD4 receptor. Drag across the virus to turn it.', btn: 'Turn a spike to the receptor', done: 'The spike fits the CD4 receptor, and the spike changes shape.' },
+      { prompt: 'Tap the green coreceptor to complete the match.', btn: 'Engage the coreceptor', done: 'CD4 and the coreceptor are locked. Membrane fusion complete: the capsid is inside the cell.' }
+    ]
+  },
+  2: {
+    heading: 'Reverse Transcription Copies RNA into Host Chromosomes',
+    teach: 'Unlike other viruses that simply replicate and burst the cell, retroviruses copy their RNA into DNA and permanently paste that code into the host’s chromosome.',
+    line: 'Reverse transcriptase copies RNA to DNA; integrase pastes it permanently into the chromosome.',
+    tags: 'Virginia SOL BIO.4b · enrichment beyond the tested SOL',
+    steps: [
+      { prompt: 'Tap the cone-shaped capsid to open it.', btn: 'Open the capsid', done: 'The capsid opened. Viral RNA and reverse transcriptase are loose in the cytoplasm.' },
+      { prompt: 'Tap four times to add DNA nucleotides along the viral RNA.', btn: 'Add DNA nucleotides', done: 'Reverse transcriptase copied the viral RNA into double-stranded DNA.' },
+      { prompt: 'Send the viral DNA through a nuclear pore.', btn: 'Enter the nucleus', done: 'The viral DNA is inside the nucleus, beside a host chromosome.' },
+      { prompt: 'Paste the viral DNA into the host chromosome.', btn: 'Paste with integrase', done: 'Integrase joined the viral DNA into the chromosome. The viral DNA is now a permanent part of the cell’s own DNA.' }
+    ]
+  },
+  3: {
+    heading: 'Only Silent Integrated Cells Survive: Pyroptosis in Resting Cells, CTL Killing in Active Cells',
+    teach: 'Only the infected cell that stays silent survives: resting cells destroy themselves over loose viral DNA, and active cells making virus are found and killed.',
+    line: 'Resting cells burst with inflammation over loose viral DNA, and active cells making virus are found and destroyed by defender cells—so only an infected cell that stays silent survives.',
+    tags: 'Virginia SOL BIO.4d · enrichment beyond the tested SOL',
+    steps: [
+      { prompt: 'Two CD4 T cells: one resting, one activated. Send a virus into the resting cell.', btn: 'Send a virus into the resting cell', done: 'The resting cell has too few nucleotides to finish the DNA copy. Loose pieces of viral DNA pile up, the cell bursts with inflammation, and the burst draws in nearby cells.', say: 'Resting cell: the DNA copy stalled. Loose viral DNA set off inflammatory self-destruction.' },
+      { prompt: 'Send a virus into the activated cell.', btn: 'Send a virus into the activated cell', done: 'The activated cell has plenty of nucleotides. The DNA copy is finished, enters the nucleus, and is pasted into the chromosome. No alarm goes off.', say: 'Activated cell: viral DNA is integrated into the chromosome.' },
+      { prompt: 'The activated cell carries viral DNA. Follow the cell as it starts making virus.', btn: 'Start making viral proteins', done: 'Pieces of viral protein showed on the cell surface. A defender cell, a CD8 T cell, found them, docked, and destroyed the cell. The cell broke into small sealed packets with no burst.', say: 'CD8 defender cell docked. The cell making virus was cleared without a burst.' },
+      { prompt: 'One infected cell is still alive, farther back. Tap it.', btn: 'Find the cell that survived', done: 'This infected cell went quiet. It makes no viral proteins, so nothing on its surface gives it away. The viral DNA is still in its chromosome.', say: 'A quiet infected cell survives with viral DNA in its chromosome.' }
+    ]
+  }
+};
+var PHASES3 = ['resting_pyroptosis', 'activated_integration', 'ctl_clearance', 'silent_survivor'];
+
+/* ---------- audio (spec 5.3) ---------- */
+var audioSystem = {
+  ctx: null,
+  hum: null,
+  /* Reid's six recorded teaching sentences. Stage 1 ships with none, so no request is made for them;
+     listing a scene number in reidVoiceReady (Stage 2) turns its slot on. */
+  reidVoiceSlots: {
+    1: 'assets/audio/scene1_reid.mp3', 2: 'assets/audio/scene2_reid.mp3', 3: 'assets/audio/scene3_reid.mp3',
+    4: 'assets/audio/scene4_reid.mp3', 5: 'assets/audio/scene5_reid.mp3', 6: 'assets/audio/scene6_reid.mp3'
+  },
+  reidVoiceReady: [],
+  unlock: function () {
+    if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      try { this.ctx = new AC(); } catch (e) { this.ctx = null; }
+    }
+    if (this.ctx && this.ctx.state === 'suspended') { try { this.ctx.resume(); } catch (e) { } }
+  },
+  playTeachingSentence: function (sceneNumber, fallbackText) {
+    this.unlock();
+    var self = this;
+    if (this.reidVoiceReady.indexOf(sceneNumber) >= 0) {
+      try {
+        var audio = new Audio(this.reidVoiceSlots[sceneNumber]);
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { self.speakText(fallbackText); });
+        return;
+      } catch (e) { /* fall through to speech */ }
+    }
+    this.speakText(fallbackText);
+  },
+  speakText: function (text) {
+    if ('speechSynthesis' in window && window.SpeechSynthesisUtterance) {
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.95; u.pitch = 1.0; u.lang = 'en-US';
+        window.speechSynthesis.speak(u);
+      } catch (e) { }
+    }
+  },
+  stopSpeech: function () { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { } },
+  tone: function (type, f0, f1, at, dur, peak, attack) {
+    var c = this.ctx, now = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, now);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, now + dur * 0.85);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(peak, now + (attack || 0.02));
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + dur + 0.05);
+  },
+  setHum: function (on) {
+    if (!this.ctx) return;
+    if (on && state.audioActive && !this.hum) {
+      var c = this.ctx, o = c.createOscillator(), l = c.createOscillator(), lg = c.createGain(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = 96; l.type = 'sine'; l.frequency.value = 0.23; lg.gain.value = 0.008;
+      g.gain.value = 0.0001; g.gain.linearRampToValueAtTime(0.02, c.currentTime + 0.8);
+      l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(c.destination); o.start(); l.start();
+      this.hum = { o: o, l: l, g: g };
+    } else if ((!on || !state.audioActive) && this.hum) {
+      var h = this.hum; this.hum = null;
+      try { h.g.gain.cancelScheduledValues(this.ctx.currentTime); h.g.gain.setValueAtTime(0.02, this.ctx.currentTime); h.g.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.4); h.o.stop(this.ctx.currentTime + 0.5); h.l.stop(this.ctx.currentTime + 0.5); } catch (e) { }
+    }
+  },
+  /* Procedural Web Audio cues. pyroptosis_rupture and ctl_clearance follow the spec's code. */
+  playCue: function (cueName) {
+    if (!state.audioActive || !this.ctx) return;
+    var now = this.ctx.currentTime, osc, gain;
+    if (cueName === 'pyroptosis_rupture') {
+      osc = this.ctx.createOscillator(); gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.35);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.connect(gain); gain.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.42);
+      this.tone('sine', 62, 58, 0.3, 1.5, 0.12, 0.25);             /* low inflammatory alert hum */
+    } else if (cueName === 'ctl_clearance') {
+      var osc1 = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator();
+      gain = this.ctx.createGain();
+      osc1.type = 'sine'; osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(330, now);
+      osc1.frequency.exponentialRampToValueAtTime(587.33, now + 0.45);
+      osc2.frequency.setValueAtTime(440, now + 0.45);
+      osc2.frequency.exponentialRampToValueAtTime(880, now + 1.1);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+      osc1.connect(gain); osc2.connect(gain); gain.connect(this.ctx.destination);
+      osc1.start(now); osc2.start(now + 0.45);
+      osc1.stop(now + 1.4); osc2.stop(now + 1.4);
+    } else if (cueName === 'dissipate') {
+      this.tone('sine', 440, 440, 0, 1.6, 0.05, 0.3); this.tone('sine', 660, 660, 0.1, 1.5, 0.035, 0.3);
+    } else if (cueName === 'dock') { this.tone('sine', 392, 440, 0, 0.25, 0.06);
+    } else if (cueName === 'lock1') { this.tone('sine', 523.25, 523.25, 0, 0.9, 0.09);
+    } else if (cueName === 'lock2') { this.tone('sine', 523.25, 523.25, 0, 1.2, 0.07); this.tone('sine', 783.99, 783.99, 0.05, 1.2, 0.07);
+    } else if (cueName === 'fuse') { this.tone('sine', 196, 330, 0.1, 1.1, 0.06, 0.3);
+    } else if (cueName === 'uncoat') { this.tone('triangle', 330, 220, 0, 0.35, 0.07);
+    } else if (cueName === 'nt') { this.tone('square', 880, 880, 0, 0.06, 0.03, 0.005); this.tone('square', 1174.7, 1174.7, 0.11, 0.06, 0.03, 0.005);
+    } else if (cueName === 'pore') { this.tone('sine', 294, 392, 0, 0.5, 0.05, 0.1);
+    } else if (cueName === 'chime') {                                /* low metallic locking chime */
+      this.tone('sine', 196, 196, 0, 1.6, 0.1, 0.01); this.tone('sine', 392.9, 392.9, 0, 1.2, 0.05, 0.01); this.tone('sine', 587.1, 587.1, 0, 0.8, 0.03, 0.01);
+    } else if (cueName === 'stall') { this.tone('triangle', 220, 150, 0, 0.3, 0.06);
+    }
+  }
+};
+
+/* ---------- timeline: deterministic step animations ---------- */
+function Timeline() { this.items = []; this.t = 0; this.len = 0; this.onDone = null; }
+Timeline.prototype.add = function (start, dur, fn) { this.items.push({ s: start, d: dur, fn: fn, done: false }); this.len = Math.max(this.len, start + dur); return this; };
+Timeline.prototype.call = function (at, fn) { this.items.push({ s: at, d: 0, fn: fn, done: false, call: true }); this.len = Math.max(this.len, at); return this; };
+Timeline.prototype.update = function (dt) {
+  this.t += dt;
+  for (var i = 0; i < this.items.length; i++) {
+    var it = this.items[i]; if (it.done || this.t < it.s) continue;
+    if (it.call) { it.done = true; it.fn(false); continue; }
+    var k = clamp((this.t - it.s) / it.d, 0, 1); it.fn(k); if (k >= 1) it.done = true;
+  }
+  return this.t >= this.len;
+};
+Timeline.prototype.fastForward = function () {
+  var list = this.items.slice().sort(function (a, b) { return (a.s + a.d) - (b.s + b.d); });
+  for (var i = 0; i < list.length; i++) { var it = list[i]; if (it.done) continue; it.done = true; if (it.call) it.fn(true); else it.fn(1); }
+  this.t = this.len;
+};
+
+/* ---------- runtime, per-scene parameters, and the frame description both renderers draw ---------- */
+var rt = { time: 0, tl: null, jumping: false, drag: null, rm: [], calls: 0, instCount: 0, renderer: null, kind: '', fallbackReason: '' };
+var P = {};
+var F = { cam: { p: [0, 0, 6], t: [0, 0, 0], hw: 4, hh: 2 }, bg: [0, 0, 0], cells: [], ribs: [], solid: [], fade: [], glows: [], labels: [], hit: null, desc: '' };
+function motionScale() { return state.reducedMotion ? 0.15 : 1.0; }
+function resetF() { F.cells.length = 0; F.ribs.length = 0; F.solid.length = 0; F.fade.length = 0; F.glows.length = 0; F.labels.length = 0; F.hit = null; }
+function addCell(p, r, base, rim, op, o) {
+  var c = { x: p[0], y: p[1], z: p[2], r: r, base: base, rim: rim, op: op, swell: 0, bleb: 0, a: 1, rimPow: 2.6, phase: 0, order: 0, halo: true, motion: 1 };
+  if (o) for (var k in o) c[k] = o[k];
+  if (c.a > 0.004 && c.r > 0.001) F.cells.push(c);
+}
+function addInst(arr, x, y, z, dx, dy, dz, rad, len, col, a, mode) { if (a > 0.004) arr.push(x, y, z, dx, dy, dz, rad, len, mode || 0, col[0], col[1], col[2], a); }
+function addGlow(x, y, z, size, col, k) { if (k > 0.004 && size > 0.001) F.glows.push(x, y, z, size, col[0], col[1], col[2], k); }
+function addRib(mesh, m, o) {
+  var r = { mesh: mesh, m: m, colA: COL.emerald, colB: COL.amber, r0: -1, r1: 2, insert: 1, host: 1, a: 1, wob: 0 };
+  if (o) for (var k in o) r[k] = o[k];
+  if (r.a > 0.004 && r.r1 > r.r0 + 0.002) F.ribs.push(r);
+}
+function addLabel(x, y, z, text, cls, dy) { F.labels.push({ x: x, y: y, z: z, text: text, cls: cls || '', dy: dy || 0 }); }
+function bez(a, c, b, t) { var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1], u * u * a[2] + 2 * u * t * c[2] + t * t * b[2]]; }
+function l3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+function wrapAngle(a) { a = a % TAU; if (a > Math.PI) a -= TAU; if (a <= -Math.PI) a += TAU; return a; }
+
+/* helix definitions shared by the WebGL meshes and the 2D sampler.
+   chrom: host chromatin, 10 turns over 5 units; the middle 4 turns (u 0.3 to 0.7) are the provirus segment.
+   cdna: the viral DNA copy, exactly the size of that segment, so the weld is seamless. */
+var HELIX = {
+  chrom: { len: 5.0, r: 0.16, turns: 10, strands: 2, segs: 200, tube: 0.042, rungs: 40, mask: [0.3, 0.7], phase: 0 },
+  cdna: { len: 2.0, r: 0.16, turns: 4, strands: 2, segs: 80, tube: 0.042, rungs: 16, mask: null, phase: 0 },
+  rna: { len: 2.0, r: 0.07, turns: 3, strands: 1, segs: 80, tube: 0.036, rungs: 0, mask: null, phase: 0.6 }
+};
+/* model-space point on strand s at u, for a given insert value (mirrors the ribbon vertex shader) */
+function helixPoint(def, s, u, insert) {
+  var x = (u - 0.5) * def.len;
+  if (def.mask) {
+    var gapHalf = (def.mask[1] - def.mask[0]) * 0.5 * def.len, cx = ((def.mask[0] + def.mask[1]) * 0.5 - 0.5) * def.len;
+    if (u >= def.mask[0] && u <= def.mask[1]) x = cx + (x - cx) * insert;
+    else x += (x < cx ? 1 : -1) * gapHalf * (1 - insert);
+  }
+  var th = TAU * def.turns * u + s * Math.PI + def.phase;
+  return [x, def.r * Math.cos(th), def.r * Math.sin(th)];
+}
+
+/* ---------- precomputed, deterministic particle sets (no chance anywhere in the virus phase) ---------- */
+var MOTES = (function () { var r = rng(7), a = []; for (var i = 0; i < 70; i++) a.push([lerp(-7.5, 7.5, r()), lerp(-3.8, 3.8, r()), lerp(-8, 1.5, r()), lerp(0.05, 0.13, r()), r() * TAU]); return a; })();
+function motes(col, k) {
+  var ms = motionScale(), t = rt.time;
+  for (var i = 0; i < MOTES.length; i++) { var m = MOTES[i]; addGlow(m[0] + Math.sin(t * 0.21 + m[4]) * 0.3 * ms, m[1] + Math.cos(t * 0.17 + m[4]) * 0.24 * ms, m[2], m[3], col, k); }
+}
+/* 48 spike directions on a Fibonacci lattice, turned so spike 0 (the key spike) points along +x */
+var SPK = (function () {
+  var f = fib(48), k = 0, best = 9, i;
+  for (i = 0; i < 48; i++) if (Math.abs(f[i][2]) < best) { best = Math.abs(f[i][2]); k = i; }
+  var e1 = norm3(f[k]), e2 = norm3(cross([0, 0, 1], e1)), e3 = cross(e1, e2), out = [];
+  for (i = 0; i < 48; i++) out.push([dot(f[i], e1), dot(f[i], e2), dot(f[i], e3)]);
+  var tmp = out[0]; out[0] = out[k]; out[k] = tmp; out[0] = [1, 0, 0];
+  return out;
+})();
+function virion(x, y, z, r, rot, envA, spA, open) {
+  if (envA > 0.004) addCell([x, y, z], r, COL.virus, COL.virusRim, 0.2, { a: envA, rimPow: 2.0, halo: false, motion: 0.5, phase: 3.1, order: 1 });
+  if (spA > 0.01) {
+    var c = Math.cos(rot), s = Math.sin(rot), k = r / 0.42, arr = spA >= 0.99 ? F.solid : F.fade, op = open || 0;
+    for (var i = 0; i < 48; i++) {
+      var d = SPK[i], dx = d[0] * c - d[1] * s, dy = d[0] * s + d[1] * c, dz = d[2], key = i === 0;
+      addInst(arr, x + dx * (r + 0.07 * k), y + dy * (r + 0.07 * k), z + dz * (r + 0.07 * k), dx, dy, dz, 0.022 * k, 0.075 * k, COL.virus, spA, 0);
+      var cr = 0.05 * k * (key ? 1 + 0.5 * op : 1), cc = key ? mix3(COL.virusRim, COL.white, 0.35 + 0.5 * op) : COL.virusRim;
+      addInst(arr, x + dx * (r + 0.165 * k), y + dy * (r + 0.165 * k), z + dz * (r + 0.165 * k), dx, dy, dz, cr * 1.2, cr * 0.75, cc, spA, 0);
+    }
+  }
+}
+/* cone-shaped capsid, drawn as three translucent shells; open spreads the shells apart */
+function capsid(x, y, z, k, a, ang, open) {
+  if (a < 0.01) return;
+  var dx = Math.cos(ang), dy = Math.sin(ang), px = -dy, py = dx, o = open || 0, parts = [[-0.13, 0.135, 0.15], [0.06, 0.1, 0.14], [0.2, 0.062, 0.1]];
+  for (var i = 0; i < 3; i++) {
+    var q = parts[i], sg = i === 1 ? -1 : 1;
+    addInst(F.fade, x + (dx * q[0] * (1 + o) + px * sg * o * 0.4) * k, y + (dy * q[0] * (1 + o) + py * sg * o * 0.4) * k, z, dx, dy, 0, q[1] * k * (1 + o * 0.3), q[2] * k, COL.virusRim, a * (1 - o), 1);
+  }
+}
+
+/* =====================================================================
+   SCENE 1 · surface proteins must match host receptors before entry
+   ===================================================================== */
+var S1 = { C: [2.5, 0, 0], R: 1.9, D: [-0.02, 0, 0], vr: 0.42, CO: norm3([-1, -0.2, 0.14]) };
+var REC1 = (function () {
+  var f = fib(54), out = [], n = 0;
+  for (var i = 0; i < f.length; i++) { var d = f[i]; if (d[0] > 0.3) continue; if (Math.acos(clamp(-d[0], -1, 1)) < 0.34) continue; out.push({ d: d, t: (n++) % 2 }); }
+  return out;
+})();
+var DESC1 = [
+  'A virus floats in fluid beside a human CD4 T cell. Magenta spikes cover the virus. Amber CD4 receptors and green coreceptors dot the cell membrane.',
+  'The virus rests against the cell surface. Its spikes do not yet line up with the amber CD4 receptor.',
+  'One viral spike is locked onto the amber CD4 receptor. A green coreceptor sits beside it.',
+  'The viral membrane has fused with the cell membrane, and the capsid is inside the cell.'
+];
+function build1() {
+  var C = S1.C, R = S1.R, ms = motionScale(), t = rt.time, i, st = P.step;
+  F.bg = COL.bg; F.cam.p = [0.5, 0, 6.4]; F.cam.t = [0.5, 0, 0]; F.cam.hw = 4.15; F.cam.hh = 2.25;
+  motes(COL.mote, 0.15);
+  addCell(C, R, COL.cell, COL.cellRim, 0.2, { phase: 0.0 });
+  var pulse = 0.65 + 0.35 * Math.sin(t * 4.2) * (state.reducedMotion ? 0 : 1);
+  for (i = 0; i < REC1.length; i++) {
+    var q = REC1[i], d = q.d;
+    if (q.t === 0) addInst(F.solid, C[0] + d[0] * (R + 0.06), C[1] + d[1] * (R + 0.06), C[2] + d[2] * (R + 0.06), d[0], d[1], d[2], 0.03, 0.085, mix3(COL.amber, COL.bg, 0.25), 1, 0);
+    else addInst(F.solid, C[0] + d[0] * (R + 0.03), C[1] + d[1] * (R + 0.03), C[2] + d[2] * (R + 0.03), d[0], d[1], d[2], 0.055, 0.036, mix3(COL.emerald, COL.bg, 0.25), 1, 0);
+  }
+  /* the CD4 receptor and coreceptor the virus will use */
+  var tx = C[0] - R, co = S1.CO, cox = C[0] + co[0] * (R + 0.03), coy = C[1] + co[1] * (R + 0.03), coz = C[2] + co[2] * (R + 0.03);
+  addInst(F.solid, tx - 0.07, 0, 0, -1, 0, 0, 0.036, 0.1, COL.amber, 1, 0);
+  addGlow(tx - 0.1, 0, 0, 0.34, COL.amber, st === 1 ? 0.75 * pulse : 0.3);
+  var slide = ease(P.lock2);
+  addInst(F.solid, lerp(cox, tx - 0.02, slide * 0.5), lerp(coy, -0.16, slide), lerp(coz, 0.1, slide), co[0], co[1], co[2], 0.06, 0.04, COL.emerald, 1, 0);
+  addGlow(lerp(cox, tx - 0.02, slide * 0.5), lerp(coy, -0.16, slide), lerp(coz, 0.1, slide), 0.34, COL.emerald, st === 2 && !rt.tl ? 0.8 * pulse : 0.28 + 0.5 * P.lock2 * (1 - P.fuse));
+
+  var fuse = P.fuse, bob = (st === 0 && !rt.drag && !rt.tl) ? Math.sin(t * 0.9) * 0.07 * ms : 0;
+  var vx = P.vx + ease(fuse) * 0.55, vy = P.vy + bob;
+  virion(vx, vy, 0, S1.vr, P.vrot, 1 - ease(seg(fuse, 0, 0.6)), 1 - ease(seg(fuse, 0, 0.45)), P.lock1);
+  capsid(lerp(P.vx, 1.7, ease(seg(fuse, 0.25, 1))), vy, 0, 1, 0.85, 0.5, 0);
+  if (P.lock1 > 0) addGlow(tx - 0.12, 0, 0, 0.55, mix3(COL.amber, COL.virus, 0.5), 0.95 * P.lock1 * (1 - fuse));
+  if (fuse > 0 && fuse < 1) {            /* fusion wave spreading over the membrane from the contact point */
+    var rr = ease(fuse) * 1.25, fa = Math.sin(Math.PI * fuse);
+    for (i = 0; i < 16; i++) { var an = i / 16 * TAU, yy = Math.cos(an) * rr, zz = Math.sin(an) * rr, xx = C[0] - Math.sqrt(Math.max(0.01, R * R - yy * yy - zz * zz)); addGlow(xx - 0.03, yy, zz, 0.3, COL.cellRim, 0.7 * fa); }
+    addGlow(tx, 0, 0, 0.9, COL.white, 0.5 * fa);
+  }
+  if (st === 0) { addLabel(vx, vy, 0, 'virus', 'v', -52); addLabel(C[0], 1.2, 1.4, 'CD4 T cell (host)', 'c', 0); F.hit = { x: vx, y: vy, z: 0, r: 0.7 }; }
+  else if (st === 1) { addLabel(vx + Math.cos(P.vrot) * 0.6, vy + Math.sin(P.vrot) * 0.6, 0, 'spike', 'v', -22); addLabel(tx - 0.1, 0, 0, 'CD4 receptor', 'a', 30); }
+  else if (st === 2) { addLabel(cox, coy, coz, 'coreceptor', 'e', 34); addLabel(tx - 0.1, 0, 0, 'spike locked to CD4', 'a', -34); F.hit = { x: cox, y: coy, z: coz, r: 0.6 }; }
+  else { addLabel(1.7, vy, 0, 'capsid inside the cell', 'v', -34); }
+  F.desc = DESC1[Math.min(st, 3)];
+}
+function act1() {
+  var st = P.step;
+  if (st === 0) { var x0 = P.vx, y0 = P.vy; run(new Timeline().add(0, 1.1, function (k) { var e = ease(k); P.vx = lerp(x0, S1.D[0], e); P.vy = lerp(y0, S1.D[1], e); }), s1Docked); }
+  else if (st === 1) { var r0 = wrapAngle(P.vrot); run(new Timeline().add(0, 0.8, function (k) { P.vrot = lerp(r0, 0, ease(k)); }), s1Aligned); }
+  else if (st === 2) { run(new Timeline().call(0, function () { cue('lock2'); }).add(0, 0.5, function (k) { P.lock2 = k; }).call(0.5, function () { cue('fuse'); }).add(0.5, 1.6, function (k) { P.fuse = k; }), function () { stepDone(2); }); }
+}
+function s1Docked() { P.vx = S1.D[0]; P.vy = S1.D[1]; cue('dock'); stepDone(0); }
+function s1Aligned() { P.vrot = 0; run(new Timeline().call(0, function () { cue('lock1'); }).add(0, 0.5, function (k) { P.lock1 = ease(k); }), function () { stepDone(1); }); }
+
+/* =====================================================================
+   SCENE 2 · reverse transcription copies RNA into host chromosomes
+   ===================================================================== */
+var S2 = { N: [4.2, 0, -0.6], NR: 2.4, cap: [-2.7, 0.15, 0], rna: [-0.7, 0.5, 0], dna: [-0.7, -0.2, 0], k: 1.25 };
+var DESC2 = [
+  'Inside the cytoplasm. A cone-shaped viral capsid drifts at the left. The cell nucleus glows at the right, with green host DNA inside.',
+  'The capsid has opened. A magenta strand of viral RNA lies in the cytoplasm with the enzyme reverse transcriptase at one end.',
+  'An amber double helix of viral DNA lies beside the viral RNA. A nuclear pore glows on the nucleus.',
+  'Inside the nucleus. The amber viral DNA sits beside the green double helix of a host chromosome.',
+  'The amber viral DNA is welded into the green host chromosome and glows as one continuous double helix.'
+];
+function build2() {
+  var N = S2.N, k = S2.k, t = rt.time, ms = motionScale(), st = P.step, e = ease(P.enter), i;
+  F.bg = mix3(COL.cyto, COL.nucBg, e);
+  F.cam.p = l3([0.1, 0, 6.2], [N[0], 0.1, N[2] + 4.3], e); F.cam.t = l3([0.1, 0, 0], N, e); F.cam.hw = lerp(3.7, 2.9, e); F.cam.hh = lerp(1.9, 1.35, e);
+  motes(COL.mote, 0.13);
+  var pulse = 0.65 + 0.35 * Math.sin(t * 4.2) * (state.reducedMotion ? 0 : 1);
+  /* nucleus and host chromatin (emerald), with the provirus segment closed until integration */
+  addCell(N, S2.NR, COL.nucleus, COL.nucleusRim, 0.1, { rimPow: 2.2, motion: 0.5, phase: 1.7 });
+  addRib('chrom', mModel(N[0], N[1], N[2], 1, 0.1, 0), { insert: P.insert, wob: 1 });
+  if (P.insert > 0) { addGlow(N[0], N[1], N[2], 1.5 * P.insert, COL.amber, 0.24 * P.insert); addGlow(N[0] - 0.62, N[1] - 0.06, N[2], 1.0, COL.amber, 0.18 * P.insert); addGlow(N[0] + 0.62, N[1] + 0.06, N[2], 1.0, COL.amber, 0.18 * P.insert); }
+  if (st === 3) addGlow(N[0], N[1], N[2], 0.7, mix3(COL.white, COL.amber, 0.4), (rt.tl ? Math.sin(Math.PI * P.insert) : 0.55 * pulse));
+  /* capsid, then uncoating */
+  var un = P.uncoat, cb = Math.sin(t * 0.8) * 0.05 * ms;
+  capsid(S2.cap[0] + ease(un) * 0.5, S2.cap[1] + cb, 0, 2.3, 0.95, 0.35, ease(un));
+  if (st === 0) addGlow(S2.cap[0], S2.cap[1] + cb, 0, 1.3, COL.virusRim, 0.22 * pulse);
+  /* viral RNA (magenta), then the DNA copy (amber) growing beside it */
+  var rnaShow = ease(seg(un, 0.35, 1)), rev = P.rev;
+  addRib('rna', mModel(S2.rna[0], S2.rna[1], 0, k, 0.05, 0), { colA: COL.virus, r1: rnaShow, a: (1 - seg(P.enter, 0, 0.35)) * (1 - 0.6 * seg(rev, 0.9, 1)), wob: 1 });
+  var dpos = l3(S2.dna, N, e); dpos[1] += Math.sin(Math.PI * e) * 0.35 + 0.6 * e * (1 - ease(P.insert));
+  addRib('cdna', mModel(dpos[0], dpos[1], dpos[2], lerp(k, 1, e), lerp(0.05, 0.1, e), 0), { colA: COL.amber, r1: rev, a: 1 - seg(P.insert, 0.15, 0.85), wob: 1 - e });
+  if (un >= 1 && P.enter < 0.05) {
+    var fx = S2.rna[0] + (rev - 0.5) * 2.0 * k, fy = (S2.rna[1] + S2.dna[1]) * 0.5;
+    addInst(F.solid, fx, fy, 0, 0, 1, 0, 0.13, 0.2, mix3(COL.cellRim, COL.white, 0.4), 1, 0);            /* reverse transcriptase */
+    addGlow(fx, fy, 0, 0.6, COL.cellRim, 0.4 + (rt.tl ? 0.4 : 0));
+    if (st === 1 && !rt.tl) for (i = 1; i <= 3; i++) addGlow(fx + i * 0.2, S2.dna[1] - 0.05 + Math.sin(t * 3 + i) * 0.04 * ms, 0, 0.2, COL.amber, 0.8 * pulse * (1 - i * 0.2));
+  }
+  /* nuclear pore */
+  var pd = norm3([S2.dna[0] - N[0], S2.dna[1] - N[1], S2.dna[2] - N[2]]), pp = [N[0] + pd[0] * S2.NR, N[1] + pd[1] * S2.NR, N[2] + pd[2] * S2.NR];
+  if (st === 2) addGlow(pp[0], pp[1], pp[2], 0.6, mix3(COL.nucleusRim, COL.white, 0.5), (rt.tl ? Math.sin(Math.PI * seg(P.enter, 0.1, 0.8)) : 0.6 * pulse) + 0.2);
+  if (st === 0) { addLabel(S2.cap[0], S2.cap[1], 0, 'capsid', 'v', -64); addLabel(N[0] - 1.6, 1.3, 0.6, 'nucleus', 'n', 0); F.hit = { x: S2.cap[0], y: S2.cap[1], z: 0, r: 0.8 }; }
+  else if (st === 1) {
+    addLabel(S2.rna[0] - 0.9, S2.rna[1], 0, 'viral RNA', 'v', -30);
+    addLabel(S2.rna[0] + (rev - 0.5) * 2.0 * k, (S2.rna[1] + S2.dna[1]) * 0.5, 0, 'reverse transcriptase', 'c', 44);
+    if (rev > 0.2) addLabel(S2.dna[0] - 1.0, S2.dna[1], 0, 'new viral DNA', 'a', 34);
+    F.hit = { x: S2.rna[0], y: 0.15, z: 0, r: 1.5 };
+  } else if (st === 2) { addLabel(S2.dna[0], S2.dna[1], 0, 'viral DNA', 'a', 40); addLabel(pp[0], pp[1], pp[2], 'nuclear pore', 'n', -34); F.hit = { x: dpos[0], y: dpos[1], z: dpos[2], r: 1.3 }; }
+  else if (st === 3) { addLabel(N[0] - 1.1, N[1] - 0.1, N[2], 'host chromosome', 'e', 44); addLabel(dpos[0], dpos[1], dpos[2], 'viral DNA', 'a', -44); F.hit = { x: N[0], y: N[1], z: N[2], r: 1.2 }; }
+  else { addLabel(N[0], N[1], N[2], 'viral DNA, now part of the host chromosome', 'a', -48); }
+  F.desc = DESC2[Math.min(st, 4)];
+}
+function act2() {
+  var st = P.step;
+  if (st === 0) run(new Timeline().call(0, function () { cue('uncoat'); }).add(0, 1.2, function (k) { P.uncoat = k; }), function () { stepDone(0); });
+  else if (st === 1) {
+    P.nt++; var a = P.rev, b = P.nt / 4;
+    run(new Timeline().call(0, function () { cue('nt'); }).add(0, 0.45, function (k) { P.rev = lerp(a, b, ease(k)); }), function () { if (P.nt >= 4) stepDone(1); });
+  }
+  else if (st === 2) run(new Timeline().call(0.6, function () { cue('pore'); }).add(0, 2.0, function (k) { P.enter = k; }), function () { stepDone(2); });
+  else if (st === 3) run(new Timeline().call(0, function () { cue('chime'); }).add(0, 1.5, function (k) { P.insert = ease(k); }), function () { stepDone(3); });
+}
+
+/* =====================================================================
+   SCENE 3 · resting cell: pyroptosis · activated cell: integration, then CTL clearance · quiet cell: survival
+   ===================================================================== */
+var S3 = {
+  RC: [-2.3, 0, 0], RR: 1.05, rn: [-2.15, -0.06, 0],
+  AC: [0.9, 0, 0], AR: 1.3, an: [1.12, -0.12, 0],
+  SC: [-1.3, 3.0, -5.0], SR: 1.15,
+  cd8a: [6.4, 1.5, 0.2], cd8r: 0.95, synDir: norm3([1, 0.16, 0.05])
+};
+S3.cd8b = [S3.AC[0] + S3.synDir[0] * (S3.AR * 0.94 + S3.cd8r), S3.AC[1] + S3.synDir[1] * (S3.AR * 0.94 + S3.cd8r), S3.AC[2] + S3.synDir[2] * (S3.AR * 0.94 + S3.cd8r)];
+S3.RA = [S3.RC[0] - 0.38, S3.RC[1] + 0.3, S3.RC[2] + 0.25];
+S3.BA = [S3.AC[0] - 0.6, S3.AC[1] + 0.44, S3.AC[2] + 0.3];
+var SETS3 = (function () {
+  var r = rng(2026), i, o = { frag: [], sens: [], flare: [], mhc: [], prot: [], stream: [], body: [], spark: [] };
+  function rdir() { var z = r() * 2 - 1, a = r() * TAU, q = Math.sqrt(1 - z * z); return [Math.cos(a) * q, Math.sin(a) * q, z]; }
+  for (i = 0; i < 7; i++) { var d = rdir(); o.frag.push({ u: i / 6, to: [d[0] * 0.55 - 0.1, d[1] * 0.5 + 0.1, 0.25 + d[2] * 0.25], dir: rdir(), ph: r() * TAU }); }
+  for (i = 0; i < 12; i++) { var s = rdir(); o.sens.push({ from: [s[0] * 0.8, s[1] * 0.8, s[2] * 0.5 + 0.2], f: (i % 3) * 2, off: [(r() - 0.5) * 0.16, (r() - 0.5) * 0.16, (r() - 0.5) * 0.1] }); }
+  for (i = 0; i < 160; i++) o.flare.push({ d: rdir(), dist: lerp(0.5, 2.6, r()), size: lerp(0.03, 0.06, r()) });
+  var f = fib(40), cand = []; o.mhc.push(S3.synDir);
+  for (i = 0; i < f.length; i++) { if (f[i][2] < -0.1 || f[i][0] < -0.75) continue; if (dot(f[i], S3.synDir) > 0.8) continue; cand.push(f[i]); }
+  for (i = 0; i < 7; i++) o.mhc.push(cand[Math.floor((i + 0.5) * cand.length / 7)]);
+  for (i = 0; i < 14; i++) o.prot.push({ mid: [(r() - 0.5) * 0.9, (r() - 0.5) * 0.9, 0.3 + r() * 0.4] });
+  for (i = 0; i < 120; i++) { var e = rdir(); if (dot(e, S3.synDir) < -0.1) { e = [-e[0], -e[1], -e[2]]; } o.stream.push({ ph: r(), e: e, c: [(r() - 0.5) * 0.7, (r() - 0.5) * 0.9, (r() - 0.5) * 0.7] }); }
+  for (i = 0; i < 18; i++) o.body.push({ d: rdir(), dist: lerp(0.15, 0.7, r()), r: lerp(0.1, 0.2, r()) });
+  for (i = 0; i < 10; i++) o.spark.push({ d: rdir(), ph: r() });
+  return o;
+})();
+var DESC3 = [
+  'Two CD4 T cells side by side: a smaller, dim resting cell at the left and a larger, bright activated cell at the right. A third cell sits far behind them.',
+  'The resting cell is gone. Red inflammatory signals spread through the space where it burst. The activated cell is untouched.',
+  'Inside the activated cell, amber viral DNA is pasted into the green chromosome in the nucleus.',
+  'The activated cell is gone. It broke into small sealed packets that faded. A violet CD8 defender cell remains.',
+  'A quiet infected cell fills the view. Amber viral DNA glows inside the green chromosome in its nucleus. Nothing marks the cell surface.'
+];
+function build3() {
+  var a = P.a, b = P.b, c = P.c, t = rt.time, ms = motionScale(), st = P.step, i, p, q;
+  var RC = S3.RC, AC = S3.AC, SC = S3.SC, sv = ease(P.s);
+  F.bg = COL.bg;
+  F.cam.p = l3([0.3, 0.3, 7.4], [SC[0], SC[1] + 0.05, SC[2] + 4.6], sv); F.cam.t = l3([0.3, 0.3, 0], SC, sv); F.cam.hw = lerp(4.1, 1.8, sv); F.cam.hh = lerp(2.0, 1.5, sv);
+  motes(COL.mote, 0.14);
+  var pulse = 0.65 + 0.35 * Math.sin(t * 4.2) * (state.reducedMotion ? 0 : 1);
+
+  /* ---- the quiet integrated cell, present the whole time, far back ---- */
+  addCell(SC, S3.SR, mix3(COL.cell, COL.bg, 0.3), mix3(COL.cellRim, COL.bg, 0.2), 0.14, { motion: 0.18, phase: 5.0 });
+  addCell(SC, 0.62, COL.nucleus, COL.nucleusRim, 0.1, { order: -1, halo: false, motion: 0.18, phase: 5.5 });
+  addRib('chrom', mModel(SC[0], SC[1], SC[2], 0.2, 0.3, 0.35), { insert: 1 });
+  addGlow(SC[0], SC[1], SC[2], 0.55, COL.amber, 0.5);                       /* provirus glow: never tied to anything that dims */
+
+  /* ---- A · resting cell ---- */
+  var ra = a.pop > 0 ? 1 - seg(a.pop, 0, 0.14) : 1;
+  if (ra > 0) {
+    var redMix = clamp(a.sens * 0.55 + (a.swell / 0.45) * 0.45, 0, 1);
+    addCell(RC, S3.RR, mix3(mix3(COL.cell, COL.bg, 0.25), COL.red, redMix * 0.5), mix3(COL.cellRim, COL.red, redMix), 0.16, { swell: a.swell, a: ra, motion: 0.35, phase: 0.7 });
+    addCell(S3.rn, 0.5, COL.nucleus, COL.nucleusRim, 0.1, { a: ra, order: -1, halo: false, motion: 0.3, phase: 1.1 });
+    addRib('chrom', mModel(S3.rn[0], S3.rn[1], S3.rn[2], 0.17, 0.5, 0.4), { insert: 0, a: ra });
+  }
+  var va0 = [-5.9, 2.2, 0.4], va1 = [RC[0] - S3.RR * 0.8, RC[1] + S3.RR * 0.62, 0.15];
+  if (a.vir > 0 && a.fuse < 1) { p = l3(va0, va1, ease(a.vir)); virion(p[0], p[1], p[2], 0.17, t * 0.4 * ms, 1 - a.fuse, 1 - a.fuse, 0); }
+  if (a.fuse > 0 && a.rna < 1) { p = l3(va1, S3.RA, ease(a.fuse)); capsid(p[0], p[1], p[2], 0.75, 0.9 * ra, 0.3, ease(a.rna)); }
+  var RA = S3.RA, ka = 0.34, mA = mModel(RA[0], RA[1], RA[2], ka, 0.3, 0), mAd = mModel(RA[0] + 0.04, RA[1] - 0.2, RA[2], ka, 0.3, 0);
+  if (a.rna > 0) addRib('rna', mA, { colA: COL.virus, r1: a.rna, a: ra * (1 - a.frag) });
+  if (a.rev > 0) addRib('cdna', mAd, { colA: COL.amber, r1: a.rev, a: ra * (1 - seg(a.frag, 0, 0.4)) });
+  if (a.rna >= 1 && a.frag <= 0) { p = mPoint(mAd, (a.rev - 0.5) * 2.0, 0.3, 0); addGlow(p[0], p[1], p[2], 0.3, a.stall > 0 ? mix3(COL.cellRim, COL.red, a.stall) : COL.cellRim, 0.6 * (a.stall > 0 && !state.reducedMotion ? 0.5 + 0.5 * Math.sin(t * 18) : 1)); }
+  var fragPos = [];
+  if (a.frag > 0 && ra > 0) {
+    for (i = 0; i < 7; i++) {
+      var fr = SETS3.frag[i], from = mPoint(mAd, (fr.u * 0.35 - 0.5) * 2.0, 0, 0), ef = ease(a.frag);
+      p = [lerp(from[0], RC[0] + fr.to[0], ef) + Math.sin(t * 0.9 + fr.ph) * 0.03 * ms, lerp(from[1], RC[1] + fr.to[1], ef) + Math.cos(t * 0.8 + fr.ph) * 0.03 * ms, lerp(from[2], RC[2] + fr.to[2], ef)];
+      fragPos.push(p);
+      addInst(F.fade, p[0], p[1], p[2], fr.dir[0], fr.dir[1], fr.dir[2], 0.03, 0.075, COL.amber, ra, 0);
+      addGlow(p[0], p[1], p[2], 0.2, COL.amber, 0.45 * ra);
+    }
+    if (a.sens > 0) {
+      for (i = 0; i < 12; i++) { var sn = SETS3.sens[i], tg = fragPos[sn.f], es = ease(a.sens); addInst(F.fade, lerp(RC[0] + sn.from[0], tg[0] + sn.off[0], es), lerp(RC[1] + sn.from[1], tg[1] + sn.off[1], es), lerp(RC[2] + sn.from[2], tg[2] + sn.off[2], es), 0, 1, 0, 0.036, 0.036, COL.red, a.sens * ra, 0); }
+      for (i = 0; i < 3; i++) { q = fragPos[i * 2]; addGlow(q[0], q[1], q[2], 0.42, COL.red, 0.75 * a.sens * ra * pulse); }
+    }
+  }
+  if (a.pop > 0 && a.pop < 1 && !state.reducedMotion) {            /* 160 cytokine flares, exponential damping */
+    var fo = Math.pow(1 - a.pop, 1.3), tr = 1 - Math.exp(-4.2 * a.pop);
+    for (i = 0; i < 160; i++) { var fl = SETS3.flare[i], rad = S3.RR * 1.42 + fl.dist * tr; addInst(F.fade, RC[0] + fl.d[0] * rad, RC[1] + fl.d[1] * rad, RC[2] + fl.d[2] * rad * 0.7, fl.d[0], fl.d[1], fl.d[2], fl.size, fl.size * 1.7, COL.red, fo, 0); }
+    addGlow(RC[0], RC[1], RC[2], 3.4, COL.red, 0.7 * (1 - seg(a.pop, 0, 0.4)));
+  }
+
+  /* ---- B and C · activated cell ---- */
+  var ca = c.out > 0 ? 1 - c.out : 1, shrink = 1 - 0.42 * ease(c.bleb), AR = S3.AR * shrink, an = [lerp(AC[0], S3.an[0], shrink), lerp(AC[1], S3.an[1], shrink), 0];
+  if (ca > 0) {
+    addCell(AC, AR, COL.cell, COL.cellRim, 0.22, { bleb: c.bleb, a: ca, motion: 1, phase: 2.2 });
+    addCell(an, 0.62 * shrink, COL.nucleus, COL.nucleusRim, 0.1, { a: ca, order: -1, halo: false, motion: 0.6, phase: 2.9 });
+    addRib('chrom', mModel(an[0], an[1], an[2], 0.21 * shrink, -0.25, 0.4), { insert: b.insert, a: ca });
+    if (b.insert > 0) addGlow(an[0], an[1], an[2], 0.55 * shrink, COL.amber, 0.5 * b.insert * ca);
+  }
+  var vb0 = [-0.9, 3.6, 0.4], vb1 = [AC[0] - S3.AR * 0.72, AC[1] + S3.AR * 0.7, 0.2], BA = S3.BA, kb = 0.36;
+  if (b.vir > 0 && b.fuse < 1) { p = l3(vb0, vb1, ease(b.vir)); virion(p[0], p[1], p[2], 0.17, t * 0.4 * ms, 1 - b.fuse, 1 - b.fuse, 0); }
+  if (b.fuse > 0 && b.rna < 1) { p = l3(vb1, BA, ease(b.fuse)); capsid(p[0], p[1], p[2], 0.75, 0.9, 0.3, ease(b.rna)); }
+  if (b.rna > 0 && b.enter < 1) addRib('rna', mModel(BA[0], BA[1], BA[2], kb, 0.3, 0), { colA: COL.virus, r1: b.rna, a: 1 - b.enter });
+  if (b.rev > 0 && b.insert < 0.85) {
+    var eb = ease(b.enter); p = l3([BA[0] + 0.04, BA[1] - 0.22, BA[2]], S3.an, eb);
+    var mB = mModel(p[0], p[1], p[2], lerp(kb, 0.21, eb), lerp(0.3, -0.25, eb), lerp(0, 0.4, eb));
+    addRib('cdna', mB, { colA: COL.amber, r1: b.rev, a: 1 - seg(b.insert, 0.1, 0.8) });
+    if (b.rev < 1) {
+      q = mPoint(mB, (b.rev - 0.5) * 2.0, 0.3, 0); addGlow(q[0], q[1], q[2], 0.3, COL.cellRim, 0.7);
+      if (!state.reducedMotion) for (i = 0; i < 10; i++) { var sp = SETS3.spark[i], ft = 1 - ((t * 0.9 + sp.ph) % 1); addGlow(q[0] + sp.d[0] * ft * 0.55, q[1] + sp.d[1] * ft * 0.55, q[2] + sp.d[2] * ft * 0.3, 0.1, COL.amber, 0.8 * (1 - ft)); }
+    }
+  }
+  /* viral proteins travel to the surface and appear on MHC class I */
+  if (c.prot > 0 && ca > 0) {
+    for (i = 0; i < 14; i++) {
+      var pt = clamp(c.prot * 1.35 - i * 0.025, 0, 1), md = SETS3.mhc[i % 8], pm = SETS3.prot[i];
+      if (pt <= 0 || pt >= 1) continue;
+      p = bez(an, [AC[0] + pm.mid[0], AC[1] + pm.mid[1], AC[2] + pm.mid[2]], [AC[0] + md[0] * AR, AC[1] + md[1] * AR, AC[2] + md[2] * AR], ease(pt));
+      addInst(F.fade, p[0], p[1], p[2], 0, 1, 0, 0.034, 0.034, COL.virus, ca, 0);
+    }
+  }
+  if (c.mhc > 0 && ca > 0) {
+    for (i = 0; i < 8; i++) {
+      var mh = SETS3.mhc[i], mr = AR + 0.05;
+      addInst(F.fade, AC[0] + mh[0] * mr, AC[1] + mh[1] * mr, AC[2] + mh[2] * mr, mh[0], mh[1], mh[2], 0.03, 0.07, COL.cellRim, c.mhc * ca, 0);
+      addInst(F.fade, AC[0] + mh[0] * (mr + 0.09), AC[1] + mh[1] * (mr + 0.09), AC[2] + mh[2] * (mr + 0.09), mh[0], mh[1], mh[2], 0.04, 0.03, COL.virus, c.mhc * ca, 0);
+      addGlow(AC[0] + mh[0] * (mr + 0.09), AC[1] + mh[1] * (mr + 0.09), AC[2] + mh[2] * (mr + 0.09), 0.24, COL.virus, 0.55 * c.mhc * ca);
+    }
+  }
+  /* CD8 cytotoxic T cell */
+  var syn = [AC[0] + S3.synDir[0] * AR, AC[1] + S3.synDir[1] * AR, AC[2] + S3.synDir[2] * AR], cdp = null;
+  if (c.cd8 > 0) {
+    cdp = l3(S3.cd8a, S3.cd8b, ease(c.cd8)); cdp[0] -= (1 - shrink) * 0.5 - c.leave * 0.5; cdp[1] += c.leave * 0.25;
+    addCell(cdp, S3.cd8r, COL.cd8, COL.cd8Rim, 0.22, { phase: 4.4, motion: 0.8 });
+    addCell(cdp, 0.5, COL.nucleus, COL.nucleusRim, 0.1, { order: -1, halo: false, phase: 4.9, motion: 0.5 });
+    if (c.dock > 0 && ca > 0) {
+      addGlow(syn[0], syn[1], syn[2], 0.5, mix3(COL.cd8Rim, COL.white, 0.5), 0.9 * c.dock * ca);
+      for (i = -1; i <= 1; i++) addInst(F.fade, lerp(cdp[0] - S3.cd8r * S3.synDir[0], syn[0], 0.5), lerp(cdp[1], syn[1], 0.5) + i * 0.09, syn[2], S3.synDir[0], S3.synDir[1], S3.synDir[2], 0.022, 0.07, COL.cd8Rim, c.dock * ca, 0);
+    }
+    if (c.stream > 0 && c.stream < 1 && !state.reducedMotion) {      /* 120 perforin / granzyme capsules on quadratic Bezier paths */
+      var en = Math.min(1, c.stream * 8) * Math.min(1, (1 - c.stream) * 8), s0 = [syn[0] + 0.06, syn[1], syn[2]];
+      for (i = 0; i < 120; i++) {
+        var sm = SETS3.stream[i], ss = (sm.ph + c.stream * 3.0) % 1, end = [AC[0] + sm.e[0] * AR * 0.96, AC[1] + sm.e[1] * AR * 0.96, AC[2] + sm.e[2] * AR * 0.96];
+        var ctl = [(s0[0] + end[0]) * 0.5 + sm.c[0], (s0[1] + end[1]) * 0.5 + sm.c[1], (s0[2] + end[2]) * 0.5 + sm.c[2]];
+        p = bez(s0, ctl, end, ss); q = bez(s0, ctl, end, Math.min(1, ss + 0.03));
+        addInst(F.fade, p[0], p[1], p[2], q[0] - p[0] + 1e-4, q[1] - p[1], q[2] - p[2], 0.018, 0.07, COL.stream, Math.sin(Math.PI * ss) * en * 0.95, 0);
+      }
+    }
+  }
+  if (c.bodies > 0 && c.bodies < 1) {                                /* 18 apoptotic bodies, fading over 1.6 s */
+    for (i = 0; i < 18; i++) { var bd = SETS3.body[i], dd = bd.dist + 0.3 * c.bodies * ms; addInst(F.fade, AC[0] + bd.d[0] * dd, AC[1] + bd.d[1] * dd, AC[2] + bd.d[2] * dd * 0.6, 0, 1, 0, bd.r, bd.r, mix3(COL.cell, COL.white, 0.35), 1 - c.bodies, 1); }
+  }
+  /* reduced motion: static direction marks that fade over 0.6 s */
+  for (i = rt.rm.length - 1; i >= 0; i--) {
+    var mk = rt.rm[i], age = (rt.time - mk.t0) / 0.6, j; if (age >= 1) { rt.rm.splice(i, 1); continue; }
+    if (mk.type === 'burst') for (j = 0; j < 12; j++) { var an2 = j / 12 * TAU; addInst(F.fade, RC[0] + Math.cos(an2) * 1.7, RC[1] + Math.sin(an2) * 1.7, RC[2], Math.cos(an2), Math.sin(an2), 0, 0.035, 0.22, COL.red, 1 - age, 0); }
+    else if (mk.type === 'stream') for (j = 1; j <= 6; j++) addInst(F.fade, lerp(S3.cd8b[0] - S3.cd8r, AC[0], j / 7), lerp(S3.cd8b[1], AC[1], j / 7), 0.2, 1, 0, 0, 0.04, 0.09, COL.stream, 1 - age, 0);
+  }
+
+  /* labels and tap target */
+  if (st === 0 && !rt.tl) { addLabel(RC[0], RC[1] - S3.RR, 0, 'resting CD4 T cell', 'c', 26); addLabel(AC[0], AC[1] - S3.AR, 0, 'activated CD4 T cell', 'c', 26); F.hit = { x: RC[0], y: RC[1], z: 0, r: S3.RR }; }
+  else if (st === 0) { if (a.frag > 0.5 && ra > 0) addLabel(RC[0], RC[1] - S3.RR, 0, a.sens > 0.3 ? 'alarm proteins on loose viral DNA' : 'loose viral DNA', 'r', 30); else if (ra <= 0) addLabel(RC[0], RC[1], 0, 'inflammation', 'r', 0); }
+  else if (st === 1) { if (!rt.tl) { addLabel(RC[0], RC[1], 0, 'burst: inflammation', 'r', 0); addLabel(AC[0], AC[1] - S3.AR, 0, 'activated CD4 T cell', 'c', 26); F.hit = { x: AC[0], y: AC[1], z: 0, r: S3.AR }; } else if (b.insert > 0.3) addLabel(an[0], an[1], 0, 'viral DNA in the chromosome', 'a', 44); }
+  else if (st === 2) {
+    if (!rt.tl) { addLabel(an[0], an[1], 0, 'viral DNA in the chromosome', 'a', 44); F.hit = { x: AC[0], y: AC[1], z: 0, r: S3.AR }; }
+    else { if (c.mhc > 0.5 && ca > 0.5) addLabel(AC[0] - 0.2, AC[1] + AR, 0, 'pieces of viral protein on the surface', 'v', -28); if (c.cd8 > 0.6 && cdp) addLabel(cdp[0], cdp[1] - S3.cd8r, 0, 'defender cell (CD8 T cell)', 'p', 26); }
+  }
+  else if (st === 3) { if (cdp && sv < 0.3) addLabel(cdp[0], cdp[1] - S3.cd8r, 0, 'defender cell (CD8 T cell)', 'p', 26); if (!rt.tl) { addLabel(SC[0], SC[1], SC[2], 'a third cell', 'c', -64); F.hit = { x: SC[0], y: SC[1], z: SC[2], r: S3.SR * 1.2 }; } }
+  else { addLabel(SC[0], SC[1] + S3.SR, SC[2], 'quiet infected cell', 'c', -18); addLabel(SC[0], SC[1], SC[2], 'viral DNA in the chromosome', 'a', 54); }
+  F.desc = DESC3[Math.min(st, 4)];
+}
+function act3() {
+  var st = P.step, a = P.a, b = P.b, c = P.c, tl = new Timeline();
+  if (st === 0) {
+    state.scene3Phase = 'resting_pyroptosis';
+    tl.add(0, 1.3, function (k) { a.vir = k; }).add(1.3, 0.5, function (k) { a.fuse = k; }).add(1.8, 0.8, function (k) { a.rna = k; })
+      .add(2.6, 1.0, function (k) { a.rev = 0.35 * ease(k); }).call(3.6, function (ff) { if (!ff) cue('stall'); }).add(3.6, 0.4, function (k) { a.stall = k; })
+      .add(4.0, 1.0, function (k) { a.frag = k; }).add(5.0, 1.2, function (k) { a.sens = k; }).add(6.2, 1.2, function (k) { a.swell = 0.45 * ease(k); })
+      .call(7.4, function (ff) { cue('pyroptosis_rupture'); if (ff || state.reducedMotion) rt.rm.push({ type: 'burst', t0: rt.time }); })
+      .add(7.4, 1.8, function (k) { a.pop = k; });
+    run(tl, function () { stepDone(0); });
+  } else if (st === 1) {
+    state.scene3Phase = 'activated_integration';
+    tl.add(0, 1.3, function (k) { b.vir = k; }).add(1.3, 0.5, function (k) { b.fuse = k; }).add(1.8, 0.7, function (k) { b.rna = k; })
+      .add(2.5, 1.4, function (k) { b.rev = k; }).add(3.9, 1.1, function (k) { b.enter = k; })
+      .call(5.0, function () { cue('chime'); }).add(5.0, 1.1, function (k) { b.insert = ease(k); });
+    run(tl, function () { stepDone(1); });
+  } else if (st === 2) {
+    state.scene3Phase = 'ctl_clearance';
+    tl.add(0, 1.6, function (k) { c.prot = k; }).add(1.6, 0.8, function (k) { c.mhc = k; }).add(2.0, 1.8, function (k) { c.cd8 = k; })
+      .call(3.35, function (ff) { cue('ctl_clearance'); if (ff || state.reducedMotion) rt.rm.push({ type: 'stream', t0: rt.time }); })
+      .add(3.8, 0.5, function (k) { c.dock = k; }).add(4.3, 2.2, function (k) { c.stream = k; }).add(4.8, 1.8, function (k) { c.bleb = k; })
+      .call(6.6, function (ff) { if (!ff) cue('dissipate'); }).add(6.6, 0.3, function (k) { c.out = k; }).add(6.6, 1.6, function (k) { c.bodies = k; }).add(7.0, 1.2, function (k) { c.leave = ease(k); });
+    run(tl, function () { stepDone(2); });
+  } else if (st === 3) {
+    state.scene3Phase = 'silent_survivor';
+    tl.add(0, 1.6, function (k) { P.s = k; });
+    run(tl, function () { stepDone(3); });
+  }
+}
+
+/* ---------- scene set-up and dispatch ---------- */
+function initScene(n) {
+  state.scene = n; state.perspective = 'virus'; state.scene3Phase = 'idle'; rt.tl = null; rt.drag = null; rt.rm.length = 0;
+  if (n === 1) P = { step: 0, vx: -2.7, vy: 0.55, vrot: 2.44, lock1: 0, lock2: 0, fuse: 0, done: false };
+  else if (n === 2) P = { step: 0, uncoat: 0, nt: 0, rev: 0, enter: 0, insert: 0, done: false };
+  else P = { step: 0, s: 0, done: false, a: { vir: 0, fuse: 0, rna: 0, rev: 0, stall: 0, frag: 0, sens: 0, swell: 0, pop: 0 }, b: { vir: 0, fuse: 0, rna: 0, rev: 0, enter: 0, insert: 0 }, c: { prot: 0, mhc: 0, cd8: 0, dock: 0, stream: 0, bleb: 0, out: 0, bodies: 0, leave: 0 } };
+}
+function buildFrame() { resetF(); if (state.scene === 1) build1(); else if (state.scene === 2) build2(); else build3(); }
+function act() { if (rt.tl || P.done) return; if (state.scene === 1) act1(); else if (state.scene === 2) act2(); else act3(); }
+
+/* ---------- compact WebGL renderer (WebGL2, or WebGL1 with instanced arrays) ---------- */
+var FOVY = 40 * Math.PI / 180;
+var view = { w: 2, h: 2, dpr: 1, vp: null, eye: [0, 0, 6], right: [1, 0, 0], up: [0, 1, 0], fwd: [0, 0, -1], f: 1, aspect: 1, fovy: FOVY };
+function computeCamera() {
+  var aspect = view.w / Math.max(1, view.h), fovy = FOVY, th = Math.tan(fovy / 2), t = F.cam.t;
+  /* each scene names the half-width and half-height it needs around its target; the camera backs off just far
+     enough to fit both, so a wide iPad stage and a narrow phone stage both frame the action */
+  var dir = norm3([F.cam.p[0] - t[0], F.cam.p[1] - t[1], F.cam.p[2] - t[2]]), d = Math.max(F.cam.hh / th, F.cam.hw / (th * aspect));
+  var e = [t[0] + dir[0] * d, t[1] + dir[1] * d, t[2] + dir[2] * d];
+  var proj = mPerspective(fovy, aspect, 0.1, 80), v = mLookAt(e, t, [0, 1, 0]);
+  view.vp = mMul(proj, v); view.eye = e; view.aspect = aspect; view.fovy = fovy; view.f = 1 / Math.tan(fovy / 2);
+  view.fwd = norm3([t[0] - e[0], t[1] - e[1], t[2] - e[2]]); view.right = norm3(cross(view.fwd, [0, 1, 0])); view.up = cross(view.right, view.fwd);
+}
+/* world point to CSS pixels on the stage; s is pixels per world unit at that depth */
+function project(x, y, z) {
+  var c = mPoint(view.vp, x, y, z), w = c[3] <= 0.0001 ? 0.0001 : c[3];
+  return { x: (c[0] / w * 0.5 + 0.5) * view.w, y: (1 - (c[1] / w * 0.5 + 0.5)) * view.h, s: view.f * view.h * 0.5 / w, ok: c[3] > 0.05 };
+}
+/* stage pixel to a world point on the plane z = z0 */
+function unproject(px, py, z0) {
+  var nx = (px / view.w) * 2 - 1, ny = 1 - (py / view.h) * 2, th = Math.tan(view.fovy / 2);
+  var d = [view.fwd[0] + view.right[0] * nx * th * view.aspect + view.up[0] * ny * th, view.fwd[1] + view.right[1] * nx * th * view.aspect + view.up[1] * ny * th, view.fwd[2] + view.right[2] * nx * th * view.aspect + view.up[2] * ny * th];
+  var k = (z0 - view.eye[2]) / (d[2] || -1e-6);
+  return [view.eye[0] + d[0] * k, view.eye[1] + d[1] * k, z0];
+}
+
+var FS_HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
+/* Fresnel rim-lit membrane (spec 5.1): CD4 host cells, the CD8 cell, nuclei and the viral envelope */
+var VS_MEM = [
+  'attribute vec3 aPos;',
+  'uniform mat4 uVP; uniform vec4 uCenterR;',
+  'uniform float uTimeV; uniform float uMotionV; uniform float uSwell; uniform float uBleb;',
+  'varying vec3 vNormalWorld; varying vec3 vPosWorld;',
+  'void main(){',
+  '  vec3 position = aPos; vec3 normal = aPos;',
+  '  float wave = sin(position.x * 3.2 + uTimeV * 1.4) * cos(position.y * 2.9 + uTimeV * 1.1) + 0.5 * sin(position.z * 4.5 - uTimeV * 1.7);',
+  '  float bleb = uBleb * 0.28 * sin(position.x * 7.5) * sin(position.y * 7.5) * sin(position.z * 7.5);',
+  '  vec3 displaced = position * (1.0 + uSwell) + normal * (wave * 0.045 * uMotionV + bleb);',
+  '  vec3 worldPos = uCenterR.xyz + displaced * uCenterR.w;',
+  '  vPosWorld = worldPos; vNormalWorld = normal;',
+  '  gl_Position = uVP * vec4(worldPos, 1.0);',
+  '}'].join('\n');
+var FS_MEM = FS_HEAD + [
+  'uniform vec3 uBaseColor; uniform vec3 uRimColor; uniform float uRimPower; uniform float uOpacity; uniform float uAlpha; uniform vec3 uCam;',
+  'varying vec3 vNormalWorld; varying vec3 vPosWorld;',
+  'void main(){',
+  '  vec3 N = normalize(vNormalWorld); vec3 V = normalize(uCam - vPosWorld);',
+  '  float fresnel = pow(1.0 - max(dot(N, V), 0.0), uRimPower);',
+  '  vec3 color = mix(uBaseColor * 0.35, uRimColor * 1.45, fresnel);',
+  '  float alpha = clamp(uOpacity + fresnel * 0.78, 0.0, 0.95);',
+  '  gl_FragColor = vec4(color, alpha * uAlpha);',
+  '}'].join('\n');
+/* emissive chromatin and provirus ribbon (spec 5.1). aUM = (u along the helix, provirus mask). */
+var VS_RIB = [
+  'attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUM;',
+  'uniform mat4 uVP; uniform mat4 uModel;',
+  'uniform float uInsert; uniform float uMid; uniform float uGapHalf; uniform float uTimeV; uniform float uWob;',
+  'varying vec3 vN; varying vec3 vW; varying vec2 vUM;',
+  'void main(){',
+  '  vec3 p = aPos;',
+  '  if (aUM.y > 0.5) { p.x = uMid + (p.x - uMid) * uInsert; }',
+  '  else { p.x += sign(uMid - p.x) * uGapHalf * (1.0 - uInsert); }',
+  '  p.y += sin(p.x * 1.1 + uTimeV * 0.7) * 0.06 * uWob; p.z += cos(p.x * 0.9 + uTimeV * 0.5) * 0.05 * uWob;',
+  '  vec4 w = uModel * vec4(p, 1.0);',
+  '  vW = w.xyz; vN = (uModel * vec4(aNor, 0.0)).xyz; vUM = aUM;',
+  '  gl_Position = uVP * w;',
+  '}'].join('\n');
+var FS_RIB = FS_HEAD + [
+  'uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uCam;',
+  'uniform float uTime; uniform float uMotionScale; uniform float uHost; uniform float uAlpha; uniform float uR0; uniform float uR1; uniform float uInsertF;',
+  'varying vec3 vN; varying vec3 vW; varying vec2 vUM;',
+  'void main(){',
+  '  if (vUM.x < uR0 || vUM.x > uR1) discard;',
+  '  float m = vUM.y;',
+  '  if (m > 0.02 && uInsertF < 0.02) discard;',
+  '  vec3 N = normalize(vN); vec3 V = normalize(uCam - vW);',
+  '  float ndv = abs(dot(N, V));',
+  '  float pulse = mix(0.88, 0.78 + 0.22 * sin(vUM.x * 16.0 - uTime * 2.6 * uMotionScale), uMotionScale);',
+  '  vec3 base = mix(uColA, uColB, m);',
+  '  float emHost = uHost * pulse;',
+  '  float emProv = max(0.90, pulse * 1.12);',       /* Gate 1: integrated provirus never drops below 0.90 */
+  '  float em = mix(emHost, emProv, step(0.5, m));',
+  '  vec3 col = base * (0.42 + 0.68 * ndv) * em + base * pow(1.0 - ndv, 2.0) * 0.22;',
+  '  gl_FragColor = vec4(col, uAlpha);',
+  '}'].join('\n');
+/* instanced ellipsoids: spikes, receptors, cDNA fragments, sensors, cytokine flares, perforin/granzyme capsules, apoptotic bodies */
+var VS_INS = [
+  'attribute vec3 aPos;',
+  'attribute vec3 iPos; attribute vec3 iDir; attribute vec3 iSize; attribute vec4 iColor;',
+  'uniform mat4 uVP;',
+  'varying vec3 vN; varying vec3 vW; varying vec4 vC; varying float vMode;',
+  'void main(){',
+  '  vec3 d = normalize(iDir + vec3(0.00001, 0.0, 0.0));',
+  '  vec3 up = abs(d.y) < 0.95 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);',
+  '  vec3 a = normalize(cross(up, d)); vec3 b = cross(d, a);',
+  '  vec3 w = iPos + a * (aPos.x * iSize.x) + b * (aPos.y * iSize.x) + d * (aPos.z * iSize.y);',
+  '  vN = normalize(a * (aPos.x / iSize.x) + b * (aPos.y / iSize.x) + d * (aPos.z / iSize.y));',
+  '  vW = w; vC = iColor; vMode = iSize.z;',
+  '  gl_Position = uVP * vec4(w, 1.0);',
+  '}'].join('\n');
+var FS_INS = FS_HEAD + [
+  'uniform vec3 uCam;',
+  'varying vec3 vN; varying vec3 vW; varying vec4 vC; varying float vMode;',
+  'void main(){',
+  '  vec3 N = normalize(vN); vec3 V = normalize(uCam - vW);',
+  '  float ndv = max(dot(N, V), 0.0); float fres = pow(1.0 - ndv, 2.2);',
+  '  vec3 col; float a;',
+  '  if (vMode < 0.5) { col = vC.rgb * (0.6 + 0.4 * ndv) + vC.rgb * fres * 0.6; a = vC.a; }',
+  '  else { col = mix(vC.rgb * 0.35, vC.rgb * 1.4, fres); a = vC.a * clamp(0.2 + fres * 0.78, 0.0, 0.95); }',
+  '  gl_FragColor = vec4(col, a);',
+  '}'].join('\n');
+/* analytical glow halo: billboard with exponential radial falloff, additive, no post-processing (spec 5.1) */
+var VS_GLO = [
+  'attribute vec2 aCorner;',
+  'attribute vec4 iPosSize; attribute vec4 iColor;',
+  'uniform mat4 uVP; uniform vec3 uRight; uniform vec3 uUp;',
+  'varying vec2 vUv; varying vec4 vC;',
+  'void main(){',
+  '  vec3 w = iPosSize.xyz + (uRight * aCorner.x + uUp * aCorner.y) * iPosSize.w;',
+  '  vUv = aCorner * 0.5 + 0.5; vC = iColor;',
+  '  gl_Position = uVP * vec4(w, 1.0);',
+  '}'].join('\n');
+var FS_GLO = FS_HEAD + [
+  'varying vec2 vUv; varying vec4 vC;',
+  'void main(){',
+  '  vec2 d = vUv * 2.0 - 1.0;',
+  '  float falloff = exp(-dot(d, d) * 4.2);',
+  '  gl_FragColor = vec4(vC.rgb * vC.a * falloff, falloff);',
+  '}'].join('\n');
+
+function sphereMesh(nx, ny) {
+  var pos = [], idx = [], i, j;
+  for (j = 0; j <= ny; j++) { var v = j / ny * Math.PI; for (i = 0; i <= nx; i++) { var u = i / nx * TAU; pos.push(Math.sin(v) * Math.cos(u), Math.cos(v), Math.sin(v) * Math.sin(u)); } }
+  for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }   /* outward-facing, counter-clockwise */
+  return { pos: new Float32Array(pos), idx: new Uint16Array(idx) };
+}
+/* double (or single) helix tube with base-pair rungs. vertex = pos3, normal3, u, mask */
+function helixMesh(def) {
+  var v = [], idx = [], RAD = 6, s, i, j;
+  function maskAt(u) { return def.mask && u >= def.mask[0] - 1e-6 && u <= def.mask[1] + 1e-6 ? 1 : 0; }
+  for (s = 0; s < def.strands; s++) {
+    var base = v.length / 8;
+    for (i = 0; i <= def.segs; i++) {
+      var u = i / def.segs, th = TAU * def.turns * u + s * Math.PI + def.phase, ct = Math.cos(th), sn = Math.sin(th);
+      var c = [(u - 0.5) * def.len, def.r * ct, def.r * sn], tg = norm3([def.len, -def.r * sn * TAU * def.turns, def.r * ct * TAU * def.turns]);
+      var n1 = [0, ct, sn], n2 = cross(tg, n1), m = maskAt(u);
+      for (j = 0; j < RAD; j++) { var a = j / RAD * TAU, ca = Math.cos(a), sa = Math.sin(a), n = [n1[0] * ca + n2[0] * sa, n1[1] * ca + n2[1] * sa, n1[2] * ca + n2[2] * sa]; v.push(c[0] + n[0] * def.tube, c[1] + n[1] * def.tube, c[2] + n[2] * def.tube, n[0], n[1], n[2], u, m); }
+    }
+    for (i = 0; i < def.segs; i++) for (j = 0; j < RAD; j++) { var p0 = base + i * RAD + j, p1 = base + i * RAD + (j + 1) % RAD, p2 = p0 + RAD, p3 = p1 + RAD; idx.push(p0, p2, p1, p1, p2, p3); }
+  }
+  for (i = 0; i < def.rungs; i++) {
+    var ur = (i + 0.5) / def.rungs, tr = TAU * def.turns * ur + def.phase, ax = [0, Math.cos(tr), Math.sin(tr)], e1 = [1, 0, 0], e2 = cross(ax, e1), mr = maskAt(ur), b0 = v.length / 8, x = (ur - 0.5) * def.len, rr = def.tube * 0.55, e;
+    for (e = 0; e < 2; e++) { var rad = (e === 0 ? -1 : 1) * def.r; for (j = 0; j < 4; j++) { var a2 = j / 4 * TAU, nn = [e1[0] * Math.cos(a2) + e2[0] * Math.sin(a2), e1[1] * Math.cos(a2) + e2[1] * Math.sin(a2), e1[2] * Math.cos(a2) + e2[2] * Math.sin(a2)]; v.push(x + nn[0] * rr, ax[1] * rad + nn[1] * rr, ax[2] * rad + nn[2] * rr, nn[0], nn[1], nn[2], ur, mr); } }
+    for (j = 0; j < 4; j++) { var q0 = b0 + j, q1 = b0 + (j + 1) % 4, q2 = q0 + 4, q3 = q1 + 4; idx.push(q0, q2, q1, q1, q2, q3); }
+  }
+  return { v: new Float32Array(v), idx: new Uint16Array(idx) };
+}
+
+function createGL(canvas) {
+  var opts = { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }, gl = null, v2 = false;
+  try { gl = canvas.getContext('webgl2', opts); v2 = !!gl; if (!gl) gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts); } catch (e) { gl = null; }
+  if (!gl) return null;
+  var ext = null;
+  if (!v2) { ext = gl.getExtension('ANGLE_instanced_arrays'); if (!ext) return null; }
+  function divisor(l, d) { if (v2) gl.vertexAttribDivisor(l, d); else ext.vertexAttribDivisorANGLE(l, d); }
+  function drawElInst(count, n) { if (v2) gl.drawElementsInstanced(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0, n); else ext.drawElementsInstancedANGLE(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0, n); }
+  function drawArrInst(count, n) { if (v2) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, count, n); else ext.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP, 0, count, n); }
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); return s; }
+  function prog(vs, fs, attrs) {
+    var p = gl.createProgram(), i; gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    for (i = 0; i < attrs.length; i++) gl.bindAttribLocation(p, i, attrs[i]);
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (i = 0; i < n; i++) { var info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
+    return { p: p, u: u };
+  }
+  function buf(target, data, usage) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage || gl.STATIC_DRAW); return b; }
+  var pMem, pRib, pIns, pGlo;
+  try {
+    pMem = prog(VS_MEM, FS_MEM, ['aPos']);
+    pRib = prog(VS_RIB, FS_RIB, ['aPos', 'aNor', 'aUM']);
+    pIns = prog(VS_INS, FS_INS, ['aPos', 'iPos', 'iDir', 'iSize', 'iColor']);
+    pGlo = prog(VS_GLO, FS_GLO, ['aCorner', 'iPosSize', 'iColor']);
+  } catch (e) { rt.fallbackReason = 'shader: ' + e.message; return null; }
+  var sHi = sphereMesh(48, 32), sLo = sphereMesh(10, 7);
+  var bHi = buf(gl.ARRAY_BUFFER, sHi.pos), iHi = buf(gl.ELEMENT_ARRAY_BUFFER, sHi.idx);
+  var bLo = buf(gl.ARRAY_BUFFER, sLo.pos), iLo = buf(gl.ELEMENT_ARRAY_BUFFER, sLo.idx);
+  var bQuad = buf(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+  var meshes = {}, name;
+  for (name in HELIX) { var hm = helixMesh(HELIX[name]); meshes[name] = { vb: buf(gl.ARRAY_BUFFER, hm.v), ib: buf(gl.ELEMENT_ARRAY_BUFFER, hm.idx), n: hm.idx.length, def: HELIX[name] }; }
+  var MAXI = 720, instData = new Float32Array(MAXI * 13), bInst = buf(gl.ARRAY_BUFFER, instData, gl.DYNAMIC_DRAW);
+  var MAXG = 320, gloData = new Float32Array(MAXG * 8), bGlo = buf(gl.ARRAY_BUFFER, gloData, gl.DYNAMIC_DRAW);
+  var enabled = [false, false, false, false, false, false];
+  function attrs(n) { for (var i = 0; i < 6; i++) { if (i < n && !enabled[i]) { gl.enableVertexAttribArray(i); enabled[i] = true; } else if (i >= n && enabled[i]) { gl.disableVertexAttribArray(i); enabled[i] = false; } divisor(i, 0); } }
+  var lost = false;
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; fallbackTo2D('WebGL context lost'); }, false);
+
+  function drawInst(arr, calls) {
+    var n = Math.min(MAXI, arr.length / 13); if (!n) return 0;
+    instData.set(arr.length > MAXI * 13 ? arr.slice(0, MAXI * 13) : arr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bInst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, instData.subarray(0, n * 13));
+    attrs(5);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 52, 0); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 52, 12); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 52, 24); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 52, 36);
+    divisor(1, 1); divisor(2, 1); divisor(3, 1); divisor(4, 1);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bLo); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iLo);
+    drawElInst(sLo.idx.length, n);
+    divisor(1, 0); divisor(2, 0); divisor(3, 0); divisor(4, 0);
+    return 1;
+  }
+  return {
+    kind: v2 ? 'WebGL2' : 'WebGL1',
+    isLost: function () { return lost; },
+    render: function () {
+      if (lost) return;
+      var W = canvas.width, H = canvas.height, i, calls = 0, t = rt.time, ms = motionScale(), eye = view.eye;
+      gl.viewport(0, 0, W, H); gl.clearColor(F.bg[0], F.bg[1], F.bg[2], 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE);
+      /* 1 · ribbons: chromatin, provirus, viral RNA, viral DNA */
+      if (F.ribs.length) {
+        gl.useProgram(pRib.p); gl.uniformMatrix4fv(pRib.u.uVP, false, view.vp); gl.uniform3f(pRib.u.uCam, eye[0], eye[1], eye[2]);
+        gl.uniform1f(pRib.u.uTime, t); gl.uniform1f(pRib.u.uTimeV, t * ms); gl.uniform1f(pRib.u.uMotionScale, ms);
+        attrs(3);
+        for (i = 0; i < F.ribs.length; i++) {
+          var r = F.ribs[i], me = meshes[r.mesh], d = me.def;
+          gl.uniformMatrix4fv(pRib.u.uModel, false, r.m);
+          gl.uniform3f(pRib.u.uColA, r.colA[0], r.colA[1], r.colA[2]); gl.uniform3f(pRib.u.uColB, r.colB[0], r.colB[1], r.colB[2]);
+          gl.uniform1f(pRib.u.uHost, r.host); gl.uniform1f(pRib.u.uAlpha, r.a); gl.uniform1f(pRib.u.uR0, r.r0); gl.uniform1f(pRib.u.uR1, r.r1);
+          gl.uniform1f(pRib.u.uInsert, d.mask ? r.insert : 1); gl.uniform1f(pRib.u.uInsertF, d.mask ? r.insert : 1);
+          gl.uniform1f(pRib.u.uMid, d.mask ? ((d.mask[0] + d.mask[1]) * 0.5 - 0.5) * d.len : 0); gl.uniform1f(pRib.u.uGapHalf, d.mask ? (d.mask[1] - d.mask[0]) * 0.5 * d.len : 0);
+          gl.uniform1f(pRib.u.uWob, r.wob * ms);
+          gl.bindBuffer(gl.ARRAY_BUFFER, me.vb); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 24);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, me.ib); gl.drawElements(gl.TRIANGLES, me.n, gl.UNSIGNED_SHORT, 0); calls++;
+        }
+      }
+      /* 2 · instanced ellipsoids: solid first (writes depth), then fading ones */
+      gl.useProgram(pIns.p); gl.uniformMatrix4fv(pIns.u.uVP, false, view.vp); gl.uniform3f(pIns.u.uCam, eye[0], eye[1], eye[2]);
+      calls += drawInst(F.solid);
+      gl.depthMask(false);
+      calls += drawInst(F.fade);
+      /* 3 · membranes, far to near, front faces only; then a thin additive halo at 1.04x */
+      if (F.cells.length) {
+        var cs = F.cells;
+        for (i = 0; i < cs.length; i++) { var c0 = cs[i], dx = c0.x - eye[0], dy = c0.y - eye[1], dz = c0.z - eye[2]; c0.dist = Math.sqrt(dx * dx + dy * dy + dz * dz) - c0.order * 0.01 - c0.r * 0.0001; }
+        cs.sort(function (a, b) { return b.dist - a.dist; });
+        gl.useProgram(pMem.p); gl.uniformMatrix4fv(pMem.u.uVP, false, view.vp); gl.uniform3f(pMem.u.uCam, eye[0], eye[1], eye[2]);
+        attrs(1); gl.bindBuffer(gl.ARRAY_BUFFER, bHi); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iHi);
+        gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+        for (i = 0; i < cs.length; i++) {
+          var c = cs[i];
+          gl.uniform1f(pMem.u.uTimeV, t * c.motion + c.phase * 10.0); gl.uniform1f(pMem.u.uMotionV, ms); gl.uniform1f(pMem.u.uSwell, c.swell); gl.uniform1f(pMem.u.uBleb, c.bleb);
+          gl.uniform3f(pMem.u.uBaseColor, c.base[0], c.base[1], c.base[2]); gl.uniform3f(pMem.u.uRimColor, c.rim[0], c.rim[1], c.rim[2]);
+          gl.uniform1f(pMem.u.uRimPower, c.rimPow); gl.uniform1f(pMem.u.uOpacity, c.op); gl.uniform1f(pMem.u.uAlpha, c.a);
+          gl.uniform4f(pMem.u.uCenterR, c.x, c.y, c.z, c.r);
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.drawElements(gl.TRIANGLES, sHi.idx.length, gl.UNSIGNED_SHORT, 0); calls++;
+          if (c.halo) {
+            gl.uniform4f(pMem.u.uCenterR, c.x, c.y, c.z, c.r * 1.04); gl.uniform1f(pMem.u.uOpacity, 0.0); gl.uniform1f(pMem.u.uAlpha, c.a * 0.35);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.drawElements(gl.TRIANGLES, sHi.idx.length, gl.UNSIGNED_SHORT, 0); calls++;
+          }
+        }
+        gl.disable(gl.CULL_FACE);
+      }
+      /* 4 · analytical glow halos, additive */
+      var ng = Math.min(MAXG, F.glows.length / 8);
+      if (ng) {
+        gloData.set(F.glows.length > MAXG * 8 ? F.glows.slice(0, MAXG * 8) : F.glows);
+        gl.disable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
+        gl.useProgram(pGlo.p); gl.uniformMatrix4fv(pGlo.u.uVP, false, view.vp); gl.uniform3f(pGlo.u.uRight, view.right[0], view.right[1], view.right[2]); gl.uniform3f(pGlo.u.uUp, view.up[0], view.up[1], view.up[2]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bGlo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, gloData.subarray(0, ng * 8));
+        attrs(3);
+        gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 32, 16); divisor(1, 1); divisor(2, 1);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bQuad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        drawArrInst(4, ng); calls++;
+        divisor(1, 0); divisor(2, 0);
+      }
+      gl.depthMask(true);
+      rt.calls = calls; rt.instCount = (F.solid.length + F.fade.length) / 13;
+    }
+  };
+}
+
+/* ---------- procedural 2D Canvas renderer: the fallback when WebGL is missing, lost, or under 15 fps ----------
+   Draws the same frame description as the WebGL renderer, with the same camera, so every control and
+   every Gate 1 visual (amber provirus resident and glowing in emerald chromatin) is preserved. */
+function rgba(c, a) { return 'rgba(' + ((c[0] * 255) | 0) + ',' + ((c[1] * 255) | 0) + ',' + ((c[2] * 255) | 0) + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
+function create2D(canvas) {
+  var ctx = canvas.getContext('2d'); if (!ctx) return null;
+  function ribbon(r) {
+    var def = HELIX[r.mesh], n = Math.max(24, def.segs >> 1), s, i, k = view.dpr, masked, pass;
+    var u0 = Math.max(0, r.r0), u1 = Math.min(1, r.r1); if (u1 <= u0) return;
+    var ins = def.mask ? r.insert : 1, ms = motionScale(), t = rt.time * ms, wob = r.wob * ms;
+    function pt(sIdx, u) {
+      var p = helixPoint(def, sIdx, u, ins);
+      p[1] += Math.sin(p[0] * 1.1 + t * 0.7) * 0.06 * wob; p[2] += Math.cos(p[0] * 0.9 + t * 0.5) * 0.05 * wob;
+      var w = mPoint(r.m, p[0], p[1], p[2]); return project(w[0], w[1], w[2]);
+    }
+    var scale = Math.sqrt(r.m[0] * r.m[0] + r.m[1] * r.m[1] + r.m[2] * r.m[2]);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* pass 0: host colour (or the whole ribbon when there is no provirus segment); pass 1: provirus segment */
+    for (pass = 0; pass < (def.mask ? 2 : 1); pass++) {
+      if (pass === 1 && ins < 0.02) break;
+      var a0 = pass === 1 ? Math.max(u0, def.mask[0]) : u0, a1 = pass === 1 ? Math.min(u1, def.mask[1]) : u1; if (a1 <= a0) continue;
+      var col = pass === 1 ? r.colB : r.colA;
+      /* Gate 1: the provirus segment is drawn at an emissive floor of 0.90 whatever the host value is */
+      var em = pass === 1 ? Math.max(0.9, 1) : r.host * 0.88, mid = pt(0, (a0 + a1) * 0.5), lw = Math.max(1.2, def.tube * 2 * scale * mid.s) * k;
+      if (def.rungs) {
+        ctx.strokeStyle = rgba(col, 0.5 * em * r.a); ctx.lineWidth = Math.max(1, lw * 0.5); ctx.beginPath();
+        for (i = 0; i < def.rungs; i++) { var ur = (i + 0.5) / def.rungs; if (ur < a0 || ur > a1) continue; if (pass === 0 && def.mask && ur >= def.mask[0] && ur <= def.mask[1]) continue; var q0 = pt(0, ur), q1 = pt(1, ur); ctx.moveTo(q0.x * k, q0.y * k); ctx.lineTo(q1.x * k, q1.y * k); }
+        ctx.stroke();
+      }
+      for (s = 0; s < def.strands; s++) {
+        ctx.strokeStyle = rgba(col, em * r.a); ctx.lineWidth = lw; ctx.beginPath(); var pen = false;
+        for (i = 0; i <= n; i++) {
+          var u = a0 + (a1 - a0) * i / n; masked = def.mask && u > def.mask[0] && u < def.mask[1];
+          if (pass === 0 && masked) { pen = false; continue; }
+          var p = pt(s, u); if (!pen) { ctx.moveTo(p.x * k, p.y * k); pen = true; } else ctx.lineTo(p.x * k, p.y * k);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+  function insts(arr) {
+    var k = view.dpr, i;
+    ctx.lineCap = 'round';
+    for (i = 0; i < arr.length; i += 13) {
+      var x = arr[i], y = arr[i + 1], z = arr[i + 2], dx = arr[i + 3], dy = arr[i + 4], dz = arr[i + 5], rad = arr[i + 6], len = arr[i + 7], mode = arr[i + 8], a = arr[i + 12];
+      var dl = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, p = project(x, y, z); if (!p.ok) continue;
+      var col = [arr[i + 9], arr[i + 10], arr[i + 11]], rp = Math.max(0.8, rad * p.s) * k;
+      if (mode > 0.5) {                       /* translucent Fresnel body: soft disc with a bright rim */
+        ctx.fillStyle = rgba(col, 0.18 * a); ctx.strokeStyle = rgba(col, 0.75 * a); ctx.lineWidth = Math.max(1, rp * 0.16);
+        ctx.beginPath(); ctx.ellipse(p.x * k, p.y * k, Math.max(rp, len * p.s * k), rp, Math.atan2(-dy, dx), 0, TAU); ctx.fill(); ctx.stroke();
+      } else {
+        var ext = Math.max(0, len - rad), a0 = project(x - dx / dl * ext, y - dy / dl * ext, z - dz / dl * ext), a1 = project(x + dx / dl * ext, y + dy / dl * ext, z + dz / dl * ext);
+        ctx.strokeStyle = rgba(col, a); ctx.lineWidth = rp * 2; ctx.beginPath(); ctx.moveTo(a0.x * k, a0.y * k); ctx.lineTo(a1.x * k + 0.01, a1.y * k); ctx.stroke();
+      }
+    }
+  }
+  return {
+    kind: '2D canvas',
+    isLost: function () { return false; },
+    render: function () {
+      var W = canvas.width, H = canvas.height, k = view.dpr, i, t = rt.time, ms = motionScale();
+      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = rgba(F.bg, 1); ctx.fillRect(0, 0, W, H);
+      for (i = 0; i < F.ribs.length; i++) ribbon(F.ribs[i]);
+      insts(F.solid); insts(F.fade);
+      var cs = F.cells, eye = view.eye;
+      for (i = 0; i < cs.length; i++) { var c0 = cs[i], dx = c0.x - eye[0], dy = c0.y - eye[1], dz = c0.z - eye[2]; c0.dist = Math.sqrt(dx * dx + dy * dy + dz * dz) - c0.order * 0.01 - c0.r * 0.0001; }
+      cs.sort(function (a, b) { return b.dist - a.dist; });
+      for (i = 0; i < cs.length; i++) {
+        var c = cs[i], p = project(c.x, c.y, c.z); if (!p.ok) continue;
+        var wob = 1 + Math.sin(t * c.motion * 1.4 + c.phase * 10) * 0.012 * ms, rp = c.r * (1 + c.swell) * p.s * k * wob, cx = p.x * k, cy = p.y * k;
+        if (rp < 0.5) continue;
+        var g = ctx.createRadialGradient(cx, cy, rp * 0.2, cx, cy, rp);
+        g.addColorStop(0, rgba([c.base[0] * 0.35, c.base[1] * 0.35, c.base[2] * 0.35], c.op * c.a));
+        g.addColorStop(0.72, rgba([c.base[0] * 0.5, c.base[1] * 0.5, c.base[2] * 0.5], (c.op + 0.08) * c.a));
+        g.addColorStop(0.93, rgba(c.rim, 0.55 * c.a));
+        g.addColorStop(1, rgba(c.rim, 0.9 * c.a));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rp, 0, TAU); ctx.fill();
+        if (c.bleb > 0.02) {                   /* apoptotic blebbing: small rim-lit bulges on the outline */
+          ctx.strokeStyle = rgba(c.rim, 0.8 * c.a); ctx.fillStyle = rgba(c.base, 0.16 * c.a); ctx.lineWidth = Math.max(1, rp * 0.03);
+          for (var j = 0; j < 9; j++) { var an = j / 9 * TAU + c.phase, br = rp * 0.2 * c.bleb * (0.6 + 0.4 * Math.sin(j * 2.3)); ctx.beginPath(); ctx.arc(cx + Math.cos(an) * rp * 0.96, cy + Math.sin(an) * rp * 0.96, br, 0, TAU); ctx.fill(); ctx.stroke(); }
+        }
+      }
+      ctx.globalCompositeOperation = 'lighter';
+      var gl2 = F.glows;
+      for (i = 0; i < gl2.length; i += 8) {
+        var q = project(gl2[i], gl2[i + 1], gl2[i + 2]); if (!q.ok) continue;
+        var gr = gl2[i + 3] * q.s * k, col = [gl2[i + 4], gl2[i + 5], gl2[i + 6]], kk = gl2[i + 7]; if (gr < 0.6) continue;
+        var gg = ctx.createRadialGradient(q.x * k, q.y * k, 0, q.x * k, q.y * k, gr);
+        gg.addColorStop(0, rgba(col, Math.min(1, kk))); gg.addColorStop(0.35, rgba(col, Math.min(1, kk) * 0.45)); gg.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = gg; ctx.fillRect(q.x * k - gr, q.y * k - gr, gr * 2, gr * 2);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      rt.calls = 0; rt.instCount = (F.solid.length + F.fade.length) / 13;
+    }
+  };
+}
+
+/* ---------- interface: controls, focus, live regions, pointer input, render loop, frame-rate watchdog ---------- */
+var stage, canvas, fadeEl, labelPool = [], params = {};
+(function () { var q = (window.location.search || '').replace(/^\?/, '').split('&'); for (var i = 0; i < q.length; i++) { var kv = q[i].split('='); if (kv[0]) params[kv[0]] = kv[1] === undefined ? '1' : kv[1]; } })();
+
+function cue(name) { audioSystem.playCue(name); }
+function announce(text) { var el = $('sr-scene-live'); el.textContent = ''; window.setTimeout(function () { el.textContent = text; }, 60); }
+function fadeJump(fn) { fadeEl.classList.add('on'); window.setTimeout(function () { fn(); window.setTimeout(function () { fadeEl.classList.remove('on'); }, 30); }, 175); }
+function run(tl, after) {
+  tl.onDone = after; rt.tl = tl; refreshUI();
+  if (state.reducedMotion) { rt.jumping = true; fadeJump(function () { rt.jumping = false; if (rt.tl !== tl) return; tl.fastForward(); finishTL(); }); }
+}
+function finishTL() { var tl = rt.tl; rt.tl = null; if (tl && tl.onDone) tl.onDone(); refreshUI(); }
+function stepDone(idx) {
+  var sc = TXT[state.scene], s = sc.steps[idx];
+  P.step = idx + 1; rt.lastDone = s.done;
+  if (P.step >= sc.steps.length) { P.done = true; audioSystem.setHum(false); }
+  announce(s.say || s.done); refreshUI();
+  if (P.done && state.audioActive) audioSystem.playTeachingSentence(state.scene, sc.teach);
+}
+function refreshUI() {
+  var n = state.scene, sc = TXT[n], act = $('act'), busy = !!rt.tl, hadFocus = document.activeElement === act;
+  $('count').textContent = 'Scene ' + n + ' of ' + STAGE_SCENES;
+  $('scene-heading').textContent = sc.heading;
+  $('teach').textContent = sc.teach;
+  $('tags').textContent = sc.tags;
+  $('prompt').textContent = P.done ? sc.line : sc.steps[P.step].prompt;
+  $('prompt').className = P.done ? 'prompt summary' : 'prompt';
+  $('feedback').textContent = rt.lastDone || '';
+  if (P.done) { act.hidden = true; }
+  else {
+    act.hidden = false;
+    var label = sc.steps[P.step].btn; if (n === 2 && P.step === 1) label += ' (' + Math.min(4, P.nt + (busy ? 0 : 1)) + ' of 4)';
+    act.textContent = label;
+    if (busy) act.setAttribute('aria-disabled', 'true'); else act.removeAttribute('aria-disabled');
+  }
+  $('prev').disabled = n <= 1;
+  var nx = $('next');
+  if (n >= STAGE_SCENES) { nx.disabled = true; nx.textContent = 'Scenes 4 to 6: Stage 2'; }
+  else { nx.disabled = false; nx.textContent = 'Next scene'; }
+  nx.className = P.done && n < STAGE_SCENES ? 'nav ready' : 'nav';
+  if (P.done && hadFocus) { if (!nx.disabled) nx.focus(); else $('replay').focus(); }
+  $('role').textContent = 'Perspective: Retrovirus';
+}
+function goScene(n) {
+  if (n < 1 || n > STAGE_SCENES) return;
+  audioSystem.stopSpeech();
+  fadeJump(function () {
+    initScene(n); rt.lastDone = ''; refreshUI();
+    var h = $('scene-heading'); try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
+    announce('Scene ' + n + ' of ' + STAGE_SCENES + '. ' + TXT[n].heading);
+    audioSystem.setHum(n === 1);
+  });
+}
+function setReduced(v, fromUser) {
+  state.reducedMotion = !!v; if (fromUser) { prefs.reducedMotionUser = !!v; savePrefs(); }
+  var b = $('rm'); b.setAttribute('aria-checked', v ? 'true' : 'false');
+  document.documentElement.className = v ? 'rm' : '';
+}
+function setAudio(v) {
+  state.audioActive = !!v; var b = $('audio');
+  b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.textContent = v ? 'Narration: on' : 'Narration: off';
+  if (v) { audioSystem.unlock(); audioSystem.playTeachingSentence(state.scene, TXT[state.scene].teach); audioSystem.setHum(state.scene === 1 && !P.done); }
+  else { audioSystem.stopSpeech(); audioSystem.setHum(false); }
+}
+
+/* ---------- renderer selection and the 2D fallback ---------- */
+function resize() {
+  var r = stage.getBoundingClientRect();
+  view.w = Math.max(2, r.width); view.h = Math.max(2, r.height); view.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(view.w * view.dpr); canvas.height = Math.round(view.h * view.dpr);
+}
+function freshCanvas() {
+  var c = document.createElement('canvas'); c.id = 'view'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', F.desc || '');
+  var old = $('view'); old.parentNode.replaceChild(c, old); canvas = c; rt.labelDesc = '';
+}
+function fallbackTo2D(reason) {
+  if (!state.webglActive) return;
+  state.webglActive = false; rt.fallbackReason = reason;
+  freshCanvas(); rt.renderer = create2D(canvas); rt.kind = '2D canvas'; resize(); updateReport();
+}
+function startRenderer() {
+  canvas = $('view');
+  if (params.renderer === '2d') { state.webglActive = true; fallbackTo2D('chosen with ?renderer=2d'); return; }
+  var r = createGL(canvas);
+  if (r) { rt.renderer = r; rt.kind = r.kind; state.webglActive = true; }
+  else { state.webglActive = true; fallbackTo2D(rt.fallbackReason || 'WebGL is not available'); }
+}
+
+/* ---------- frame-rate watchdog and device report ---------- */
+var perf = { ema: 60, low: 0, secT: 0, secN: 0, last: 0, per: { 1: { min: 999, t: 0, n: 0 }, 2: { min: 999, t: 0, n: 0 }, 3: { min: 999, t: 0, n: 0 } }, peakCalls: 0, peakInst: 0, peakGlow: 0 };
+function watch(rawDt) {
+  if (!(rawDt > 0) || rawDt > 0.5) { perf.low = 0; return; }
+  var inst = 1 / rawDt, ps = perf.per[state.scene];
+  perf.ema += (inst - perf.ema) * 0.1; perf.secT += rawDt; perf.secN++; ps.t += rawDt; ps.n++;
+  if (rt.calls > perf.peakCalls) perf.peakCalls = rt.calls; if (rt.instCount > perf.peakInst) perf.peakInst = rt.instCount; if (F.glows.length / 8 > perf.peakGlow) perf.peakGlow = F.glows.length / 8;
+  if (perf.secT >= 1) { perf.last = perf.secN / perf.secT; if (rt.time > 2 && perf.last < ps.min) ps.min = perf.last; perf.secT = 0; perf.secN = 0; updateReport(); }
+  if (state.webglActive && rt.time > 1.5) {
+    if (perf.ema < 15) { perf.low += rawDt; if (perf.low >= 2.0) fallbackTo2D('frame rate stayed under 15 frames a second for 2 seconds'); }
+    else perf.low = 0;
+  }
+}
+function updateReport() {
+  var el = $('report'); if (el.hidden) return;
+  function sc(n) { var p = perf.per[n]; return 'Scene ' + n + ': ' + (p.n ? Math.round(p.n / p.t) + ' average, ' + (p.min < 999 ? Math.round(p.min) : '–') + ' lowest second' : 'not visited'); }
+  $('report-text').textContent =
+    'Drawing with: ' + rt.kind + (state.webglActive ? '' : ' (fallback: ' + rt.fallbackReason + ')') + '\n' +
+    'Frames a second now: ' + Math.round(perf.last || perf.ema) + '\n' + sc(1) + '\n' + sc(2) + '\n' + sc(3) + '\n' +
+    'Most draw calls in a frame: ' + perf.peakCalls + ' of 35 allowed\n' +
+    'Most particles in a frame: ' + Math.round(perf.peakInst) + ' of 400 allowed, plus ' + Math.round(perf.peakGlow) + ' glow sprites\n' +
+    'Stage: ' + Math.round(view.w) + ' × ' + Math.round(view.h) + ' at ' + view.dpr.toFixed(2) + '× · reduced motion ' + (state.reducedMotion ? 'on' : 'off') + '\n' +
+    'Network requests made by the page: none';
+  $('to2d').hidden = !state.webglActive;
+}
+
+/* ---------- labels that follow the 3D scene ---------- */
+function placeLabels() {
+  var i, L = F.labels;
+  for (i = 0; i < labelPool.length; i++) {
+    var el = labelPool[i];
+    if (i >= L.length) { if (!el.hidden) el.hidden = true; continue; }
+    var l = L[i], p = project(l.x, l.y, l.z);
+    if (!p.ok) { el.hidden = true; continue; }
+    if (el.textContent !== l.text) el.textContent = l.text;
+    if (el.className !== 'lab ' + l.cls) el.className = 'lab ' + l.cls;
+    var x = clamp(p.x, 70, view.w - 70), y = clamp(p.y + l.dy, 14, view.h - 14);
+    el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
+    if (el.hidden) el.hidden = false;
+  }
+  if (rt.labelDesc !== F.desc) { rt.labelDesc = F.desc; canvas.setAttribute('aria-label', F.desc); }
+}
+
+/* ---------- pointer input: every drag has a tap equivalent in the drawer ---------- */
+function bindPointer() {
+  var ptr = null;
+  function pos(e) { var r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function endDrag() { rt.drag = null; if (ptr) ptr.mode = null; }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    if (e.target && e.target.closest && e.target.closest('button,#report')) return;      /* controls on the stage keep their own taps */
+    var q = pos(e); ptr = { x0: q[0], y0: q[1], moved: false, mode: null };
+    if (state.scene === 1 && !rt.tl && !P.done) {
+      var p = project(P.vx, P.vy, 0), d = Math.sqrt((p.x - q[0]) * (p.x - q[0]) + (p.y - q[1]) * (p.y - q[1]));
+      if (P.step === 0 && d < Math.max(48, S1.vr * p.s * 1.6)) { var w = unproject(q[0], q[1], 0); ptr.mode = 'move'; ptr.ox = P.vx - w[0]; ptr.oy = P.vy - w[1]; rt.drag = true; }
+      else if (P.step === 1 && d < Math.max(70, S1.vr * p.s * 2.4)) { ptr.mode = 'turn'; ptr.r0 = P.vrot; rt.drag = true; }
+    }
+    if (ptr.mode) { try { stage.setPointerCapture(e.pointerId); } catch (err) { } }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!ptr) return;
+    var q = pos(e), dx = q[0] - ptr.x0, dy = q[1] - ptr.y0;
+    if (dx * dx + dy * dy > 64) ptr.moved = true;
+    if (ptr.mode === 'move' && !rt.tl) {
+      var w = unproject(q[0], q[1], 0); P.vx = clamp(w[0] + ptr.ox, -4.4, S1.D[0]); P.vy = clamp(w[1] + ptr.oy, -1.9, 1.9);
+      var ex = P.vx - S1.D[0], ey = P.vy - S1.D[1];
+      if (ex * ex + ey * ey < 0.1) { endDrag(); s1Docked(); }
+    } else if (ptr.mode === 'turn' && !rt.tl) {
+      P.vrot = ptr.r0 - dx * 0.012 + dy * 0.004;
+      if (Math.abs(wrapAngle(P.vrot)) < 0.16) { endDrag(); s1Aligned(); }
+    }
+  });
+  function up(e) {
+    if (!ptr) return;
+    var wasDrag = ptr.mode && ptr.moved, q = pos(e); endDrag();
+    if (!wasDrag && !ptr.moved && !rt.tl && F.hit) {
+      var p = project(F.hit.x, F.hit.y, F.hit.z), d = Math.sqrt((p.x - q[0]) * (p.x - q[0]) + (p.y - q[1]) * (p.y - q[1]));
+      if (p.ok && d < Math.max(30, F.hit.r * p.s)) act();
+    }
+    ptr = null;
+  }
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', function () { endDrag(); ptr = null; });
+}
+
+/* ---------- main loop ---------- */
+var lastTs = 0, rafId = 0;
+function frame(ts) {
+  rafId = window.requestAnimationFrame(frame);
+  var raw = lastTs ? (ts - lastTs) / 1000 : 0.016, dt = Math.min(0.1, raw); lastTs = ts; rt.time += dt;
+  if (rt.tl && !rt.jumping) { if (rt.tl.update(dt)) finishTL(); }
+  buildFrame(); computeCamera();
+  if (rt.renderer) rt.renderer.render();
+  placeLabels(); watch(raw);
+}
+function boot() {
+  stage = $('stage'); fadeEl = $('fade');
+  var lab = $('labels'), i; for (i = 0; i < 6; i++) { var s = document.createElement('span'); s.className = 'lab'; s.hidden = true; lab.appendChild(s); labelPool.push(s); }
+  loadPrefs();
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  setReduced(prefs.reducedMotionUser !== null ? prefs.reducedMotionUser : !!(mq && mq.matches), false);
+  if (mq) { var onMq = function (e) { if (prefs.reducedMotionUser === null) setReduced(e.matches, false); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
+  var first = parseInt(params.scene, 10); initScene(first >= 1 && first <= STAGE_SCENES ? first : 1); rt.lastDone = '';
+  buildFrame(); startRenderer(); resize(); computeCamera(); refreshUI();
+  bindPointer();
+  $('act').addEventListener('click', function () { act(); });
+  $('replay').addEventListener('click', function () { goScene(state.scene); });
+  $('prev').addEventListener('click', function () { goScene(state.scene - 1); });
+  $('next').addEventListener('click', function () { goScene(state.scene + 1); });
+  $('rm').addEventListener('click', function () { setReduced(!state.reducedMotion, true); });
+  $('audio').addEventListener('click', function () { setAudio(!state.audioActive); });
+  $('hear').addEventListener('click', function () { audioSystem.playTeachingSentence(state.scene, TXT[state.scene].teach); });
+  $('say').addEventListener('click', function () { audioSystem.unlock(); audioSystem.speakText(($('prompt').textContent + ' ' + $('feedback').textContent).trim()); });
+  $('report-btn').addEventListener('click', function () { var el = $('report'); el.hidden = !el.hidden; this.setAttribute('aria-expanded', el.hidden ? 'false' : 'true'); updateReport(); });
+  $('to2d').addEventListener('click', function () { fallbackTo2D('chosen in the device report'); });
+  if (params.report) { $('report').hidden = false; $('report-btn').setAttribute('aria-expanded', 'true'); }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); window.addEventListener('resize', resize); window.addEventListener('orientationchange', function () { window.setTimeout(resize, 250); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { window.cancelAnimationFrame(rafId); rafId = 0; audioSystem.setHum(false); } else if (!rafId) { lastTs = 0; perf.low = 0; rafId = window.requestAnimationFrame(frame); } });
+  if (params.test) window.__retro = { state: state, rt: rt, perf: perf, view: view, F: F, getP: function () { return P; }, act: act, goScene: goScene, fallbackTo2D: fallbackTo2D, project: project };
+  rafId = window.requestAnimationFrame(frame);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+})();
+</script>
+</body>
+</html>
