@@ -137,6 +137,15 @@ dialog .more a>span:last-child{grid-column:1/-1;color:var(--muted)}
   .legend,#mini{display:none}
   .hud{max-width:calc(100% - 80px);font-size:12px}
 }
+/* Watch first: the how-to video, opened from the header, the legend or tree-of-life.html#watch */
+.watchbtn{border-color:var(--accent);color:var(--accent)}
+.watchbtn:hover{border-color:var(--accent)}
+#dlgWatch .sop-vid{background:transparent;border:0;border-left:4px solid var(--accent);border-radius:0;padding:2px 0 2px 12px;margin:10px 0 4px;color:var(--ink);font-family:var(--fb);font-size:14.5px;max-width:none}
+#dlgWatch .sop-vid a{color:var(--accent)}
+#dlgWatch .sop-vid .where,#dlgWatch .sop-vid .h span{color:var(--muted)}
+#dlgWatch .then{margin:14px 0 0;color:var(--ink)}
+#dlgWatch .lead{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:620px){ .watchbtn .long{display:none} }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Science One-Pagers">
@@ -154,6 +163,7 @@ dialog .more a>span:last-child{grid-column:1/-1;color:var(--muted)}
   <div class="brand"><h1>The <em>Tree of Life</em></h1><div class="sub">From the first cell to the branches still growing today · <a href="../index.html#biology">Science One-Pagers</a></div></div>
   <div class="spacer"></div>
   <div class="search"><input id="q" type="search" placeholder="Find a group: fungi, whales…" aria-label="Find a group" autocomplete="off"><div class="results" id="results"></div></div>
+  <button id="bWatch" class="watchbtn" title="A three-minute video: how to read the tree, ending on round 1 of Who is closer?">&#9654; Watch<span class="long"> first</span></button>
   <details class="menu" id="tmenu"><summary>Tasks</summary>
     <div class="pop">
       <div class="lab">Who is closer?</div>
@@ -189,6 +199,11 @@ dialog .more a>span:last-child{grid-column:1/-1;color:var(--muted)}
   <div class="toast" id="toast"></div>
 </main>
 </div>
+<dialog id="dlgWatch" aria-labelledby="dlgWatchH"><h2 id="dlgWatchH">Watch first: how to read the tree</h2>
+<p class="lead">Three minutes. Start at the centre, read time outward, move around, then try round 1 of Who is closer?</p>
+<div data-sop-video="tree-of-life"></div>
+<p class="then"><b>Then try it yourself.</b> The video ends on round 1 of Who is closer? Start there, or close this and explore. The same rounds are under Tasks.</p>
+<div class="tagrow" style="margin-top:10px"><button id="watchRound" class="on">Start round 1</button><span class="spacer"></span><button id="dlgWatchClose" autofocus>Close</button></div></dialog>
 <dialog id="dlgFlags"><h2>Flagged for discussion</h2><div class="list" id="flagList"></div><div class="tagrow"><button id="dlgFlagsClose">Close</button></div></dialog>
 <dialog id="dlgNotes"><h2>Your notes and flags</h2><p style="margin:0 0 8px;color:var(--muted);font-size:14px">Notes and flags live in this browser. Copy the text below to keep a backup or move it to another computer; paste a backup and press Load to restore it.</p><textarea id="notesText"></textarea><div class="tagrow" style="margin-top:10px"><button id="copyNotes">Copy</button><button id="loadNotes">Load</button><span class="spacer"></span><button id="dlgNotesClose">Close</button></div></dialog>
 <dialog id="dlgMore"><h2>Go further</h2>
@@ -202,6 +217,7 @@ dialog .more a>span:last-child{grid-column:1/-1;color:var(--muted)}
   <a href="https://itol.embl.de/" target="_blank" rel="noopener"><b>iTOL</b><span class="who">Grades 12–16 · build your own</span><span>Upload a tree file from a DNA or protein alignment and draw, colour and annotate it yourself. Best for AP and college work where students make the tree instead of reading one.</span></a>
 </div>
 <div class="tagrow" style="margin-top:10px"><span class="spacer"></span><button id="dlgMoreClose">Close</button></div></dialog>
+<script src="tool-videos.js"></script>
 <script>
 // Tree of Life dataset — v4 (2026-09-08): extinct branches (x:true, a = last appearance), the human line, dinosaurs, the fish-to-tetrapod fossils, and Reid's must-have living species. li:true = draw the branch label pointing inward.
 // Fields: n = name, c = common name / plain English, a = age in millions of years
@@ -1998,8 +2014,9 @@ const LEGEND_GO={bac:'Bacteria',arc:'Archaea',pro:'Eukarya',sar:'SAR',pla:'Embry
 function buildLegend(){
   const keys=ST.kingdoms?['eub','arb','pro','fun','pla','ani']:['bac','arc','pro','sar','pla','fun','ani']; const PAL=ST.kingdoms?TOL.KINGDOMS:GROUPS;
   $('#legend').innerHTML=(ST.kingdoms?'<div class="row"><b>The six kingdoms</b></div>':'')+keys.map(k=>{ const t=list.find(n=>n.n===LEGEND_GO[k]); return `<div class="row"${t?` data-go="${t._id}" title="Go to ${esc(t.n)}"`:''}><svg width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke="${T.col(k)}" stroke-width="4" stroke-linecap="round"${T.dash(k)?` stroke-dasharray="${T.dash(k)}"`:''}/></svg>${esc(PAL[k].name)}</div>`; }).join('')
-    +'<details><summary>How to read it</summary><div class="note">The centre is LUCA, about 3.8 billion years ago; the rim is today. Recent time is stretched so the crowded last 600 million years have room. ✦ marks evolution watched in our lifetimes. † marks an extinct branch, drawn to when it was last alive. More names and pictures arrive as you come closer. Tap a date on the time axis to read what happened then. Turn lets you spin the wheel so any branch reads level.</div><div class="note"><a href="classroom-tools.html#videos" style="color:inherit;font-weight:600">▶ Watch how to read it (3 min)</a></div></details>';
+    +'<details><summary>How to read it</summary><div class="note">The centre is LUCA, about 3.8 billion years ago; the rim is today. Recent time is stretched so the crowded last 600 million years have room. ✦ marks evolution watched in our lifetimes. † marks an extinct branch, drawn to when it was last alive. More names and pictures arrive as you come closer. Tap a date on the time axis to read what happened then. Turn lets you spin the wheel so any branch reads level.</div><div class="note"><a href="#watch" data-watch style="color:inherit;font-weight:600">▶ Watch how to read it (3 min)</a></div></details>';
   $('#legend').querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>select(byId[el.dataset.go],true));
+  $('#legend').querySelectorAll('[data-watch]').forEach(el=>el.onclick=e=>{ e.preventDefault(); openWatch(); });
 }
 function render(){ setTheme(); buildLegend(); requestDraw(); }
 
@@ -2042,6 +2059,10 @@ $('#bNotes').onclick=()=>{ $('#menu').open=false; $('#notesText').value=JSON.str
 $('#dlgNotesClose').onclick=()=>$('#dlgNotes').close();
 $('#bMore').onclick=()=>{ $('#menu').open=false; $('#dlgMore').showModal(); };
 $('#dlgMoreClose').onclick=()=>$('#dlgMore').close();
+function openWatch(){ $('#menu').open=false; $('#tmenu').open=false; if(!$('#dlgWatch').open) $('#dlgWatch').showModal(); }
+$('#bWatch').onclick=openWatch;
+$('#dlgWatchClose').onclick=()=>$('#dlgWatch').close();
+$('#watchRound').onclick=()=>{ $('#dlgWatch').close(); touched=true; taskStart(); };
 $('#copyNotes').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#notesText').value); toast('Copied'); }catch(e){ $('#notesText').select(); toast('Select all and copy'); } };
 $('#loadNotes').onclick=()=>{ try{ const o=JSON.parse($('#notesText').value); ST.notes=o.notes||{}; ST.flags=o.flags||{}; save(); drawFlags(); if(ST.sel) select(ST.sel,false); toast('Loaded'); $('#dlgNotes').close(); }catch(e){ toast('That is not a notes backup'); } };
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
@@ -2055,6 +2076,8 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ for(con
 // open straight to a branch: tree-of-life.html?go=whales
 try{ const go=new URLSearchParams(location.search).get('go'); if(go){ const v=go.trim().toLowerCase(); const n=list.find(m=>m.n.toLowerCase()===v||(m.c||'').toLowerCase()===v)||list.find(m=>m.n.toLowerCase().includes(v)||(m.c||'').toLowerCase().includes(v)); if(n){ touched=true; setTimeout(()=>select(n,true),350); } }
   const tk=new URLSearchParams(location.search).get('task'); if(tk==='closer'){ const r=parseInt(new URLSearchParams(location.search).get('round'),10); setTimeout(()=>{ TK.right=0; TK.done=0; taskRound(r>=1&&r<=ROUNDS.length?r-1:0); },350); } }catch(e){}
+if(location.hash==='#watch') setTimeout(openWatch,300);
+window.addEventListener('hashchange',()=>{ if(location.hash==='#watch') openWatch(); });
 window.__TOL={cam,list,select,fit,flyTo,zoomAbout,selectEvent,EVENTS,get rot(){return ROT;},TK,taskStart,taskRound,taskAnswer,taskCustom,taskTap,get kFit(){return kFit;},state:ST};
 })();
 </script>

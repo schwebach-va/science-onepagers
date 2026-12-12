@@ -1,6 +1,7 @@
 /* Tool walk-through videos: the one list to keep current.
    Each video lives in three places: YouTube (the full version, for home), Mr. Schwebach's
    Canvas (the Canvas Studio copy, for school), and here, which only points to the other two.
+   t: seconds to start the YouTube link at (optional).
    Add a video: one entry below (a school-wide video with no Canvas copy takes a note: line instead), then <div data-sop-video="ID"></div> under the tool's lede and
    a "walk-through video" link on the hub entry. The hub lists build themselves from this file.
    (c) J. R. Schwebach, CC BY-NC 4.0 */
@@ -28,7 +29,7 @@ var V=[
   title:'Read, place, bet, defend: how to play Which Paw? in advisory',
   note:'<b>For advisory teachers:</b> play it for the room before your first round. It covers the rules, the bets, and why talking over someone scores no points.',
   canvas:{}},
- {id:'tree-of-life',tool:'Bio Tool #1',name:'The Tree of Life',page:'../tree-of-life.html',yt:'3KQ-2yluVAU',len:'3¼ min',
+ {id:'tree-of-life',tool:'Bio Tool #1',name:'The Tree of Life',page:'../tree-of-life.html',yt:'3KQ-2yluVAU',t:4,len:'3¼ min',
   title:'Watch me read the Tree of Life, ending on round 1 of Who is closer?',
   canvas:{bio:'Module 7 → Additional Study Materials → Watch first: how to read the Tree of Life (3 min) — also in Module 8'}}
 ];
@@ -41,7 +42,7 @@ var css='.sop-vid{margin:.4rem 0 1.2rem;border:1px solid var(--rule,#DDD8CE);bor
 '.sop-vid a{color:var(--bond,#1F7A8C);font-weight:600}.sop-vid .where{color:var(--ink-soft,#5A544A)}'+
 '.sop-vid .item{border-top:1px solid var(--rule,#DDD8CE);padding:.55rem 0 .2rem;margin-top:.5rem}.sop-vid .item:first-of-type{border-top:0}';
 function addCss(){if(document.getElementById('sop-vid-css'))return;var s=document.createElement('style');s.id='sop-vid-css';s.textContent=css;document.head.appendChild(s)}
-function yt(v){return '<a href="https://youtu.be/'+v.yt+'" target="_blank" rel="noopener">watch it on YouTube ↗</a>'}
+function yt(v){return '<a href="https://youtu.be/'+v.yt+(v.t?'?t='+v.t:'')+'" target="_blank" rel="noopener">watch it on YouTube ↗</a>'}
 function where(v,only){var o=[];if(v.canvas.bio&&(!only||only==='bio'))o.push('<li><b>'+BIO+':</b> <span class="where">'+v.canvas.bio+'</span></li>');
  if(v.canvas.de&&(!only||only==='de'))o.push('<li><b>'+DE+':</b> <span class="where">'+v.canvas.de+'</span></li>');return '<ul>'+o.join('')+'</ul>'}
 function render(){
