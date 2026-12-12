@@ -2,6 +2,7 @@
    Each video lives in three places: YouTube (the full version, for home), Mr. Schwebach's
    Canvas (the Canvas Studio copy, for school), and here, which only points to the other two.
    t: seconds to start the YouTube link at (optional). u: units for videos.html (bio and de unit numbers; de 0 = any time; advisory:true).
+   also: a line on videos.html for other courses that can use the video.
    school: where the Canvas copy is when it is in one course only, shown on videos.html; such entries keep canvas:{} so the hub lists skip them.
    Add a video: one entry below (a school-wide video with no Canvas copy takes a note: line instead), then <div data-sop-video="ID"></div> under the tool's lede and
    a "walk-through video" link on the hub entry. The hub lists build themselves from this file.
@@ -36,9 +37,10 @@ var V=[
  {id:'blue-ridge-salamander',tool:'Bio Tool #36',name:'Blue Ridge Salamander Project',page:'blue-ridge-salamander.html',u:{bio:[4]},yt:'WyRZBZbiEX4',len:'9 min',
   title:'Watch the project start to finish: turn the rock, find and decode the genes, check the ember gene, reveal the salamander',
   school:'Advanced Biology I: Module 4 → Blue Ridge Salamander Project → the video',canvas:{}},
- {id:'codon-bingo',tool:'Bio Tool #37',name:'Codon Bingo',page:'codon-bingo.html',u:{bio:[4]},yt:'hzQ_7oHHpr8',len:'5½ min',
+ {id:'codon-bingo',tool:'Bio Tool #37',name:'Codon Bingo',page:'codon-bingo.html',u:{bio:[4],de:[14]},yt:'hzQ_7oHHpr8',len:'5½ min',
   title:'Watch a round of Codon Bingo, from the call on the board to a checked bingo, with codons, anticodons and the tRNA’s job',
-  canvas:{}}
+  also:'Also for DE Bio 101 or an AP Biology course: practice moving through the central dogma from DNA to mRNA to tRNA to amino acid, read a codon wheel, and see what happens at the ribosome.',
+  canvas:{bio:'Module 4 → Lesson 5 · Reading the Code → Codon Bingo: how-to-play video (5½ min)'}}
 ];
 window.SOP_VIDEOS=V;
 var WARN='<b>At Battlefield, or on any Prince William County iPad or network,</b> watch it in Mr. Schwebach’s Canvas, where it plays from Canvas Studio.';

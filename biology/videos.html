@@ -101,8 +101,10 @@
     h+='<p class="t">&#9654; '+v.title+' <span class="len">('+v.len+')</span></p>';
     h+='<p class="tool">'+v.tool+' &middot; <a href="'+tool+'">'+v.name+'</a>'+(v.watch?' &middot; <a href="'+v.watch.replace('../','')+'">open it with the video panel</a>':'')+'</p>';
     if(v.note) h+='<p class="note">'+v.note+'</p>';
+    if(v.also) h+='<p class="note">'+v.also+'</p>';
     var where=course==='de'?v.canvas.de:(v.canvas.bio||v.school);
     if(where) h+='<p><span class="lab">At school, in Canvas:</span> '+where+'</p>';
+    else if(course==='de') h+='<p class="note">No DE Bio 101 Canvas copy yet: watch it at home, or ask Mr. Schwebach to show it in class.</p>';
     else if(!v.note) h+='<p class="note">At school: ask Mr. Schwebach where the Canvas copy is.</p>';
     h+='<p><span class="lab">At home:</span> <a class="yt" href="'+yt(v)+'" target="_blank" rel="noopener">watch it on YouTube &#8599;</a></p>';
     return h+'</div>';
