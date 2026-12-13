@@ -1051,6 +1051,8 @@ try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(s&&ty
   if(s.goals&&typeof s.goals==="object")Object.keys(s.goals).forEach(k=>{if(s.goals[k])st.goals[k]=1;});
   if(s.cnt&&typeof s.cnt==="object")Object.keys(s.cnt).forEach(k=>{st.cnt[k]=Math.max(0,s.cnt[k]|0);});
   st.teach=!!s.teach;if(Array.isArray(s.rec))st.rec=[!!s.rec[0],!!s.rec[1]];}}}catch(e){}
+/* deep link: ?module=1|2 opens that module, ?level=bio|chem|de sets the level (added for Bio Tool #51, Enzyme Bench) */
+try{const U=new URLSearchParams(location.search),m=U.get("module"),lv=U.get("level");if(m==="1"||m==="2")st.tab=m==="2"?1:0;if(["bio","chem","de"].indexOf(lv)>=0)st.level=lv;}catch(e){}
 const TAB=()=>TABS[st.tab];
 const curStep=()=>TAB().steps[st.step[st.tab]];
 const curStepKey=()=>curStep().key;

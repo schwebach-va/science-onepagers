@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/enzyme-bench.html">
+<meta name="description" content="Enzyme Bench: catalase foam in five tubes, then potato catechol oxidase tested against a look-alike substrate, four temperatures and three pH levels. Predict first, read each result as a 0 to 4 score, and leave with a model row for the report. Pre-lab for DE Biology Lab 6, Investigating Enzyme Activity.">
+<meta name="author" content="J. R. Schwebach">
+<meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
+<title>Enzyme Bench: catalase, catechol oxidase, and the four Lab 6 tests | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--shell:#D2CCC0;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#3F7A55;--solid-soft:#E2EDE6;
+  --gold-soft:#FBF0DA;--gold-ink:#7A5212;--next:#B8E600;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:54rem;margin:0 auto;padding:.8rem 1rem 3rem}
+html.proj body{font-size:24px}
+html.proj .wrap{max-width:none}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.12;letter-spacing:-0.015em;margin:0}
+h2{font-family:var(--sans);font-weight:700;font-size:1.3rem;letter-spacing:-0.01em;line-height:1.2;margin:.2rem 0 .5rem}
+h3{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:.7rem 0 .3rem}
+p{margin:0 0 .7rem}
+a{color:var(--bond)}
+.fine{font-size:.86rem;color:var(--ink-soft);line-height:1.45}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .6rem}
+.sop-back{display:inline-block;margin:0 .9rem .1rem 0;font-family:var(--sans);font-size:.86rem;font-weight:600;color:var(--bond);text-decoration:none}
+.sop-eyebrow{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .15rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--shell);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;font-family:var(--sans);font-size:.86rem;font-weight:700;padding:.5rem .75rem;min-height:44px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:#fff}
+.secbar{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:0 0 .7rem}
+.secbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:.3rem .25rem;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.86rem;font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none}
+.secbar a[aria-current="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.secbar a.opt{border-style:dashed}
+.secbar small{font-weight:600;font-size:.86rem;color:var(--ink-soft)}
+.panel{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:.8rem .9rem 1rem}
+.stepline{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-family:var(--sans);margin-bottom:.4rem}
+.chip{font-size:.86rem;font-weight:700;padding:.2rem .55rem;border-radius:4px;background:var(--bond-soft);color:var(--bond);white-space:nowrap}
+.dots{display:inline-flex;gap:5px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--shell)}
+.dots i.on{background:var(--bond)}
+.say{font-family:var(--sans);font-weight:600;font-size:1.12rem;line-height:1.38;margin:0 0 .55rem;max-width:46rem}
+.say b{color:var(--bond)}
+.say.sm{font-size:1rem;font-weight:500}
+.say.ask{margin-top:.9rem}
+.stage{border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff;margin:.4rem 0}
+.stage svg{display:block;width:100%;height:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.fb{font-family:var(--sans);font-size:1rem;min-height:1.5rem;margin:.55rem 0 .2rem;line-height:1.42}
+.fb.ok{color:#2C5C3F}
+.fb.hint{color:var(--gold-ink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;align-items:center}
+.btn{font-family:var(--sans);font-weight:700;font-size:1.02rem;min-height:52px;padding:.55rem 1.05rem;border-radius:8px;border:1.5px solid var(--shell);background:var(--card);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.act{background:var(--bond);border-color:var(--bond);color:#fff}
+.btn:disabled,.btn.act:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+.btn[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.btn.go{margin-left:auto;background:var(--next);border-color:#8FB300;color:#1D1A15;padding:.55rem 1.4rem}
+.btn.go:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+@keyframes ebpulse{from{box-shadow:0 0 0 0 rgba(184,230,0,.95)}to{box-shadow:0 0 0 9px rgba(184,230,0,0)}}
+.nextup:not(:disabled){animation:ebpulse 1.1s ease-out infinite;outline:3px solid var(--next);outline-offset:1px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.choices.one{grid-template-columns:1fr}
+.choices.five{grid-template-columns:repeat(5,1fr)}
+.choice{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:.5rem .75rem;border-radius:8px;border:2px solid var(--shell);background:var(--card);font-family:var(--sans);font-weight:600;font-size:1.02rem;line-height:1.25}
+.choices.one .choice{justify-content:flex-start;text-align:left}
+.choice.pick{border-color:var(--bond);background:var(--bond-soft)}
+.choice.right{border-color:var(--solid);background:var(--solid-soft)}
+.choice.tried{border-style:dashed;color:var(--ink-soft);background:var(--paper)}
+.choice:disabled{cursor:default}
+.choice.right:disabled{color:var(--ink)}
+.talk{border-left:5px solid var(--gold-ink);background:var(--gold-soft);padding:.5rem .7rem;border-radius:0 6px 6px 0;font-family:var(--sans);font-weight:600;margin:.7rem 0 .2rem}
+.note{border-left:5px solid var(--bond);background:var(--bond-soft);padding:.5rem .7rem;border-radius:0 6px 6px 0;font-size:.98rem;margin:.6rem 0 .2rem}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin:.5rem 0 .2rem;font-family:var(--sans)}
+.scale>*{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:.25rem .15rem;border:0;border-left:1.5px solid var(--ink);text-align:center;line-height:1.1;font-family:var(--sans)}
+.scale>*:first-child{border-left:0}
+.scale b{font-size:1.35rem;font-weight:700}
+.scale span{font-size:.86rem;font-weight:600}
+.scale button.tried{opacity:.45}
+.scale button.right{outline:4px solid var(--solid);outline-offset:-4px}
+.scalecap{font-family:var(--sans);font-size:.86rem;font-weight:600;color:var(--ink-soft);margin:0 0 .5rem}
+.legend{font-family:var(--sans);font-size:.92rem;font-weight:500;line-height:1.45;margin:.35rem 0 .2rem;padding:0;list-style:none}
+.legend li{margin:0 0 .12rem}
+.legend b{font-weight:700}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.5rem 0}
+.rx{border:1.5px solid var(--rule);border-radius:6px;padding:.55rem .7rem;font-size:.98rem}
+.rx h3{margin-top:0}
+.rx .eq{font-family:var(--sans);font-weight:700;font-size:1rem;margin:.2rem 0 .4rem}
+.jobs{display:grid;gap:.55rem;margin:.5rem 0}
+.jobrow{border:1.5px solid var(--rule);border-radius:6px;padding:.45rem .55rem}
+.jobrow.flag{border-color:var(--gold-ink);background:var(--gold-soft)}
+.jobrow p{font-family:var(--sans);font-size:.98rem;margin:0 0 .35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips button{min-height:44px;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.9rem;font-weight:600;padding:.3rem .55rem;line-height:1.15}
+.chips button[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.chips button:disabled{cursor:default}
+.order{display:grid;gap:.45rem;margin:.5rem 0}
+.order button{display:flex;align-items:center;gap:.6rem;text-align:left;min-height:56px;border:2px solid var(--shell);border-radius:8px;background:var(--card);font-family:var(--sans);font-weight:600;font-size:1.02rem;padding:.45rem .7rem;line-height:1.25}
+.order button i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;border:2px solid var(--shell);font-style:normal;font-weight:700}
+.order button.placed{border-color:var(--solid);background:var(--solid-soft)}
+.order button.placed i{border-color:var(--solid);background:#fff}
+.order button:disabled{cursor:default;color:var(--ink)}
+.dtab{border-collapse:collapse;font-family:var(--sans);font-size:1rem;margin:.4rem 0;width:100%}
+.dtab th,.dtab td{border:1.5px solid var(--rule);padding:.35rem .45rem;text-align:center;line-height:1.2}
+.dtab th{background:var(--paper);font-size:.9rem}
+.dtab td:first-child,.dtab th:first-child{text-align:left;min-width:7.2rem}
+.dtab tr.model td{background:var(--gold-soft);font-weight:700}
+.tabwrap{overflow-x:auto}
+.links{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.45rem}
+.links li{border:1.5px solid var(--rule);border-radius:6px;padding:.45rem .6rem;font-size:.98rem;line-height:1.4}
+.links b{font-family:var(--sans)}
+.copybox{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;border:1.5px solid var(--shell);border-radius:6px;padding:.4rem;margin-top:.4rem;resize:none}
+.sop-foot{margin-top:1.6rem;padding-top:.7rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.8rem;line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+#teacher{margin-top:1rem;background:var(--gold-soft);border:1.5px solid var(--gold-ink);border-radius:8px;padding:.8rem .9rem;font-size:.95rem}
+#teacher h2{margin-top:0}
+#teacher li{margin-bottom:.35rem}
+@media (max-width:700px){.duo,.cards2{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.choices.five{grid-template-columns:repeat(2,1fr)}.secbar{grid-template-columns:repeat(3,1fr)}.choice{font-size:1rem}.scale span{font-size:.86rem}}
+html.proj .say{font-size:1.4rem}
+@media (prefers-reduced-motion:reduce){.nextup:not(:disabled){animation:none}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Enzyme Bench: catalase, catechol oxidase, and the four Lab 6 tests">
+<meta property="og:description" content="Catalase foam in five tubes, then potato catechol oxidase tested against a look-alike substrate, four temperatures and three pH levels. Predict first, read each result as a 0 to 4 score. Pre-lab for DE Biology Lab 6.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/enzyme-bench.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <a class="sop-back" id="backlink" href="../de-biology-101-resources.html#unit-6">&larr; DE Biology 101 Resources</a>
+      <p class="sop-eyebrow">Bio Tool #51 &middot; Enzymes &middot; Interactive &middot; nothing submitted</p>
+      <h1>Enzyme Bench</h1>
+    </div>
+    <div class="seg" id="levelsw" role="group" aria-label="Level">
+      <button type="button" data-level="sol" aria-pressed="false">SOL Bio</button>
+      <button type="button" data-level="de" aria-pressed="false">DE Biology</button>
+    </div>
+  </div>
+  <nav class="secbar" id="secbar" aria-label="Sections"></nav>
+
+  <section class="panel"><div id="root"><noscript>JavaScript needs to be turned on for the bench to run.</noscript></div></section>
+
+  <div id="teacher" class="hidden"></div>
+
+  <footer class="sop-foot">Biology I and DE Biology 101 &middot; Enzymes &middot; SOL BIO.2c &middot; AP Bio ENE-1.D&ndash;G &middot; DE Bio 101 Lab 6, pre-lab &middot; nothing is saved or submitted. Foam and browning scores are a bench model, not measurements; real tubes and wells vary. Enzyme facts: Yoruk &amp; Marshall 2003, <i>J Food Biochem</i> 27:361; Hamza, Mahmood &amp; Sultan 2009, <i>Mesopotamia J Agric</i> 37(4); Anthon &amp; Barrett 2002, <i>J Agric Food Chem</i> 50:4119; Jiang &amp; Penner 2021, <i>Foods</i> 10:2486; Zhou et al. 2021, <i>Antioxidants</i> 10:1809; M-CSA entry 125. Molecule shapes: PubChem 3D conformers, CID 289 and CID 785. The freezer finding is Mr. Schwebach&rsquo;s classroom result. Every figure is drawn in code. &copy; 2026 J.&nbsp;R. Schwebach &middot; <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a> &middot; <a href="../../index.html">scienceonepagers.org</a></footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* Enzyme Bench · Bio Tool #51 · (c) J. R. Schwebach, CC BY-NC 4.0. Every figure is drawn here in code.
+   The numbers are a bench model: direction and order, not measurements.
+   The browning scale is one array (SCALE). The printable half-sheet, Canvas Original #93, uses the same five colours. */
+const INK="#1D1A15",SOFT="#5A544A",BOND="#1F7A8C",GOLD="#7A5212",FLAG="#B85042",SOLID="#3F7A55",SHELL="#D2CCC0",RULE="#DDD8CE";
+const SCALE=[{c:"#F4F0DC",w:"no change"},{c:"#ECD88E",w:"light yellow"},{c:"#D9A04C",w:"amber"},{c:"#AD5A2C",w:"red-brown"},{c:"#6B2716",w:"deep red-brown"}];
+const LEVELS={sol:{label:"SOL Bio"},de:{label:"DE Biology"}};
+const TABS=[
+ {id:"start",name:"Your answer<br>first",plain:"Your answer first"},
+ {id:"catalase",name:"1 &middot; Who has<br>catalase?",plain:"Station 1"},
+ {id:"fit",name:"2 &middot; Does the shape<br>have to fit?",plain:"Station 2",opt:true},
+ {id:"heat",name:"3 &middot; How hot is<br>too hot?",plain:"Station 3"},
+ {id:"ph",name:"4 &middot; Acid, base<br>and the lemon",plain:"Station 4"},
+ {id:"close",name:"Check<br>and write",plain:"Check and write"}];
+/* ---------- the bench model ---------- */
+const M={
+ foam:{keys:["mush","squash","banana","sand","none"],name:{mush:"Mushroom",squash:"Squash",banana:"Banana",sand:"Sand",none:"Nothing added"},score:{mush:3,squash:3,banana:2,sand:0,none:0}},
+ frz:{keys:["fresh","flex","solid","micro"],name:{fresh:"Fresh",flex:"Frozen, still flexible",solid:"Frozen solid",micro:"Microwaved"},score:{fresh:2,flex:4,solid:0,micro:0}},
+ fit:{ids:["A1","A2","A3","A4"],what:["water only","catechol, no extract","catechol + potato extract","hydroquinone + potato extract"],v:[[0,0,0,0],[0,0,0,0],[0,2,3,4],[0,0,0,1]]},
+ heat:{ids:["1","2","3","4"],what:["ice","room","40 °C","80 °C"],v:[[0,1,1,2],[0,2,3,4],[0,3,4,4],[0,0,0,0]],rec:{ice:[2,3,4],hot:[0,0,0]}},
+ ph:{ids:["B1","B2","B3"],what:["water, neutral","HCl, low pH","KOH, high pH"],v:[[0,2,3,4],[0,0,0,0],[0,1,1,2]],ctl:[0,1,1,2],pH:[[6.5,"about pH 6 to 7"],[1.5,"about pH 1 to 2"],[12.5,"about pH 12 to 13"]]}
+};
+const TIMES=[0,5,10,15];
+const LABEL="Bench model, not your data";
+const seq=a=>a.join("-");
+const ROWS={
+ t1:{title:"Table 1 &middot; foam score at 3 minutes",head:["","Mushroom","Squash","Banana","Sand","Control"],cells:()=>M.foam.keys.map(k=>String(M.foam.score[k]))},
+ t2:{title:"Table 2 &middot; browning score at 0, 5, 10, 15 min",head:["","Tube 1<br>water, no enzyme","Tube 2<br>catechol, no enzyme","Tube 3<br>catechol + enzyme","Tube 4<br>hydroquinone + enzyme"],cells:()=>M.fit.v.map(seq),grid:()=>M.fit.v},
+ t3:{title:"Table 3 &middot; browning score at 0, 5, 10, 15 min",head:["","Tube 1<br>ice","Tube 2<br>room","Tube 3<br>40 &deg;C bath","Tube 4<br>80 &deg;C bath"],cells:()=>M.heat.v.map(seq),grid:()=>M.heat.v},
+ t4:{title:"Table 4 &middot; browning score at 0, 5, 10, 15 min",head:["","Low pH<br>HCl","Neutral pH<br>water","High pH<br>KOH"],cells:()=>[seq(M.ph.v[1]),seq(M.ph.v[0]),seq(M.ph.v[2])+"*"],grid:()=>[M.ph.v[1],M.ph.v[0],M.ph.v[2]],foot:"* The color in the KOH well comes from catechol reacting with oxygen in strong base, not from the enzyme."}
+};
+function rowTSV(id){return [LABEL].concat(ROWS[id].cells()).join("\t");}
+function gridTSV(id){const g=ROWS[id].grid();return TIMES.map((t,k)=>[t].concat(g.map(c=>c[k])).join("\t")).join("\n");}
+
+let Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:()=>null};}
+const PROJ=Q.get("projector")==="1",TEACHER=Q.get("teacher")==="1";
+if(PROJ)document.documentElement.classList.add("proj");
+function remembered(){try{const v=localStorage.getItem("eb-level");return LEVELS[v]?v:null;}catch(e){return null;}}
+function remember(v){try{localStorage.setItem("eb-level",v);}catch(e){}}
+function freshT(){const t={};TABS.forEach(x=>t[x.id]={i:0});return t;}
+function freshR(){return {cat:{p:0,done:false},frz:{p:0,done:false},fit:{k:-1},heat:{k:-1,ice:false,hot:false,x:0},ph:{k:-1,ctl:false},lemon:{k:0}};}
+const S={level:LEVELS[Q.get("level")]?Q.get("level"):(remembered()||"de"),tab:"start",t:freshT(),q:{},pred:{},r:freshR(),hook:null,hook2:null,hookMode:null,jobs:{},ord:[],catPick:{},catLock:false};
+const root=document.getElementById("root");
+const $=s=>root.querySelector(s),$$=s=>root.querySelectorAll(s);
+const DE=()=>S.level==="de";
+function flow(){return TABS.filter(t=>DE()||!t.opt).map(t=>t.id);}
+function nextTab(){const f=flow();if(S.tab==="fit"&&!DE())return "heat";const k=f.indexOf(S.tab);return k>=0&&k<f.length-1?f[k+1]:null;}
+
+/* ---------- drawing ---------- */
+function rem(){return parseFloat(getComputedStyle(document.body).fontSize)||18;}
+function FS(){return Math.ceil(.87*rem()*10)/10;}          /* SVG labels never under .86 rem */
+function stageW(){return Math.max(260,Math.floor(root.getBoundingClientRect().width)-4);}  /* 1 SVG unit = 1 CSS px */
+function open(W,H,label){return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;}
+function tx(x,y,s,o){o=o||{};return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.a||"middle"}" font-family="Archivo,Arial,sans-serif" font-weight="${o.w||600}" font-size="${o.fs||FS()}" fill="${o.fill||INK}"${o.halo?` stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"`:""}>${s}</text>`;}
+function wrap2(s,maxc){if(s.length<=maxc)return [s];const w=s.split(" ");let a="",b="";w.forEach(x=>{if(!b&&(a+" "+x).trim().length<=maxc)a=(a+" "+x).trim();else b=(b+" "+x).trim();});return a?[a,b]:[b];}
+const HATCH=`<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="none"/><line x1="0" y1="0" x2="0" y2="9" stroke="${INK}" stroke-width="2.4"/></pattern></defs>`;
+function numeral(x,y,sc,star,big){const fs=FS()*(big||1.25);const dark=sc>=3&&!star;return tx(x,y+fs*.36,sc+(star?"*":""),{w:700,fs:fs,fill:dark?"#fff":INK,halo:!dark});}
+
+function tubePath(x,y,w,h){const r=w/2;return `M${x-r},${y} V${y+h-r} A${r},${r} 0 0 0 ${x+r},${y+h-r} V${y}`;}
+function tubeFill(x,y,w,bot){const r=w/2-1.5;return `M${x-r},${y} V${bot-r-1.5} A${r},${r} 0 0 0 ${x+r},${bot-r-1.5} V${y} Z`;}
+function sample(kind,x,y,tw){const w=tw*.56;
+ if(kind==="mush")return `<path d="M${x-w/2},${y} a${w/2},${w/2.2} 0 0 1 ${w},0 Z" fill="#C9AE8C" stroke="#7A654B" stroke-width="1.2"/><rect x="${x-w*.14}" y="${y}" width="${w*.28}" height="${w*.3}" fill="#EFE6D6" stroke="#7A654B" stroke-width="1"/>`;
+ if(kind==="squash")return `<rect x="${x-w/2}" y="${y-w*.35}" width="${w}" height="${w*.62}" rx="3" fill="#E9C25A" stroke="#8A6A1C" stroke-width="1.2"/>`;
+ if(kind==="banana")return `<rect x="${x-w/2}" y="${y-w*.35}" width="${w}" height="${w*.62}" rx="${w*.3}" fill="#F3E7C4" stroke="#9C8A55" stroke-width="1.2"/>`;
+ if(kind==="sand"){let s="";for(let j=0;j<9;j++)s+=`<circle cx="${x-w/2+3+(j*7)%(w-4)}" cy="${y+3-(j%3)*4}" r="1.9" fill="#8C8273"/>`;return s;}
+ if(kind==="none")return "";
+ let s="";for(let j=0;j<5;j++)s+=`<rect x="${x-w/2+j*w/5.2}" y="${y-w*.4+(j%2)*4}" width="${w/7}" height="${w*.6}" rx="1.5" fill="${kind==="micro"?"#E6D7B0":"#F3EBCF"}" stroke="#A89860" stroke-width="1" transform="rotate(${(j-2)*9} ${x} ${y})"/>`;return s;}
+function foamSVG(items,p,show,label){const W=stageW(),fs=FS(),n=items.length,L=fs*1.7,cell=(W-L-6)/n;
+ const maxc=Math.floor((cell-6)/(fs*.56)),lines=items.map(it=>wrap2(it.name,maxc)),fits=lines.every(a=>a.length<=2&&a.every(t=>t.length<=maxc));
+ const tw=Math.min(52,cell*.5),top=fs*1.5+10,th=150,surf=top+th*.56,head=surf-(top+10),H=top+th+(fits?fs*2.5+8:fs+14);
+ let s=open(W,H,label);
+ for(let k=0;k<=4;k++){const y=surf-head*k/4;s+=`<line x1="${L}" y1="${y}" x2="${W-4}" y2="${y}" stroke="${k?"#9C968A":"#6FA3C4"}" stroke-width="1.5" ${k?'stroke-dasharray="5 5"':''}/>`+tx(L-7,y+fs*.35,k,{a:"end",w:700,fill:SOFT});}
+ items.forEach((it,i)=>{const x=L+cell*(i+.5),fh=head*it.score/4*p;
+  s+=`<path d="${tubeFill(x,top+3,tw,top+th)}" fill="#fff"/><path d="${tubeFill(x,surf,tw,top+th)}" fill="#DCEBF3"/>`;
+  s+=sample(it.key,x,top+th-tw*.42-6,tw);
+  if(fh>1.5){s+=`<rect x="${x-tw/2+1.5}" y="${surf-fh}" width="${tw-3}" height="${fh}" fill="#FFFFFF"/><line x1="${x-tw/2+1.5}" y1="${surf-fh}" x2="${x+tw/2-1.5}" y2="${surf-fh}" stroke="${INK}" stroke-width="2.6"/>`;
+   const nb=Math.floor(fh/7)*2;for(let j=0;j<nb;j++)s+=`<circle cx="${x-tw/2+7+((j*17)%Math.max(4,tw-14))}" cy="${surf-4-((j*11)%Math.max(2,fh-8))}" r="3.2" fill="none" stroke="#7F8C93" stroke-width="1.1"/>`;}
+  s+=`<path d="${tubePath(x,top,tw,th)}" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+  if(show)s+=tx(x,top-7,it.score,{w:700,fs:fs*1.3});
+  if(fits)lines[i].forEach((t,j)=>{s+=tx(x,top+th+fs*1.15+j*fs*1.12,t,{w:j?600:700});});
+  else s+=tx(x,top+th+fs+3,i+1,{w:700});});
+ return {svg:s+"</svg>",fits};}
+function legendList(items){return `<ol class="legend" style="list-style:decimal;padding-left:1.4rem">${items.map(t=>`<li>${t}</li>`).join("")}</ol>`;}
+
+function phStrip(x,y,bw,v,lab,fs){const x0=x-bw/2,mx=x0+bw*v/14;let s=tx(x,y,lab,{w:700,fs:fs});
+ y+=fs*.9;s+=`<path d="M${mx-7},${y-8} L${mx+7},${y-8} L${mx},${y+2} Z" fill="${INK}"/>`;
+ y+=4;s+=`<rect x="${x0}" y="${y}" width="${bw}" height="12" rx="3" fill="#EEEAE0" stroke="${INK}" stroke-width="1.5"/>`;
+ [0,7,14].forEach(t=>{const xx=x0+bw*t/14;s+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+12}" stroke="${INK}" stroke-width="1.5"/>`+tx(xx,y+12+fs,t,{w:600,fill:SOFT,fs:fs});});
+ return s;}
+function wellsSVG(ws,opt){opt=opt||{};const W=stageW(),fs=FS(),n=ws.length,cell=W/n,r=Math.min(46,cell*.34);
+ const maxc=Math.floor((cell-8)/(fs*.55)),lines=ws.map(w=>wrap2(w.label||"",maxc)),fits=!opt.noLabels&&lines.every(a=>a.length<=2&&a.every(t=>t.length<=maxc));
+ const top=fs+12,cy=top+r+2,labH=fits?fs*2.4+6:6,phH=opt.ph?fs*3.4+26:0,H=cy+r+8+labH+phH;
+ let s=open(W,H,opt.label||"Wells of the plate")+HATCH;
+ ws.forEach((w,i)=>{const x=cell*(i+.5),sc=w.score,fill=sc==null?"#F7F5EE":SCALE[sc].c;
+  s+=tx(x,fs+4,w.id,{w:700,fill:SOFT});
+  s+=`<circle cx="${x}" cy="${cy}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="2.4" style="transition:fill .6s ease"/>`;
+  if(w.hatch&&sc>0)s+=`<circle cx="${x}" cy="${cy}" r="${r-1.6}" fill="url(#hatch)" opacity=".5"/>`;
+  if(w.unknown)s+=tx(x,cy+fs*.45,"?",{w:700,fs:fs*1.4,halo:true});
+  else if(sc!=null)s+=numeral(x,cy,sc,w.hatch&&sc>0);
+  if(fits)lines[i].forEach((t,j)=>{s+=tx(x,cy+r+fs*1.2+j*fs*1.12,t,{w:600});});
+  if(opt.ph)s+=phStrip(x,cy+r+8+labH+fs,Math.min(cell-36,170),M.ph.pH[i][0],"pH "+(i===0?"6–7":i===1?"1–2":"12–13"),fs);});
+ return {svg:s+"</svg>",fits};}
+
+function plateSVG(used){const W=stageW(),fs=FS(),cell=Math.min(48,(W-fs*2.2)/6),x0=(W-cell*6)/2+fs*.5,y0=fs+10,H=y0+cell*4+8;
+ let s=open(W,H,"A 24-well plate, rows A to D and columns 1 to 6, with the wells in use outlined");
+ for(let c=0;c<6;c++)s+=tx(x0+cell*(c+.5),fs+2,c+1,{w:600,fill:SOFT});
+ "ABCD".split("").forEach((R,r)=>{s+=tx(x0-fs*.55,y0+cell*(r+.5)+fs*.36,R,{w:700,fill:SOFT});
+  for(let c=0;c<6;c++){const id=R+(c+1),u=used[id];s+=`<circle cx="${x0+cell*(c+.5)}" cy="${y0+cell*(r+.5)}" r="${cell*.38}" fill="${u?(u==="now"?"#DEEBEE":"#FBF0DA"):"#fff"}" stroke="${u?INK:SHELL}" stroke-width="${u?2.6:1.5}"/>`;}});
+ return s+"</svg>";}
+
+function heatSVG(vals,st){const W=stageW(),fs=FS(),cell=W/4,tw=Math.min(36,cell*.3),th=104,top=fs*1.6+8,H=top+th+34+fs*2.4;
+ let s=open(W,H,"Four small tubes of potato extract: on ice, in the rack at room temperature, in a 40 degree bath, in an 80 degree bath");
+ vals.forEach((sc,i)=>{const x=cell*(i+.5),by=top+th*.42,bw=Math.min(cell-14,120),bh=th*.58+22;
+  const moved=(i===0&&st.ice)||(i===3&&st.hot),kind=moved?"rack":["ice","rack","warm","hot"][i];
+  if(kind==="ice"){s+=`<rect x="${x-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="#E6F1F7" stroke="${INK}" stroke-width="2"/>`;for(let j=0;j<6;j++)s+=`<rect x="${x-bw/2+8+((j*23)%Math.max(8,bw-30))}" y="${by+8+((j*17)%Math.max(8,bh-26))}" width="13" height="13" rx="2" fill="#fff" stroke="#7FA9C4" stroke-width="1.3" transform="rotate(${j*17} ${x} ${by+bh/2})"/>`;}
+  else if(kind==="rack"){s+=`<line x1="${x-bw/2}" y1="${by+8}" x2="${x+bw/2}" y2="${by+8}" stroke="${INK}" stroke-width="4"/><line x1="${x-bw/2}" y1="${by+bh}" x2="${x+bw/2}" y2="${by+bh}" stroke="${INK}" stroke-width="4"/><line x1="${x-bw/2+3}" y1="${by+8}" x2="${x-bw/2+3}" y2="${by+bh}" stroke="${INK}" stroke-width="2"/><line x1="${x+bw/2-3}" y1="${by+8}" x2="${x+bw/2-3}" y2="${by+bh}" stroke="${INK}" stroke-width="2"/>`;}
+  else{s+=`<rect x="${x-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="${kind==="hot"?"#F6E9E2":"#F3F0E4"}" stroke="${INK}" stroke-width="2"/><path d="M${x-bw/2+6},${by+12} q${bw/8},-7 ${bw/4-3},0 t${bw/4-3},0 t${bw/4-3},0 t${bw/4-3},0" fill="none" stroke="#7F8C93" stroke-width="1.5"/>`;
+   if(kind==="hot")[-1,0,1].forEach(d=>{s+=`<path d="M${x+d*bw*.3},${by-4} q6,-7 0,-14 t0,-14" fill="none" stroke="#9C968A" stroke-width="1.6"/>`;});}
+  s+=`<path d="${tubeFill(x,top+th*.3,tw,top+th)}" fill="${SCALE[sc].c}" style="transition:fill .6s ease"/><path d="${tubePath(x,top,tw,th)}" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+  s+=`<circle cx="${x}" cy="${top-fs*.75}" r="${fs*.82}" fill="${SCALE[sc].c}" stroke="${INK}" stroke-width="1.6"/>`+numeral(x,top-fs*.75,sc,false,1.05);
+  s+=tx(x,by+bh+fs*1.25,moved?"now at room":M.heat.what[i],{w:700});
+  s+=tx(x,by+bh+fs*2.35,"Tube "+(i+1),{w:600,fill:SOFT});});
+ return s+"</svg>";}
+
+function graphSVG(series,opt){opt=opt||{};const W=stageW(),fs=FS(),tmax=opt.tmax||15,l=fs*2.2,rg=Math.min(fs*6.2,W*.3),top=fs*1.6+4,gh=150,b=top+gh,H=b+fs*2.6,gw=W-l-rg;
+ const X=t=>l+gw*t/tmax,Y=v=>b-gh*v/4;let s=open(W,H,opt.label||"Browning score against time");
+ s+=tx(l-fs*1.6,fs+2,"score",{a:"start",w:700,fill:SOFT});
+ for(let v=0;v<=4;v++)s+=`<line x1="${l}" y1="${Y(v)}" x2="${l+gw}" y2="${Y(v)}" stroke="${v?RULE:INK}" stroke-width="${v?1.2:1.8}"/>`+tx(l-7,Y(v)+fs*.35,v,{a:"end",w:600,fill:SOFT});
+ s+=`<line x1="${l}" y1="${top}" x2="${l}" y2="${b}" stroke="${INK}" stroke-width="1.8"/>`;
+ for(let t=0;t<=tmax;t+=5)s+=`<line x1="${X(t)}" y1="${b}" x2="${X(t)}" y2="${b+5}" stroke="${INK}" stroke-width="1.5"/>`+tx(X(t),b+fs+6,t,{w:600,fill:SOFT});
+ s+=tx(l+gw,b+fs*2.3+2,"minutes",{a:"end",w:700,fill:SOFT});
+ const ends=[];
+ series.forEach((se,j)=>{const pts=se.pts;if(!pts.length)return;const col=[INK,BOND,GOLD,FLAG][j%4],dash=["","7 4","2 4","9 3 2 3"][j%4];
+  s+=`<polyline points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="2.6" stroke-dasharray="${dash}" stroke-linejoin="round"/>`;
+  pts.forEach(p=>{const x=X(p[0]),y=Y(p[1]),m=j%4;
+   s+=m===0?`<circle cx="${x}" cy="${y}" r="5" fill="${col}"/>`:m===1?`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="#fff" stroke="${col}" stroke-width="2.2"/>`:m===2?`<path d="M${x},${y-7} L${x+6.5},${y+5} L${x-6.5},${y+5} Z" fill="${col}"/>`:`<path d="M${x},${y-7} L${x+7},${y} L${x},${y+7} L${x-7},${y} Z" fill="#fff" stroke="${col}" stroke-width="2.2"/>`;});
+  const e=pts[pts.length-1];ends.push({x:X(e[0]),y:Y(e[1]),name:se.name,col});});
+ ends.sort((a,c)=>a.y-c.y);let last=-99;ends.forEach(e=>{let y=Math.max(e.y+fs*.35,last+fs*1.1);last=y;s+=tx(Math.min(e.x+10,l+gw+10),y,e.name,{a:"start",w:700,fill:e.col});});
+ return s+"</svg>";}
+
+/* PubChem 3D conformers (planar): catechol CID 289, hydroquinone CID 785. Coordinates in ångströms, ring hydrogens left off. */
+const MOL={
+ cat:{name:"Catechol",tag:"–OH groups side by side (ortho)",oo:2.78,a:[["O",1.786,1.39],["O",1.786,-1.39],["C",.613,.697],["C",.613,-.697],["C",-.595,1.395],["C",-.595,-1.395],["C",-1.803,.697],["C",-1.803,-.697],["H",2.519,.75],["H",1.591,-2.343]],b:[[0,2,1],[0,8,1],[1,3,1],[1,9,1],[2,3,1],[2,4,2],[3,5,2],[4,6,1],[5,7,1],[6,7,2]],rot:true},
+ hq:{name:"Hydroquinone",tag:"–OH groups on opposite sides (para)",oo:5.512,a:[["O",2.756,0],["O",-2.756,0],["C",1.395,0],["C",-1.395,0],["C",.698,-1.208],["C",-.697,-1.208],["C",.697,1.208],["C",-.698,1.208],["H",3.071,.92],["H",-3.071,-.92]],b:[[0,2,1],[0,8,1],[1,3,1],[1,9,1],[2,4,2],[2,6,1],[3,5,2],[3,7,1],[4,5,1],[6,7,2]],rot:false}};
+function molDraw(m,cx,cy,sc,fs){const P=m.a.map(a=>m.rot?[cx+a[2]*sc,cy-a[1]*sc]:[cx+a[1]*sc,cy-a[2]*sc]);let s="";
+ m.b.forEach(b=>{const p=P[b[0]],q=P[b[1]];if(b[2]===2){const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ox=-dy/L*sc*.085,oy=dx/L*sc*.085;
+   s+=`<line x1="${p[0]+ox}" y1="${p[1]+oy}" x2="${q[0]+ox}" y2="${q[1]+oy}" stroke="${INK}" stroke-width="${sc*.07}"/><line x1="${p[0]-ox}" y1="${p[1]-oy}" x2="${q[0]-ox}" y2="${q[1]-oy}" stroke="${INK}" stroke-width="${sc*.07}"/>`;}
+  else s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${INK}" stroke-width="${sc*.09}"/>`;});
+ const O=[P[0],P[1]];
+ m.a.forEach((a,i)=>{const p=P[i];if(a[0]==="C")s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${sc*.3}" fill="#4A4640" stroke="${INK}" stroke-width="1.5"/>`;
+  else if(a[0]==="O")s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${sc*.42}" fill="#F2D3CC" stroke="${FLAG}" stroke-width="2.6"/>`+tx(p[0],p[1]+fs*.36,"O",{w:700,fs:Math.min(fs,sc*.6),fill:INK});
+  else s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${sc*.24}" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;});
+ /* the O to O distance */
+ const off=m.rot?[0,-sc*1.3]:[0,sc*2.0];
+ s+=`<line x1="${O[0][0]+off[0]}" y1="${O[0][1]+off[1]}" x2="${O[1][0]+off[0]}" y2="${O[1][1]+off[1]}" stroke="${BOND}" stroke-width="2"/>`;
+ O.forEach(o=>{s+=`<line x1="${o[0]+off[0]}" y1="${o[1]+off[1]-6}" x2="${o[0]+off[0]}" y2="${o[1]+off[1]+6}" stroke="${BOND}" stroke-width="2"/>`;});
+ s+=tx((O[0][0]+O[1][0])/2,O[0][1]+off[1]+(m.rot?-9:fs+6),m.oo.toFixed(1)+" Å",{w:700,fill:BOND});
+ return s;}
+function molsSVG(){const W=stageW(),fs=FS(),side=W>=560,sc=side?Math.min(48,(W/2-24)/7.2):Math.min(46,(W-24)/7.2);
+ const hC=sc*5.9+fs*2.6,hH=sc*5.0+fs*2.6;let s;
+ if(side){const H=Math.max(hC,hH)+fs*1.5+8;s=open(W,H,"Catechol and hydroquinone drawn at the same scale");
+  s+=tx(W*.25,fs+4,"Catechol",{w:700})+tx(W*.75,fs+4,"Hydroquinone",{w:700});
+  s+=molDraw(MOL.cat,W*.25,fs*1.5+sc*3.75+fs,sc,fs)+molDraw(MOL.hq,W*.75,fs*1.5+sc*1.9+fs*.6,sc,fs);
+  s+=`<line x1="${W/2}" y1="8" x2="${W/2}" y2="${H-8}" stroke="${RULE}" stroke-width="1.5"/>`;}
+ else{const H=hC+hH+fs*2+12;s=open(W,H,"Catechol and hydroquinone drawn at the same scale, one above the other");
+  s+=tx(W/2,fs+4,"Catechol",{w:700})+molDraw(MOL.cat,W/2,fs*1.5+sc*3.75+fs,sc,fs);
+  const y2=hC+fs*1.2;s+=`<line x1="8" y1="${y2-fs*.4}" x2="${W-8}" y2="${y2-fs*.4}" stroke="${RULE}" stroke-width="1.5"/>`;
+  s+=tx(W/2,y2+fs+2,"Hydroquinone",{w:700})+molDraw(MOL.hq,W/2,y2+fs*1.5+sc*1.9+fs*.6,sc,fs);}
+ return s+"</svg>";}
+function slicesSVG(k){const W=stageW(),fs=FS(),cell=W/2,r=Math.min(66,cell*.3),cy=fs*1.6+r+6,H=cy+r+fs*1.6+8,v=[[0,3,4],[0,0,1]];
+ let s=open(W,H,"Two apple slices, one plain and one with lemon juice");
+ ["Plain slice","Slice with lemon juice"].forEach((n,i)=>{const x=cell*(i+.5),sc=v[i][k];
+  s+=tx(x,fs+4,W<420?(i?"With lemon":"Plain"):n,{w:700});
+  s+=`<path d="M${x-r},${cy-r*.2} A${r},${r} 0 0 0 ${x+r},${cy-r*.2} Z" fill="${SCALE[sc].c}" stroke="${FLAG}" stroke-width="4" stroke-linejoin="round" style="transition:fill .6s ease"/>`;
+  s+=numeral(x,cy+r*.3,sc,false);
+  if(i===1)s+=`<path d="M${x+r*.5},${cy-r*.62} q7,10 0,17 q-7,-7 0,-17 Z" fill="#E9D94A" stroke="${GOLD}" stroke-width="1.4"/>`;});
+ return s+"</svg>";}
+
+/* ---------- small parts ---------- */
+function scaleHTML(cap){return `<div class="scale" role="img" aria-label="Browning scale: 0 no change, 1 light yellow, 2 amber, 3 red-brown, 4 deep red-brown">${SCALE.map((x,k)=>`<div style="background:${x.c};color:${k>=3?"#fff":INK}"><b>${k}</b><span>${x.w}</span></div>`).join("")}</div>${cap?`<p class="scalecap">${cap}</p>`:""}`;}
+function qs(id){return S.q[id]||(S.q[id]={tries:0,wrong:{},done:false,shown:false,last:null});}
+let MC={},CK={};
+function mc(id,prompt,opts,right,hints,why){const q=qs(id);MC[id]=right;
+ let h=`<p class="say sm ask"><b>${prompt}</b></p><div class="choices one">`+opts.map((o,k)=>`<button type="button" class="choice${q.done&&k===right?" right":""}${q.wrong[k]?" tried":""}" data-mc="${id}" data-k="${k}" ${q.done||q.wrong[k]?"disabled":""}>${o}</button>`).join("")+`</div>`;
+ h+=`<p class="fb ${q.done?"ok":(q.tries?"hint":"")}" aria-live="polite">${q.done?why:(q.tries?hints[Math.min(q.tries,hints.length)-1]:"")}</p>`;
+ if(!q.done&&q.tries>=2)h+=`<div class="btnrow"><button type="button" class="btn" data-show="${id}">Show me</button></div>`;
+ return h;}
+function pred(id,prompt,opts,note){const p=S.pred[id];
+ return `<p class="say sm ask"><b>${prompt}</b></p><div class="choices one">`+opts.map((o,k)=>`<button type="button" class="choice${p===k?" pick":""}" data-pred="${id}" data-k="${k}">${o}</button>`).join("")+`</div><p class="fb">${p==null?"":(note||"Locked in. Run it and compare.")}</p>`;}
+function chk(id,stem,opts,right){const q=qs(id);CK[id]=right;
+ return `<p class="say">${stem}</p><div class="choices one">`+opts.map((o,k)=>`<button type="button" class="choice${q.done&&k===right?" right":""}${q.wrong[k]?" tried":""}" data-ck="${id}" data-k="${k}" ${q.done||q.wrong[k]?"disabled":""}>${o.t}</button>`).join("")+`</div><p class="fb ${q.done?"ok":(q.last!=null?"hint":"")}" aria-live="polite">${q.last==null?"":opts[q.last].fb}</p>`;}
+function rowHTML(id){const R=ROWS[id],c=R.cells();
+ return `<p class="say sm">Set the model beside your group's real readings on lab day. The two will not match exactly, and the differences are worth a sentence in your report.</p>
+ <div class="tabwrap"><table class="dtab"><caption class="fine" style="text-align:left;caption-side:top;font-family:var(--sans);font-weight:700">${R.title}</caption><thead><tr>${R.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody><tr class="model"><td>${LABEL}</td>${c.map(x=>`<td>${x}</td>`).join("")}</tr></tbody></table></div>
+ ${R.foot?`<p class="fine">${R.foot}</p>`:""}
+ <div class="btnrow"><button type="button" class="btn act" data-copy="${id}" data-kind="row">Copy row</button>${R.grid?`<button type="button" class="btn" data-copy="${id}" data-kind="grid">Copy as 4 rows (0, 5, 10, 15 min)</button>`:""}</div>
+ <p class="fb" id="cfb-${id}" aria-live="polite"></p>
+ <p class="fine">Copy row puts one tab-separated row on the clipboard. In Word, select the cells of the Bench model row in the table, then paste.${R.grid?" Each cell holds the four readings in time order.":""}</p>`;}
+function copyText(text,id){const done=ok=>{const f=document.getElementById("cfb-"+id);if(!f)return;if(ok){f.className="fb ok";f.textContent="Copied. Paste it into the Bench model row of your report table.";}
+  else{f.className="fb hint";f.innerHTML=`Copying is blocked in this browser. Select the text below and copy it by hand.<textarea class="copybox" rows="${text.split("\n").length}" readonly>${text}</textarea>`;const t=f.querySelector("textarea");try{t.focus();t.select();}catch(e){}}};
+ const fallback=()=>{try{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.top="0";t.style.opacity="0";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);const ok=document.execCommand("copy");document.body.removeChild(t);done(ok);}catch(e){done(false);}};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>done(true),fallback);}else fallback();}catch(e){fallback();}
+ S.lastCopy=text;}
+let anim=0;
+function stopAnim(){anim++;}
+function play(ms,fn,done){const id=++anim,t0=performance.now();const f=t=>{if(id!==anim)return;const p=Math.min(1,(t-t0)/ms);fn(p);if(p<1)requestAnimationFrame(f);else if(done)done();};requestAnimationFrame(f);}
+const HOOKS=["Killing the browning bacteria","Changing the enzyme's working conditions","Covering the slice from the air"];
+const foamItems=()=>M.foam.keys.map(k=>({key:k,name:M.foam.name[k],score:M.foam.score[k]}));
+const frzItems=()=>M.frz.keys.map(k=>({key:k==="fresh"?"shred":k,name:M.frz.name[k],score:M.frz.score[k]}));
+function stepBtn(st,label0){const k=S.r[st].k;if(k>=3)return "";
+ return `<div class="btnrow"><button type="button" class="btn act nextup" id="step">${k<0?label0:"Next reading: "+TIMES[k+1]+" min"}</button></div>`;}
+function timeLine(k){return k<0?"":`<p class="say sm"><b>Reading at ${TIMES[k]} minutes.</b></p>`;}
+function predLine(text){return `<div class="note">${text}</div>`;}
+
+/* ---------- the screens ---------- */
+const SCREENS={
+start:()=>[
+ {id:"hook",title:"Your answer first",
+  html:()=>`<p class="say">A cut apple browns in minutes. A slice with lemon juice on it stays pale. <b>What is the lemon juice doing?</b></p>
+   <div class="choices">${HOOKS.map((a,k)=>`<button type="button" class="choice${S.hook===k?" pick":""}" data-hook="${k}">${a}</button>`).join("")}</div>
+   <p class="fb">${S.hook==null?"":"Hold on to that answer. It comes back after Station 4."}</p>`,
+  ready:()=>S.hook!=null,
+  mount(){$$("[data-hook]").forEach(b=>b.onclick=()=>{S.hook=+b.dataset.hook;render();});}},
+ {id:"two",title:"Two enzymes, two things to read",
+  html:()=>`<div class="cards2">
+    <div class="rx"><h3>Catalase</h3><p class="eq">hydrogen peroxide &rarr; water + oxygen gas</p><p>Nearly every living cell makes catalase. The oxygen bubbles out as foam, so the reading is <b>foam height, 0 to 4</b>.</p></div>
+    <div class="rx"><h3>Catechol oxidase</h3><p class="eq">catechol + oxygen &rarr; benzoquinone</p><p>The enzyme comes from potato extract. Benzoquinone goes on to form red-brown pigments, so the reading is <b>color, 0 to 4</b>.</p></div></div>
+   ${scaleHTML("The browning scale. Every reading is a color and a number, and the number is what goes in the table.")}
+   ${mc("two","In the browning wells, which one is the substrate?",["Catechol","Catechol oxidase","Benzoquinone","Potato extract"],0,
+    ["The substrate is the molecule the enzyme acts on and converts.","The enzyme comes out unchanged, and the product is what appears. Which one gets used up?"],
+    "Catechol is the substrate: the enzyme converts it to benzoquinone, the product. Catechol oxidase is the enzyme, a protein that comes out unchanged and ready for the next catechol. Potato extract is where the enzyme comes from.")}`,
+  ready:()=>qs("two").done}],
+
+catalase:()=>{const L=[
+ {id:"c1",title:"Predict which tubes foam",
+  html:()=>`<p class="say">Five tubes, each filled to the mark with 3% hydrogen peroxide. Four get something added: mushroom, squash, banana, sand. One gets nothing. <b>Tap every tube you expect to foam.</b></p>
+   <div class="choices five">${M.foam.keys.map(k=>`<button type="button" class="choice${S.catPick[k]?" pick":""}" data-cp="${k}" ${S.catLock?"disabled":""}>${M.foam.name[k]}</button>`).join("")}</div>
+   <div class="btnrow"><button type="button" class="btn act${S.catLock?"":" nextup"}" id="lock" ${S.catLock?"disabled":""}>Lock in my prediction</button></div>
+   <p class="fb">${S.catLock?"Locked in. Add the samples and compare.":"Tapping none is a prediction too."}</p>`,
+  ready:()=>S.catLock,
+  mount(){$$("[data-cp]").forEach(b=>b.onclick=()=>{const k=b.dataset.cp;S.catPick[k]=!S.catPick[k];render();});$("#lock").onclick=()=>{S.catLock=true;render();};}},
+ {id:"c2",title:"Foam is oxygen leaving",
+  html:()=>{const r=S.r.cat,F=foamSVG(foamItems(),r.p,r.done,"Five tubes of hydrogen peroxide with mushroom, squash, banana, sand and nothing added");
+   const mine=M.foam.keys.filter(k=>S.catPick[k]).map(k=>M.foam.name[k].toLowerCase());
+   let h=`<p class="say">Catalase splits hydrogen peroxide into water and oxygen gas. The gas is the foam. Each dashed line is one point on the foam scale.</p>
+    <div class="stage" id="stage">${F.svg}</div>${F.fits?"":legendList(M.foam.keys.map(k=>M.foam.name[k]))}
+    ${r.done?"":`<div class="btnrow"><button type="button" class="btn act nextup" id="add" ${r.p>0?"disabled":""}>Add the samples and wait 3 minutes</button></div>`}`;
+   if(r.done){h+=predLine(`<b>Your prediction:</b> ${mine.length?mine.join(", "):"no tube foams"}. <b>The bench model:</b> mushroom, squash and banana foam. Sand and the empty tube stay flat.`);
+    h+=mc("c2","Read the banana tube against the dashed lines. Its foam score is…",["1","2","3","4"],1,
+     ["Find the top of the banana foam, then follow that dashed line to the number at the left.","The top of the banana foam sits on the second dashed line."],
+     "The foam top reaches line 2, so the banana tube scores 2. That number goes in Table 1 beside what you saw.");
+    h+=`<p class="fine">Mushroom, squash and banana all contain catalase. How high each one foams depends on the piece: its size, how fresh it is, and how much cut surface touches the peroxide. No published ranking covers these three, so their heights are a model.</p>`;}
+   return h;},
+  ready:()=>S.r.cat.done&&qs("c2").done,
+  mount(){const a=$("#add");if(a)a.onclick=()=>{a.disabled=true;a.classList.remove("nextup");play(PROJ?3600:2600,p=>{S.r.cat.p=p;const st=$("#stage");if(st)st.innerHTML=foamSVG(foamItems(),p,false,"Foam rising").svg;},()=>{S.r.cat.done=true;render();});};}},
+ {id:"c3",title:"A solid alone makes no foam",
+  html:()=>{const F=foamSVG(foamItems(),1,true,"The five tubes after 3 minutes, with foam scores 3, 3, 2, 0 and 0");
+   return `<div class="stage">${F.svg}</div>${F.fits?"":legendList(M.foam.keys.map(k=>M.foam.name[k]))}
+   ${mc("c3","The sand tube stayed flat. What does that tube rule out?",["That any solid dropped into peroxide makes it bubble","That mushroom contains catalase","That the peroxide was too weak to react"],0,
+    ["Sand is a solid with no cells and no enzymes. Which idea would predict foam on sand?","If bubbles came from peroxide touching any rough surface, sand would foam too."],
+    "Sand is solid and gritty, and it has no cells. It stays flat, so a solid surface alone does not make the foam. The empty tube shows that peroxide does not foam by sitting for 3 minutes. With both ruled out, something in the living tissue is doing the work. That is the control-group reasoning from Lab 1.")}
+   <div class="talk">Table talk: Why is one tube left with peroxide and nothing else?</div>`;},
+  ready:()=>qs("c3").done}];
+ if(DE())L.push({id:"c4",title:"Lysed cells put more enzyme in play",
+  html:()=>{const r=S.r.frz,P=S.pred,ks=["flex","solid","micro"],all=ks.every(k=>P["frz-"+k]!=null);
+   const F=foamSVG(frzItems(),r.p,r.done,"Four tubes of peroxide with shredded potato: fresh, frozen but flexible, frozen solid, microwaved");
+   let h=`<p class="say"><b>Mr. Schwebach's freezer finding.</b> Shredded potato, four ways: fresh; laid flat in the freezer until frozen but still flexible; frozen solid; microwaved in a bag. Each goes into peroxide. Predict each one against fresh.</p>
+    <div class="jobs">${ks.map(k=>`<div class="jobrow"><p><b>${M.frz.name[k]}</b></p><div class="chips">${["More foam than fresh","About the same","Little or none"].map((o,j)=>`<button type="button" data-fz="${k}" data-k="${j}" aria-pressed="${P["frz-"+k]===j}" ${r.p>0?"disabled":""}>${o}</button>`).join("")}</div></div>`).join("")}</div>
+    <div class="stage" id="stage">${F.svg}</div>${F.fits?"":legendList(M.frz.keys.map(k=>M.frz.name[k]))}
+    ${r.done?"":`<div class="btnrow"><button type="button" class="btn act${all?" nextup":""}" id="runf" ${all&&r.p===0?"":"disabled"}>Run the four tubes</button></div>`}`;
+   if(r.done)h+=mc("c4","The still-flexible potato foamed more than fresh. Why?",["Ice crystals broke cells open, so more catalase reached the peroxide","Cold made each catalase molecule work faster","Freezing made new catalase"],0,
+    ["Catalase starts out inside cells. What do ice crystals do to a cell membrane?","The enzyme molecules are the same ones. Think about how many of them can touch the peroxide."],
+    "Catalase sits inside cells. Ice crystals lyse the cells, the enzyme spills out, and more of it meets the peroxide at once. The enzyme is the same; more of it is in play. In his classroom result, potato frozen solid or microwaved gave no foam: the enzyme was denatured, its shape lost. A classroom finding from Mr. Schwebach's own labs, not published data.");
+   return h;},
+  ready:()=>S.r.frz.done&&qs("c4").done,
+  mount(){$$("[data-fz]").forEach(b=>b.onclick=()=>{S.pred["frz-"+b.dataset.fz]=+b.dataset.k;render();});
+   const a=$("#runf");if(a)a.onclick=()=>{a.disabled=true;a.classList.remove("nextup");$$("[data-fz]").forEach(b=>b.disabled=true);play(PROJ?3600:2600,p=>{S.r.frz.p=p;const st=$("#stage");if(st)st.innerHTML=foamSVG(frzItems(),p,false,"Foam rising").svg;},()=>{S.r.frz.done=true;render();});};}});
+ L.push({id:"c5",title:"The foam scores, ready for Table 1",html:()=>rowHTML("t1"),ready:()=>true});
+ return L;},
+
+fit:()=>[
+ {id:"f1",title:"Each well has one job",
+  html:()=>{const J=["Blank: no substrate, no enzyme","No-enzyme control","The test","The look-alike substrate"],q=qs("jobs"),all=M.fit.ids.every(id=>S.jobs[id]!=null);
+   return `<p class="say">Experiment 2 uses four wells in row A of the plate. Each starts with 1 mL of water. <b>Give each well its job.</b></p>
+   <div class="stage">${plateSVG({A1:"now",A2:"now",A3:"now",A4:"now",B1:"later",B2:"later",B3:"later"})}</div>
+   <p class="fine">Row A: Experiment 2, wells A1 to A4. Row B: Experiment 4, wells B1 to B3. Experiment 3 runs in four small tubes, because one plate cannot sit at four temperatures.</p>
+   <div class="jobs">${M.fit.ids.map((id,i)=>`<div class="jobrow${q.flag&&q.flag[id]?" flag":""}"><p><b>${id}</b> &middot; ${["10 drops of water","10 drops of catechol","10 drops of catechol + 5 drops of potato extract","10 drops of hydroquinone + 5 drops of potato extract"][i]}</p><div class="chips">${J.map((j,k)=>`<button type="button" data-job="${id}" data-k="${k}" aria-pressed="${S.jobs[id]===k}" ${q.done?"disabled":""}>${j}</button>`).join("")}</div></div>`).join("")}</div>
+   ${q.done?"":`<div class="btnrow"><button type="button" class="btn act${all?" nextup":""}" id="jcheck" ${all?"":"disabled"}>Check the jobs</button>${q.tries>=2?`<button type="button" class="btn" id="jshow">Show me</button>`:""}</div>`}
+   <p class="fb ${q.done?"ok":(q.tries?"hint":"")}" aria-live="polite">${q.done?"A1 shows what the plain liquid looks like. A2 answers a question A3 cannot: does catechol brown by sitting in air, with no enzyme? A3 is the test. A4 swaps in a molecule shaped almost like catechol.":(q.tries===1?"Look at what each highlighted well is missing. A well with no potato extract has no enzyme.":q.tries>=2?"A2 has the substrate and no enzyme. A1 has neither. A4 has the enzyme and a different molecule.":"")}</p>`;},
+  ready:()=>qs("jobs").done,
+  mount(){const q=qs("jobs");$$("[data-job]").forEach(b=>b.onclick=()=>{S.jobs[b.dataset.job]=+b.dataset.k;if(q.flag)delete q.flag[b.dataset.job];render();});
+   const c=$("#jcheck");if(c)c.onclick=()=>{const bad={};M.fit.ids.forEach((id,i)=>{if(S.jobs[id]!==i)bad[id]=1;});if(Object.keys(bad).length){q.tries++;q.flag=bad;}else{q.done=true;q.flag=null;}render();};
+   const s=$("#jshow");if(s)s.onclick=()=>{M.fit.ids.forEach((id,i)=>S.jobs[id]=i);q.done=true;q.shown=true;q.flag=null;render();};}},
+ {id:"f2",title:"Same ring, –OH groups in different places",
+  html:()=>`<p class="say">Catechol and hydroquinone, drawn at the same scale from their measured shapes. Each is a six-carbon ring with two –OH groups.</p>
+   <div class="stage">${molsSVG()}</div>
+   <ul class="legend"><li><b>Dark circle</b> carbon &middot; <b>O</b> oxygen &middot; <b>small white circle</b> the hydrogen of an –OH group. Ring hydrogens are left off. The blue bar measures oxygen to oxygen.</li></ul>
+   ${mc("f2","What is different between the two molecules?",["Where the two –OH groups sit on the ring","How many –OH groups each one has","The size of the ring"],0,
+    ["Count the –OH groups on each molecule, then count the ring carbons.","Both have two –OH groups on a six-carbon ring. Compare the blue bars."],
+    "In catechol the two –OH groups sit side by side on the ring (ortho), with the oxygens 2.8 Å apart. In hydroquinone they sit on opposite sides (para), 5.5 Å apart. The active site of catechol oxidase holds two copper atoms close together, where two side-by-side –OH groups can bind.")}
+   <ul class="links"><li><b>Why fit decides what an enzyme can do:</b> <a href="enzyme-regulation.html?level=${DE()?"de":"general"}#pocket" target="_blank" rel="noopener">Enzyme Regulation, Shape makes the pocket</a> <span class="fine">(opens in a new tab)</span></li>
+   <li><b>Induced fit in motion:</b> <a href="water-patch.html?module=2${DE()?"&amp;level=de":""}" target="_blank" rel="noopener">The Water Patch, Module 2: Enzyme Activity</a> <span class="fine">(opens in a new tab)</span></li></ul>`,
+  ready:()=>qs("f2").done},
+ {id:"f3",title:"Predict, then read every 5 minutes",
+  html:()=>{const r=S.r.fit,k=r.k,q=qs("f3m"),need=k===1&&!q.done;
+   const ws=M.fit.ids.map((id,i)=>({id,label:M.fit.what[i],score:k<0?null:M.fit.v[i][k],unknown:need&&i===2}));
+   const F=wellsSVG(ws,{label:"Wells A1 to A4"});
+   let h=pred("f3","At 15 minutes, well A4 (hydroquinone + extract) will be…",["As brown as A3","Much lighter than A3","Darker than A3"]);
+   if(S.pred.f3==null)return h;
+   h+=`<div class="stage" id="stage">${F.svg}</div>${F.fits?"":`<ul class="legend">${M.fit.ids.map((id,i)=>`<li><b>${id}</b> ${M.fit.what[i]}</li>`).join("")}</ul>`}${timeLine(k)}`;
+   if(need){h+=`<p class="say sm ask"><b>Well A3 has no number yet. Hold it against the scale and tap its swatch.</b></p>
+     <div class="scale">${SCALE.map((x,j)=>`<button type="button" style="background:${x.c};color:${j>=3?"#fff":INK}" class="${q.wrong[j]?"tried":""}" data-sw="${j}" ${q.wrong[j]?"disabled":""}><b>${j}</b><span>${x.w}</span></button>`).join("")}</div>
+     <p class="fb ${q.tries?"hint":""}" aria-live="polite">${q.tries===1?"Set the well beside each swatch in turn. Is it lighter than amber, or darker?":q.tries>=2?"A3 is past light yellow and has not reached red-brown.":""}</p>
+     ${q.tries>=2?`<div class="btnrow"><button type="button" class="btn" id="swshow">Show me</button></div>`:""}`;}
+   else{h+=scaleHTML(k<0?"":"Each well shows its score. Score what you see, even when it is not what you expected.");
+    if(k===1&&q.done)h+=`<p class="fb ok">Amber, a 2. Matching a well to the nearest swatch turns a color into a number that can go on a graph.</p>`;
+    h+=stepBtn("fit","Add the extract and read at time 0");
+    if(k>=3)h+=predLine(`<b>Your prediction for A4:</b> ${["as brown as A3","much lighter than A3","darker than A3"][S.pred.f3]}. <b>The bench model:</b> A3 reaches 4. A4 ends at 1, a faint tint.`);}
+   return h;},
+  ready:()=>S.r.fit.k>=3,
+  mount(){const q=qs("f3m"),b=$("#step");if(b)b.onclick=()=>{S.r.fit.k++;render();};
+   $$("[data-sw]").forEach(x=>x.onclick=()=>{const j=+x.dataset.sw;if(j===2)q.done=true;else{q.wrong[j]=1;q.tries++;}render();});
+   const s=$("#swshow");if(s)s.onclick=()=>{q.done=true;q.shown=true;render();};}},
+ {id:"f4",title:"The enzyme is specific",
+  html:()=>{const ws=M.fit.ids.map((id,i)=>({id,label:M.fit.what[i],score:M.fit.v[i][3]})),F=wellsSVG(ws,{label:"Wells A1 to A4 at 15 minutes, scores 0, 0, 4 and 1"});
+   return `<div class="stage">${F.svg}</div>${F.fits?"":`<ul class="legend">${M.fit.ids.map((id,i)=>`<li><b>${id}</b> ${M.fit.what[i]}</li>`).join("")}</ul>`}
+   ${mc("f4","A4 holds the same enzyme and a molecule that looks almost like catechol. Why so little change?",["The active site fits –OH groups that sit side by side; hydroquinone's sit too far apart to bind the same way","Hydroquinone used up the enzyme","A4 got less potato extract than A3"],0,
+    ["Both wells got 5 drops of extract, and an enzyme is not used up. What differs between A3 and A4?","Recall the two molecules: 2.8 Å between the oxygens in one, 5.5 Å in the other."],
+    "Catechol oxidase is specific. Its active site takes substrates whose two –OH groups sit side by side, and hydroquinone is not one of them. A4 changes much more slowly, with little visible change in 15 minutes. A faint tint can still appear: hydroquinone reacts slowly with oxygen on its own, and potato extract is a mixture with some color of its own.")}
+   <div class="talk">Table talk: A2 has catechol and no extract. If A2 had turned brown, what could you no longer claim about A3?</div>`;},
+  ready:()=>qs("f4").done},
+ {id:"f5",title:"Four wells, four readings: the row for Table 2",html:()=>rowHTML("t2"),ready:()=>true}],
+
+heat:()=>{const STEPS=["Add 10 drops of catechol to each tube","Hold each tube in its condition for 5 minutes","Read the color at 0, 5, 10 and 15 minutes, with the tubes back in their conditions"],RIGHT=[1,0,2];
+ const hSeries=(k,st)=>{const se=M.heat.what.map((n,i)=>({name:n,pts:k<0?[]:M.heat.v[i].slice(0,k+1).map((v,j)=>[TIMES[j],v])}));
+  if(st&&st.x>0){if(st.ice)for(let j=0;j<st.x;j++)se[0].pts.push([20+j*5,M.heat.rec.ice[j+1]]);if(st.hot)for(let j=0;j<st.x;j++)se[3].pts.push([20+j*5,M.heat.rec.hot[j+1]]);}return se;};
+ const L=[
+ {id:"h1",title:"Enzyme at temperature first, substrate second",
+  html:()=>{const q=qs("ord"),o=S.ord,done=o.length===3;
+   return `<p class="say">Experiment 3 uses four small tubes, each with 1 mL of water and 5 drops of potato extract. One goes on ice, one stays in the rack, one sits in the 40 °C bath, one in the 80 °C bath. <b>Tap the steps in the order they happen.</b></p>
+   <div class="order">${STEPS.map((t,k)=>{const pos=o.indexOf(k);return `<button type="button" class="${pos>=0?"placed":""}" data-ord="${k}" ${pos>=0?"disabled":""}><i>${pos>=0?pos+1:""}</i><span>${t}</span></button>`;}).join("")}</div>
+   <p class="fb ${done?"ok":(q.msg?"hint":"")}" aria-live="polite">${done?"Five minutes in its condition brings the enzyme to the test temperature before it ever meets its substrate. Record the real temperature of each condition in Table 3: a bath labeled 40 °C may read 37.":(q.msg||"")}</p>
+   ${!done&&q.tries>=2?`<div class="btnrow"><button type="button" class="btn" id="oshow">Show me</button></div>`:""}`;},
+  ready:()=>S.ord.length===3,
+  mount(){const q=qs("ord");$$("[data-ord]").forEach(b=>b.onclick=()=>{const k=+b.dataset.ord,want=RIGHT[S.ord.length];
+    if(k===want){S.ord.push(k);q.msg="";}
+    else{q.tries++;if(k===0&&S.ord.length===0){q.subFirst=true;q.msg="Catechol waits. If it goes in first, the enzyme starts working at room temperature while the tube is still cooling or heating. Browning made on the way cannot be told apart from browning made at the test temperature, so temperature would no longer be the only thing that differs between tubes.";}
+     else q.msg=S.ord.length===0?"Readings come after the reaction starts. What has to be true of the enzyme before its substrate arrives?":"One step is left before any reading can be taken: the reaction has to start.";}
+    render();});
+   const s=$("#oshow");if(s)s.onclick=()=>{S.ord=RIGHT.slice();q.shown=true;render();};}},
+ {id:"h2",title:"Predict the four tubes",
+  html:()=>pred("h2a","Which tube will be darkest at 5 minutes?",["Tube 1, on ice","Tube 2, room temperature","Tube 3, the 40 °C bath","Tube 4, the 80 °C bath"],"Locked in.")+
+   (S.pred.h2a==null?"":pred("h2b","At 15 minutes, the 80 °C tube will be…",["The darkest of all","About like the room-temperature tube","Unchanged"])),
+  ready:()=>S.pred.h2a!=null&&S.pred.h2b!=null},
+ {id:"h3",title:"Cold slows the enzyme; 80 °C stops it",
+  html:()=>{const r=S.r.heat,k=r.k,vals=M.heat.v.map(c=>c[Math.max(0,k)]);
+   let h=`<div class="stage" id="stage">${heatSVG(vals,{})}</div>${timeLine(k)}${k>=0?`<div class="stage">${graphSVG(hSeries(k),{label:"Browning score against time for the four temperatures"})}</div>`:""}`;
+   h+=k<0?`<p class="say sm">Each tube has held its condition for 5 minutes. Catechol goes in now, and the clock starts.</p>`:"";
+   h+=stepBtn("heat","Add catechol and read at time 0");
+   if(k>=3){h+=predLine(`<b>Your predictions:</b> darkest at 5 minutes, ${["Tube 1 on ice","Tube 2 at room temperature","Tube 3 at 40 °C","Tube 4 at 80 °C"][S.pred.h2a]}; the 80 °C tube at 15 minutes, ${["the darkest of all","about like room temperature","unchanged"][S.pred.h2b]}. <b>The bench model:</b> 40 °C leads early, room temperature catches up, ice trails, and 80 °C never changes.`);
+    h+=mc("h3","The ice tube browned slowly and the 80 °C tube not at all. Which pair of words fits?",["Ice: slowed. 80 °C: denatured.","Ice: denatured. 80 °C: slowed.","Both tubes: denatured."],0,
+     ["One of these two tubes still changed color. An enzyme with no working active site makes no product at all.","The ice tube reached a 2, so its enzyme still works. Which word fits an enzyme that works, only slowly?"],
+     "On ice, molecules move slowly and collide less often, so the reaction crawls, and the enzyme keeps its shape. At 80 °C the protein unfolds and the active site is gone. The 80 °C tube may turn cloudy as proteins come out of solution. Cloudy is not brown: score the color.");
+    h+=`<div class="note"><b>The optimum, from four temperatures.</b> ${DE()?"Published optima for potato catechol oxidase run from about 22 °C to about 35 °C, depending on the potato and the method. Room temperature and 40 °C sit on either side of that peak, so those two tubes can finish close, and either one may lead in your group. The optimum your data support is the best of the temperatures you tested.":"An enzyme works fastest at its optimum temperature. For this potato enzyme the optimum lies in the middle of the range, between the room-temperature tube and the 40 °C bath, so those two can finish close."}</div>`;
+    if(!DE())h+=`<div class="talk">Table talk: A bath labeled 40 °C reads 36 °C on the thermometer. Which number goes in Table 3, and why?</div>`;}
+   return h;},
+  ready:()=>S.r.heat.k>=3&&qs("h3").done,
+  mount(){const b=$("#step");if(b)b.onclick=()=>{S.r.heat.k++;render();};}}];
+ if(DE())L.push({id:"h4",title:"A slowed enzyme recovers at room temperature",
+  html:()=>{const r=S.r.heat,both=r.ice&&r.hot,vals=M.heat.v.map(c=>c[3]);if(r.ice)vals[0]=M.heat.rec.ice[r.x];if(r.hot)vals[3]=M.heat.rec.hot[r.x];
+   let h=`<p class="say">Fifteen minutes are up. The ice tube scored 2 and the 80 °C tube scored 0. <b>Move both to the rack at room temperature</b>, then wait.</p>
+    <div class="stage" id="stage">${heatSVG(vals,r)}</div>
+    <div class="btnrow"><button type="button" class="btn act${r.ice?"":" nextup"}" id="mice" ${r.ice?"disabled":""}>Move the ice tube to the rack</button><button type="button" class="btn act${r.ice&&!r.hot?" nextup":""}" id="mhot" ${r.hot?"disabled":""}>Move the 80 °C tube to the rack</button>
+    <button type="button" class="btn act${both&&r.x<2?" nextup":""}" id="wait" ${both&&r.x<2?"":"disabled"}>${r.x===0?"Wait 5 minutes":r.x===1?"Wait 5 more minutes":"25 minutes on the clock"}</button></div>
+    ${r.x>0?`<p class="say sm"><b>Reading at ${15+r.x*5} minutes.</b></p>`:""}
+    <div class="stage">${graphSVG(hSeries(3,r),{tmax:25,label:"Browning score against time, with the ice tube and the 80 degree tube followed to 25 minutes"})}</div>`;
+   if(r.x>=2)h+=mc("h4","Both tubes are at room temperature now. What does the 80 °C tube show?",["Cooling did not undo the denaturing: the active site did not re-form","Its enzyme needs more time to warm up","Its catechol ran out"],0,
+    ["That tube is cooling down toward room temperature, and its catechol was never used.","The ice tube warmed and browned within minutes. What is different about a protein that has unfolded?"],
+    "The ice tube browned as soon as it warmed: its enzyme was only slowed. The heated enzyme stayed inactive at room temperature. Slowed and denatured look alike at one reading and different at the next.")+
+    `<div class="talk">Table talk: A bath labeled 40 °C reads 36 °C on the thermometer. Which number goes in Table 3, and why?</div>`;
+   return h;},
+  ready:()=>S.r.heat.x>=2&&qs("h4").done,
+  mount(){const r=S.r.heat;$("#mice").onclick=()=>{r.ice=true;render();};$("#mhot").onclick=()=>{r.hot=true;render();};$("#wait").onclick=()=>{if(r.x<2){r.x++;render();}};}});
+ L.push({id:"h5",title:"Table 3 as one row of scores",html:()=>rowHTML("t3"),ready:()=>true});
+ return L;},
+
+ph:()=>{const pws=(k,ctl)=>{const a=M.ph.ids.map((id,i)=>({id,label:M.ph.what[i],score:k<0?null:M.ph.v[i][k],hatch:i===2}));if(ctl)a.push({id:"B4",label:"KOH, no extract",score:M.ph.ctl[Math.max(0,k)],hatch:true});return a;};
+ const pleg=(ctl)=>`<ul class="legend">${M.ph.ids.map((id,i)=>`<li><b>${id}</b> ${M.ph.what[i]}</li>`).join("")}${ctl?"<li><b>B4</b> KOH and catechol, no extract</li>":""}</ul>`;
+ return [
+ {id:"p1",title:"Read the pH before the color",
+  html:()=>{const F=wellsSVG(pws(-1),{ph:true,label:"Wells B1, B2 and B3, each with a pH strip reading"});
+   return `<p class="say">Experiment 4 uses three wells in row B: 1 mL of water and 5 drops of potato extract in each. Then 5 drops of water go into B1, 5 drops of HCl into B2, and 5 drops of KOH into B3. Catechol goes in last.</p>
+   <div class="stage">${F.svg}</div>${F.fits?"":pleg()}
+   ${mc("p1","Read the three pH strips. Which well is acidic?",["B1","B2","B3"],1,
+    ["Low pH numbers are acidic. Find the marker nearest 0.","The marker under B2 sits between 1 and 2."],
+    "B2, with HCl, reads about pH 1 to 2: strongly acidic. B1 is near neutral. B3, with KOH, reads about pH 12 to 13: strongly basic. The exact values depend on the stock bottles, so test yours with pH paper.")}`;},
+  ready:()=>qs("p1").done},
+ {id:"p2",title:"Acid stops the browning",
+  html:()=>{const r=S.r.ph,k=r.k;let h=pred("p2","Where will browning show by 15 minutes?",["Only in the neutral well","In the neutral well and the acid well","In all three wells equally"]);
+   if(S.pred.p2==null)return h;const F=wellsSVG(pws(k),{ph:true,label:"Wells B1, B2 and B3 with their pH strips"});
+   h+=`<div class="stage" id="stage">${F.svg}</div>${F.fits?"":pleg()}${timeLine(k)}${scaleHTML(k>=1?"A star and hatch marks flag a color the enzyme did not make.":"")}`;
+   h+=stepBtn("ph","Add catechol and read at time 0");
+   if(k>=3){h+=predLine(`<b>Your prediction:</b> browning ${["only in the neutral well","in the neutral well and the acid well","in all three wells equally"][S.pred.p2]}. <b>The bench model:</b> B1 reaches 4, B2 stays at 0, and B3 picks up a little color of a different kind. The pH strips read the same as before.`);
+    h+=mc("p2m","B2 stayed pale. What did the acid do to the enzyme?",["Changed the charges that hold the protein's shape, so the active site stopped working","Used up all the catechol","Cooled the well"],0,
+     ["Acid adds H⁺ ions. An enzyme is a folded protein, held in shape partly by charged amino acids.","The catechol is still there, unreacted. The change is in the enzyme."],
+     "Each enzyme has an optimal pH. For potato catechol oxidase it is near neutral, about pH 6 to 7. Far below that, extra H⁺ changes the charges on the protein's amino acids, the folds that shape the active site shift, and activity drops sharply.");}
+   return h;},
+  ready:()=>S.r.ph.k>=3&&qs("p2m").done,
+  mount(){const b=$("#step");if(b)b.onclick=()=>{S.r.ph.k++;render();};}},
+ {id:"p3",title:"Strong base makes a color of its own",
+  html:()=>{const r=S.r.ph,F=wellsSVG(pws(3,DE()&&r.ctl),{label:"Row B at 15 minutes"});
+   let h=`<p class="say">B3 darkened a little. In strong base, catechol reacts with oxygen on its own, with no enzyme needed, so that color is not a reading of enzyme activity.</p>
+    <div class="stage" id="stage">${F.svg}</div>${F.fits?"":pleg(DE()&&r.ctl)}
+    ${mc("p3","How could you check that the color in B3 is not the enzyme's work?",["Set up KOH and catechol with no potato extract, and see whether it darkens too","Add more potato extract to B3","Wait another 15 minutes"],0,
+     ["A control leaves out one thing. Which ingredient is in question?","Leave out the enzyme and keep everything else the same."],
+     "A no-enzyme control at the same pH answers it. If KOH and catechol darken with no extract in the well, the color belongs to the chemistry of catechol in base.")}`;
+   if(DE()&&qs("p3").done){h+=r.ctl?`<p class="fb ok">B4 darkens the same way with no enzyme in it. Subtract the control, and the enzyme's own activity at high pH is about zero. A plate has spare wells, so a group can run B4 on lab day.</p>`:`<div class="btnrow"><button type="button" class="btn act nextup" id="ctl">Run control well B4: KOH and catechol, no extract</button></div>`;}
+   if(qs("p3").done&&(!DE()||r.ctl))h+=`<div class="talk">Table talk: In Table 4, how will you record a well that changed color for a reason other than the enzyme?</div>`;
+   return h;},
+  ready:()=>qs("p3").done&&(!DE()||S.r.ph.ctl),
+  mount(){const c=$("#ctl");if(c)c.onclick=()=>{S.r.ph.ctl=true;render();};}},
+ {id:"p4",title:DE()?"Lemon juice does two things":"Lemon juice moves the enzyme out of its range",
+  html:()=>{const r=S.r.lemon,k=r.k;
+   let h=`<p class="say">Two apple slices, cut at the same moment. One gets lemon juice, which is about pH 2${DE()?" and carries ascorbic acid, vitamin C":""}.</p>
+    <div class="stage" id="stage">${slicesSVG(k)}</div>
+    <div class="btnrow"><div class="seg" role="group" aria-label="Time since cutting">${["Just cut","10 minutes","2 hours"].map((t,j)=>`<button type="button" data-lem="${j}" aria-pressed="${k===j}" class="${j===k+1?"nextup":""}">${t}</button>`).join("")}</div></div>`;
+   if(r.max>=2)h+=DE()?mc("p4","The lemoned slice held off browning for hours, then began to tint. Which idea explains the delay?",["Ascorbic acid turns benzoquinone back into catechol until the ascorbic acid is used up","The acid denatured every enzyme molecule for good","Lemon juice killed the apple's cells"],0,
+     ["If the enzyme were gone for good, the slice would never brown. Something ran out.","Ascorbic acid is a reducing agent. Benzoquinone is the oxidized product."],
+     "Two effects stack. The acid, near pH 2, puts the enzyme far below its optimum, so little benzoquinone forms. The ascorbic acid is a reducing agent: it converts benzoquinone back to catechol as fast as it appears, so no pigment builds up. Once the ascorbic acid is spent, browning creeps in.")
+    :mc("p4","Which Station 4 well is the lemoned slice most like?",["B2, the well with HCl","B1, the well with water","B3, the well with KOH"],0,
+     ["Lemon juice is about pH 2. Which well had a pH that low?","Low pH is acidic. The acid well stayed pale."],
+     "Lemon juice is acidic, like the HCl well. At low pH the enzyme is far from its optimum, so little benzoquinone forms and the slice stays pale. Hours later, as the juice wears off, a little browning creeps in.");
+   return h;},
+  ready:()=>S.r.lemon.max>=2&&qs("p4").done,
+  mount(){$$("[data-lem]").forEach(b=>b.onclick=()=>{const r=S.r.lemon;r.k=+b.dataset.lem;r.max=Math.max(r.max||0,r.k);render();});}},
+ {id:"p5",title:"Back to your first answer",
+  html:()=>{const cur=S.hook2!=null?S.hook2:S.hook;
+   let h=`<p class="say">A cut apple browns in minutes, and a slice with lemon juice does not. At the start you said: <b>${S.hook==null?"(no answer yet)":HOOKS[S.hook]}</b>. Keep it or change it?</p>`;
+   if(S.hook==null)return h+`<div class="choices">${HOOKS.map((a,k)=>`<button type="button" class="choice" data-h2="${k}">${a}</button>`).join("")}</div>`;
+   h+=`<div class="btnrow"><button type="button" class="btn${S.hookMode==="keep"?"":" nextup"}" id="keep" aria-pressed="${S.hookMode==="keep"}">Keep it</button><button type="button" class="btn" id="chg" aria-pressed="${S.hookMode==="change"}">Change it</button></div>`;
+   if(S.hookMode==="change")h+=`<div class="choices">${HOOKS.map((a,k)=>`<button type="button" class="choice${S.hook2===k?" pick":""}" data-h2="${k}">${a}</button>`).join("")}</div>`;
+   if(S.hookMode==="keep"||(S.hookMode==="change"&&S.hook2!=null))h+=`<p class="fb ok">Your answer now: <b>${HOOKS[cur]}</b>. Set it against what the wells showed.</p>
+    <ul class="links"><li><b>Killing the browning bacteria.</b> No bacteria were needed in any well. Potato extract and catechol browned in minutes, and the heated extract did not.</li>
+    <li><b>Changing the enzyme's working conditions.</b> The wells support this one. Acid put catechol oxidase far from its optimal pH in B2, and lemon juice is acidic.${DE()?" Lemon juice also undoes the product: its ascorbic acid reduces benzoquinone back to catechol.":""}</li>
+    <li><b>Covering the slice from the air.</b> Oxygen is a reactant, so keeping air away would slow browning. A thin film of juice does not seal out air, though, and the acid well browned least while open to the same air as the others.</li></ul>`;
+   return h;},
+  ready:()=>S.hookMode==="keep"||S.hook2!=null,
+  mount(){const k=$("#keep"),c=$("#chg");if(k)k.onclick=()=>{S.hookMode="keep";S.hook2=null;render();};if(c)c.onclick=()=>{S.hookMode="change";render();};
+   $$("[data-h2]").forEach(b=>b.onclick=()=>{if(S.hook==null){S.hook=+b.dataset.h2;S.hookMode="keep";}else S.hook2=+b.dataset.h2;render();});}},
+ {id:"p6",title:"Acid, neutral and base, scored for Table 4",html:()=>rowHTML("t4"),ready:()=>true}];},
+
+close:()=>{const L=[];
+ L.push({id:"k1",title:"Check 1 · Catalase and the foam",ready:()=>qs("k1").done,html:()=>DE()?
+  chk("k1","A tube holds plenty of hydrogen peroxide, and every catalase active site is busy. Which change makes oxygen foam form faster?",[
+   {t:"Add more catalase",fb:"Correct. When every active site is occupied, the number of enzyme molecules limits the rate, so more enzyme means more peroxide split per second. The still-flexible frozen potato did this by releasing more catalase."},
+   {t:"Add more hydrogen peroxide",fb:"Not this one. Every active site is already in use, so extra substrate molecules only wait for an open site."},
+   {t:"Heat the tube to 90 °C",fb:"Not this one. A temperature of 90 °C denatures most enzymes, and the microwaved potato gave no foam."},
+   {t:"Add a pinch of sand",fb:"Not this one. Sand has no enzyme. The sand tube stayed flat."}],0)
+  :chk("k1","Catalase makes hydrogen peroxide break down thousands of times faster than it does alone. How does an enzyme speed up a reaction?",[
+   {t:"It lowers the activation energy the reaction needs to get started",fb:"Correct. An enzyme lowers the activation energy barrier, so far more molecules can react each second. The enzyme itself comes out unchanged."},
+   {t:"It gets used up as fuel for the reaction",fb:"Not this one. An enzyme is not consumed. Each catalase molecule goes on to split another hydrogen peroxide."},
+   {t:"It heats the tube",fb:"Not this one. The tubes sat at room temperature. The enzyme changes how easily the reaction starts."},
+   {t:"It adds extra oxygen to the tube",fb:"Not this one. The oxygen in the foam comes from the hydrogen peroxide being split."}],0)});
+ if(DE())L.push({id:"k2",title:"Check 2 · Specificity",ready:()=>qs("k2").done,html:()=>
+  chk("k2","A mutation swaps one amino acid in the active site of catechol oxidase. Which consequence is most likely?",[
+   {t:"It may change the ΔG of the reaction the enzyme catalyzes",fb:"Not this one. An enzyme never changes the free-energy change of a reaction, with or without a mutation."},
+   {t:"It may change the enzyme's substrate specificity",fb:"Correct. The shape and chemistry of the active site decide which molecules bind. Change the site, and catechol may fit worse, or a different molecule may fit better."},
+   {t:"It may make the enzyme get used up with each reaction",fb:"Not this one. An enzyme is a catalyst and comes out of each reaction unchanged."},
+   {t:"It may increase the amount of catechol in the well",fb:"Not this one. The enzyme does not make its own substrate. Catechol went in from a dropper."}],1)});
+ L.push({id:"k3",title:"Check "+(DE()?3:2)+" · Temperature",ready:()=>qs("k3").done,html:()=>
+  chk("k3","Some bacteria live in hot springs at 80 °C, and their enzymes keep working. Potato catechol oxidase stopped at 80 °C. What explains the difference?",[
+   {t:"The bacteria keep their insides cooler than the water",fb:"Not this one. A single cell cannot hold itself cooler than the water around it."},
+   {t:"High temperatures make catalysis unnecessary",fb:"Not this one. The bacteria still depend on enzymes for nearly every reaction."},
+   {t:"Their enzymes have high optimal temperatures",fb:"Correct. Hot-spring enzymes hold their shape, and work best, at temperatures that denature a potato enzyme. Each enzyme's optimum matches where it works."},
+   {t:"Their enzymes are completely insensitive to temperature",fb:"Not this one. Their enzymes also have an optimum, and slow down or denature away from it. The optimum is simply higher."}],2)});
+ L.push({id:"k4",title:"Check "+(DE()?4:3)+" · pH",ready:()=>qs("k4").done,html:()=>
+  chk("k4","Pepsin, a stomach enzyme, works best near pH 2. Potato catechol oxidase stopped working in the HCl well. Which statement fits both enzymes?",[
+   {t:"All enzymes work best at pH 7",fb:"Not this one. Pepsin works best in strong acid, far from pH 7."},
+   {t:"Acid denatures every enzyme",fb:"Not this one. Pepsin is most active in acid."},
+   {t:"pH changes the substrate and has no effect on an enzyme",fb:"Not this one. pH changes the charges on the enzyme's own amino acids, which changes the shape of its active site."},
+   {t:"Each enzyme has an optimal pH that matches the place where it works",fb:"Correct. Enzyme function depends on pH. Pepsin's optimum matches the stomach, and catechol oxidase's optimum is near neutral, like the inside of a potato cell."}],3)});
+ L.push({id:"rows",title:"The four model rows in one place",ready:()=>true,
+  html:()=>`<p class="say sm">Each row is labeled <b>${LABEL}</b>. Copy the ones your report asks for.</p>
+   ${["t1","t2","t3","t4"].filter(id=>DE()||id!=="t2").map(id=>{const R=ROWS[id];return `<div class="tabwrap"><table class="dtab"><caption class="fine" style="text-align:left;caption-side:top;font-family:var(--sans);font-weight:700">${R.title}</caption><thead><tr>${R.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody><tr class="model"><td>${LABEL}</td>${R.cells().map(x=>`<td>${x}</td>`).join("")}</tr></tbody></table></div><div class="btnrow" style="margin-top:.2rem"><button type="button" class="btn" data-copy="${id}" data-kind="row">Copy row</button></div><p class="fb" id="cfb-${id}" aria-live="polite"></p>`;}).join("")}
+   <ul class="links"><li><b>For the lab bench:</b> <a href="../../teaching/canvas-originals/co-93-lab-6-browning-scale-half-sheet.pdf" target="_blank" rel="noopener">the printable browning scale, with a grid for each experiment</a> <span class="fine">(PDF, opens in a new tab)</span></li></ul>`});
+ L.push({id:"write",title:"Write it",ready:()=>false,
+  html:()=>`<p class="say">Write one sentence in your own words: what do the four tests show about how an enzyme's shape controls the work it can do?</p>
+   <div class="talk">Use these words: <b>active site</b>, <b>specific</b>, <b>denature</b>${DE()?", and one of <b>optimum</b> or <b>control</b>":""}.</div>
+   <p class="fine">Write it on paper or wherever your teacher asks. Nothing is saved or submitted.</p>
+   <ul class="links"><li><b>More on the active site:</b> <a href="enzyme-regulation.html?level=${DE()?"de":"general"}#pocket" target="_blank" rel="noopener">Enzyme Regulation</a> &middot; <a href="water-patch.html?module=2${DE()?"&amp;level=de":""}" target="_blank" rel="noopener">The Water Patch, Module 2</a> <span class="fine">(each opens in a new tab)</span></li></ul>`});
+ return L;}
+};
+
+/* ---------- frame ---------- */
+let SC=[];
+function render(){stopAnim();MC={};CK={};SC=SCREENS[S.tab]();const st=S.t[S.tab];if(st.i>=SC.length)st.i=SC.length-1;const s=SC[st.i],tab=TABS.find(t=>t.id===S.tab);
+ const last=st.i===SC.length-1,ready=!s.ready||s.ready(),nt=nextTab(),ntab=nt&&TABS.find(t=>t.id===nt);
+ let h=`<div class="stepline"><span class="chip">${tab.plain}</span><span class="chip">${st.i+1} of ${SC.length}</span><span class="dots">${SC.map((_,k)=>`<i class="${k<=st.i?"on":""}"></i>`).join("")}</span></div><h2>${s.title}</h2>${s.html()}`;
+ h+=`<div class="btnrow"><button type="button" class="btn" id="back" ${st.i===0?"disabled":""}>&larr; Back</button>`+
+  (!last?`<button type="button" class="btn go${ready?" nextup":""}" id="next" ${ready?"":"disabled"}>Next &rarr;</button>`
+   :ntab?`<button type="button" class="btn go${ready?" nextup":""}" id="ntab" ${ready?"":"disabled"}>Next: ${ntab.name.replace("<br>"," ")} &rarr;</button>`
+   :`<button type="button" class="btn" id="again">Start again</button>`)+`</div>`;
+ root.innerHTML=h;wire();if(s.mount)s.mount();}
+function wire(){const st=S.t[S.tab];
+ $("#back").onclick=()=>go(st.i-1);const n=$("#next");if(n)n.onclick=()=>go(st.i+1);
+ const nt=$("#ntab");if(nt)nt.onclick=()=>{const t=nextTab();if(t){try{location.hash="#"+t;}catch(e){S.tab=t;paint();render();}scrollTop();}};
+ const ag=$("#again");if(ag)ag.onclick=()=>{S.t=freshT();S.q={};S.pred={};S.r=freshR();S.hook=S.hook2=S.hookMode=null;S.jobs={};S.ord=[];S.catPick={};S.catLock=false;try{location.hash="#start";}catch(e){}S.tab="start";paint();render();scrollTop();};
+ $$("[data-mc]").forEach(b=>b.onclick=()=>{const id=b.dataset.mc,k=+b.dataset.k,q=qs(id);if(k===MC[id])q.done=true;else{q.wrong[k]=1;q.tries++;}render();});
+ $$("[data-show]").forEach(b=>b.onclick=()=>{const q=qs(b.dataset.show);q.done=true;q.shown=true;render();});
+ $$("[data-pred]").forEach(b=>b.onclick=()=>{S.pred[b.dataset.pred]=+b.dataset.k;render();});
+ $$("[data-ck]").forEach(b=>b.onclick=()=>{const id=b.dataset.ck,k=+b.dataset.k,q=qs(id);q.last=k;if(k===CK[id])q.done=true;else{q.wrong[k]=1;q.tries++;}render();});
+ $$("[data-copy]").forEach(b=>b.onclick=()=>{const id=b.dataset.copy;copyText(b.dataset.kind==="grid"?gridTSV(id):rowTSV(id),id);});}
+function scrollTop(){try{document.querySelector(".panel").scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}
+function go(i){const st=S.t[S.tab];if(i<0||i>=SC.length)return;st.i=i;render();scrollTop();}
+function allowed(id){return TABS.some(t=>t.id===id);}
+function paint(){document.querySelectorAll("#levelsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===S.level?"true":"false"));
+ document.getElementById("secbar").innerHTML=TABS.map(t=>`<a href="#${t.id}" aria-current="${t.id===S.tab}" class="${t.opt&&!DE()?"opt":""}">${t.name}${t.opt&&!DE()?"<small>optional</small>":""}</a>`).join("");
+ const bl=document.getElementById("backlink");
+ if(DE()){bl.href="../de-biology-101-resources.html#unit-6";bl.innerHTML="&larr; DE Biology 101 Resources";}else{bl.href="../classroom-tools.html";bl.innerHTML="&larr; Biology Classroom Tools";}}
+function show(){let h="";try{h=location.hash.replace("#","");}catch(e){}S.tab=allowed(h)?h:"start";paint();render();}
+document.querySelectorAll("#levelsw button").forEach(b=>b.onclick=()=>{if(!LEVELS[b.dataset.level]||b.dataset.level===S.level)return;S.level=b.dataset.level;remember(S.level);S.t[S.tab].i=0;paint();render();});
+window.addEventListener("hashchange",show);
+let lastW=0,rt=0;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=stageW();if(Math.abs(w-lastW)>6){lastW=w;render();}},160);});
+show();lastW=stageW();
+
+if(TEACHER){const t=document.getElementById("teacher");t.classList.remove("hidden");
+ t.innerHTML=`<h2>Teacher key</h2><ul>
+ <li><b>Levels.</b> DE Biology runs all four stations in order. SOL Bio runs Stations 1, 3 and 4; Station 2 stays open as optional. DE adds the freezer finding (Station 1), the move-to-room-temperature step (Station 3), control well B4 and the ascorbic acid question (Station 4), and a specificity check.</li>
+ <li><b>Vessels.</b> Experiment 1 in tubes (foam height). Experiments 2 and 4 in one 24-well plate: A1 to A4 and B1 to B3, 7 wells, plus B4 if a group runs the base control. Experiment 3 in four small tubes, because one plate cannot sit at four temperatures and should not go in an 80 °C bath.</li>
+ <li><b>Station 1.</b> Model foam at 3 minutes: mushroom 3, squash 3, banana 2, sand 0, control 0. All living tissue foams; the heights among the three are not from published data. c2 reads the banana tube as 2. c3: sand rules out "any solid makes bubbles". Freezer finding (DE): fresh 2, frozen-flexible 4, frozen solid 0, microwaved 0, from Mr. Schwebach's classroom observation; the partial-freeze time is not recorded yet.</li>
+ <li><b>Station 2.</b> Jobs: A1 blank, A2 no-enzyme control, A3 the test, A4 the look-alike. A1 has neither substrate nor enzyme, so it is a blank, not a true no-substrate control; extract and water with no catechol would be that control, and it would show the extract's own slow browning. Model at 0, 5, 10, 15 min: A1 0-0-0-0, A2 0-0-0-0, A3 0-2-3-4, A4 0-0-0-1. Catechol oxidase acts on ortho-diphenols; para-diphenols such as hydroquinone are substrates of laccase, a different enzyme (Yoruk &amp; Marshall 2003). No source gives a true zero for crude potato extract, so the wording is "much slower, little visible change in 15 minutes". The O to O distances, 2.78 Å and 5.51 Å, are measured from the PubChem conformers. If the printed catechol, hydroquinone and socket plate are on the bench, say that the plate is a model of fit, not the real enzyme.</li>
+ <li><b>Station 3.</b> Order: hold 5 minutes, add catechol, read. Tapping catechol first brings the confound hint. Model: ice 0-1-1-2, room 0-2-3-4, 40 °C 0-3-4-4, 80 °C 0-0-0-0; after moving to room temperature (DE) the ice tube goes 2, 3, 4 and the 80 °C tube stays 0. Published optima for potato polyphenol oxidase: 22 °C (Hamza et al. 2009) and 30 to 35 °C (Food Sci Technol 40 suppl 1, 2020), with activity falling sharply by 50 to 60 °C. Do not expect 37 °C to be special. Potato PPO loses 90% of its activity in about 5 minutes near 66 °C (Anthon &amp; Barrett 2002), so 5 minutes at 80 °C leaves essentially none.</li>
+ <li><b>Station 4.</b> pH cues: B1 about 6 to 7, B2 about 1 to 2, B3 about 12 to 13; real values depend on the stock concentrations. Model: water 0-2-3-4, HCl 0-0-0-0, KOH 0-1-1-2 with the color flagged as non-enzymatic. Catechol autoxidizes in alkaline solution (Zhou et al. 2021; Merck Index: aqueous catechol browns in air), often with a greenish cast, and how dark it gets depends on how strong the KOH is. Control well B4 (KOH and catechol, no extract) separates that color from enzyme activity. Lemon: pH near 2 puts the enzyme far below its optimum (activity drops sharply below about pH 4); ascorbic acid reduces o-benzoquinone back to catechol until it is used up (Jiang &amp; Penner 2021); citric acid may also bind the enzyme's copper.</li>
+ <li><b>Hook.</b> Best supported: changing the enzyme's working conditions. Bacteria are not involved. Air does matter, since oxygen is a reactant, but a film of juice does not seal it out.</li>
+ <li><b>Checks.</b> Check 1: DE more catalase (Checkpoint Ch. 6 item 28), SOL lowers activation energy (items 11 and 15). Check 2, DE only: substrate specificity (item 14). Temperature: high optimal temperatures (item 29). pH: each enzyme has an optimal pH (items 15 and 33).</li>
+ <li><b>Model rows.</b> Table 1 copies as five scores. Tables 2 to 4 copy as one row whose cells hold the four readings in time order (0-2-3-4), or as four time rows. Students select the cells of the Bench model row in Word, then paste.</li>
+ <li><b>What is simplified.</b> The 0 to 4 scores are a model of direction and order. Real color depends on extract strength, drop size and how long the extract has sat. The swatch colors follow published descriptions (light yellow through red-brown; o-benzoquinone absorbs near 420 nm) and should be checked against one trial well.</li></ul>`;}
+
+/* for the automated tests */
+window.EB={model:M,rows:ROWS,rowTSV,gridTSV,scale:SCALE,state:S,tabs:TABS,screens:SCREENS,levels:LEVELS,flow,mol:MOL,render,lastCopy:()=>S.lastCopy,keys:()=>({mc:MC,ck:CK})};
+})();
+</script>
+</body>
+</html>
