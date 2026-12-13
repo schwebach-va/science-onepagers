@@ -6,6 +6,15 @@
 <meta name="author" content="J. R. Schwebach">
 <meta name="description" content="Bio Tool #36, DE Biology Labs 10 and 11. Forty model salamanders share one gene pool. A lab table hunts them on a background, or keeps twenty, or leaves them alone; students line the hollow up, count it, work out p and q, and draw the Hardy-Weinberg square from their own numbers.">
 <title>Salamander Hollow: Blue Ridge Salamander Project</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Salamander Hollow: Blue Ridge Salamander Project">
+<meta property="og:description" content="Forty model salamanders share one gene pool. A lab table hunts them on a background, keeps twenty, or leaves them alone, then counts the line-up, works out p and q, and draws the Hardy-Weinberg square.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/blue-ridge-salamander-hollow.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Colors and type: the Salamander Families page and the Punnett Lab. Scale: the Toolbox (18 px body, 54 rem page). No file is fetched: no fonts link. */
 :root{
@@ -1615,7 +1624,7 @@ const BRSH = (function (BRS, BRSF) {
   const TEACHER = Q.get('teacher') === '1', KEY = 'brs-hollow-v1';
   let LEVEL = Q.get('level') === 'sol' ? 'sol' : 'de';
   const ROUNDS = { hunt: +(Q.get('rounds') || 6), keep: +(Q.get('rounds') || 5), off: +(Q.get('rounds') || 5) };
-  const f2 = x => (Math.round(x * 100) / 100).toFixed(2), f1 = x => (Math.round(x * 10) / 10).toFixed(1), num = id => { const e = $('#' + id); return e && e.value.trim() !== '' ? +e.value : NaN; };
+  const f2 = x => (Math.round(x * 100 + 1e-7) / 100).toFixed(2), c2 = s => (1 - +s).toFixed(2), f1 = x => (Math.round(x * 10) / 10).toFixed(1), num = id => { const e = $('#' + id); return e && e.value.trim() !== '' ? +e.value : NaN; };
   const EMBER = { red: '#d8412b', orange: '#f08c26', yellow: '#f3d23c' };
   const S = { phase: 'setup', setup: null, gens: [], picks: [], catches: [], secs: [], loops: { COL: [], G2: [] }, ask: null, key: false, showPQ: false, site: 'CE', roundSec: 20, say: '', view: 'COL' };
 
@@ -1625,7 +1634,7 @@ const BRSH = (function (BRS, BRSF) {
       pOf: c => H.pFromCounts(c.red, c.orange, c.n),
       ask: 'Every animal carries two ember-color alleles, R or Y. Work out p, the share of all the alleles that are R, and q, the share that are Y. Round to two decimal places.',
       hint: 'A red animal carries two R alleles and an orange animal carries one. Forty animals carry 80 alleles in all.',
-      show: c => 'p = (2 × ' + c.red + ' + ' + c.orange + ') ÷ 80 = ' + f2(H.pFromCounts(c.red, c.orange, c.n)) + ', and q = 1 − p = ' + f2(1 - H.pFromCounts(c.red, c.orange, c.n)) + '.' },
+      show: c => 'p = (2 × ' + c.red + ' + ' + c.orange + ') ÷ 80 = ' + f2(H.pFromCounts(c.red, c.orange, c.n)) + ', and q = 1 − p = ' + c2(f2(H.pFromCounts(c.red, c.orange, c.n))) + '.' },
     STR: { id: 'STR', name: 'Back stripe', rec: 'lead', groups: [['striped', 'striped'], ['lead', 'lead-backed']], a: ['S', 's'], fill: ['#c9b48a', '#a39a86', '#5b646b'],
       ask: 'S hides s, so a striped animal may be carrying s. Only a lead-backed animal shows its genotype: ss. If the hollow is in Hardy-Weinberg proportions, the lead-backed share of the hollow is q². Work out q, the share of s, then p. Round to two decimal places.',
       hint: 'The lead-backed share of the hollow is q × q. Divide the lead-backed count by 40, then take the square root. p is what is left of 1.' },
@@ -1633,7 +1642,7 @@ const BRSH = (function (BRS, BRSF) {
       ask: 'G hides g, so an animal with no gills may be carrying g. Only an animal that keeps its gills shows its genotype: gg. If the hollow is in Hardy-Weinberg proportions, the gilled share of the hollow is q². Work out q, the share of g, then p. Round to two decimal places.',
       hint: 'The gilled share of the hollow is q × q. Divide the gills-kept count by 40, then take the square root. p is what is left of 1.' }
   };
-  ['STR', 'GIL'].forEach(function (k) { const g = GENE[k]; g.pOf = c => 1 - H.qFromLead(c[g.rec], c.n); g.show = c => 'q = √(' + c[g.rec] + ' ÷ 40) = ' + f2(H.qFromLead(c[g.rec], c.n)) + ', and p = 1 − q = ' + f2(1 - H.qFromLead(c[g.rec], c.n)) + '.'; });
+  ['STR', 'GIL'].forEach(function (k) { const g = GENE[k]; g.pOf = c => 1 - H.qFromLead(c[g.rec], c.n); g.show = c => 'q = √(' + c[g.rec] + ' ÷ 40) = ' + f2(H.qFromLead(c[g.rec], c.n)) + ', and p = 1 − q = ' + c2(f2(H.qFromLead(c[g.rec], c.n))) + '.'; });
   const gene2 = () => S.setup && S.setup.hc && (S.setup.hc.h1 === 'R' || S.setup.hc.h2 === 'R') ? 'GIL' : 'STR';
   const keyOf = (v, gid) => gid === 'COL' ? v.color : gid === 'STR' ? (v.striped ? 'striped' : 'lead') : (v.gills ? 'gills' : 'nogills');
   const cur = () => S.gens[S.gens.length - 1], G = () => S.gens.length - 1, lastGen = () => G() >= ROUNDS[S.setup.mode];
@@ -1834,16 +1843,18 @@ const BRSH = (function (BRS, BRSF) {
     const gn = GENE[gid], open = g === 0 ? ' open' : '';
     if (gid === 'COL') return '<details class="how"' + open + '><summary>How to work out p and q, on scrap paper</summary><p>Count alleles, not animals. Each animal carries two, so 40 animals carry 80.</p><div class="scroll"><table class="tbl"><thead><tr><th>Color</th><th>Genotype</th><th>Animals</th><th>R alleles</th><th>Y alleles</th></tr></thead><tbody>' +
       '<tr><td>red</td><td>RR</td><td>' + c.red + '</td><td>2 × ' + c.red + '</td><td>0</td></tr><tr><td>orange</td><td>RY</td><td>' + c.orange + '</td><td>' + c.orange + '</td><td>' + c.orange + '</td></tr><tr><td>yellow</td><td>YY</td><td>' + c.yellow + '</td><td>0</td><td>2 × ' + c.yellow + '</td></tr><tr><td>Total</td><td></td><td>40</td><td>add these</td><td>add these</td></tr></tbody></table></div>' +
-      '<ol><li>p = total R alleles ÷ 80.</li><li>q = total Y alleles ÷ 80.</li><li>Check: p + q = 1.</li></ol></details>';
+      '<ol><li>p = total R alleles ÷ 80.</li><li>q = total Y alleles ÷ 80.</li><li>Check: p + q = 1. When two rounded shares add to 1.01, keep p and write q = 1 − p.</li></ol></details>';
     const word = gn.groups[1][1];
     return '<details class="how"' + open + '><summary>How to work out q and p, on scrap paper</summary><ol><li>' + c[gn.rec] + ' ' + word + ' ÷ 40 is the share of the hollow that is ' + gn.a[1] + gn.a[1] + '. Under Hardy-Weinberg that share is q².</li><li>q = the square root of that share.</li><li>p = 1 − q.</li></ol><p class="small muted">With other numbers: 10 of 40 is 0.25, and √0.25 = 0.50, so q = 0.50 and p = 0.50.</p></details>';
   }
   const truth = (gid, g) => { const c = H.counts(S.gens[g]); return { c: c, p: GENE[gid].pOf(c) }; };
+  /* The hollow's p and q to two places, adding to 1: the share that is worked out first is rounded (p for ember color, q for a square-root gene) and the other is 1 minus it. */
+  const pq2 = (gid, p) => { if (gid === 'COL') { const a = f2(p); return [a, c2(a)]; } const b = f2(1 - p); return [c2(b), b]; };
   function loopHTML() {
     const g = G(), gid = S.gene, gn = GENE[gid], L = loopOf(gid, g), T = truth(gid, g), names = ['Line up and count', 'p and q', 'Square', 'Predict', 'On the record'];
     const hasPredict = gid === 'COL' && !lastGen(), stepN = L.step >= 3 && !hasPredict ? 4 : L.step;
     let h = '<div class="block"><ol class="steps">' + names.map((n, i) => (i === 3 && !hasPredict) ? '' : '<li class="' + (i < stepN ? 'done' : i === stepN ? 'now' : '') + '">' + n + '</li>').join('') + '</ol>';
-    const keyLine = S.key || (LEVEL === 'sol' && S.showPQ) ? '<p class="note small">' + (S.key ? 'Key' : 'Shown') + ': p = ' + f2(T.p) + ', q = ' + f2(1 - T.p) + '. Expected next: ' + f1(40 * T.p * T.p) + ', ' + f1(80 * T.p * (1 - T.p)) + ', ' + f1(40 * (1 - T.p) * (1 - T.p)) + '.</p>' : '';
+    const keyLine = S.key || (LEVEL === 'sol' && S.showPQ) ? '<p class="note small">' + (S.key ? 'Key' : 'Shown') + ': p = ' + pq2(gid, T.p)[0] + ', q = ' + pq2(gid, T.p)[1] + '. Expected next: ' + f1(40 * T.p * T.p) + ', ' + f1(80 * T.p * (1 - T.p)) + ', ' + f1(40 * (1 - T.p) * (1 - T.p)) + '.</p>' : '';
     const say = S.say ? '<p class="say hint" id="say">' + esc(S.say) + '</p>' : '<p class="say" id="say"></p>';
     if (stepN === 0) {
       const prev = gid === 'COL' && g > 0 && S.loops.COL[g - 1] && S.loops.COL[g - 1].pred;
@@ -1856,21 +1867,21 @@ const BRSH = (function (BRS, BRSF) {
         '<div class="row"><label>p (' + gn.a[0] + ')<input class="n" type="number" inputmode="decimal" step="0.01" min="0" max="1" id="in_p" value="' + L.p + '"></label><label>q (' + gn.a[1] + ')<input class="n" type="number" inputmode="decimal" step="0.01" min="0" max="1" id="in_q" value="' + L.q + '"></label>' +
         '<button class="' + (L.drawn ? 'ghost' : 'go') + '" data-act="draw">Draw my square</button>' + (L.drawn && !L.laid ? '<button class="go" data-act="lay">Compare with the hollow’s square</button>' : '') + '</div>' + say;
       if (L.drawn) {
-        const p0 = g > 0 ? GENE[gid].pOf(H.counts(S.gens[0])) : null, cap = (t, p) => '<figcaption>' + t + '<br>p = ' + f2(p) + ' · q = ' + f2(1 - p) + '</figcaption>';
-        h += '<h3>A square with sides p and q holds every pairing of two alleles</h3><div class="pair"><figure><div id="mysq">' + sqSVG(+L.p, { gene: gid, p0: p0 }) + '</div>' + cap('Your square', +L.p) + '</figure>' +
-          (L.laid ? '<figure><div id="hollowsq">' + sqSVG(T.p, { gene: gid, p0: p0 }) + '</div>' + cap('The hollow’s square', T.p) + '</figure>' : '') + '</div>' + (p0 != null ? '<p class="small muted">Dashed lines: generation 0.</p>' : '');
+        const p0 = g > 0 ? GENE[gid].pOf(H.counts(S.gens[0])) : null, cap = (t, a) => '<figcaption>' + t + '<br>p = ' + a[0] + ' · q = ' + a[1] + '</figcaption>', off = Math.abs(+L.p + +L.q - 1) > 0.001, mine = pq2(gid, +L.p);
+        h += '<h3>A square with sides p and q holds every pairing of two alleles</h3><div class="pair"><figure><div id="mysq">' + sqSVG(+L.p, { gene: gid, p0: p0 }) + '</div>' + cap('Your square', [f2(+L.p), f2(+L.q)]) + '</figure>' +
+          (L.laid ? '<figure><div id="hollowsq">' + sqSVG(T.p, { gene: gid, p0: p0 }) + '</div>' + cap('The hollow’s square', pq2(gid, T.p)) + '</figure>' : '') + '</div>' + (p0 != null ? '<p class="small muted">Dashed lines: generation 0.</p>' : '');
         if (L.laid) {
           const d = +L.p - T.p;
-          h += L.ok ? '<p class="ok" id="verdict">The two squares match: p = ' + f2(T.p) + ' and q = ' + f2(1 - T.p) + '.</p><div class="btnrow"><button class="go" data-act="next">' + (gid === 'COL' && !lastGen() ? 'On to the prediction' : 'Put it on the record') + '</button></div>'
+          h += L.ok ? '<p class="ok" id="verdict">The two squares match: p = ' + pq2(gid, T.p)[0] + ' and q = ' + pq2(gid, T.p)[1] + '.</p>' + (off ? '<p class="note small" id="roundnote">Rounded to two places, ' + f2(+L.p) + ' and ' + f2(+L.q) + ' add to ' + f2(+L.p + +L.q) + '. ' + (gid === 'COL' ? 'Keep p = ' + mine[0] + ' and write q = 1 − p = ' + mine[1] : 'Keep q = ' + f2(+L.q) + ' and write p = 1 − q = ' + c2(f2(+L.q))) + '.</p>' : '') + '<div class="btnrow"><button class="go" data-act="next">' + (gid === 'COL' && !lastGen() ? 'On to the prediction' : 'Put it on the record') + '</button></div>'
             : '<p class="hint" id="verdict">Your p is ' + f2(Math.abs(d)) + (d > 0 ? ' above' : ' below') + ' the hollow’s. The hollow: ' + gn.show(T.c) + '</p><div class="btnrow"><span class="small">Change p and q and draw again, or</span><button class="go" data-act="usehollow">Go on with the hollow’s p and q</button></div>';
         }
       }
     } else if (stepN === 3) {
-      h += '<h2>If mating is random, the next 40 follow p², 2pq and q²</h2><p>Use p = ' + f2(+L.p) + ' and q = ' + f2(+L.q) + '. How many of the next 40 animals should be red, orange and yellow? One decimal place is enough. The next line-up is the test.</p><div id="mysq">' + sqSVG(T.p, { gene: gid }) + '</div><div class="row">' +
+      h += '<h2>If mating is random, the next 40 follow p², 2pq and q²</h2><p>Use p = ' + pq2(gid, +L.p)[0] + ' and q = ' + pq2(gid, +L.p)[1] + '. How many of the next 40 animals should be red, orange and yellow? One decimal place is enough. The next line-up is the test.</p><div id="mysq">' + sqSVG(T.p, { gene: gid }) + '</div><div class="row">' +
         ['red', 'orange', 'yellow'].map(k => '<label>' + k + '<input class="n" type="number" inputmode="decimal" step="0.1" min="0" max="40" id="pr_' + k + '"></label>').join('') + '<button class="go" data-act="predict">Check the prediction</button>' + (L.pmiss >= 2 ? '<button class="ghost" data-act="showpred">Show me</button>' : '') + '</div>' + say;
     } else {
       const g2 = gene2(), done2 = S.loops.G2[g] && S.loops.G2[g].step >= 3, last = lastGen();
-      h += '<h2>Generation ' + g + ' is on the record</h2><p class="ok">' + gn.name + ': p = ' + f2(T.p) + ', q = ' + f2(1 - T.p) + (L.shown ? ' (shown)' : '') + '.</p>' + say + '<div class="btnrow">' +
+      h += '<h2>Generation ' + g + ' is on the record</h2><p class="ok">' + gn.name + ': p = ' + pq2(gid, T.p)[0] + ', q = ' + pq2(gid, T.p)[1] + (L.shown ? ' (shown)' : '') + '.</p>' + say + '<div class="btnrow">' +
         (gid === 'COL' && !done2 ? '<button class="ghost" data-act="gene2">Second gene: ' + GENE[g2].name.toLowerCase() + ', by square root</button>' : '') +
         '<button class="go" data-act="' + (last ? 'end' : 'ready') + '">' + (last ? 'See the whole record' : 'On to round ' + (g + 1)) + '</button></div>';
     }
@@ -1885,7 +1896,7 @@ const BRSH = (function (BRS, BRSF) {
       if (good) { L.step = 1; L.miss = 0; }
       else { L.miss++; S.say = gn.groups.some(x => isNaN(L.c[x[0]])) ? 'Each group needs a count.' : sum !== T.c.n ? 'Forty animals stand in the line-up. These counts add to ' + sum + '.' : 'The counts add to 40, and one group holds a different number. Count the rows again, group by group.'; }
     } else if (act === 'draw' || act === 'showpq') {
-      if (act === 'showpq') { L.p = f2(T.p); L.q = f2(1 - T.p); L.shown = true; S.say = gn.show(T.c); }
+      if (act === 'showpq') { L.p = pq2(gid, T.p)[0]; L.q = pq2(gid, T.p)[1]; L.shown = true; S.say = gn.show(T.c); }
       else { L.p = $('#in_p').value.trim(); L.q = $('#in_q').value.trim(); }
       const p = +L.p, q = +L.q; L.laid = false; L.ok = false;
       if (L.p === '' || L.q === '' || !(p >= 0 && p <= 1 && q >= 0 && q <= 1)) { L.drawn = false; S.say = 'p and q are each a share between 0 and 1.'; }
@@ -1894,7 +1905,7 @@ const BRSH = (function (BRS, BRSF) {
     } else if (act === 'lay') {
       L.laid = true; L.ok = Math.abs(+L.p - T.p) <= TOL; if (!L.ok) L.miss++;
     } else if (act === 'next' || act === 'usehollow') {
-      if (act === 'usehollow') { L.p = f2(T.p); L.q = f2(1 - T.p); L.shown = true; L.ok = true; }
+      if (act === 'usehollow') { L.p = pq2(gid, T.p)[0]; L.q = pq2(gid, T.p)[1]; L.shown = true; L.ok = true; }
       L.miss = 0; L.step = gid === 'COL' && !lastGen() ? 3 : 4;
     } else if (act === 'predict' || act === 'showpred') {
       const p = T.p, want = [40 * p * p, 80 * p * (1 - p), 40 * (1 - p) * (1 - p)], got = act === 'showpred' ? want : ['red', 'orange', 'yellow'].map(k => num('pr_' + k));
