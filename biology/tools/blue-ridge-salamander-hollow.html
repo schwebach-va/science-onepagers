@@ -1,0 +1,2009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="J. R. Schwebach">
+<meta name="description" content="Bio Tool #36, DE Biology Labs 10 and 11. Forty model salamanders share one gene pool. A lab table hunts them on a background, or keeps twenty, or leaves them alone; students line the hollow up, count it, work out p and q, and draw the Hardy-Weinberg square from their own numbers.">
+<title>Salamander Hollow: Blue Ridge Salamander Project</title>
+<style>
+/* Colors and type: the Salamander Families page and the Punnett Lab. Scale: the Toolbox (18 px body, 54 rem page). No file is fetched: no fonts link. */
+:root{
+  --paper:#eef1ea; --panel:#f9faf6; --ink:#1d2925; --muted:#55655d; --rule:#c8d2c7;
+  --ember:#b8480f; --ember-soft:#f6dfd0; --moss:#2f6347; --moss-soft:#dbe9de;
+  --ok:#236b41; --ok-soft:#d9eedf; --bad:#a8301f; --bad-soft:#f6ddd8; --slip:#fbfaf2;
+  --go:#c8f03c; --go-ink:#1d2925;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Verdana","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#131a17; --panel:#1a2320; --ink:#e3eae4; --muted:#9aaca2; --rule:#2f3c36;
+  --ember:#f2935a; --ember-soft:#3a2518; --moss:#86c09a; --moss-soft:#1f3327;
+  --ok:#74c990; --ok-soft:#183324; --bad:#f09283; --bad-soft:#3b1d18; --slip:#e9e7da; color-scheme:dark } }
+*{box-sizing:border-box}
+html,body{margin:0}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:1rem/1.5 var(--body);padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));overscroll-behavior-y:none}
+.wrap{max-width:54rem;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:0 40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:1.4rem} h2{font-size:1.25rem} h3{font-size:1.05rem}
+p{margin:0;max-width:66ch}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--moss)}
+a{color:var(--moss);font-weight:700}
+.bar{border-bottom:2px solid var(--ink);padding:10px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font:600 .8rem var(--mono);letter-spacing:.03em;padding:2px 8px;border:1.5px solid var(--rule);border-radius:3px;background:var(--panel);white-space:nowrap}
+.chip.now{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.block{background:var(--panel);border:1.5px solid var(--rule);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+button{font:700 1rem var(--body);min-height:46px;padding:9px 16px;border-radius:5px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;touch-action:manipulation}
+button.ghost{background:transparent;color:var(--ink)}
+button.small{min-height:38px;padding:5px 11px;font-size:.9rem}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--go);color:var(--go-ink);border-color:var(--go-ink);animation:throb 1.3s ease-in-out infinite}
+@keyframes throb{0%,100%{box-shadow:0 0 0 0 rgba(200,240,60,.9)}50%{box-shadow:0 0 0 9px rgba(200,240,60,0)}}
+@media (prefers-reduced-motion: reduce){ button.go{animation:none;outline:3px solid var(--go)} }
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px}
+label{font-weight:700;display:flex;flex-direction:column;gap:4px;min-width:0}
+input[type=text],input[type=number],select{font:600 1.05rem var(--mono);padding:8px 10px;border:2px solid var(--ink);border-radius:5px;background:var(--slip);color:#14201c;width:100%;min-width:0}
+input.n{width:5.2rem}
+.row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:flex-end}
+.row label{flex:none}
+.say{min-height:1.5em} .ok{color:var(--ok);font-weight:700} .hint{border-left:4px solid var(--ember);padding:2px 0 2px 10px}
+.note{border-left:4px solid var(--moss);padding:2px 0 2px 10px}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.steps li{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1.5px solid var(--rule);color:var(--muted)}
+.steps li.done{color:var(--ok);border-color:var(--ok)} .steps li.now{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* the hollow: every finger counts, and nothing scrolls, zooms or selects on it */
+.hollowbox{position:relative;border-radius:8px;overflow:hidden;border:1.5px solid #253a40;background:#0c171c;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hollow{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.hud{position:absolute;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font:700 .95rem var(--mono);color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 4rem var(--display);color:#fff;text-shadow:0 2px 12px #000}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.86rem;line-height:1.3;padding:6px 9px;border-radius:5px;max-width:15rem;z-index:3}
+.tools{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sw{display:inline-flex;flex-direction:row;align-items:center;gap:7px;font-weight:700}
+.sw input{width:22px;height:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:60rem){ .two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)} }
+svg text{font-family:var(--body)}
+.sq text{font-size:.9rem;fill:#14201c} .sq .ax{font-size:.86rem;fill:currentColor}
+.tbl{border-collapse:collapse;width:100%;font-size:.92rem}
+.tbl th,.tbl td{border-bottom:1.5px solid var(--rule);padding:5px 6px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font:600 .72rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.barcell{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.barcell i{display:block;height:10px;background:var(--moss);border-radius:2px}
+.line{font:600 .95rem var(--mono);background:var(--slip);color:#14201c;border:2px solid var(--ink);border-radius:5px;padding:8px 10px;word-break:break-word;-webkit-user-select:all;user-select:all}
+.codebig{font:700 1.5rem var(--mono);letter-spacing:.06em}
+.sqrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.sqrow figure{margin:0;font:600 .72rem var(--mono);text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+.draft{font-size:.85rem;color:var(--muted);border-left:3px solid var(--ember);padding:2px 0 2px 10px}
+footer{font-size:.88rem;color:var(--muted);border-top:1.5px solid var(--rule);padding-top:12px}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+@media print{ .hollowbox,.tools,button{display:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><div><span class="eyebrow">Blue Ridge Salamander Project &middot; DE Biology Labs 10 and 11</span><h1>Salamander Hollow</h1></div><div class="chips" id="chips"></div></div>
+  <div id="stage" class="hidden">
+    <div class="hollowbox" id="hollowbox"><canvas id="hollow" width="1000" height="600" aria-label="The hollow: forty model salamanders"></canvas><div class="hud"><span id="hudl"></span><span id="hudr"></span></div><div class="big hidden" id="big"></div><div id="tip" class="hidden"></div></div>
+  </div>
+  <div class="tools hidden" id="tools"><span class="small muted" id="toolsay"></span><label class="sw"><input type="checkbox" id="still"> Still</label></div>
+  <div id="panel"></div>
+  <p class="draft" id="draftline">Draft for classroom testing. The animals, habitats and behaviors are a model: the genes and their rules are the Salamander Gene Key&rsquo;s, and what hides on each background is a choice made for the lab, not a field measurement.</p>
+  <footer><a href="blue-ridge-salamander-gene-key.html">Salamander Gene Key</a> &middot; <a href="blue-ridge-salamander-punnett-lab.html">The Punnett Lab</a> &middot; <a href="blue-ridge-salamander.html">Blue Ridge Salamander Project</a><br>© J. R. Schwebach. All rights reserved. Free to use with your own students.</footer>
+</div>
+<script>
+/* Blue Ridge Salamander Project genome engine. v3 (two alleles, one spelling per allele), built 2026-11-11.
+   FROZEN for edition 2026-27 at genome mark D3Y-KTT (Reid's decision, 2026-11-15). This school year, do not change genes,
+   alleles, sites, odds, seeds or stamps: every student's Creature Code, stamps and keeper code depend on them. Wording
+   and comments may change. After any edit, fingerprint() must still return D3Y-KTT and TF-7CBW4 must still give
+   final stamp AT7-15M and keeper code TF-7CBW4-AT7. Any rebuild waits for the end of the project.
+   A Creature Code regenerates the same genome every time. No server, no student data.
+   Every gene draws from its own seeded stream (code + gene id), so adding a gene later
+   never changes a gene students already decoded.
+
+   What changed from v2 (decisions of 11/11, 1:04 to 1:40 pm):
+   - One DNA spelling per allele for the whole ridge. Any two alleles of a gene differ at exactly one base.
+   - Within one animal, the father's copy of a chromosome uses the mother's copy's filler DNA and gene
+     positions, and differs only at the allele letters. Filler and positions stay unique to each animal.
+   - The drawn set is the mother's: chromosomes 1 to 14 and the X she gave (15 strips). Males get a 16th
+     strip, the Y from the father. A female's second X is a partner, not a strip.
+   - Power gene (four codominant alleles) in place of Breath.
+   - The stamp carries the edition and which genes are done. Keeper code = Creature Code + first three
+     characters of the final stamp. */
+const BRS = (function () {
+  'use strict';
+  const VERSION = 'v3 frozen 2026-11-15';
+  const EDITION = { id: '2026-27', mark: 'A', label: 'Edition 2026-27' };
+  const EDITIONS = { A: EDITION };
+  /* Both rules were settled with Reid on 11/11 (decisions log). They stay switches so the checks can run each way. */
+  const DEFAULTS = {
+    emberOnMotherCopy: true, // a new mutation sits on the mother's copy of chromosome 9; the father's copy is the ridge reference
+    toxinGraded: true        // TT strong toxin, Tt mild, tt none (decided 2:17 pm)
+  };
+  const MUTATION_ODDS = 0.5; // a second die roll at the rock: 1 to 3 means the animal carries a new mutation (decided 2:13 pm)
+  const ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // 31 characters, no 0 O 1 I L
+
+  function hashStr(s) {
+    let h = 1779033703 ^ s.length;
+    for (let i = 0; i < s.length; i++) {
+      h = Math.imul(h ^ s.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function rng(seed) {
+    let a = hashStr(seed);
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- Three sites, three populations. Every fact here has a source in the session record. ---------- */
+  const SITES = [
+    { id: 'TF', die: [1, 2], pop: 'Talus Firetail', place: 'Hawksbill', region: 'Shenandoah National Park · Page and Madison counties', elev: '4,050 ft', lat: 38.555, lon: -78.395,
+      rocks: ['greenstone slab', 'greenstone block', 'mossy greenstone'],
+      text: 'The rock is greenstone, basalt lava changed by heat and pressure, and on the steep sides it breaks into slopes of loose blocks called talus. Balsam fir grows at the summit, one of the few places in the park where it does. The real Shenandoah salamander lives on this mountain and two others, and nowhere else on Earth.',
+      legend: '' },
+    { id: 'CE', die: [3, 4], pop: 'Cinder Eft', place: 'James River water gap', region: 'Blue Ridge Parkway at Otter Creek', elev: '649 ft', lat: 37.555, lon: -79.367,
+      rocks: ['flat river stone', 'river cobble', 'mossy boulder'],
+      text: 'The James River cuts straight through the Blue Ridge here, and the bank is the lowest point on the whole Blue Ridge Parkway. Stone locks from the old James River and Kanawha Canal still stand beside the water. In the mountains to the south, the real Peaks of Otter salamander lives in old hardwood forest in three Virginia counties and nowhere outside the state.',
+      legend: '' },
+    { id: 'HE', die: [5, 6], pop: 'Highland Emberback', place: 'Mount Rogers', region: 'Grayson and Smyth counties', elev: '5,729 ft', lat: 36.66, lon: -81.545,
+      rocks: ['rhyolite slab', 'rhyolite block', 'mossy rhyolite'],
+      text: 'Mount Rogers is the highest point in Virginia. Its rock is rhyolite, left by volcanoes that erupted here long ago, and a dark forest of spruce and Fraser fir covers the top. In the rivers of this corner of the state lives the real eastern hellbender, a salamander more than two feet long that local people call the snot-otter and the devil dog.',
+      legend: '' }
+  ];
+  const site = id => SITES.find(s => s.id === id);
+  const siteForRoll = n => SITES.find(s => s.die.indexOf(n) >= 0);
+
+  /* ---------- Creature Codes: two site letters + four characters + one check character ---------- */
+  function checkChar(six) {
+    let sum = 0;
+    for (let i = 0; i < six.length; i++) sum += ALPHA.indexOf(six[i]) * (i + 1);
+    return ALPHA[sum % 31];
+  }
+  function parseCode(raw) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.length !== 7) return { ok: false, why: 'A Creature Code is two site letters and five characters, like TF-7K3QM.' };
+    const pre = s.slice(0, 2), body = s.slice(2);
+    if (!site(pre)) return { ok: false, why: 'A Creature Code starts with TF, CE or HE, the letters of the site where it was found.' };
+    for (const ch of body) if (ALPHA.indexOf(ch) < 0) return { ok: false, why: 'Codes never use 0, 1, I, L or O. Look at the slip again.' };
+    if (checkChar(pre + body.slice(0, 4)) !== body[4]) return { ok: false, why: 'That code has a typo in it. Check each character against the slip.' };
+    return { ok: true, code: pre + '-' + body, site: pre };
+  }
+  function codeFrom(rand, siteId) {
+    let four = '';
+    for (let i = 0; i < 4; i++) four += ALPHA[Math.floor(rand() * 31)];
+    return siteId + '-' + four + checkChar(siteId + four);
+  }
+  /* The second die roll. 1 to 3: the animal carries a new mutation. 4 to 6: it does not.
+     The page draws codes until the animal behind one matches the roll, so the code alone still rebuilds the animal. */
+  const mutationForRoll = n => n >= 1 && n <= 3;
+  function codeForRolls(rand, siteRoll, mutationRoll) {
+    const s = siteForRoll(siteRoll); if (!s || !(mutationRoll >= 1 && mutationRoll <= 6)) return null;
+    for (;;) { const c = codeFrom(rand, s.id); if (hasMutation(c) === mutationForRoll(mutationRoll)) return c; }
+  }
+  function batch(word, n, siteId) {
+    const r = rng('batch|' + String(word).trim().toLowerCase() + '|' + siteId);
+    const out = [];
+    while (out.length < n) { const c = codeFrom(r, siteId); if (out.indexOf(c) < 0) out.push(c); }
+    return out;
+  }
+
+  /* ---------- The universal genetic code ---------- */
+  const BASES = 'UCAG';
+  const AA1 = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+  const THREE = { F: 'Phe', L: 'Leu', S: 'Ser', Y: 'Tyr', '*': 'STOP', C: 'Cys', W: 'Trp', P: 'Pro', H: 'His', Q: 'Gln', R: 'Arg', I: 'Ile', M: 'Met', T: 'Thr', N: 'Asn', K: 'Lys', V: 'Val', A: 'Ala', D: 'Asp', E: 'Glu', G: 'Gly' };
+  const CODON = {}, SYN = {};
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) {
+    const c = BASES[i] + BASES[j] + BASES[k], aa = THREE[AA1[i * 16 + j * 4 + k]];
+    CODON[c] = aa; (SYN[aa] = SYN[aa] || []).push(c);
+  }
+  const AMINO = Object.keys(SYN).filter(a => a !== 'STOP').sort();
+  const toRNA = { A: 'U', T: 'A', G: 'C', C: 'G' }, toDNA = { A: 'T', U: 'A', G: 'C', C: 'G' };
+  const transcribe = dna => dna.split('').map(b => toRNA[b]).join('');
+  const templateOf = rna => rna.split('').map(b => toDNA[b]).join('');
+  function translate(codons) {
+    const out = []; let stopped = false;
+    for (const c of codons) {
+      if (stopped) { out.push('none'); continue; }
+      const aa = CODON[c]; out.push(aa); if (aa === 'STOP') stopped = true;
+    }
+    return out;
+  }
+
+  /* ---------- Trait list, genome format v3 ----------
+     15 chromosome pairs: 1 to 14 plus the sex pair. A gene on the coding strand: TATAAA, a short spacer,
+     ATG, seven more codons, a stop.
+     ref = the gene's one spelling for the whole ridge, written as mRNA and carrying the first allele.
+     at  = the codon (start codon = 0) where the alleles differ. Each allele swaps in its own codon there,
+           and every pair of those codons is exactly one base apart.
+     pf  = allele frequencies per site, as Reid approved them on 11/11 (decisions log). An animal's two alleles are drawn
+           independently from pf, so every site is in Hardy-Weinberg proportions by construction. */
+  const GENES = [
+    { id: 'STR', chr: '1', name: 'Back stripe', kind: 'complete dominance', real: 'modeled on the striped and lead-backed forms of the red-backed salamander',
+      ref: 'AUG GCU UGU CCU CUG GGA GAU UCU UAG', at: 2,
+      alleles: [{ s: 'S', label: 'striped', codon: 'UGU' }, { s: 's', label: 'lead-backed', codon: 'CGU' }], pf: { TF: [0.3, 0.7], CE: [0.6, 0.4], HE: [0.7, 0.3] } },
+    { id: 'COL', chr: '2', name: 'Ember color', kind: 'incomplete dominance', real: 'real stripes run from red to yellow',
+      ref: 'AUG CAC GUC UCU GGG AAA GCU CUU UAG', at: 3,
+      alleles: [{ s: 'R', label: 'red', codon: 'UCU' }, { s: 'Y', label: 'yellow', codon: 'UUU' }], pf: { TF: [0.7, 0.3], CE: [0.3, 0.7], HE: [0.5, 0.5] } },
+    { id: 'TOX', chr: '2', name: 'Skin toxin', kind: 'incomplete dominance', real: 'many salamanders secrete skin toxins',
+      ref: 'AUG AAA GAC ACG AUA GGG GCA UUC UGA', at: 2,
+      alleles: [{ s: 'T', label: 'toxin glands', codon: 'GAC' }, { s: 't', label: 'no toxin', codon: 'AAC' }], pf: { TF: [0.6, 0.4], CE: [0.4, 0.6], HE: [0.5, 0.5] } },
+    { id: 'SPT', chr: '3', name: 'Flecks and spots', kind: 'codominance', real: 'brass flecks occur on real woodland salamanders of the Blue Ridge',
+      ref: 'AUG GAG CUC CAG AGU GUG ACU GAU UGA', at: 2,
+      alleles: [{ s: 'B', label: 'brass flecks', codon: 'CUC' }, { s: 'W', label: 'white spots', codon: 'CCC' }], pf: { TF: [0.7, 0.3], CE: [0.3, 0.7], HE: [0.68, 0.32] } },
+    { id: 'GLO', chr: '4', name: 'Glow', kind: 'multiple alleles', real: 'fantasy trait',
+      ref: 'AUG UUC ACG GGU GUG AAC GGU CCG UAA', at: 3,
+      alleles: [{ s: 'E', label: 'ember glow', codon: 'GGU' }, { s: 'F', label: 'foxfire glow', codon: 'UGU' }, { s: 'n', label: 'no glow', codon: 'CGU' }], pf: { TF: [0.45, 0.15, 0.4], CE: [0.15, 0.5, 0.35], HE: [0.3, 0.3, 0.4] } },
+    { id: 'CLW', chr: '4', name: 'Claws', kind: 'complete dominance', real: 'fantasy trait: real salamanders have no claws',
+      ref: 'AUG UCG UAC GAC GCG UUG AAG ACC UAA', at: 2,
+      alleles: [{ s: 'C', label: 'clawed', codon: 'UAC' }, { s: 'c', label: 'no claws', codon: 'CAC' }], pf: { TF: [0.6, 0.4], CE: [0.3, 0.7], HE: [0.5, 0.5] } },
+    { id: 'GIL', chr: '5', name: 'Gills', kind: 'complete dominance', real: 'some salamanders keep larval gills as adults',
+      ref: 'AUG AAC AUC GAA AAG GUU AGC AGA UAA', at: 3,
+      alleles: [{ s: 'G', label: 'gills lost', codon: 'GAA' }, { s: 'g', label: 'gills kept', codon: 'GGA' }], pf: { TF: [0.9, 0.1], CE: [0.225, 0.775], HE: [0.7, 0.3] } },
+    { id: 'REG', chr: '6', name: 'Healing skin', kind: 'complete dominance', real: 'fantasy trait; a poultice is a real folk remedy, and Appalachian healers were known for them',
+      ref: 'AUG CUA GAU UGC CAG GCA AUC GAA UAG', at: 3,
+      alleles: [{ s: 'H', label: 'healing poultice', codon: 'UGC' }, { s: 'h', label: 'plain skin', codon: 'UAC' }], pf: { TF: [0.6, 0.4], CE: [0.4, 0.6], HE: [0.5, 0.5] } },
+    { id: 'POW', chr: '7', name: 'Power', kind: 'multiple alleles, codominant', real: 'fantasy trait; the fire legend about salamanders is real folklore',
+      ref: 'AUG UGU GAA CAC CGC ACC GUA GGG UGA', at: 3,
+      alleles: [{ s: 'F', label: 'fire', codon: 'CAC' }, { s: 'T', label: 'strike tongue', codon: 'UAC' }, { s: 'A', label: 'acid spray', codon: 'GAC' }, { s: 'H', label: 'heat sight', codon: 'AAC' }], pf: { TF: [0.55, 0.2, 0.1, 0.15], CE: [0.2, 0.55, 0.1, 0.15], HE: [0.2, 0.15, 0.1, 0.55] } },
+    { id: 'AUR', chr: '8', name: 'Gift', kind: 'multiple alleles, codominant', real: 'fantasy trait; a species that helps many others thrive is called a keystone species',
+      ref: 'AUG AUU GGC ACC UGG GAA GAU UUG UGA', at: 3,
+      alleles: [{ s: 'P', label: 'plants grow', codon: 'ACC' }, { s: 'A', label: 'animals thrive', codon: 'GCC' }, { s: 'K', label: 'friendships form', codon: 'UCC' }], pf: { TF: [1 / 3, 1 / 3, 1 / 3], CE: [1 / 3, 1 / 3, 1 / 3], HE: [1 / 3, 1 / 3, 1 / 3] } },
+    { id: 'VOC', chr: 'X', name: 'Call', kind: 'sex-linked, three alleles', real: 'fantasy trait: most real salamanders are nearly silent',
+      ref: 'AUG CCG CAG UUA ACG GGC AAA UCC UAA', at: 4,
+      alleles: [{ s: 'S', label: 'a woman’s singing voice', codon: 'ACG' }, { s: 'B', label: 'a man’s singing voice', codon: 'GCG' }, { s: 'c', label: 'clicks', codon: 'CCG' }], pf: { TF: [0.3, 0.3, 0.4], CE: [0.4, 0.3, 0.3], HE: [0.4, 0.45, 0.15] } },
+    { id: 'VIS', chr: 'X', name: 'Color vision', kind: 'sex-linked recessive', real: 'modeled on red-green colorblindness, the classic sex-linked trait',
+      ref: 'AUG UGG AGC GCC CAU CUC GUA CGG UGA', at: 3,
+      alleles: [{ s: 'V', label: 'full color vision', codon: 'GCC' }, { s: 'v', label: 'red-blind', codon: 'GAC' }], pf: { TF: [0.7, 0.3], CE: [0.7, 0.3], HE: [0.7, 0.3] } },
+    { id: 'LN1', chr: '10', name: 'Length gene 1', kind: 'polygenic', real: 'body size in real animals comes from many genes',
+      ref: 'AUG GGC AGA GUU GAC AGC CCA GCC UAA', at: 4,
+      alleles: [{ s: '+', label: 'adds length', codon: 'GAC' }, { s: '0', label: 'adds none', codon: 'GAG' }], pf: { TF: [0.35, 0.65], CE: [0.7, 0.3], HE: [0.5, 0.5] } },
+    { id: 'LN2', chr: '11', name: 'Length gene 2', kind: 'polygenic', real: 'body size in real animals comes from many genes',
+      ref: 'AUG ACC UUG UCU AAG GGC GAA AUU UAA', at: 4,
+      alleles: [{ s: '+', label: 'adds length', codon: 'AAG' }, { s: '0', label: 'adds none', codon: 'AAC' }], pf: { TF: [0.35, 0.65], CE: [0.7, 0.3], HE: [0.5, 0.5] } },
+    { id: 'LN3', chr: '12', name: 'Length gene 3', kind: 'polygenic', real: 'body size in real animals comes from many genes',
+      ref: 'AUG GUA GCU CAU UUU AAA ACC GGG UAA', at: 3,
+      alleles: [{ s: '+', label: 'adds length', codon: 'CAU' }, { s: '0', label: 'adds none', codon: 'CAA' }], pf: { TF: [0.35, 0.65], CE: [0.7, 0.3], HE: [0.5, 0.5] } }
+  ];
+  /* Every allele gets its fixed mRNA, template, coding DNA and protein once, here. Nothing below varies by animal. */
+  GENES.forEach(function (g) {
+    const ref = g.ref.split(' ');
+    g.alleles.forEach(function (a) {
+      const m = ref.slice(); m[g.at] = a.codon;
+      a.mrna = m; a.template = m.map(templateOf); a.dna = m.join('').replace(/U/g, 'T');
+      a.protein = translate(m); a.p = a.protein.slice(1, 8); a.aa = CODON[a.codon];
+    });
+  });
+  /* Which genes sit on which chromosome, in order along it. Chromosomes 13 and 14 carry no gene in this set. */
+  const LAYOUT = { 1: ['STR'], 2: ['COL', 'TOX'], 3: ['SPT'], 4: ['GLO', 'CLW'], 5: ['GIL'], 6: ['REG'], 7: ['POW'], 8: ['AUR'], 9: ['EMB'], 10: ['LN1'], 11: ['LN2'], 12: ['LN3'], 13: [], 14: [], X: ['VOC', 'VIS'], Y: [] };
+  const STOPDNA = { TAA: 1, TAG: 1, TGA: 1 };
+
+  /* The ember gene, on chromosome 9: one fixed reference sequence for the whole ridge. It has no second AUG in any frame. */
+  const EMB = { id: 'EMB', chr: '9', name: 'Ember gene', mrna: ['AUG', 'UGG', 'AAA', 'GGA', 'UAU', 'CAA', 'CUU', 'UCA', 'UAA'] };
+  EMB.template = EMB.mrna.map(templateOf);
+  EMB.protein = translate(EMB.mrna);
+  EMB.dna = EMB.mrna.join('').replace(/U/g, 'T');
+  /* Every single-base change the ember gene may carry. A change is left out if it would write a second TATA box
+     or a second ATG into the gene, because the changed copy can now sit on a chromosome strip. */
+  const EMB_POOL = { silent: [], missense: [], nonsense: [] };
+  for (let ci = 1; ci <= EMB.mrna.length - 2; ci++) for (let pos = 0; pos < 3; pos++) for (const b of BASES) {
+    const old = EMB.mrna[ci]; if (old[pos] === b) continue;
+    const neu = old.slice(0, pos) + b + old.slice(pos + 1);
+    const m = EMB.mrna.slice(); m[ci] = neu; const s = m.join('');
+    if (s.indexOf('UAUA') >= 0 || s.indexOf('AUG', 1) >= 0) continue;
+    const kind = CODON[neu] === CODON[old] ? 'silent' : CODON[neu] === 'STOP' ? 'nonsense' : 'missense';
+    EMB_POOL[kind].push({ codon: ci, pos: pos, oldCodon: old, newCodon: neu, kind: kind });
+  }
+  const EMB_ALL = EMB_POOL.silent.concat(EMB_POOL.missense, EMB_POOL.nonsense);
+  /* Half the animals carry a new mutation. Each allowed one-letter change is equally likely, so the kinds
+     fall at this gene's own odds: about 1 in 5 silent, 1 in 7 a stop, the rest a changed amino acid. */
+  function hasMutation(id) { return rng(id + '|EMB|has')() < MUTATION_ODDS; }
+  function mutation(id) {
+    if (!hasMutation(id)) return null;
+    const r = rng(id + '|EMB|m');
+    const m = EMB_ALL[Math.floor(r() * EMB_ALL.length)];
+    const mrna = EMB.mrna.slice(); mrna[m.codon] = m.newCodon;
+    return {
+      kind: m.kind, codon: m.codon, pos: m.pos, oldCodon: m.oldCodon, newCodon: m.newCodon,
+      oldAA: CODON[m.oldCodon], newAA: CODON[m.newCodon],
+      dnaFrom: toDNA[m.oldCodon[m.pos]], dnaTo: toDNA[m.newCodon[m.pos]],       // on the template strand
+      codingFrom: m.oldCodon[m.pos].replace('U', 'T'), codingTo: m.newCodon[m.pos].replace('U', 'T'), // on the strand students highlight
+      mrna: mrna, template: mrna.map(templateOf), dna: mrna.join('').replace(/U/g, 'T'), protein: translate(mrna)
+    };
+  }
+
+  /* One copy of a gene as it sits in one animal: the allele's fixed spelling plus where it came from. */
+  function copyOf(allele, from) {
+    return { allele: allele, from: from, mrna: allele.mrna, template: allele.template, dna: allele.dna, protein: allele.protein };
+  }
+  /* Where two lined-up copies differ. Returns null when they are letter-for-letter the same. */
+  function diffOf(a, b) {
+    const out = [];
+    for (let i = 0; i < a.dna.length; i++) if (a.dna[i] !== b.dna[i]) out.push(i);
+    if (!out.length) return null;
+    const i = out[0], ci = Math.floor(i / 3);
+    return { count: out.length, base: i, codon: ci, pos: i % 3, mother: a.dna[i], father: b.dna[i], motherCodon: a.mrna[ci], fatherCodon: b.mrna[ci], motherAA: CODON[a.mrna[ci]], fatherAA: CODON[b.mrna[ci]] };
+  }
+
+  /* ---------- chromosomes: the coding strand, 5' to 3', as students see it ---------- */
+  function countAll(s, sub) { const out = []; let i = s.indexOf(sub); while (i >= 0) { out.push(i); i = s.indexOf(sub, i + 1); } return out; }
+  function coords(b, t, s) {
+    let off = 0; while (off + 3 <= b.dna.length && !STOPDNA[b.dna.substr(off, 3)]) off += 3; // the first stop that lands on the count
+    return { id: b.id, tata: t, start: s, stop: s + off, end: s + off + 2, refEnd: s + b.dna.length - 1 };
+  }
+  function findable(seq, genes) {
+    const boxes = countAll(seq, 'TATA');
+    return boxes.length === genes.length && genes.every((g, i) => boxes[i] === g.tata && seq.indexOf('ATG', g.tata + 5) === g.start); // from +5: an ATG may not borrow the box's last A
+  }
+  /* Builds the mother's copy and, when the animal has one, the father's copy on the same filler and positions. */
+  function buildPair(id, name, mats, pats) {
+    const r = rng(id + '|chr|' + name);
+    const junk = n => { let s = ''; while (s.length < n) s += 'ACGT'[Math.floor(r() * 4)]; return s; };
+    for (let tries = 0; tries < 4000; tries++) {
+      let m = junk(8 + Math.floor(r() * 7)), p = m; const gm = [], gp = [];
+      if (!mats.length) { const d = 'ATG' + junk(name === 'Y' ? 22 + Math.floor(r() * 8) : 34 + Math.floor(r() * 14)); m += d; p += d; }
+      mats.forEach(function (b, i) {
+        const pre = 'TATAAA' + junk(6 + Math.floor(r() * 4)); const t = m.length; m += pre; p += pre;
+        const s = m.length; m += b.dna; gm.push(coords(b, t, s));
+        if (pats) { p += pats[i].dna; gp.push(coords(pats[i], t, s)); }
+        const post = junk(8 + Math.floor(r() * 6)); m += post; p += post;
+      });
+      if (!findable(m, gm) || (pats && !findable(p, gp))) continue;
+      const out = { name: name, seq: m, genes: gm, partner: null };
+      if (pats) { const d = []; for (let i = 0; i < m.length; i++) if (m[i] !== p[i]) d.push(i); out.partner = { from: 'father', seq: p, genes: gp, diffs: d }; }
+      return out;
+    }
+    throw new Error('could not build chromosome ' + name);
+  }
+
+  function make(options) {
+    const OPT = Object.assign({}, DEFAULTS, options || {});
+
+    function chromosomes(cr) {
+      const body = function (gid, k) {
+        if (gid === 'EMB') return { id: 'EMB', dna: cr.ember.copies[k].dna };
+        return { id: gid, dna: entry(cr, gid).copies[k].dna };
+      };
+      const out = [];
+      for (let n = 1; n <= 14; n++) {
+        const c = buildPair(cr.code, String(n), LAYOUT[n].map(g => body(g, 0)), LAYOUT[n].map(g => body(g, 1)));
+        c.key = 'c' + n; c.n = n; c.from = 'mother'; c.label = 'Chromosome ' + n; out.push(c);
+      }
+      const x = buildPair(cr.code, 'X', LAYOUT.X.map(g => body(g, 0)), cr.sex === 'XX' ? LAYOUT.X.map(g => body(g, 1)) : null);
+      x.key = 'cX'; x.n = 15; x.from = 'mother'; x.label = 'X chromosome, from the mother'; out.push(x);
+      if (cr.sex === 'XY') { const y = buildPair(cr.code, 'Y', [], null); y.key = 'cY'; y.n = 15; y.from = 'father'; y.label = 'Y chromosome, from the father'; out.push(y); }
+      return out;
+    }
+
+    function creature(raw) {
+      const c = parseCode(raw); if (!c.ok) return null;
+      const id = c.code;
+      const sex = rng(id + '|sex')() < 0.5 ? 'XX' : 'XY';
+      const genes = GENES.map(function (g) {
+        const r = rng(id + '|' + g.id + '|a'), f = g.pf[c.site];
+        const pick = function () { const x = r(); let acc = 0; for (let i = 0; i < g.alleles.length; i++) { acc += f[i]; if (x < acc) return g.alleles[i]; } return g.alleles[g.alleles.length - 1]; };
+        const mat = pick(), pat = pick();
+        const one = g.chr === 'X' && sex === 'XY';
+        const copies = one ? [copyOf(mat, 'from the mother')] : [copyOf(mat, 'from the mother'), copyOf(pat, 'from the father')];
+        const diff = one ? null : diffOf(copies[0], copies[1]);
+        const letters = copies.map(cp => cp.allele).sort((a, b) => g.alleles.indexOf(a) - g.alleles.indexOf(b)).map(a => a.s);
+        return { gene: g, copies: copies, same: !one && !diff, diff: diff, zyg: one ? 'one copy' : diff ? 'heterozygous' : 'homozygous', genotype: letters.join('') };
+      });
+      const cr = { code: id, site: c.site, sex: sex, edition: EDITION.id, genes: genes, mut: mutation(id) };
+      /* The ember gene: every animal carries one new single-base change. */
+      const refCopy = { allele: null, from: 'from the father', mrna: EMB.mrna, template: EMB.template, dna: EMB.dna, protein: EMB.protein };
+      if (OPT.emberOnMotherCopy && cr.mut) {
+        const mom = { allele: null, from: 'from the mother', mrna: cr.mut.mrna, template: cr.mut.template, dna: cr.mut.dna, protein: cr.mut.protein };
+        cr.ember = { gene: EMB, copies: [mom, refCopy], diff: diffOf(mom, refCopy), zyg: 'heterozygous', onStrip: true };
+      } else {
+        const mom = Object.assign({}, refCopy, { from: 'from the mother' });
+        cr.ember = { gene: EMB, copies: [mom, refCopy], diff: null, zyg: 'homozygous', onStrip: false };
+      }
+      const plus = ['LN1', 'LN2', 'LN3'].reduce((n, gid) => n + alleles(cr, gid).filter(s => s === '+').length, 0);
+      const r = rng(id + '|size');
+      const n1 = (r() + r() + r()) / 3 - 0.5, n2 = (r() + r() + r()) / 3 - 0.5;
+      cr.plus = plus;
+      cr.length = Math.round((9 + 1.5 * plus + n1 * 4.0) * 10) / 10;
+      cr.mass = Math.round(0.012 * Math.pow(cr.length, 3) * (1 + n2 * 0.3) * 10) / 10;
+      cr.ph = phenotype(cr);
+      cr.stats = stats(cr);
+      cr.chroms = chromosomes(cr); // the strips that are drawn: 15 for a female, 16 for a male
+      return cr;
+    }
+    function entry(cr, gid) { return cr.genes.find(e => e.gene.id === gid); }
+    function alleles(cr, gid) { return entry(cr, gid).copies.map(c => c.allele.s); }
+
+    function phenotype(cr) {
+      const has = (gid, s) => alleles(cr, gid).indexOf(s) >= 0;
+      const col = alleles(cr, 'COL').slice().sort().join('');
+      const tox = alleles(cr, 'TOX').filter(s => s === 'T').length;
+      const ph = {
+        striped: has('STR', 'S'),
+        color: col === 'RR' ? 'red' : col === 'YY' ? 'yellow' : 'orange',
+        brass: has('SPT', 'B'), white: has('SPT', 'W'),
+        glow: has('GLO', 'E') && has('GLO', 'F') ? 'both' : has('GLO', 'E') ? 'ember' : has('GLO', 'F') ? 'foxfire' : 'none',
+        claws: has('CLW', 'C'), toxin: tox > 0, toxinLevel: tox === 0 ? 'none' : !OPT.toxinGraded ? 'glands' : tox === 2 ? 'strong' : 'mild',
+        gills: !has('GIL', 'G'),
+        heals: has('REG', 'H'), color_vision: has('VIS', 'V'),
+        calls: has('VOC', 'S') || has('VOC', 'B') ? ['soprano', 'baritone'].filter((c, i) => has('VOC', 'SB'[i])) : ['clicks'],
+        powers: ['fire', 'tongue', 'acid', 'heat'].filter((b, i) => has('POW', 'FTAH'[i])),
+        gifts: ['plants', 'animals', 'friends'].filter((b, i) => has('AUR', 'PAK'[i]))
+      };
+      const size = 'Its length comes from three genes working together. This animal carries ' + cr.plus + ' of 6 possible length-adding alleles.';
+      /* DRAFT wording for Reid. Fantasy only: the real Blue Ridge anchor for each power goes in after its source is checked. */
+      const PT = {
+        fire: 'a short jet of fire',
+        tongue: 'a strike tongue that shoots out farther than its body is long',
+        acid: 'a burning spray it spits at anything that grabs it',
+        heat: 'heat sight that finds warm bodies in the dark, with a beam of light from each eye when it locks on'
+      };
+      const PD = {
+        fire: 'the mouth open with a jet of fire leaving it',
+        tongue: 'the tongue shot straight out past the snout, longer than the body',
+        acid: 'a fan of spray leaving the mouth',
+        heat: 'both eyes glowing, with a thin beam of light from each'
+      };
+      const GT = { plants: 'plants grow taller where it has passed', animals: 'deer and other animals gather and do well near it', friends: 'people who meet it become friends' };
+      ph.lines = {
+        POW: [(ph.powers.length === 2 ? 'Two powers: ' : 'Power: ') + ph.powers.map(b => PT[b]).join('; and ') + '.', 'Draw ' + ph.powers.map(b => PD[b]).join('; and ') + '.'],
+        AUR: [(ph.gifts.length === 2 ? 'Two gifts: ' : 'Gift: ') + ph.gifts.map(b => GT[b]).join(', and ') + '.', ''],
+        STR: ph.striped
+          ? ['One stripe runs down the middle of the back, from the head onto the tail.', 'Draw one stripe down the center of the back, about a third as wide as the body, narrowing toward the tail tip.']
+          : ['No stripe. The back is one even dark gray, the form field biologists call lead-backed.', 'Leave the back unstriped: even dark gray from head to tail.'],
+        COL: ['Ember color: ' + ph.color + '. It shows on the cheeks, the tail tip, and the stripe if there is one.', 'Color a small patch on each cheek and the last centimeter of the tail ' + ph.color + '. A stripe takes the same color.'],
+        SPT: ph.brass && ph.white
+          ? ['Brass flecks on the back and white spots along the sides, both at once.', 'Scatter small brass flecks over the back, and add a row of white spots low on each side.']
+          : ph.brass ? ['Brass-colored flecks are scattered over the back and sides.', 'Scatter small brass flecks over the back and sides. No white spots.']
+            : ['A row of small white spots runs along each side.', 'Add a row of white spots low on each side. No brass flecks.'],
+        GLO: ph.glow === 'both' ? ['Two glows: dull orange along the body and pale green along the tail.', 'Shade a soft orange halo around the body and a pale green halo around the tail.']
+          : ph.glow === 'ember' ? ['The skin gives off a dull orange glow, like coals.', 'Shade a soft orange halo around the whole animal.']
+            : ph.glow === 'foxfire' ? ['The skin gives off a pale green glow, like foxfire on a rotting log.', 'Shade a soft pale green halo around the whole animal.']
+              : ['No glow.', 'No halo. Leave the outline clean.'],
+        CLW: ph.claws ? ['A small dark claw tips every toe.', 'Four toes on each front foot, five on each hind foot, each ending in a sharp dark claw.']
+          : ['Toes end in soft rounded tips. No claws.', 'Four toes on each front foot, five on each hind foot, each ending in a round tip.'],
+        TOX: ph.toxinLevel === 'strong' ? ['Glands along the base of the tail ooze a strong milky toxin when the animal is disturbed.', 'Draw two rows of small raised dots along the top of the tail base.']
+          : ph.toxinLevel === 'mild' ? ['Glands along the base of the tail ooze a mild toxin: bitter enough that a predator drops the animal.', 'Draw one row of small raised dots along the top of the tail base.']
+            : ph.toxinLevel === 'glands' ? ['Glands along the base of the tail ooze a milky toxin when the animal is disturbed.', 'Draw two rows of small raised dots along the top of the tail base.']
+              : ['No toxin glands. The skin of the tail base is smooth.', 'No gland dots on the tail.'],
+        GIL: ph.gills ? ['Three feathery red gills on each side of the neck, kept from its larval stage.', 'Draw three feathery gills on each side of the neck, sweeping back.']
+          : ['No gills. The neck is smooth.', 'Leave the neck smooth.'],
+        REG: ph.heals ? ['Healing skin: it oozes a glowing poultice. A cut, a scrape or even a tumor touched to its skin is gone.', 'Dot the back with a few glowing gold drops.']
+          : ['Plain skin: no healing poultice.', 'No gold drops on the back.'],
+        VOC: ph.calls.length === 2 ? ['Call: two voices singing together, a woman’s and a man’s.', 'In the margin, sketch the call as two long lines, one high and one low.']
+          : ph.calls[0] === 'soprano' ? ['Call: a woman’s voice singing, far off.', 'In the margin, sketch the call as one long rising and falling line.']
+            : ph.calls[0] === 'baritone' ? ['Call: a man’s voice singing, low and steady.', 'In the margin, sketch the call as one long low line.']
+              : ['Call: a quick run of dry clicks.', 'In the margin, sketch the call as a row of short ticks.'],
+        VIS: ph.color_vision ? ['Sees in full color.', ''] : ['Red-blind: red and green look alike to this animal.', ''],
+        LN1: [size, ''], LN2: [size, ''], LN3: [size, '']
+      };
+      return ph;
+    }
+
+    /* Field stats. Each one is fed by several genes, and several genes feed more than one stat (pleiotropy). */
+    const STATMAP = [['Lifespan', 'REG, TOX, GLO, GIL, LN1–LN3'], ['Land speed', 'LN1–LN3, CLW, GIL'], ['Stealth', 'STR, GLO, VOC, LN1–LN3'], ['Strike range', 'POW, LN1–LN3'], ['Time underwater', 'GIL, LN1–LN3']];
+    function stats(cr) {
+      const ph = cr.ph, r = rng(cr.code + '|stats'), j = () => r() - 0.5, cl = (v, a, b) => Math.max(a, Math.min(b, Math.round(v)));
+      const toxYears = ph.toxinLevel === 'none' ? 0 : ph.toxinLevel === 'mild' ? 1.5 : 3;
+      const life = cl(12 + (ph.heals ? 7 : 0) + toxYears + 0.8 * cr.plus - (ph.glow !== 'none' ? 2 : 0) + (ph.gills ? 2 : 0) + j() * 3, 6, 32);
+      const speed = cl(8 - 0.6 * cr.plus + (ph.claws ? 2 : 0) - (ph.gills ? 1 : 0) + j() * 1.5, 1, 10);
+      const stealth = cl(5 + (ph.striped ? -1 : 2) + (ph.glow === 'none' ? 2 : -2) - 0.3 * cr.plus + (ph.calls[0] === 'clicks' ? 1 : -1) + j(), 1, 10);
+      const reach = cl(cr.length * (0.9 + 0.35 * ph.powers.length) + j() * 3, 4, 40);
+      const dive = cl(5 + 1.5 * cr.plus + j() * 2, 2, 20);
+      return [
+        { k: 'Lifespan', v: life + ' years', bar: life / 32 }, { k: 'Land speed', v: speed + ' of 10', bar: speed / 10 }, { k: 'Stealth', v: stealth + ' of 10', bar: stealth / 10 },
+        { k: 'Strike range', v: reach + ' cm', bar: reach / 40 }, { k: 'Time underwater', v: ph.gills ? 'no limit' : dive + ' min', bar: ph.gills ? 1 : dive / 20 }
+      ];
+    }
+
+    return { OPTIONS: OPT, STATMAP, creature, entry, alleles };
+  }
+
+  /* ---------- Stamps: edition, progress that can be picked up, and the keeper code ----------
+     A stamp is: edition mark + two check characters + hyphen + what is done.
+       A4Y-15M   final: all 15 genes and the ember gene are done
+       A4Y-K7Q2  progress: the last four characters record exactly which genes are done
+     The check characters are tied to the Creature Code, the edition and what is done, so a stamp from one
+     animal does not pass for another. Keeper code = Creature Code + hyphen + first three characters of the final stamp. */
+  const PARTS = GENES.map(g => g.id).concat(['EMB']);            // 16 things a student finishes
+  const FULL = Math.pow(2, PARTS.length) - 1;
+  function maskOf(ids) { let m = 0; ids.forEach(function (id) { const i = PARTS.indexOf(id); if (i >= 0) m |= (1 << i); }); return m >>> 0; }
+  function idsOf(mask) { return PARTS.filter((id, i) => (mask >>> i) & 1); }
+  function enc4(n) { let s = ''; for (let i = 0; i < 4; i++) { s = ALPHA[n % 31] + s; n = Math.floor(n / 31); } return s; }
+  function dec4(s) { let n = 0; for (const ch of s) { const v = ALPHA.indexOf(ch); if (v < 0) return -1; n = n * 31 + v; } return n; }
+  function stampHead(code, mask, ed) {
+    const h = hashStr('field-stamp|' + ed.id + '|' + code + '|' + mask);
+    return ed.mark + ALPHA[h % 31] + ALPHA[(h >>> 5) % 31];
+  }
+  function stamp(code, done) {
+    const mask = typeof done === 'number' ? done >>> 0 : maskOf(done);
+    return stampHead(code, mask, EDITION) + '-' + (mask === FULL ? '15M' : enc4(mask));
+  }
+  function teacherHead(code, mask, ed) {
+    const h = hashStr('teacher-release|' + ed.id + '|' + code + '|' + mask);
+    return ed.mark + ALPHA[h % 31] + ALPHA[(h >>> 5) % 31];
+  }
+  /* done = what the student decoded themselves (ids or a mask). Everything else is "given by teacher". */
+  function teacherStamp(code, done) {
+    const c = parseCode(code); if (!c.ok) return null;
+    const mask = typeof done === 'number' ? done >>> 0 : maskOf(done);
+    return mask === FULL ? stamp(c.code, FULL) : teacherHead(c.code, mask, EDITION) + '-T' + enc4(mask);
+  }
+  function readStamp(code, raw) {
+    const c = parseCode(code); if (!c.ok) return { ok: false, why: c.why };
+    const tm = /^([A-Z0-9]{3})-?T([A-Z0-9]{4})$/.exec(String(raw || '').toUpperCase().replace(/\s/g, ''));
+    if (tm) {
+      const ted = EDITIONS[tm[1][0]], own = dec4(tm[2]);
+      if (!ted || own < 0 || own >= FULL || teacherHead(c.code, own, ted) !== tm[1]) return { ok: false, why: 'That teacher stamp does not belong to this Creature Code. Check each character.' };
+      const mine = idsOf(own);
+      return { ok: true, edition: ted.id, mask: FULL, final: true, teacher: true, own: mine, given: PARTS.filter(id => mine.indexOf(id) < 0), done: PARTS.slice(), left: [], text: tm[1] + '-T' + tm[2] };
+    }
+    const m = /^([A-Z0-9]{3})-?(15M|[A-Z0-9]{4})$/.exec(String(raw || '').toUpperCase().replace(/\s/g, ''));
+    if (!m) return { ok: false, why: 'A stamp looks like A4Y-K7Q2, or A4Y-15M when everything is done.' };
+    const ed = EDITIONS[m[1][0]]; if (!ed) return { ok: false, why: 'That stamp is from an edition this page does not know.' };
+    const mask = m[2] === '15M' ? FULL : dec4(m[2]);
+    if (mask < 0 || mask > FULL || (m[2] !== '15M' && mask === FULL) || stampHead(c.code, mask, ed) !== m[1]) return { ok: false, why: 'That stamp does not belong to this Creature Code. Check each character.' };
+    const done = idsOf(mask);
+    return { ok: true, edition: ed.id, mask: mask, final: mask === FULL, done: done, left: PARTS.filter(id => done.indexOf(id) < 0), text: m[1] + '-' + m[2] };
+  }
+  function keeper(code) { const c = parseCode(code); return c.ok ? c.code + '-' + stampHead(c.code, FULL, EDITION) : null; }
+  function readKeeper(raw) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.length !== 10) return { ok: false, why: 'A keeper code is a Creature Code and three more characters, like CE-MKYUK-A4Y.' };
+    const c = parseCode(s.slice(0, 7)); if (!c.ok) return { ok: false, why: c.why };
+    const ed = EDITIONS[s[7]]; if (!ed) return { ok: false, why: 'That keeper code is from an edition this page does not know.' };
+    if (stampHead(c.code, FULL, ed) !== s.slice(7)) return { ok: false, why: 'The last three characters do not match this Creature Code. Check your Field Sheet.' };
+    return { ok: true, code: c.code, site: c.site, edition: ed.id, text: c.code + '-' + s.slice(7) };
+  }
+
+  /* A release code opens the reveal for one class period on one date (YYYY-MM-DD). The teacher makes it in the lookup;
+     the page checks it against today's date on the device. It carries no Creature Code: it works for any animal that day. */
+  const PERIODS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8'];
+  function releaseCode(date, period) {
+    const p = String(period || '').toUpperCase();
+    if (PERIODS.indexOf(p) < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return null;
+    const h = hashStr('release|' + EDITION.id + '|' + date + '|' + p), g = hashStr(p + '|' + date + '|release-2');
+    return 'R-' + ALPHA[h % 31] + ALPHA[(h >>> 7) % 31] + ALPHA[g % 31] + ALPHA[(g >>> 7) % 31];
+  }
+  function readRelease(raw, date) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!/^R[A-Z0-9]{4}$/.test(s)) return { ok: false, why: 'A release code looks like R-7K4Q. Ask your teacher.' };
+    for (const p of PERIODS) if (releaseCode(date, p).replace('-', '') === s) return { ok: true, period: p, date: date };
+    return { ok: false, why: 'That release code is not for today. Ask your teacher.' };
+  }
+
+  const std = make();
+  /* A short mark of the whole genome build. Two pages that print the same mark draw the same animal for every code. */
+  function fingerprint() {
+    const r = rng('fingerprint'); let h = 2166136261;
+    for (let n = 0; n < 12; n++) {
+      const a = std.creature(codeFrom(r, SITES[n % 3].id));
+      const t = a.code + a.sex + a.chroms.map(c => c.seq + (c.partner ? c.partner.seq : '')).join('') + a.genes.map(e => e.genotype).join('') + stamp(a.code, FULL);
+      for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    }
+    let out = ''; for (let i = 0; i < 6; i++) { out += ALPHA[h % ALPHA.length]; h = Math.floor(h / ALPHA.length); }
+    return out.slice(0, 3) + '-' + out.slice(3);
+  }
+  return {
+    VERSION, EDITION, EDITIONS, DEFAULTS, MUTATION_ODDS, hasMutation, mutationForRoll, codeForRolls, OPTIONS: std.OPTIONS, ALPHA, SITES, STATMAP: std.STATMAP, LAYOUT, site, siteForRoll, GENES, EMB, EMB_POOL, PARTS, FULL,
+    CODON, SYN, AMINO, BASES, parseCode, codeFrom, batch, creature: std.creature, entry: std.entry, alleles: std.alleles, make,
+    transcribe, templateOf, translate, stamp, teacherStamp, readStamp, keeper, readKeeper, PERIODS, releaseCode, readRelease, maskOf, idsOf, rng, checkChar, fingerprint
+  };
+})();
+</script>
+<script>
+/* Blue Ridge Salamander Project · Salamander Families rules. Stage 2, Run B, built 2026-11-26.
+   Loaded AFTER the genome engine (BRS). It reads the engine and never changes it: no gene, allele, site, seed,
+   stamp or code in the engine is touched, and nothing here is written back into an engine object.
+
+   What is here
+     animal(x)                         a Creature Code, a keeper code, or a baby, as one plain "animal"
+     makeBaby(mother, father, rolls)   two animals and the dice in, one baby out (rules below)
+     eggCode / readEgg                 eight characters, XXXX-XXXX, written beside the two parent codes
+     babyFromEgg(mother, father, egg)  the same baby on any device
+     family(mother, father, list)      four eggs
+     partnerFor(code, want)            draws a partner of the other sex; can ask for a carrier of a changed ember gene
+     classCross(babyA, babyB, rolls)   a cross between two babies from different families: the third generation
+     pedigree(famA, famB, cross, gene) the three generations as rows a chart can draw
+     punnett(mother, father, gene)     the square for one gene; punnett2 for two genes, linked or not
+     testcross(a, b, { genes, eggs })  DE: one linked pair WITH crossing over, counted over many eggs; linkagePair() draws the two animals
+     traits / measure / stats          the baby's trait rules. The engine does not export its own, so they are written
+                                       again here and PROVED against the engine by scripts/test_run_b_families_2026-11-26.js:
+                                       for thousands of existing animals they give the engine's own answer in every field.
+
+   Rules, as Reid settled them on Thu 2026-11-26
+     1. A baby is genotypes and traits. No DNA strips. The one exception: a new power shows its changed codon.
+     2. One roll for each chromosome pair for each parent, fifteen rolls a parent: chromosomes 1 to 14, then the sex pair.
+        A roll of 1, 2 or 3 sends the copy this parent got from its own MOTHER. A roll of 4, 5 or 6 sends the copy
+        from its FATHER. Same rule for every pair and both parents. For a father's sex pair that means 1 to 3 sends
+        his X (a daughter) and 4 to 6 sends his Y (a son).
+     3. Crossing over (v1.2, Reid 11/26 afternoon). Three chromosomes carry two of our genes each: 2 (ember color,
+        skin toxin), 4 (glow, claws) and the X (call, color vision). On those three, while the partners are paired,
+        the page decides whether one strand from each partner trades ends between the two genes: in 2 x mapUnits % of
+        meioses (20, 60 and 40). The die then picks the member, as before, and the page picks which of that member's
+        two strands goes in, so mapUnits % of eggs or sperm carry a mixed strand (10, 30, 20). A male has one X, so
+        his call and color-vision genes never trade. On the other twelve pairs a trade would change nothing we follow,
+        so it is not drawn. Per parent, per linked pair: 0 no trade, 1 traded but the strand that went in kept its own
+        ends, 2 the strand that went in is mixed.
+     4. The ember gene, chromosome 9: a parent's changed copy passes when the pair 9 roll picks it. A copy is BROKEN
+        only when its change wrote an early stop codon. Two broken copies make an albino.
+     5. A new power: each parent rolls two extra dice. A double six changes one base of the power codon in that egg
+        or sperm. The table is NEW_POWERS below (Reid locked it 11/26). Never a stop codon.
+     6. The egg code holds which copy each of the thirty rolls sent, the two new-power events, and which of the five
+        possible mixed strands went in (v1.2: nine characters, XXX-XXX-XXX). It does not hold the parents, the die
+        faces, or a trade whose mixed strand stayed behind; a page that brings an egg back from its code draws that
+        last fact again from the code itself, at the right odds.
+     7. Dual enrollment: testcross() runs the same crossing-over rule for one linked pair over many eggs and counts the
+        recombinants. One map unit is 1% recombinant offspring (Reid approved 10, 20 and 30 on 11/26). */
+const BRSF = (function (BRS) {
+  'use strict';
+  const VERSION = 'families v1.2 · 2026-11-26';
+  const ALPHA = BRS.ALPHA, GENES = BRS.GENES, LAYOUT = BRS.LAYOUT, EMB = BRS.EMB, CODON = BRS.CODON;
+  const GENE = {}; GENES.forEach(function (g) { GENE[g.id] = g; });
+
+  /* ---------- the fifteen pairs ---------- */
+  const PAIRS = []; for (let n = 1; n <= 14; n++) PAIRS.push(String(n)); PAIRS.push('sex');
+  const PAIR_LABEL = PAIRS.map(p => p === 'sex' ? 'Sex pair' : 'Chromosome ' + p);
+  const pairIndexOfChr = chr => chr === 'X' || chr === 'Y' ? 14 : (+chr - 1);
+  const pairIndexOfGene = gid => gid === 'EMB' ? 8 : pairIndexOfChr(GENE[gid].chr);
+  const POW_PAIR = pairIndexOfGene('POW');
+  const lowFace = n => n >= 1 && n <= 3;            // 1 to 3: the copy this parent got from its own mother
+  const NEED_FOR_NEW_POWER = [6, 6];                // a double six on the two extra dice
+
+  /* ---------- the four new powers: baby-only alleles of the power gene ----------
+     The four ridge alleles differ at the FIRST base of codon 4 (CAC, UAC, GAC, AAC). Each new allele changes the
+     second or third base of one of them, so it is one base from the allele it came from and from no other.
+     Eight alleles, eight different amino acids. Locked by Reid 2026-11-26. */
+  const POW = GENE.POW;
+  const NEW_POWERS = [
+    { s: 'Z', id: 'frost', label: 'frost sleep', codon: 'CAA', from: 'F' },
+    { s: 'D', id: 'decoy', label: 'decoy tail', codon: 'UUC', from: 'T' },
+    { s: 'Q', id: 'quills', label: 'rib quills', codon: 'GGC', from: 'A' },
+    { s: 'R', id: 'rain', label: 'rain caller', codon: 'AAG', from: 'H' }
+  ];
+  const OLD_POWER_IDS = ['fire', 'tongue', 'acid', 'heat'];   // the engine's own names, in allele order F T A H
+  (function () {
+    const ref = POW.ref.split(' '), seenAA = {};
+    POW.alleles.forEach(function (a) { seenAA[a.aa] = a.s; });
+    NEW_POWERS.forEach(function (a) {
+      const src = POW.alleles.find(x => x.s === a.from);
+      const m = ref.slice(); m[POW.at] = a.codon;
+      a.mrna = m; a.template = m.map(BRS.templateOf); a.dna = m.join('').replace(/U/g, 'T');
+      a.protein = BRS.translate(m); a.p = a.protein.slice(1, 8); a.aa = CODON[a.codon];
+      a.isNew = true; a.source = src;
+      const diff = [0, 1, 2].filter(i => a.codon[i] !== src.codon[i]);
+      a.pos = diff[0];                                    // 0, 1 or 2 within the codon
+      a.change = { codonNumber: POW.at + 1, base: diff[0] + 1, from: src.codon[diff[0]], to: a.codon[diff[0]], oldCodon: src.codon, newCodon: a.codon, oldAA: src.aa, newAA: a.aa };
+      const s = m.join('');
+      const ok = diff.length === 1 && diff[0] > 0 && a.aa !== 'STOP' && !seenAA[a.aa] && s.indexOf('AUG', 1) < 0 && a.dna.indexOf('TATA') < 0 &&
+        POW.alleles.every(x => x === src || [0, 1, 2].filter(i => x.codon[i] !== a.codon[i]).length > 1) && POW.alleles.concat(NEW_POWERS).every(x => x === a || x.s !== a.s);
+      if (!ok) throw new Error('new power ' + a.id + ' breaks its rules');
+      seenAA[a.aa] = a.s;
+    });
+  })();
+  const NEW_BY_SOURCE = {}; NEW_POWERS.forEach(function (a) { NEW_BY_SOURCE[a.from] = a; });
+  const allelesOf = gid => gid === 'POW' ? POW.alleles.concat(NEW_POWERS) : GENE[gid].alleles;
+  const alleleBy = (gid, s) => allelesOf(gid).find(a => a.s === s) || null;
+
+  /* ---------- small tools ---------- */
+  function hashStr(s) {                                   // the engine's own string hash, written again (the engine does not export it)
+    let h = 1779033703 ^ s.length;
+    for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function diffOf(a, b) {                                 // the engine's rule for where two lined-up copies differ
+    const out = [];
+    for (let i = 0; i < a.dna.length; i++) if (a.dna[i] !== b.dna[i]) out.push(i);
+    if (!out.length) return null;
+    const i = out[0], ci = Math.floor(i / 3);
+    return { count: out.length, base: i, codon: ci, pos: i % 3, mother: a.dna[i], father: b.dna[i], motherCodon: a.mrna[ci], fatherCodon: b.mrna[ci], motherAA: CODON[a.mrna[ci]], fatherAA: CODON[b.mrna[ci]] };
+  }
+  const sexWord = an => an.sex === 'XX' ? 'female' : 'male';
+
+  /* ---------- trait rules, written again from the engine and proved against it ---------- */
+  const PT = {
+    fire: 'a short jet of fire',
+    tongue: 'a strike tongue that shoots out farther than its body is long',
+    acid: 'a burning spray it spits at anything that grabs it',
+    heat: 'heat sight that finds warm bodies in the dark, with a beam of light from each eye when it locks on',
+    /* DRAFT wording for Reid, fantasy only, like the four above. Not on any student page yet. */
+    frost: 'frost sleep: it lets the cold freeze it stiff, and it wakes unharmed when the ice melts',
+    decoy: 'a decoy tail that drops off and keeps thrashing while the animal slips away',
+    quills: 'rib quills: sharp rib tips that push out through its sides as a row of spines',
+    rain: 'a rain call: when it sings, rain begins to fall around it'
+  };
+  const PD = {
+    fire: 'the mouth open with a jet of fire leaving it',
+    tongue: 'the tongue shot straight out past the snout, longer than the body',
+    acid: 'a fan of spray leaving the mouth',
+    heat: 'both eyes glowing, with a thin beam of light from each',
+    frost: 'a coat of frost over the back, with the eyes closed',
+    decoy: 'the tail dropped behind it and still curling',
+    quills: 'a row of short spines standing out along each side',
+    rain: 'the head raised, with rain falling around it'
+  };
+  const GT = { plants: 'plants grow taller where it has passed', animals: 'deer and other animals gather and do well near it', friends: 'people who meet it become friends' };
+  /* al(gid) gives that gene's allele letters in one animal, one or two of them. plus = how many length-adding alleles. */
+  function traits(al, plus) {
+    const has = (gid, s) => al(gid).indexOf(s) >= 0;
+    const col = al('COL').slice().sort().join('');
+    const tox = al('TOX').filter(s => s === 'T').length;
+    const ph = {
+      striped: has('STR', 'S'),
+      color: col === 'RR' ? 'red' : col === 'YY' ? 'yellow' : 'orange',
+      brass: has('SPT', 'B'), white: has('SPT', 'W'),
+      glow: has('GLO', 'E') && has('GLO', 'F') ? 'both' : has('GLO', 'E') ? 'ember' : has('GLO', 'F') ? 'foxfire' : 'none',
+      claws: has('CLW', 'C'), toxin: tox > 0, toxinLevel: tox === 0 ? 'none' : tox === 2 ? 'strong' : 'mild',
+      gills: !has('GIL', 'G'),
+      heals: has('REG', 'H'), color_vision: has('VIS', 'V'),
+      calls: has('VOC', 'S') || has('VOC', 'B') ? ['soprano', 'baritone'].filter((c, i) => has('VOC', 'SB'[i])) : ['clicks'],
+      powers: OLD_POWER_IDS.filter((b, i) => has('POW', 'FTAH'[i])).concat(NEW_POWERS.filter(a => has('POW', a.s)).map(a => a.id)),
+      gifts: ['plants', 'animals', 'friends'].filter((b, i) => has('AUR', 'PAK'[i]))
+    };
+    const size = 'Its length comes from three genes working together. This animal carries ' + plus + ' of 6 possible length-adding alleles.';
+    ph.lines = {
+      POW: [(ph.powers.length === 2 ? 'Two powers: ' : 'Power: ') + ph.powers.map(b => PT[b]).join('; and ') + '.', 'Draw ' + ph.powers.map(b => PD[b]).join('; and ') + '.'],
+      AUR: [(ph.gifts.length === 2 ? 'Two gifts: ' : 'Gift: ') + ph.gifts.map(b => GT[b]).join(', and ') + '.', ''],
+      STR: ph.striped
+        ? ['One stripe runs down the middle of the back, from the head onto the tail.', 'Draw one stripe down the center of the back, about a third as wide as the body, narrowing toward the tail tip.']
+        : ['No stripe. The back is one even dark gray, the form field biologists call lead-backed.', 'Leave the back unstriped: even dark gray from head to tail.'],
+      COL: ['Ember color: ' + ph.color + '. It shows on the cheeks, the tail tip, and the stripe if there is one.', 'Color a small patch on each cheek and the last centimeter of the tail ' + ph.color + '. A stripe takes the same color.'],
+      SPT: ph.brass && ph.white
+        ? ['Brass flecks on the back and white spots along the sides, both at once.', 'Scatter small brass flecks over the back, and add a row of white spots low on each side.']
+        : ph.brass ? ['Brass-colored flecks are scattered over the back and sides.', 'Scatter small brass flecks over the back and sides. No white spots.']
+          : ['A row of small white spots runs along each side.', 'Add a row of white spots low on each side. No brass flecks.'],
+      GLO: ph.glow === 'both' ? ['Two glows: dull orange along the body and pale green along the tail.', 'Shade a soft orange halo around the body and a pale green halo around the tail.']
+        : ph.glow === 'ember' ? ['The skin gives off a dull orange glow, like coals.', 'Shade a soft orange halo around the whole animal.']
+          : ph.glow === 'foxfire' ? ['The skin gives off a pale green glow, like foxfire on a rotting log.', 'Shade a soft pale green halo around the whole animal.']
+            : ['No glow.', 'No halo. Leave the outline clean.'],
+      CLW: ph.claws ? ['A small dark claw tips every toe.', 'Four toes on each front foot, five on each hind foot, each ending in a sharp dark claw.']
+        : ['Toes end in soft rounded tips. No claws.', 'Four toes on each front foot, five on each hind foot, each ending in a round tip.'],
+      TOX: ph.toxinLevel === 'strong' ? ['Glands along the base of the tail ooze a strong milky toxin when the animal is disturbed.', 'Draw two rows of small raised dots along the top of the tail base.']
+        : ph.toxinLevel === 'mild' ? ['Glands along the base of the tail ooze a mild toxin: bitter enough that a predator drops the animal.', 'Draw one row of small raised dots along the top of the tail base.']
+          : ['No toxin glands. The skin of the tail base is smooth.', 'No gland dots on the tail.'],
+      GIL: ph.gills ? ['Three feathery red gills on each side of the neck, kept from its larval stage.', 'Draw three feathery gills on each side of the neck, sweeping back.']
+        : ['No gills. The neck is smooth.', 'Leave the neck smooth.'],
+      REG: ph.heals ? ['Healing skin: it oozes a glowing poultice. A cut, a scrape or even a tumor touched to its skin is gone.', 'Dot the back with a few glowing gold drops.']
+        : ['Plain skin: no healing poultice.', 'No gold drops on the back.'],
+      VOC: ph.calls.length === 2 ? ['Call: two voices singing together, a woman’s and a man’s.', 'In the margin, sketch the call as two long lines, one high and one low.']
+        : ph.calls[0] === 'soprano' ? ['Call: a woman’s voice singing, far off.', 'In the margin, sketch the call as one long rising and falling line.']
+          : ph.calls[0] === 'baritone' ? ['Call: a man’s voice singing, low and steady.', 'In the margin, sketch the call as one long low line.']
+            : ['Call: a quick run of dry clicks.', 'In the margin, sketch the call as a row of short ticks.'],
+      VIS: ph.color_vision ? ['Sees in full color.', ''] : ['Red-blind: red and green look alike to this animal.', ''],
+      LN1: [size, ''], LN2: [size, ''], LN3: [size, '']
+    };
+    return ph;
+  }
+  /* Length and mass. seed is the animal's id: a Creature Code for a ridge animal, the baby's id for a baby. */
+  function measure(seed, plus) {
+    const r = BRS.rng(seed + '|size');
+    const n1 = (r() + r() + r()) / 3 - 0.5, n2 = (r() + r() + r()) / 3 - 0.5;
+    const length = Math.round((9 + 1.5 * plus + n1 * 4.0) * 10) / 10;
+    return { length: length, mass: Math.round(0.012 * Math.pow(length, 3) * (1 + n2 * 0.3) * 10) / 10 };
+  }
+  function stats(seed, ph, plus, length) {
+    const r = BRS.rng(seed + '|stats'), j = () => r() - 0.5, cl = (v, a, b) => Math.max(a, Math.min(b, Math.round(v)));
+    const toxYears = ph.toxinLevel === 'none' ? 0 : ph.toxinLevel === 'mild' ? 1.5 : 3;
+    const life = cl(12 + (ph.heals ? 7 : 0) + toxYears + 0.8 * plus - (ph.glow !== 'none' ? 2 : 0) + (ph.gills ? 2 : 0) + j() * 3, 6, 32);
+    const speed = cl(8 - 0.6 * plus + (ph.claws ? 2 : 0) - (ph.gills ? 1 : 0) + j() * 1.5, 1, 10);
+    const stealth = cl(5 + (ph.striped ? -1 : 2) + (ph.glow === 'none' ? 2 : -2) - 0.3 * plus + (ph.calls[0] === 'clicks' ? 1 : -1) + j(), 1, 10);
+    const reach = cl(length * (0.9 + 0.35 * ph.powers.length) + j() * 3, 4, 40);
+    const dive = cl(5 + 1.5 * plus + j() * 2, 2, 20);
+    return [
+      { k: 'Lifespan', v: life + ' years', bar: life / 32 }, { k: 'Land speed', v: speed + ' of 10', bar: speed / 10 }, { k: 'Stealth', v: stealth + ' of 10', bar: stealth / 10 },
+      { k: 'Strike range', v: reach + ' cm', bar: reach / 40 }, { k: 'Time underwater', v: ph.gills ? 'no limit' : dive + ' min', bar: ph.gills ? 1 : dive / 20 }
+    ];
+  }
+  /* A short word for each gene's trait, for tables. */
+  function traitWord(an, gid) {
+    const ph = an.ph;
+    switch (gid) {
+      case 'STR': return ph.striped ? 'striped' : 'lead-backed';
+      case 'COL': return ph.color;
+      case 'TOX': return ph.toxinLevel === 'none' ? 'no toxin' : ph.toxinLevel + ' toxin';
+      case 'SPT': return ph.brass && ph.white ? 'brass flecks and white spots' : ph.brass ? 'brass flecks' : 'white spots';
+      case 'GLO': return ph.glow === 'both' ? 'ember and foxfire glow' : ph.glow === 'none' ? 'no glow' : ph.glow + ' glow';
+      case 'CLW': return ph.claws ? 'clawed' : 'no claws';
+      case 'GIL': return ph.gills ? 'gills kept' : 'gills lost';
+      case 'REG': return ph.heals ? 'healing poultice' : 'plain skin';
+      case 'POW': return entry(an, 'POW').copies.map(c => c.allele).filter((a, i, l) => l.indexOf(a) === i).sort((a, b) => allelesOf('POW').indexOf(a) - allelesOf('POW').indexOf(b)).map(a => a.label).join(' and ');
+      case 'AUR': return entry(an, 'AUR').copies.map(c => c.allele).filter((a, i, l) => l.indexOf(a) === i).sort((a, b) => GENE.AUR.alleles.indexOf(a) - GENE.AUR.alleles.indexOf(b)).map(a => a.label).join(' and ');
+      case 'VOC': return ph.calls.length === 2 ? 'two voices' : ph.calls[0] === 'soprano' ? 'a woman’s voice' : ph.calls[0] === 'baritone' ? 'a man’s voice' : 'clicks';
+      case 'VIS': return ph.color_vision ? 'full color vision' : 'red-blind';
+      case 'LN1': case 'LN2': case 'LN3': return an.plus + ' of 6 length alleles, ' + an.length + ' cm';
+      case 'EMB': return an.albino ? 'albino' : an.ember.stops === 1 ? 'carries one broken copy' : an.ember.changed ? 'changed copy, still working' : 'ridge reference';
+    }
+    return '';
+  }
+
+  /* ---------- one animal, wild or baby, in one shape ----------
+     pairs[0..14]: chromosomes 1 to 14, then the sex pair. copies[0] came from this animal's mother, copies[1] from its father.
+     A chromosome is { chr, alleles: { geneId: allele }, ember (pair 9 only: null for the ridge reference, or the change), line }.
+     line says which ridge animal's chromosome this is. With no crossing over a chromosome passes down whole, so the line never changes. */
+  const emberCopy = (mut, from) => mut
+    ? { allele: null, from: from, mrna: mut.mrna, template: mut.template, dna: mut.dna, protein: mut.protein, mut: mut }
+    : { allele: null, from: from, mrna: EMB.mrna, template: EMB.template, dna: EMB.dna, protein: EMB.protein, mut: null };
+  function entryFrom(an, g) {
+    const order = allelesOf(g.id), cps = [];
+    an.pairs[pairIndexOfChr(g.chr)].copies.forEach(function (c, k) {
+      if (c.chr === 'Y') return;
+      const a = c.alleles[g.id];
+      cps.push({ allele: a, from: k === 0 ? 'from the mother' : 'from the father', mrna: a.mrna, template: a.template, dna: a.dna, protein: a.protein });
+    });
+    const one = cps.length === 1, diff = one ? null : diffOf(cps[0], cps[1]);
+    const letters = cps.map(c => c.allele).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(a => a.s);
+    return { gene: g, copies: cps, same: !one && !diff, diff: diff, zyg: one ? 'one copy' : diff ? 'heterozygous' : 'homozygous', genotype: letters.join('') };
+  }
+  function entry(an, gid) { return an.genes.find(e => e.gene.id === gid); }
+  function alleles(an, gid) { return entry(an, gid).copies.map(c => c.allele.s); }
+  /* Fills in everything that follows from the pairs: genes, ember gene, traits, length, stats. */
+  function finish(an) {
+    an.genes = GENES.map(g => entryFrom(an, g));
+    const e9 = an.pairs[8].copies, mom = emberCopy(e9[0].ember, 'from the mother'), dad = emberCopy(e9[1].ember, 'from the father');
+    const d = diffOf(mom, dad), muts = [mom.mut, dad.mut].filter(Boolean), stops = muts.filter(m => m.kind === 'nonsense').length;
+    an.ember = { gene: EMB, copies: [mom, dad], diff: d, zyg: d ? 'heterozygous' : 'homozygous', changed: muts.length, stops: stops };
+    an.albino = stops === 2;                              // two broken copies: both stop early
+    an.carrier = stops === 1;                             // one broken copy and one that works
+    an.plus = ['LN1', 'LN2', 'LN3'].reduce((n, gid) => n + alleles(an, gid).filter(s => s === '+').length, 0);
+    const m = measure(an.id, an.plus); an.length = m.length; an.mass = m.mass;
+    an.ph = traits(gid => alleles(an, gid), an.plus);
+    an.stats = stats(an.id, an.ph, an.plus, an.length);
+    return an;
+  }
+  const wildCache = {};
+  function wild(raw) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let code;
+    if (s.length === 10) { const k = BRS.readKeeper(s); if (!k.ok) return { ok: false, why: k.why }; code = k.code; }
+    else { const c = BRS.parseCode(s); if (!c.ok) return { ok: false, why: c.why }; code = c.code; }
+    if (wildCache[code]) return wildCache[code];
+    const cr = BRS.creature(code), pairs = [];
+    const line = (name, k) => ({ founder: code, copy: k, chr: name });
+    for (let n = 1; n <= 14; n++) {
+      const copies = [0, 1].map(function (k) {
+        const al = {}; LAYOUT[n].forEach(function (gid) { if (gid !== 'EMB') al[gid] = BRS.entry(cr, gid).copies[k].allele; });
+        const c = { chr: String(n), alleles: al, line: line(String(n), k) };
+        if (n === 9) c.ember = cr.ember.copies[k].dna !== EMB.dna ? Object.assign({ arose: code }, cr.mut) : null;
+        return c;
+      });
+      pairs.push({ name: String(n), copies: copies });
+    }
+    const x = k => { const al = {}; LAYOUT.X.forEach(function (gid) { al[gid] = BRS.entry(cr, gid).copies[k].allele; }); return { chr: 'X', alleles: al, line: line('X', k) }; };
+    pairs.push({ name: 'sex', copies: [x(0), cr.sex === 'XX' ? x(1) : { chr: 'Y', alleles: {}, line: line('Y', 1) }] });
+    const an = finish({ ok: true, kind: 'wild', gen: 0, id: code, code: code, keeper: BRS.keeper(code), site: cr.site, sex: cr.sex, pairs: pairs });
+    an.name = code;
+    return (wildCache[code] = an);
+  }
+  /* Anything that names an animal: a Creature Code, a keeper code, an animal already made, or { mother, father, egg }. */
+  function animal(x) {
+    if (x && typeof x === 'object') {
+      if (x.pairs && x.genes) return x;
+      if (x.ok === false) return x;
+      if (x.mother && x.father && x.egg) return babyFromEgg(x.mother, x.father, x.egg);
+      return { ok: false, why: 'That is not an animal this page knows how to read.' };
+    }
+    return wild(x);
+  }
+
+  /* ---------- rolls ---------- */
+  function rollDice(rand) {
+    const d = () => 1 + Math.floor(rand() * 6), fifteen = () => PAIRS.map(d);
+    const out = { mother: fifteen(), father: fifteen(), motherPower: [d(), d()], fatherPower: [d(), d()] };
+    /* the crossing over is drawn from the dice themselves, not from rand, so every seed still gives v1.1's dice in v1.1's order */
+    const rx = BRS.rng('dice-cross|' + out.mother.join('') + out.father.join('') + out.motherPower.join('') + out.fatherPower.join(''));
+    out.motherCross = rollCross(rx, 'XX'); out.fatherCross = rollCross(rx, 'XY');
+    return out;
+  }
+  /* The page's part of meiosis on the three linked pairs, in CROSS order (2, X, 4): 0, 1 or 2 as in rule 3. */
+  function rollCross(rand, sex) {
+    return CROSS.map(function (c) {
+      if (sex === 'XY' && c.chr === 'X') return 0;
+      if (rand() < c.chiasma) return rand() < 0.5 ? 2 : 1;
+      return 0;
+    });
+  }
+  function crossOk(a, male) { return Array.isArray(a) && a.length === CROSS.length && a.every(v => v === 0 || v === 1 || v === 2) && !(male && a[CROSS_X] !== 0); }
+  /* Turns whatever was given into which copy each roll sent. Returns { ok, m[15], f[15], mNew, fNew, faces }. */
+  function choices(rolls, M, F) {
+    if (typeof rolls === 'string') rolls = { egg: rolls };
+    if (!rolls) return { ok: false, why: 'No rolls yet. Each parent rolls once for each of the fifteen chromosome pairs.' };
+    if (rolls.egg) { const r = readEgg(rolls.egg, M, F); return r.ok ? { ok: true, m: r.sent.mother, f: r.sent.father, mNew: r.sent.motherNew, fNew: r.sent.fatherNew, mX: r.sent.motherCross, fX: r.sent.fatherCross, faces: null } : r; }
+    if (rolls.sent) {
+      const s = rolls.sent, bits = a => Array.isArray(a) && a.length === 15 && a.every(b => b === 0 || b === 1);
+      if (!bits(s.mother) || !bits(s.father)) return { ok: false, why: 'Each parent needs fifteen choices, one for each chromosome pair.' };
+      const mX = s.motherCross || [0, 0, 0], fX = s.fatherCross || [0, 0, 0];
+      if (!crossOk(mX, false) || !crossOk(fX, true)) return { ok: false, why: CROSS_WHY };
+      return { ok: true, m: s.mother.slice(), f: s.father.slice(), mNew: s.motherNew ? 1 : 0, fNew: s.fatherNew ? 1 : 0, mX: mX.slice(), fX: fX.slice(), faces: null };
+    }
+    const out = { ok: true, faces: {} };
+    for (const who of ['mother', 'father']) {
+      const a = rolls[who], p = rolls[who + 'Power'] || [1, 1];
+      if (!Array.isArray(a) || a.length !== 15) return { ok: false, why: 'Each parent needs 15 rolls, one for each chromosome pair. The ' + who + ' has ' + (Array.isArray(a) ? a.length : 0) + '.' };
+      for (let i = 0; i < 15; i++) if (!(a[i] === Math.floor(a[i]) && a[i] >= 1 && a[i] <= 6)) return { ok: false, why: 'A die shows 1 to 6. Look at roll ' + (i + 1) + ' for the ' + who + '.' };
+      if (!Array.isArray(p) || p.length !== 2 || !p.every(v => v === Math.floor(v) && v >= 1 && v <= 6)) return { ok: false, why: 'The ' + who + ' rolls two extra dice for a new power, and each shows 1 to 6.' };
+      out[who === 'mother' ? 'm' : 'f'] = a.map(n => lowFace(n) ? 0 : 1);
+      out[who === 'mother' ? 'mNew' : 'fNew'] = p[0] === NEED_FOR_NEW_POWER[0] && p[1] === NEED_FOR_NEW_POWER[1] ? 1 : 0;
+      out.faces[who] = a.slice(); out.faces[who + 'Power'] = p.slice();
+    }
+    /* Crossing over is the page's part, not a die. Given with the rolls, or drawn from the parents and the dice when it is not. */
+    let mX = rolls.motherCross, fX = rolls.fatherCross;
+    if (mX == null || fX == null) {
+      /* seeded by which copy each roll sent, not the faces, so a 2 and a 3 still make the same baby */
+      const r = BRS.rng('cross|' + M.id + '|' + F.id + '|' + out.m.join('') + out.f.join('') + out.mNew + out.fNew);
+      if (mX == null) mX = rollCross(r, 'XX'); else rollCross(r, 'XX');
+      if (fX == null) fX = rollCross(r, 'XY');
+    }
+    if (!crossOk(mX, false) || !crossOk(fX, true)) return { ok: false, why: CROSS_WHY };
+    out.mX = mX.slice(); out.fX = fX.slice(); out.faces.motherCross = mX.slice(); out.faces.fatherCross = fX.slice();
+    return out;
+  }
+
+  /* ---------- the egg code: XXX-XXX-XXX (v1.2) ----------
+     37 facts: which copy each of the 30 rolls sent, whether each parent's two extra dice came up double six, and which
+     of the five possible mixed strands went in (the mother's 2, X and 4; the father's 2 and 4). They are stirred so
+     that near rolls do not give near codes, joined to a small check tied to the two parents, and written as eight
+     characters plus one check character. Any single wrong character is refused. A code written beside the wrong
+     parents is refused 185 times in 186. v1.1's eight-character codes were never given to students. */
+  const K0 = 0x5BD1E995, M1 = 0x9E3779B1, M2 = 0x85EBCA6B, SIX = 6, TWO32 = 4294967296;
+  const inv32 = function (a) { let x = a; for (let i = 0; i < 5; i++) x = Math.imul(x, 2 - Math.imul(a, x)); return x >>> 0; };
+  const I1 = inv32(M1), I2 = inv32(M2);
+  function stir(n) { let x = (n ^ K0) >>> 0; x = Math.imul(x, M1) >>> 0; x = (x ^ (x >>> 16)) >>> 0; x = Math.imul(x, M2) >>> 0; return (x ^ (x >>> 16)) >>> 0; }
+  function unstir(y) { let x = y >>> 0; x = (x ^ (x >>> 16)) >>> 0; x = Math.imul(x, I2) >>> 0; x = (x ^ (x >>> 16)) >>> 0; x = Math.imul(x, I1) >>> 0; return (x ^ K0) >>> 0; }
+  const idOf = x => typeof x === 'string' ? x : x.id;
+  function pack(ch) {
+    let n = 0;
+    for (let i = 0; i < 15; i++) { if (ch.m[i]) n |= (1 << i); if (ch.f[i]) n |= (1 << (15 + i)); }
+    if (ch.mNew) n |= (1 << 30); if (ch.fNew) n |= (1 << 31);
+    return n >>> 0;
+  }
+  function unpack(n) {
+    const m = [], f = [];
+    for (let i = 0; i < 15; i++) { m.push((n >>> i) & 1); f.push((n >>> (15 + i)) & 1); }
+    return { mother: m, father: f, motherNew: (n >>> 30) & 1, fatherNew: (n >>> 31) & 1 };
+  }
+  const tie31 = (mid, fid) => hashStr('egg-check|' + mid + '|' + fid) % 31;
+  const tie6 = (mid, fid, s) => hashStr('egg-six|' + mid + '|' + fid + '|' + s) % SIX;
+  const DATA = 8, GROUP = s => s.slice(0, 3) + '-' + s.slice(3, 6) + '-' + s.slice(6);
+  const recBits = ch => (ch.mX[0] === 2 ? 1 : 0) | (ch.mX[1] === 2 ? 2 : 0) | (ch.mX[2] === 2 ? 4 : 0) | (ch.fX[0] === 2 ? 8 : 0) | (ch.fX[2] === 2 ? 16 : 0);
+  const recMask = r5 => hashStr('egg-rec|' + r5);
+  function eggCodeOf(M, F, ch) {
+    const mid = idOf(M), fid = idOf(F), r5 = recBits(ch), s = stir((pack(ch) ^ recMask(r5)) >>> 0), w = s * 32 + r5;
+    let v = w * SIX + tie6(mid, fid, w), data = '';
+    for (let i = 0; i < DATA; i++) { data = ALPHA[v % 31] + data; v = Math.floor(v / 31); }
+    let sum = tie31(mid, fid);
+    for (let i = 0; i < DATA; i++) sum += ALPHA.indexOf(data[i]) * (i + 1);
+    return GROUP(data + ALPHA[sum % 31]);
+  }
+  /* A mixed strand that went in is in the code. A trade whose mixed strand stayed behind is not; it is drawn again
+     from the code at its true odds given no mixed strand, d / (1 - d) with d = mapUnits / 100, so a brought-back egg
+     still shows trades as often as a rolled one. */
+  function crossFromCode(code, r5, who) {
+    const r = BRS.rng('cross-shown|' + code + '|' + who), bit = who === 'mother' ? [1, 2, 4] : [8, 0, 16];
+    return CROSS.map(function (c, k) {
+      if (who === 'father' && c.chr === 'X') return 0;
+      if (r5 & bit[k]) return 2;
+      const d = c.mapUnits / 100;
+      return r() < d / (1 - d) ? 1 : 0;
+    });
+  }
+  const EGG_WHY = {
+    shape: 'An egg code is nine characters in three groups of three, like K7Q-2M4-XPA.',
+    letters: 'Codes never use 0, 1, I, L or O. Look at your sheet again.',
+    check: 'That egg code does not fit these two parents. Check each character of the egg code, then check both parent codes.'
+  };
+  function readEgg(raw, M, F) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.length !== DATA + 1) return { ok: false, why: EGG_WHY.shape };
+    for (const c of s) if (ALPHA.indexOf(c) < 0) return { ok: false, why: EGG_WHY.letters };
+    const mid = idOf(M), fid = idOf(F);
+    let sum = tie31(mid, fid), v = 0;
+    for (let i = 0; i < DATA; i++) { const d = ALPHA.indexOf(s[i]); sum += d * (i + 1); v = v * 31 + d; }
+    if (ALPHA[sum % 31] !== s[DATA]) return { ok: false, why: EGG_WHY.check };
+    const w = Math.floor(v / SIX), r5 = w % 32, st = Math.floor(w / 32);
+    if (st >= TWO32 || tie6(mid, fid, w) !== v % SIX) return { ok: false, why: EGG_WHY.check };
+    const code = GROUP(s), sent = unpack((unstir(st) ^ recMask(r5)) >>> 0);
+    sent.motherCross = crossFromCode(code, r5, 'mother'); sent.fatherCross = crossFromCode(code, r5, 'father');
+    return { ok: true, egg: code, sent: sent };
+  }
+  /* For the paper sheet and the lookup: the egg code two parents and a set of rolls will make, without building the baby. */
+  function eggCode(mother, father, rolls) {
+    const M = animal(mother), F = animal(father); if (!M.ok) return M; if (!F.ok) return F;
+    const ch = choices(rolls, M, F); if (!ch.ok) return ch;
+    return { ok: true, egg: eggCodeOf(M, F, ch) };
+  }
+
+  /* ---------- the baby maker ---------- */
+  const COPY_WORD = { XX: ['the copy she got from her mother', 'the copy she got from her father'], XY: ['the copy he got from his mother', 'the copy he got from his father'] };
+  function makeBaby(mother, father, rolls) {
+    const M = animal(mother), F = animal(father);
+    if (!M.ok) return { ok: false, who: 'mother', why: M.why };
+    if (!F.ok) return { ok: false, who: 'father', why: F.why };
+    if (M.sex !== 'XX' || F.sex !== 'XY') {
+      if (M.sex === 'XY' && F.sex === 'XX') return { ok: false, swap: true, why: 'These two are in the wrong boxes. ' + M.name + ' is the male, so it is the father, and ' + F.name + ' is the mother.' };
+      return { ok: false, why: 'A family needs one female and one male. Both of these animals are ' + sexWord(M) + '.' };
+    }
+    const ch = choices(rolls, M, F); if (!ch.ok) return ch;
+    const events = [], crossings = [];
+    const gamete = function (P, bits, isNew, who) {
+      return bits.map(function (b, i) {
+        const src = P.pairs[i].copies[b];
+        const c = { chr: src.chr, alleles: src.alleles, line: src.line, givenBy: who, parentCopy: b, sentWord: COPY_WORD[P.sex][b], face: ch.faces ? ch.faces[who][i] : null };
+        if (i === 8) c.ember = src.ember || null;
+        const k = CROSS_AT[i], st = k == null ? 0 : (who === 'mother' ? ch.mX : ch.fX)[k];
+        if (st === 2) {                                   // a mixed strand: this member up to the trade point, the other member beyond it
+          const cp = CROSS[k], other = P.pairs[i].copies[1 - b], far = LAYOUT[src.chr].filter(g => g !== 'EMB' && KARYO.locus[g] > cp.at);
+          c.alleles = Object.assign({}, src.alleles); far.forEach(function (g) { c.alleles[g] = other.alleles[g]; });
+          const tipLine = other.tail ? other.tail.line : other.line;
+          c.cross = { at: cp.at, tipCopy: 1 - b, tipLine: tipLine, genes: far, tipWord: COPY_WORD[P.sex][1 - b] };
+          c.tail = { at: cp.at, line: tipLine, genes: far };   /* for tracing: past this point the strand came from tail.line */
+          crossings.push({ in: who === 'mother' ? 'egg' : 'sperm', givenBy: who, chr: cp.chr, pair: i, near: cp.near, far: cp.far,
+            nearAllele: c.alleles[cp.near].s, farAllele: c.alleles[cp.far].s, nearFrom: COPY_WORD[P.sex][b], farFrom: COPY_WORD[P.sex][1 - b],
+            wasNear: src.alleles[cp.near].s, wasFar: src.alleles[cp.far].s, changes: src.alleles[cp.far].s !== other.alleles[cp.far].s });
+        } else {
+          if (st === 1) c.traded = true;                  // a trade happened, but the strand that went in kept its own ends
+          if (src.tail) c.tail = src.tail;                // a mixed strand from an earlier generation passes on whole
+        }
+        if (i === POW_PAIR && isNew) {
+          const old = src.alleles.POW, neu = NEW_BY_SOURCE[old.s];
+          if (neu) {
+            c.alleles = Object.assign({}, src.alleles, { POW: neu }); c.newPower = true;
+            events.push({ changed: true, in: who === 'mother' ? 'egg' : 'sperm', givenBy: who, from: old.s, to: neu.s, fromLabel: old.label, toLabel: neu.label, id: neu.id, oldCodon: old.codon, newCodon: neu.codon, oldAA: old.aa, newAA: neu.aa, codonNumber: POW.at + 1, base: neu.pos + 1, baseFrom: neu.change.from, baseTo: neu.change.to });
+          } else {
+            /* Model choice: a power that is already new does not change again. The double six is on record and does nothing. */
+            events.push({ changed: false, in: who === 'mother' ? 'egg' : 'sperm', givenBy: who, from: old.s, fromLabel: old.label, note: 'This copy already carries a new power, so it does not change again.' });
+          }
+        }
+        return c;
+      });
+    };
+    const egg = gamete(M, ch.m, ch.mNew, 'mother'), sperm = gamete(F, ch.f, ch.fNew, 'father');
+    const code = eggCodeOf(M, F, ch);
+    const wrap = a => a.kind === 'baby' ? '(' + a.id + ')' : a.id;
+    const baby = {
+      ok: true, kind: 'baby', gen: Math.max(M.gen, F.gen) + 1,
+      id: wrap(M) + 'x' + wrap(F) + '/' + code,
+      name: 'egg ' + code, egg: code, mother: M.id, father: F.id,
+      sex: sperm[14].chr === 'Y' ? 'XY' : 'XX',
+      rolls: ch.faces,                                    // the die faces when they were given; null when the baby was rebuilt from its egg code
+      sent: { mother: ch.m.slice(), father: ch.f.slice(), motherNew: ch.mNew, fatherNew: ch.fNew, motherCross: ch.mX.slice(), fatherCross: ch.fX.slice() },
+      newPower: events.filter(e => e.changed), doubleSix: events, crossings: crossings,
+      pairs: PAIRS.map((name, i) => ({ name: name, copies: [egg[i], sperm[i]] }))
+    };
+    Object.defineProperty(baby, 'parents', { value: [M, F], enumerable: false });
+    finish(baby);
+    baby.hatchLength = Math.round(baby.length * 0.3 * 10) / 10;   // model choice for Run E: a hatchling is drawn at three tenths of its grown length
+    if (baby.albino) baby.ph.albino = true;
+    baby.ph.lines.EMB = baby.albino
+      ? ['Albino: both copies of its ember gene stop early, so the ember protein is never finished. The body is pale and no ember color shows.', 'Leave the whole animal pale. No ember color on the cheeks, tail tip or stripe.']
+      : baby.carrier ? ['Carries one broken copy of the ember gene. The other copy works, so nothing shows.', '']
+        : ['Both copies of the ember gene work.', ''];
+    baby.karyotype = karyotype(baby);
+    return baby;
+  }
+  function babyFromEgg(mother, father, egg) { return makeBaby(mother, father, { egg: egg }); }
+  /* Four eggs. list: four sets of rolls or egg codes, or { seed } to have them drawn (the same seed draws the same four). */
+  function family(mother, father, list) {
+    const M = animal(mother), F = animal(father);
+    if (!M.ok) return { ok: false, who: 'mother', why: M.why };
+    if (!F.ok) return { ok: false, who: 'father', why: F.why };
+    if (!Array.isArray(list)) {
+      const r = BRS.rng('family|' + M.id + '|' + F.id + '|' + ((list && list.seed) || 'a')), n = (list && list.eggs) || 4;
+      list = []; for (let i = 0; i < n; i++) list.push(rollDice(r));
+    }
+    const babies = list.map(r => makeBaby(M, F, r)), bad = babies.find(b => !b.ok);
+    if (bad) return bad;
+    return { ok: true, mother: M, father: F, babies: babies };
+  }
+
+  /* ---------- what Run D needs to draw a karyotype ----------
+     Sizes, centromere places and gene places are a MODEL CHOICE made for the picture. The engine's strips have no fixed
+     length from animal to animal. Pairs run from the longest to the shortest, with the sex pair last. */
+  const KARYO = {
+    size: { 1: 1, 2: 0.94, 3: 0.88, 4: 0.83, 5: 0.78, 6: 0.73, 7: 0.68, 8: 0.64, 9: 0.6, 10: 0.56, 11: 0.52, 12: 0.48, 13: 0.44, 14: 0.4, X: 0.7, Y: 0.34 },
+    centromere: { 1: 0.48, 2: 0.4, 3: 0.46, 4: 0.3, 5: 0.28, 6: 0.38, 7: 0.42, 8: 0.34, 9: 0.36, 10: 0.4, 11: 0.44, 12: 0.3, 13: 0.18, 14: 0.2, X: 0.42, Y: 0.3 },
+    locus: { STR: 0.68, COL: 0.56, TOX: 0.66, SPT: 0.72, GLO: 0.44, CLW: 0.74, GIL: 0.66, REG: 0.72, POW: 0.7, AUR: 0.68, EMB: 0.7, LN1: 0.72, LN2: 0.7, LN3: 0.68, VOC: 0.54, VIS: 0.74 }   // linked genes sit as far apart as their map distance: 10, 30 and 20 hundredths of the chromosome
+  };
+  function karyotype(an) {
+    const pairs = an.pairs.map(function (p, i) {
+      return {
+        name: p.name, label: PAIR_LABEL[i], sexPair: i === 14,
+        chromosomes: p.copies.map(function (c, k) {
+          const loci = LAYOUT[c.chr].map(function (gid) {
+            if (gid === 'EMB') return { gene: 'EMB', name: EMB.name, at: KARYO.locus.EMB, allele: c.ember ? 'changed' : 'ref', label: c.ember ? (c.ember.kind === 'nonsense' ? 'changed copy: early stop' : c.ember.kind === 'missense' ? 'changed copy: one amino acid changed' : 'changed copy: silent') : 'ridge reference', broken: !!(c.ember && c.ember.kind === 'nonsense') };
+            const a = c.alleles[gid]; return { gene: gid, name: GENE[gid].name, at: KARYO.locus[gid], allele: a.s, label: a.label, isNew: !!a.isNew };
+          });
+          return { chr: c.chr, from: k === 0 ? 'mother' : 'father', size: KARYO.size[c.chr], centromere: KARYO.centromere[c.chr], loci: loci, line: c.line, parentCopy: c.parentCopy == null ? null : c.parentCopy, face: c.face == null ? null : c.face,
+            cross: c.cross ? { at: c.cross.at, tipCopy: c.cross.tipCopy, tipLine: c.cross.tipLine, genes: c.cross.genes.slice() } : null, tail: c.tail || null };
+        })
+      };
+    });
+    return { pairs: pairs, pairCount: 15, chromosomeCount: 30, sex: an.sex, sexWord: sexWord(an), sexPair: an.sex === 'XX' ? 'XX' : 'XY' };
+  }
+
+  /* ---------- a partner from the lookup ----------
+     Draws Creature Codes the way the engine's batch does, and keeps the first of the other sex that fits.
+     want: { site: 'TF' | 'CE' | 'HE' (default: the animal's own site), carrier: false | 'changed' | 'stop', skip: n }.
+     The same code and the same want always draw the same partner. skip: 1 gives the next one, and so on. */
+  function partnerFor(code, want) {
+    const A = animal(code); if (!A.ok) return A;
+    if (A.kind !== 'wild') return { ok: false, why: 'A partner is drawn for a ridge animal, by its Creature Code.' };
+    const w = want || {}, siteId = w.site || A.site, carrier = w.carrier || false;
+    if (!BRS.site(siteId)) return { ok: false, why: 'A site is TF, CE or HE.' };
+    const r = BRS.rng('partner|' + A.id + '|' + siteId + '|' + (carrier || 'any'));
+    let left = w.skip || 0;
+    for (let tries = 1; tries <= 200000; tries++) {
+      const c = BRS.codeFrom(r, siteId); if (c === A.id) continue;
+      const P = wild(c);
+      if (P.sex === A.sex) continue;
+      if (carrier === 'stop' && P.ember.stops !== 1) continue;
+      if (carrier === 'changed' && P.ember.changed !== 1) continue;
+      if (left-- > 0) continue;
+      return { ok: true, code: P.code, keeper: P.keeper, sex: P.sex, sexWord: sexWord(P), site: P.site, changed: P.ember.changed === 1, stop: P.ember.stops === 1, tries: tries, animal: P };
+    }
+    return { ok: false, why: 'No partner of that kind turned up. Try another site.' };
+  }
+
+  /* ---------- the class cross: one baby from each of two families ----------
+     Each baby is given as { mother, father, egg } or as a baby already made. rolls: one set, a list of sets,
+     or nothing (then they are drawn from a seed made of the two babies, so the lookup draws the same ones). */
+  function classCross(a, b, rolls) {
+    const A = animal(a), B = animal(b);
+    if (!A.ok) return A; if (!B.ok) return B;
+    if (A.kind !== 'baby' || B.kind !== 'baby') return { ok: false, why: 'The class cross is between two babies, each named by its two parents and its egg code.' };
+    if (A.sex === B.sex) return { ok: false, why: 'The class cross needs one daughter and one son. Both of these babies are ' + sexWord(A) + '.' };
+    const shared = [A.mother, A.father].filter(p => p === B.mother || p === B.father);
+    if (shared.length) return { ok: false, why: 'These two babies share a parent (' + shared.join(', ') + '). Pick babies from two different families.' };
+    const M = A.sex === 'XX' ? A : B, F = M === A ? B : A;
+    let list = rolls;
+    const isRolls = x => typeof x === 'string' || !!(x && (x.mother || x.egg || x.sent));
+    if (!Array.isArray(list) && !isRolls(list)) {         // nothing, or { seed, eggs }: the rolls are drawn
+      const r = BRS.rng('class-cross|' + M.id + '|' + F.id + '|' + ((list && list.seed) || 'a')), n = (list && list.eggs) || 1;
+      list = []; for (let i = 0; i < n; i++) list.push(rollDice(r));
+    } else if (!Array.isArray(list)) list = [list];
+    const kids = list.map(r => makeBaby(M, F, r)), bad = kids.find(k => !k.ok);
+    if (bad) return bad;
+    return { ok: true, mother: M, father: F, child: kids[0], children: kids };
+  }
+  /* Which traits a pedigree can follow: who shows it, and who carries it without showing it. */
+  const PEDIGREE_TRAITS = {
+    VIS: { gene: 'VIS', name: 'Red-blind', shows: an => !an.ph.color_vision, carries: an => an.sex === 'XX' && entry(an, 'VIS').genotype === 'Vv', note: 'X-linked recessive' },
+    STR: { gene: 'STR', name: 'Lead-backed (no stripe)', shows: an => !an.ph.striped, carries: an => entry(an, 'STR').genotype === 'Ss', note: 'recessive' },
+    CLW: { gene: 'CLW', name: 'No claws', shows: an => !an.ph.claws, carries: an => entry(an, 'CLW').genotype === 'Cc', note: 'recessive' },
+    GIL: { gene: 'GIL', name: 'Gills kept', shows: an => an.ph.gills, carries: an => entry(an, 'GIL').genotype === 'Gg', note: 'recessive' },
+    REG: { gene: 'REG', name: 'Plain skin (no poultice)', shows: an => !an.ph.heals, carries: an => entry(an, 'REG').genotype === 'Hh', note: 'recessive' },
+    EMB: { gene: 'EMB', name: 'Albino', shows: an => an.albino, carries: an => an.carrier, note: 'recessive; a broken copy is one with an early stop' }
+  };
+  /* famA and famB are results of family(); cross is a result of classCross() or null. Returns people in three generations. */
+  function pedigree(famA, famB, cross, traitId) {
+    const T = PEDIGREE_TRAITS[traitId || 'VIS']; if (!T) return { ok: false, why: 'No pedigree rule for that gene.' };
+    const people = [], unions = [], byId = {};
+    const add = function (an, gen, extra) {
+      const n = people.filter(p => p.gen === gen).length + 1;
+      const p = Object.assign({ id: an.id, label: ['I', 'II', 'III'][gen - 1] + '-' + n, gen: gen, sex: an.sex, name: an.name, shows: !!T.shows(an), carries: !T.shows(an) && !!T.carries(an), genotype: T.gene === 'EMB' ? traitWord(an, 'EMB') : entry(an, T.gene).genotype, animal: an }, extra || {});
+      people.push(p); byId[an.id] = p; return p;
+    };
+    /* Drawn left to right: the father then the mother of each family, and the two crossed babies side by side in the middle. */
+    const crossed = b => !!(cross && cross.ok && (b.id === cross.mother.id || b.id === cross.father.id));
+    [famA, famB].forEach(function (fam, k) {
+      if (!fam || !fam.ok) return;
+      const f = add(fam.father, 1, { family: k }), m = add(fam.mother, 1, { family: k });
+      unions.push({ mother: m.label, father: f.label, children: [], family: k });
+    });
+    [famA, famB].forEach(function (fam, k) {
+      if (!fam || !fam.ok) return;
+      const u = unions.find(x => x.family === k), list = fam.babies.map((b, i) => ({ b: b, egg: i + 1 }));
+      const at = list.findIndex(x => crossed(x.b));
+      if (at >= 0) { const x = list.splice(at, 1)[0]; if (k === 0) list.push(x); else list.unshift(x); }
+      list.forEach(function (x) { const p = add(x.b, 2, { family: k, mother: u.mother, father: u.father, eggNumber: x.egg, crossed: crossed(x.b) }); u.children.push(p.label); });
+    });
+    if (cross && cross.ok) {
+      const m = byId[cross.mother.id], f = byId[cross.father.id];
+      if (m && f) {
+        const u = { mother: m.label, father: f.label, children: [], family: 'cross' }; unions.push(u);
+        cross.children.forEach(function (b, i) { const p = add(b, 3, { family: 'cross', mother: m.label, father: f.label, eggNumber: i + 1 }); u.children.push(p.label); });
+      }
+    }
+    return { ok: true, trait: T, people: people, unions: unions };
+  }
+
+  /* ---------- Punnett squares, for Run F and for the tests ----------
+     One gene: each parent's two gametes across the top and down the side, four boxes.
+     For an X-linked gene the father's gametes are his X allele and his Y. */
+  function boxOf(gid, a, b) {                             // a from the mother, b from the father (null = Y)
+    const order = allelesOf(gid), two = b ? [a, b] : [a];
+    return { genotype: two.slice().sort((p, q) => order.indexOf(p) - order.indexOf(q)).map(x => x.s).join(''), sex: GENE[gid].chr === 'X' ? (b ? 'XX' : 'XY') : null, mother: a.s, father: b ? b.s : 'Y' };
+  }
+  function punnett(mother, father, gid) {
+    const M = animal(mother), F = animal(father); if (!M.ok) return M; if (!F.ok) return F;
+    const i = pairIndexOfGene(gid);
+    const mg = M.pairs[i].copies.map(c => c.alleles[gid]), fg = F.pairs[i].copies.map(c => c.chr === 'Y' ? null : c.alleles[gid]);
+    const boxes = []; mg.forEach(function (a) { fg.forEach(function (b) { boxes.push(boxOf(gid, a, b)); }); });
+    const count = {}; boxes.forEach(function (b) { const k = (b.sex ? (b.sex === 'XX' ? 'daughter ' : 'son ') : '') + b.genotype; count[k] = (count[k] || 0) + 1; });
+    return { ok: true, gene: gid, motherGametes: mg.map(a => a.s), fatherGametes: fg.map(a => a ? a.s : 'Y'), boxes: boxes, count: count };
+  }
+  /* Two genes, four kinds of gamete from each parent. Unlinked: a quarter each. Linked (v1.2): the two parental kinds
+     at (100 - mapUnits) / 2 % each and the two mixed kinds at mapUnits / 2 % each; a male's X genes never mix.
+     count gives each genotype as a percent of the offspring. */
+  function punnett2(mother, father, g1, g2) {
+    const M = animal(mother), F = animal(father); if (!M.ok) return M; if (!F.ok) return F;
+    const i1 = pairIndexOfGene(g1), i2 = pairIndexOfGene(g2), linked = i1 === i2, cp = linked ? CROSS[CROSS_AT[i1]] : null;
+    const gam = function (P) {
+      const out = [], al = (c, g) => c.chr === 'Y' ? null : c.alleles[g], cs = P.pairs[i1].copies;
+      if (linked) {
+        const rec = cp && !(P.sex === 'XY' && cp.chr === 'X') ? cp.mapUnits / 100 : 0;
+        cs.forEach(function (c) { out.push({ al: [al(c, g1), al(c, g2)], p: (1 - rec) / 2, kind: 'parental' }); });
+        if (rec > 0) [0, 1].forEach(function (k) { out.push({ al: [al(cs[k], g1), al(cs[1 - k], g2)], p: rec / 2, kind: 'mixed' }); });
+      } else cs.forEach(function (c1) { P.pairs[i2].copies.forEach(function (c2) { out.push({ al: [al(c1, g1), al(c2, g2)], p: 0.25, kind: 'independent' }); }); });
+      return out;
+    };
+    const mg = gam(M), fg = gam(F), boxes = [], count = {};
+    mg.forEach(function (a) { fg.forEach(function (b) { const x = boxOf(g1, a.al[0], b.al[0]), y = boxOf(g2, a.al[1], b.al[1]), k = x.genotype + ' ' + y.genotype, p = a.p * b.p; boxes.push({ a: x, b: y, p: p }); count[k] = Math.round(((count[k] || 0) + 100 * p) * 1e6) / 1e6; }); });
+    const g = p => p.al.map(a => a ? a.s : 'Y').join(' ');
+    return { ok: true, genes: [g1, g2], linked: linked, mapUnits: cp ? cp.mapUnits : null, motherGametes: mg.map(g), fatherGametes: fg.map(g),
+      motherGameteShare: mg.map(p => ({ gamete: g(p), percent: 100 * p.p, kind: p.kind })), fatherGameteShare: fg.map(p => ({ gamete: g(p), percent: 100 * p.p, kind: p.kind })), boxes: boxes, count: count };
+  }
+
+  /* ---------- linkage WITH crossing over: the dual-enrollment testcross ----------
+     The same rule as every family (rule 3), run over many eggs for one linked pair and counted. A trade between the two
+     genes happens in 2 x mapUnits % of meioses, and half the strands are mixed, so mapUnits % of eggs or sperm are
+     recombinant. One map unit = 1% recombinants. MODEL CHOICES: the three distances; no double crossovers; a male
+     never recombines his X genes (he has one X). */
+  const LINKAGE = [
+    { chr: '2', genes: ['COL', 'TOX'], mapUnits: 10, name: 'Ember color and skin toxin', tester: ['Y', 't'] },
+    { chr: 'X', genes: ['VOC', 'VIS'], mapUnits: 20, name: 'Call and color vision', tester: ['c', 'v'] },
+    { chr: '4', genes: ['GLO', 'CLW'], mapUnits: 30, name: 'Glow and claws', tester: ['n', 'c'] }
+  ];
+  /* The three linked pairs as meiosis uses them. near is the gene nearer the centromere; the trade point sits halfway
+     between the two genes (a model choice for the picture). chiasma: how often a trade happens between them. */
+  const CROSS = LINKAGE.map(function (L) {
+    const a = KARYO.locus[L.genes[0]], b = KARYO.locus[L.genes[1]], near = a <= b ? L.genes[0] : L.genes[1];
+    return { i: pairIndexOfGene(L.genes[0]), chr: L.chr, genes: L.genes.slice(), near: near, far: near === L.genes[0] ? L.genes[1] : L.genes[0], at: (a + b) / 2, mapUnits: L.mapUnits, chiasma: Math.min(1, 2 * L.mapUnits / 100), name: L.name };
+  });
+  const CROSS_AT = {}; CROSS.forEach(function (c, k) { CROSS_AT[c.i] = k; });
+  const CROSS_X = CROSS.findIndex(c => c.chr === 'X');
+  const CROSS_WHY = 'Crossing over is given as three numbers for each parent, one for chromosome 2, the X and chromosome 4: 0, 1 or 2. A male has one X, so his X number is 0.';
+  function linkageOf(x) {
+    if (x && typeof x === 'object' && !Array.isArray(x)) return LINKAGE.indexOf(x) >= 0 ? x : null;
+    const key = Array.isArray(x) ? x[0] : String(x == null ? '' : x).toUpperCase();
+    return LINKAGE.find(l => l.chr === key || l.genes.indexOf(key) >= 0) || null;
+  }
+  const DEFAULT_LETTERS = {}; GENES.forEach(function (g) { DEFAULT_LETTERS[g.id] = [g.alleles[0].s, g.alleles[0].s]; });
+  /* The trait word for one gene from its letters alone, by the same trait rules as everything else. */
+  function wordFor(gid, letters) {
+    return traitWord({ ph: traits(g => g === gid ? letters : DEFAULT_LETTERS[g], 0) }, gid);
+  }
+  /* a, b: two animals of opposite sex. opts: { genes or chr, eggs (default 100), seed, mapUnits (to try another distance) }.
+     Returns the offspring classes with counts, which of them are recombinant, the recombination frequency and the
+     map distance the count gives. One parent must be heterozygous for both genes, or there is nothing to see. */
+  function testcross(a, b, opts) {
+    const A = animal(a), B = animal(b); if (!A.ok) return A; if (!B.ok) return B;
+    const o = opts || {}, L = linkageOf(o.genes || o.chr || '2');
+    if (!L) return { ok: false, why: 'The three linked pairs are ember color with skin toxin, glow with claws, and call with color vision.' };
+    if (A.sex === B.sex) return { ok: false, why: 'A cross needs one female and one male. Both of these animals are ' + sexWord(A) + '.' };
+    const M = A.sex === 'XX' ? A : B, D = M === A ? B : A, g1 = L.genes[0], g2 = L.genes[1], i = pairIndexOfGene(g1);
+    const n = Math.max(1, Math.min(100000, o.eggs || 100)), rf = (o.mapUnits == null ? L.mapUnits : o.mapUnits) / 100;
+    const hap = c => c.chr === 'Y' ? null : [c.alleles[g1], c.alleles[g2]];
+    const info = function (P) {
+      const h = P.pairs[i].copies.map(hap), two = !!(h[0] && h[1]);
+      return { id: P.id, name: P.name, sex: P.sex, haplotypes: h.map(x => x ? x[0].s + ' ' + x[1].s : 'Y'), canRecombine: two,
+        doubleHet: two && h[0][0] !== h[1][0] && h[0][1] !== h[1][1], homozygous: two && h[0][0] === h[1][0] && h[0][1] === h[1][1], h: h };
+    };
+    const mi = info(M), di = info(D), xl = L.chr === 'X';
+    if (!mi.doubleHet && !di.doubleHet) return { ok: false, needs: 'doubleHet', why: 'Neither parent is heterozygous for both genes, so a recombinant could not be told from a parental type. One parent needs two different alleles of each gene' + (xl ? ', and for genes on the X that parent is the mother.' : '.') };
+    const r = BRS.rng('testcross|' + M.id + '|' + D.id + '|' + L.chr + '|' + (o.seed || 'a'));
+    const chi = Math.min(1, 2 * rf);
+    const gamete = function (pi) {
+      const k = r() < 0.5 ? 0 : 1, traded = r() < chi && pi.canRecombine, mixed = traded && r() < 0.5, lead = pi.h[k], other = pi.h[1 - k];
+      if (!lead) return { y: true, text: 'Y', crossed: false, recombinant: false };
+      const al = [lead[0], mixed ? other[1] : lead[1]], text = al[0].s + ' ' + al[1].s;
+      return { y: false, alleles: al, text: text, crossed: mixed, traded: traded, recombinant: pi.haplotypes.indexOf(text) < 0 };
+    };
+    const order = gid => allelesOf(gid), geno = (gid, two) => two.slice().sort((p, q) => order(gid).indexOf(p) - order(gid).indexOf(q)).map(x => x.s);
+    /* Whose gametes can be read straight off the offspring: the doubly heterozygous parent, when the other is
+       homozygous at both genes (a true testcross), or the mother of sons for the X pair. */
+    const sonsOnly = xl, who = mi.doubleHet && (xl || di.homozygous) ? 'mother' : di.doubleHet && !xl && mi.homozygous ? 'father' : null;
+    const offspring = [], tally = {}; let counted = 0, parental = 0, recombinant = 0, crossedSeen = 0;
+    for (let e = 0; e < n; e++) {
+      const gm = gamete(mi), gf = gamete(di), sex = xl ? (gf.y ? 'XY' : 'XX') : (r() < 0.5 ? 'XX' : 'XY');
+      const l1 = geno(g1, gf.y ? [gm.alleles[0]] : [gm.alleles[0], gf.alleles[0]]), l2 = geno(g2, gf.y ? [gm.alleles[1]] : [gm.alleles[1], gf.alleles[1]]);
+      const kid = { sex: sex, fromMother: gm.text, fromFather: gf.text, genotype: [l1.join(''), l2.join('')], traits: [wordFor(g1, l1), wordFor(g2, l2)], recombinantFromMother: gm.recombinant, recombinantFromFather: gf.recombinant };
+      offspring.push(kid);
+      if (sonsOnly && sex !== 'XY') continue;
+      counted++;
+      const src = who === 'mother' ? gm : who === 'father' ? gf : null, key = kid.traits.join(' · ');
+      if (src) { if (src.recombinant) recombinant++; else parental++; if (src.crossed) crossedSeen++; }
+      const c = tally[key] || (tally[key] = { traits: kid.traits, genotype: kid.genotype, gamete: src ? src.text : null, kind: src ? (src.recombinant ? 'recombinant' : 'parental') : null, count: 0 });
+      c.count++;
+    }
+    const classes = Object.keys(tally).map(k => tally[k]).sort((x, y) => y.count - x.count);
+    const strip = pi => ({ id: pi.id, name: pi.name, sex: pi.sex, haplotypes: pi.haplotypes, doubleHet: pi.doubleHet, homozygous: pi.homozygous });
+    return {
+      ok: true, linkage: L, genes: L.genes, mapUnits: rf * 100, eggs: n, mother: strip(mi), father: strip(di),
+      readFrom: who, trueTestcross: !!who, counted: counted, countedWho: sonsOnly ? 'sons only' : 'all offspring',
+      classes: classes, parental: who ? parental : null, recombinant: who ? recombinant : null,
+      frequency: who && counted ? recombinant / counted : null, mapDistance: who && counted ? Math.round(1000 * recombinant / counted) / 10 : null,
+      note: who ? '' : 'Both parents are heterozygous, or the other parent is not homozygous at both genes, so the classes cannot be read as one parent’s gametes. Use a tester from linkagePair().',
+      offspring: offspring
+    };
+  }
+  /* Draws the two animals for a testcross on one linked pair: one heterozygous for both genes, and a tester of the
+     other sex that is homozygous for the allele that hides nothing (yellow and no toxin; no glow and no claws; for
+     the X pair a clicks, red-blind father). The same call always draws the same two. skip: 1 gives the next pair. */
+  function linkagePair(x, want) {
+    const L = linkageOf(x || '2'); if (!L) return { ok: false, why: 'The three linked pairs are ember color with skin toxin, glow with claws, and call with color vision.' };
+    const w = want || {}, siteId = w.site || 'CE'; if (!BRS.site(siteId)) return { ok: false, why: 'A site is TF, CE or HE.' };
+    const r = BRS.rng('linkage-pair|' + L.chr + '|' + siteId), g1 = L.genes[0], g2 = L.genes[1], xl = L.chr === 'X';
+    let left = w.skip || 0, het = null;
+    for (let tries = 0; tries < 400000; tries++) {
+      const P = wild(BRS.codeFrom(r, siteId));
+      if (!het) {
+        if (xl && P.sex !== 'XX') continue;
+        if (entry(P, g1).zyg !== 'heterozygous' || entry(P, g2).zyg !== 'heterozygous') continue;
+        if (left-- > 0) continue;
+        het = P; continue;
+      }
+      if (P.sex === het.sex || P.id === het.id) continue;
+      const a1 = alleles(P, g1), a2 = alleles(P, g2);
+      if (!a1.every(s => s === L.tester[0]) || !a2.every(s => s === L.tester[1])) continue;
+      const M = het.sex === 'XX' ? het : P, D = M === het ? P : het;
+      return { ok: true, linkage: L, het: het, tester: P, mother: M, father: D, phase: het.pairs[pairIndexOfGene(g1)].copies.filter(c => c.chr !== 'Y').map(c => c.alleles[g1].s + ' ' + c.alleles[g2].s) };
+    }
+    return { ok: false, why: 'No pair of that kind turned up at that site. Try another site.' };
+  }
+
+  return {
+    VERSION, PAIRS, PAIR_LABEL, NEW_POWERS, PEDIGREE_TRAITS, KARYO, EGG_WHY, PT, PD, LINKAGE, CROSS, CROSS_AT,
+    lowFace, pairIndexOfGene, allelesOf, alleleBy,
+    animal, wild, entry, alleles, traitWord, sexWord,
+    traits, measure, stats,
+    rollDice, rollCross, choices, eggCode, readEgg, makeBaby, babyFromEgg, family, karyotype,
+    partnerFor, classCross, pedigree, punnett, punnett2, linkageOf, testcross, linkagePair
+  };
+})(typeof BRS !== 'undefined' ? BRS : require('./engine-v3-live.js'));
+</script>
+<script>
+/* Blue Ridge Salamander Project · Salamander Hollow, the rules. DE Biology Labs 10 and 11. Core, built Sun 2026-12-13.
+   Loaded AFTER the genome engine (BRS) and the family rules (BRSF). It reads both and changes neither: no gene, allele,
+   frequency, seed, stamp or code is touched, and nothing here is written back into an engine or family object.
+
+   What is here
+     startHollow(word, site)     the same 40 ridge animals on every iPad that types the same hollow word
+     view(animal)                what a crawler uses: land speed and stealth from the frozen stats(), traits from traits()
+     HAB, visibility, catchWeight, MAP   the habitats and the one table from stat to motion, bolt and visibility (MODEL CHOICES)
+     nextGen(setup, animals, gen, pick)  survivors breed back to 40 by random mating, female x male, with the frozen
+                                 family rules: BRSF.rollDice(seeded) then BRSF.makeBaby. Seeded by the word, the setting,
+                                 the table, the generation and which animals were caught or kept, so it replays.
+     play(setup, picks)          every generation again from the picks alone
+     counts, freq, strip         what a line-up shows, the true allele frequency, the behavior strip
+     habCode / readHabCode       the teacher's habitat code, with two check characters; can carry a flip (Black 3 rounds, then White)
+     resultLine / readResult     the table's one line, with a two-digit check
+     squareRects                 the gene pool square: sides p and q
+     scriptHunt, scriptKeep      a scripted hunter and a scripted chooser, for the tests only
+
+   Model choices a teacher should know (none is a field fact about real salamanders): the habitats, what shows on each,
+   how far a fast animal bolts, and that a lead-backed animal rests still. The stripe rest rule is creature.js's own.
+   The start: every animal is a ridge animal from the engine; a hollow is taken whole only when its ember color and back
+   stripe alleles sit within 2 of 80 of the site's approved frequency and it has 17 to 23 females; no starting animal
+   carries a broken ember copy, so no albino can hide an ember color in a count.
+   © J. R. Schwebach. All rights reserved. Free to use with your own students. */
+const BRSH = (function (BRS, BRSF) {
+  'use strict';
+  const VERSION = 'hollow core v0.1 · 2026-12-13';
+  const N = 40, KEEP = 20, CATCH_CAP = 20, ALPHA = BRS.ALPHA;
+  const normWord = w => String(w == null ? '' : w).trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  const pick01 = seed => BRS.rng(seed)();
+
+  /* ---------- the starting 40 ---------- */
+  const START = { tol: 2, females: [17, 23], tries: 600, draw: 64 };
+  const startCache = {};
+  function startHollow(word, siteId) {
+    const w = normWord(word), site = BRS.site(siteId) ? siteId : 'CE', key = w + '|' + site;
+    if (!w) return { ok: false, why: 'Type the hollow word your teacher gave the class.' };
+    if (startCache[key]) return startCache[key];
+    const want = gid => { const g = BRS.GENES.find(x => x.id === gid); return g.pf[site]; };
+    const pR = want('COL')[0], qs = want('STR')[1];
+    for (let k = 0; k < START.tries; k++) {
+      const codes = BRS.batch('hollow|' + w + '|' + k, START.draw, site), crs = [];
+      for (const c of codes) { const cr = BRS.creature(c); if (!(cr.mut && cr.mut.kind === 'nonsense')) crs.push(cr); if (crs.length === N) break; }
+      if (crs.length < N) continue;
+      let R = 0, s = 0, fem = 0;
+      crs.forEach(function (cr) { R += BRS.alleles(cr, 'COL').filter(x => x === 'R').length; s += BRS.alleles(cr, 'STR').filter(x => x === 's').length; if (cr.sex === 'XX') fem++; });
+      if (Math.abs(R - 2 * N * pR) > START.tol || Math.abs(s - 2 * N * qs) > START.tol || fem < START.females[0] || fem > START.females[1]) continue;
+      return (startCache[key] = { ok: true, word: w, site: site, draw: k, animals: crs.map(cr => BRSF.animal(cr.code)) });
+    }
+    return { ok: false, why: 'That word did not make a hollow. Try another word.' };
+  }
+
+  /* ---------- what a crawler uses, all from the frozen functions ---------- */
+  const statN = (an, i) => Math.round(an.stats[i].bar * 10);            // stats()[1] is Land speed, [2] is Stealth, each "n of 10"
+  function view(an) {
+    const ph = an.ph;
+    return { speed: statN(an, 1), stealth: statN(an, 2), striped: ph.striped, color: ph.color, glow: ph.glow, gills: ph.gills, claws: ph.claws,
+      brass: ph.brass, white: ph.white, toxin: ph.toxinLevel, plus: an.plus, length: an.length, sex: an.sex };
+  }
+
+  /* ---------- habitats: what shows where (MODEL CHOICES, every value in the report) ----------
+     stripe / lead: how much a striped or a lead-backed animal shows. glow: times this at night for any glow.
+     col: times this for the ember color of a stripe (a quarter of the effect on a lead-backed animal, whose color is only
+     on the cheeks and tail tip). water: a gilled animal is this catchable, because it is under water most of the time.
+     On autumn leaves and river cobble lead is 1.41 = 1.2 / 0.85, which cancels the motion row below, so the back stripe is
+     left alone where the habitat is about another gene. */
+  const HAB = {
+    B: { id: 'B', name: 'Black', night: true, stripe: 1, lead: 0.62, glow: 2.15, col: { red: 0.95, orange: 1, yellow: 1.06 }, water: 0 },
+    W: { id: 'W', name: 'White', night: false, stripe: 0.3, lead: 1, glow: 1, col: { red: 1.06, orange: 1, yellow: 0.95 }, water: 0 },
+    D: { id: 'D', name: 'Dark leaf litter', night: true, stripe: 1, lead: 0.66, glow: 2.15, col: { red: 0.95, orange: 1, yellow: 1.06 }, water: 0 },
+    P: { id: 'P', name: 'Pale lichen talus', night: false, stripe: 0.32, lead: 1, glow: 1, col: { red: 1.06, orange: 1, yellow: 0.95 }, water: 0 },
+    A: { id: 'A', name: 'Red-and-gold autumn leaves', night: false, stripe: 1, lead: 1.41, glow: 1, col: { red: 0.6, orange: 1, yellow: 1.4 }, water: 0 },
+    R: { id: 'R', name: 'River cobble', night: false, stripe: 1, lead: 1.41, glow: 1, col: { red: 1, orange: 1, yellow: 1 }, water: 0.33 }
+  };
+  const HAB_IDS = Object.keys(HAB);
+  /* The one table from stat to motion, bolt and visibility. speed and stealth are the frozen stats, 1 to 10. */
+  const MAP = {
+    bolt: 0.09,                 // a tap that lands on an animal misses with chance bolt x speed: speed 10 is caught 1 time in 10
+    motion: { striped: 1.2, lead: 0.85 },   // a wiggling tail draws the eye; a still, flat animal does not (creature.js rest rule)
+    crawl: [16, 7],             // crawl speed in hollow units a second: 16 + 7 x speed
+    burst: 3.2, burstSec: 0.7,  // a bolt: this many times crawl speed, for this long
+    scare: 95,                  // a finger that lands within this many units makes a moving animal bolt, with chance speed / 10
+    rest: [0.2, 0.05],          // share of the time spent resting: 0.2 + 0.05 x stealth
+    waterShare: 0.78,           // a gilled animal on river cobble is in a water patch this share of the time
+    alpha: [0.3, 0.7]           // how faint a body is drawn: 0.3 + 0.7 x (what its stripe and color show / the most a body can show there)
+  };
+  const colK = (v, h) => v.striped ? h.col[v.color] : 1 + (h.col[v.color] - 1) * 0.25;
+  function visibility(v, h) { return (v.striped ? h.stripe : h.lead) * colK(v, h) * (h.night && v.glow !== 'none' ? h.glow : 1); }
+  const bodyVis = (v, h) => (v.striped ? h.stripe : h.lead) * colK(v, h);
+  function maxBody(h) { const c = Math.max(h.col.red, h.col.orange, h.col.yellow); return Math.max(h.stripe * c, h.lead * (1 + (c - 1) * 0.25)); }
+  /* How faint the body is drawn. The glow is drawn as its own halo, at night, so it is left out of this number. */
+  function drawAlpha(v, h) { return Math.min(1, MAP.alpha[0] + MAP.alpha[1] * bodyVis(v, h) / maxBody(h)); }
+  function catchWeight(v, h) {
+    return visibility(v, h) * (v.striped ? MAP.motion.striped : MAP.motion.lead) * (1 - MAP.bolt * v.speed) * (h.water && v.gills ? h.water : 1);
+  }
+  /* Does this tap miss because the animal bolted? Decided by the word, the generation, the animal and which tap on it this is, so it replays. */
+  function dodges(setup, gen, slot, nth, speed) { return pick01(['dodge', seedBase(setup), gen, slot, nth].join('|')) < MAP.bolt * speed; }
+
+  /* ---------- the teacher's habitat code: H1 H2 K - c1 c2 ----------
+     H1, H2: habitat letters. K: 2 to 8 = rounds on H1 before the flip to H2; 9 = no flip. c1: a weighted sum, so any one
+     wrong character is refused. c2: tied to the hollow word, so a code from another class, or a guess, is refused. */
+  function habChecks(word, data) {
+    let sum = 0; for (let i = 0; i < 3; i++) sum += ALPHA.indexOf(data[i]) * (i + 1);
+    return ALPHA[sum % 31] + ALPHA[Math.floor(pick01('habitat|' + normWord(word) + '|' + data) * 31)];
+  }
+  function habCode(word, h1, h2, flipAfter) {
+    if (!HAB[h1]) return null; if (!HAB[h2] || h2 === h1) { h2 = h1; flipAfter = 9; }
+    const k = flipAfter >= 2 && flipAfter <= 8 ? String(Math.floor(flipAfter)) : '9';
+    if (k === '9') h2 = h1;
+    const data = h1 + h2 + k; return data + '-' + habChecks(word, data);
+  }
+  function readHabCode(word, raw) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.length !== 5) return { ok: false, why: 'A habitat code is five characters, like BW3-7Q. Copy it from the board.' };
+    const data = s.slice(0, 3), h1 = data[0], h2 = data[1], k = +data[2];
+    let sum = 0; for (let i = 0; i < 3; i++) sum += ALPHA.indexOf(data[i]) * (i + 1);
+    if (!HAB[h1] || !HAB[h2] || !(k >= 2 && k <= 9) || (k === 9) !== (h1 === h2) || ALPHA[sum % 31] !== s[3]) return { ok: false, why: 'That habitat code has a typo in it. Check each character against the board.' };
+    if (habChecks(word, data)[1] !== s[4]) return { ok: false, why: 'That code does not go with this hollow word. Check the word and the code against the board.' };
+    return { ok: true, code: data + '-' + s.slice(3), h1: h1, h2: h2, flipAfter: k === 9 ? 0 : k };
+  }
+  /* The habitat for round r (1, 2, 3 ...). */
+  const habitatAt = (hc, round) => HAB[hc.flipAfter && round > hc.flipAfter ? hc.h2 : hc.h1];
+
+  /* ---------- breeding: the frozen family rules, seeded ---------- */
+  const seedBase = s => [normWord(s.word), s.site || 'CE', s.mode, s.code || '-', s.period || '-', s.table || 0].join('|');
+  function breed(parents, n, seed) {
+    const f = parents.filter(a => a.sex === 'XX'), m = parents.filter(a => a.sex === 'XY');
+    if (!f.length || !m.length) return { ok: false, oneSex: true, sex: f.length ? 'female' : 'male' };
+    const rand = BRS.rng(seed), out = [];
+    for (let i = 0; i < n; i++) {
+      const M = f[Math.floor(rand() * f.length)], F = m[Math.floor(rand() * m.length)];
+      const b = BRSF.makeBaby(M, F, BRSF.rollDice(rand));
+      if (!b.ok) return { ok: false, why: b.why };
+      out.push(b);
+    }
+    return { ok: true, animals: out };
+  }
+  /* pick: { caught: [slots] } in Hunt, { kept: [slots] } in Keepers, nothing for hands off. gen is the generation that is about to be made (1, 2 ...). */
+  function nextGen(setup, animals, gen, pick) {
+    pick = pick || {};
+    let parents = animals, tag = '';
+    if (setup.mode === 'hunt') { const c = (pick.caught || []).slice().sort((a, b) => a - b); parents = animals.filter((a, i) => c.indexOf(i) < 0); tag = c.join('.'); }
+    else if (setup.mode === 'keep') { const k = (pick.kept || []).slice().sort((a, b) => a - b); parents = animals.filter((a, i) => k.indexOf(i) >= 0); tag = k.join('.'); }
+    return breed(parents, N, ['breed', seedBase(setup), 'g' + gen, tag].join('|'));
+  }
+  function play(setup, picks) {
+    const st = startHollow(setup.word, setup.site); if (!st.ok) return st;
+    const gens = [st.animals];
+    for (let g = 0; g < picks.length; g++) { const r = nextGen(setup, gens[g], g + 1, picks[g]); if (!r.ok) return Object.assign({ gens: gens, at: g + 1 }, r); gens.push(r.animals); }
+    return { ok: true, gens: gens };
+  }
+
+  /* ---------- what a line-up shows, and what is true underneath ---------- */
+  function counts(list) {
+    const c = { n: list.length, red: 0, orange: 0, yellow: 0, striped: 0, lead: 0, gills: 0, nogills: 0, glow: 0, claws: 0 };
+    list.forEach(function (a) { const ph = a.ph; c[ph.color]++; ph.striped ? c.striped++ : c.lead++; ph.gills ? c.gills++ : c.nogills++; if (ph.glow !== 'none') c.glow++; if (ph.claws) c.claws++; });
+    return c;
+  }
+  function freq(list, gid, s) {
+    let hit = 0, all = 0;
+    list.forEach(function (a) { BRSF.alleles(a, gid).forEach(function (x) { all++; if ((Array.isArray(s) ? s.indexOf(x) >= 0 : x === s)) hit++; }); });
+    return all ? hit / all : 0;
+  }
+  function strip(list) {
+    const v = list.map(view), n = v.length || 1;
+    return { speed: v.reduce((t, x) => t + x.speed, 0) / n, frozen: v.filter(x => !x.striped).length / n, glowing: v.filter(x => x.glow !== 'none').length / n };
+  }
+  const pFromCounts = (red, orange, n) => (2 * red + orange) / (2 * (n || N));
+  const qFromLead = (lead, n) => Math.sqrt(lead / (n || N));
+  /* The gene pool square on a side of S: p along the top and down the side first, then q. Areas are p², pq, pq, q² of S². */
+  function squareRects(p, S) {
+    const a = p * S, b = S - a;
+    return [{ k: 'pp', x: 0, y: 0, w: a, h: a }, { k: 'pq', x: a, y: 0, w: b, h: a }, { k: 'qp', x: 0, y: a, w: a, h: b }, { k: 'qq', x: a, y: a, w: b, h: b }];
+  }
+
+  /* ---------- the result line ----------
+     HOLLOW P4 T3 HUNT BW3-7Q G0 R3 O17 Y20 L6 G1 ... C 20 20 19 CHECK 27     No names: a period and a table number.
+     The check is two digits: letters and digits only, weights 1 to 36 in turn, mod 37, so any one wrong character is caught. */
+  const MODE_WORD = { hunt: 'HUNT', keep: 'KEEP', off: 'HANDSOFF' };
+  function check2(body) {
+    const t = String(body).toUpperCase().replace(/[^A-Z0-9]/g, ''), V = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let sum = 0; for (let i = 0; i < t.length; i++) sum += V.indexOf(t[i]) * ((i % 36) + 1);
+    const c = sum % 37; return (c < 10 ? '0' : '') + c;
+  }
+  function resultLine(setup, gens, catches) {
+    const water = setup.code && /R/.test(setup.code.slice(0, 2));
+    const parts = ['HOLLOW', setup.period || 'P0', 'T' + (setup.table || 0), MODE_WORD[setup.mode] + (setup.solo ? 'SOLO' : ''), setup.code || 'NONE'];
+    gens.forEach(function (list, g) { const c = counts(list); parts.push('G' + g, 'R' + c.red, 'O' + c.orange, 'Y' + c.yellow, 'L' + c.lead); if (water) parts.push('K' + c.gills); });
+    if (catches && catches.length) parts.push('C', catches.join(' '));
+    const body = parts.join(' '); return body + ' CHECK ' + check2(body);
+  }
+  function readResult(line) {
+    const m = /^(.*)\sCHECK\s(\d\d)\s*$/.exec(String(line || '').toUpperCase().trim());
+    if (!m) return { ok: false, why: 'A result line ends with CHECK and two digits.' };
+    return check2(m[1]) === m[2] ? { ok: true, body: m[1] } : { ok: false, why: 'That line has a typo in it. Check it against the table’s screen.' };
+  }
+
+  /* ---------- for the tests: a scripted hunter and a scripted chooser ---------- */
+  function drawWeighted(w, k, rand) {
+    const left = w.map((x, i) => [i, x]), out = [];
+    while (out.length < k && left.length) {
+      let tot = 0; left.forEach(function (e) { tot += e[1]; });
+      if (!(tot > 0)) break;
+      let r = rand() * tot, j = 0; while (j < left.length - 1 && (r -= left[j][1]) >= 0) j++;
+      out.push(left[j][0]); left.splice(j, 1);
+    }
+    return out;
+  }
+  function scriptHunt(animals, hab, rand, k) { return drawWeighted(animals.map(a => catchWeight(view(a), hab)), k == null ? CATCH_CAP : k, rand); }
+  function scriptKeep(animals, weightOf, rand, k) { return drawWeighted(animals.map(a => weightOf(view(a), a)), k == null ? KEEP : k, rand); }
+
+  return { VERSION, N, KEEP, CATCH_CAP, START, HAB, HAB_IDS, MAP, MODE_WORD, normWord, startHollow, view, visibility, drawAlpha, catchWeight, dodges,
+    habCode, readHabCode, habitatAt, seedBase, breed, nextGen, play, counts, freq, strip, pFromCounts, qFromLead, squareRects,
+    check2, resultLine, readResult, drawWeighted, scriptHunt, scriptKeep };
+})(typeof BRS !== 'undefined' ? BRS : require('./engine-v3-live.js'), typeof BRSF !== 'undefined' ? BRSF : require('./families.js'));
+</script>
+<script>
+/* Blue Ridge Salamander Project · Salamander Hollow, the page. DE Biology Labs 10 and 11. Core, built Sun 2026-12-13.
+   Loaded after the genome engine (BRS), the family rules (BRSF) and the hollow's rules (BRSH). Nothing here changes them.
+   One iPad for a lab table, every finger at once; or one player. A table hunts on a background (Lab 10), keeps 20 of 40,
+   or leaves the hollow alone (Lab 11). After every generation the hollow lines up, the table counts it, works out p and
+   q, and the square is drawn from the table's own numbers before the hollow's square is laid over it.
+   URL: ?level=sol (SOL Bio: a switch shows p and q) · ?teacher=1 (habitat codes, the key, the start site, round length)
+   Kept only for this tab (sessionStorage brs-hollow-v1), so a reload does not lose a table's game. No name, no network call.
+   Hooks for tests: window.__brsh.
+   © J. R. Schwebach. All rights reserved. Free to use with your own students. */
+(function () {
+  'use strict';
+  const H = BRSH, MAP = H.MAP, $ = s => document.querySelector(s), Q = new URLSearchParams(location.search);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TEACHER = Q.get('teacher') === '1', KEY = 'brs-hollow-v1';
+  let LEVEL = Q.get('level') === 'sol' ? 'sol' : 'de';
+  const ROUNDS = { hunt: +(Q.get('rounds') || 6), keep: +(Q.get('rounds') || 5), off: +(Q.get('rounds') || 5) };
+  const f2 = x => (Math.round(x * 100) / 100).toFixed(2), f1 = x => (Math.round(x * 10) / 10).toFixed(1), num = id => { const e = $('#' + id); return e && e.value.trim() !== '' ? +e.value : NaN; };
+  const EMBER = { red: '#d8412b', orange: '#f08c26', yellow: '#f3d23c' };
+  const S = { phase: 'setup', setup: null, gens: [], picks: [], catches: [], secs: [], loops: { COL: [], G2: [] }, ask: null, key: false, showPQ: false, site: 'CE', roundSec: 20, say: '', view: 'COL' };
+
+  /* ---------- the genes a table counts ---------- */
+  const GENE = {
+    COL: { id: 'COL', name: 'Ember color', rec: null, groups: [['red', 'red'], ['orange', 'orange'], ['yellow', 'yellow']], a: ['R', 'Y'], fill: [EMBER.red, EMBER.orange, EMBER.yellow],
+      pOf: c => H.pFromCounts(c.red, c.orange, c.n),
+      ask: 'Every animal carries two ember-color alleles, R or Y. Work out p, the share of all the alleles that are R, and q, the share that are Y. Round to two decimal places.',
+      hint: 'A red animal carries two R alleles and an orange animal carries one. Forty animals carry 80 alleles in all.',
+      show: c => 'p = (2 × ' + c.red + ' + ' + c.orange + ') ÷ 80 = ' + f2(H.pFromCounts(c.red, c.orange, c.n)) + ', and q = 1 − p = ' + f2(1 - H.pFromCounts(c.red, c.orange, c.n)) + '.' },
+    STR: { id: 'STR', name: 'Back stripe', rec: 'lead', groups: [['striped', 'striped'], ['lead', 'lead-backed']], a: ['S', 's'], fill: ['#c9b48a', '#a39a86', '#5b646b'],
+      ask: 'S hides s, so a striped animal may be carrying s. Only a lead-backed animal shows its genotype: ss. If the hollow is in Hardy-Weinberg proportions, the lead-backed share of the hollow is q². Work out q, the share of s, then p. Round to two decimal places.',
+      hint: 'The lead-backed share of the hollow is q × q. Divide the lead-backed count by 40, then take the square root. p is what is left of 1.' },
+    GIL: { id: 'GIL', name: 'Gills', rec: 'gills', groups: [['nogills', 'gills lost'], ['gills', 'gills kept']], a: ['G', 'g'], fill: ['#b7cfd8', '#8fb3c2', '#2f6f8f'],
+      ask: 'G hides g, so an animal with no gills may be carrying g. Only an animal that keeps its gills shows its genotype: gg. If the hollow is in Hardy-Weinberg proportions, the gilled share of the hollow is q². Work out q, the share of g, then p. Round to two decimal places.',
+      hint: 'The gilled share of the hollow is q × q. Divide the gills-kept count by 40, then take the square root. p is what is left of 1.' }
+  };
+  ['STR', 'GIL'].forEach(function (k) { const g = GENE[k]; g.pOf = c => 1 - H.qFromLead(c[g.rec], c.n); g.show = c => 'q = √(' + c[g.rec] + ' ÷ 40) = ' + f2(H.qFromLead(c[g.rec], c.n)) + ', and p = 1 − q = ' + f2(1 - H.qFromLead(c[g.rec], c.n)) + '.'; });
+  const gene2 = () => S.setup && S.setup.hc && (S.setup.hc.h1 === 'R' || S.setup.hc.h2 === 'R') ? 'GIL' : 'STR';
+  const keyOf = (v, gid) => gid === 'COL' ? v.color : gid === 'STR' ? (v.striped ? 'striped' : 'lead') : (v.gills ? 'gills' : 'nogills');
+  const cur = () => S.gens[S.gens.length - 1], G = () => S.gens.length - 1, lastGen = () => G() >= ROUNDS[S.setup.mode];
+  const roundHab = r => S.setup.mode === 'hunt' && S.setup.hc ? H.habitatAt(S.setup.hc, r) : null;
+
+  /* ---------- the hollow: a canvas of crawlers ---------- */
+  const cv = $('#hollow'), cx = cv.getContext('2d'), box = $('#hollowbox');
+  let W = 1000, HH = 600, crawlers = [], mode = 'crawl', hab = null, bg = null, labels = [], fx = [], RUN = null, fps = { n: 0, t: 0, v: 0 };
+  const WATER = [[0.2, 0.3], [0.72, 0.24], [0.45, 0.74], [0.86, 0.72]];
+  const waters = () => WATER.map(w => ({ x: w[0] * W, y: w[1] * HH, rx: W * 0.09, ry: HH * 0.105 }));
+  function fit() {
+    const cw = box.clientWidth || 1000, narrow = cw < 560, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w2 = narrow ? 640 : 1000, h2 = narrow ? 800 : 600;
+    if (w2 !== W) { crawlers.forEach(function (c) { c.x *= w2 / W; c.y *= h2 / HH; }); }
+    W = w2; HH = h2; cv.width = Math.round(cw * dpr); cv.height = Math.round(cw * HH / W * dpr); bg = null;
+    if (mode === 'lineup') lineUp(S.view);
+  }
+  const BG = { N: '#dedbc9', B: '#0a0b0c', W: '#f1efe8', D: '#1b1611', P: '#cfd2c4', A: '#6a3a1c', R: '#8a8474' };
+  function paintBg() {
+    const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height;
+    const g = o.getContext('2d'), id = hab ? hab.id : 'N', r = BRS.rng('bg|' + id + '|' + W);
+    g.scale(cv.width / W, cv.width / W); g.fillStyle = BG[id]; g.fillRect(0, 0, W, HH);
+    const blot = function (n, cols, a, b, al) { for (let i = 0; i < n; i++) { g.save(); g.translate(r() * W, r() * HH); g.rotate(r() * 3.14); g.globalAlpha = al; g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath(); g.ellipse(0, 0, a * (0.6 + r() * 0.8), b * (0.6 + r() * 0.8), 0, 0, 6.283); g.fill(); g.restore(); } };
+    const fur = function (n, col, al) { g.strokeStyle = col; g.globalAlpha = al; g.lineWidth = 1.5; for (let i = 0; i < n; i++) { const x = r() * W, y = r() * HH; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 10, y + 8 + r() * 10); g.stroke(); } g.globalAlpha = 1; };
+    if (id === 'B') fur(1300, '#25282b', 0.8);
+    if (id === 'W') fur(1300, '#cfcbbe', 0.8);
+    if (id === 'D') blot(260, ['#2a2118', '#33271a', '#1f1a14', '#3a2c1c'], 26, 13, 0.9);
+    if (id === 'P') { blot(200, ['#bfc5b2', '#d9dccf', '#aeb7a4', '#e3e4d8'], 30, 22, 0.8); blot(120, ['#9fae93', '#c7cdb9'], 9, 7, 0.7); }
+    if (id === 'A') blot(300, ['#b3261a', '#c9541c', '#d9a521', '#e0b93a', '#a5321c', '#c98a1f'], 24, 12, 0.95);
+    if (id === 'R') { blot(240, ['#9c968a', '#7b766c', '#aaa598', '#8d8578', '#6f6a61'], 30, 22, 0.9); waters().forEach(function (w) { g.globalAlpha = 0.93; g.fillStyle = '#2f6f8f'; g.beginPath(); g.ellipse(w.x, w.y, w.rx, w.ry, 0, 0, 6.283); g.fill(); g.globalAlpha = 0.6; g.strokeStyle = '#9fd0e0'; g.lineWidth = 2; g.stroke(); }); }
+    bg = o;
+  }
+  const HALO = ['255,140,40', '150,255,170'].map(function (col) { const o = document.createElement('canvas'); o.width = o.height = 96; const g = o.getContext('2d'), gr = g.createRadialGradient(48, 48, 2, 48, 48, 48); gr.addColorStop(0, 'rgba(' + col + ',1)'); gr.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 96, 96); return o; });
+  function makeCrawlers(list) {
+    const r = Math.random;
+    crawlers = list.map(function (an, i) {
+      const v = H.view(an);
+      return { slot: i, an: an, v: v, x: 60 + r() * (W - 120), y: 60 + r() * (HH - 120), a: r() * 6.283, ph: r() * 6.283, st: r() < 0.5 ? 'crawl' : 'rest', t: r() * 3, alive: true, kept: false, taps: 0, alert: 0, L: 30 + 2.6 * v.length, tx: 0, ty: 0, pop: 0, w: '' };
+    });
+  }
+  function setHab(h) { hab = h || null; bg = null; }
+  function setMode(m) { mode = m; labels = []; $('#tools').classList.toggle('hidden', !(m === 'keep' || m === 'crawl')); }
+  function lineUp(gid) {
+    S.view = gid; const g = GENE[gid], per = W >= 900 ? 10 : 5, gw = W / g.groups.length, dy = W >= 900 ? 104 : 88; labels = [];
+    g.groups.forEach(function (grp, gi) {
+      const dx = Math.min(30, (gw - 40) / per), x0 = gi * gw + (gw - dx * (per - 1)) / 2;
+      crawlers.filter(c => c.alive && keyOf(c.v, gid) === grp[0]).forEach(function (c, j) { c.tx = x0 + (j % per) * dx; c.ty = (W >= 900 ? 96 : 76) + Math.floor(j / per) * dy; });
+      labels.push({ x: gi * gw + gw / 2, text: grp[1] });
+    });
+  }
+  const turn = (to, from) => { let d = to - from; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; return d; };
+  function step(dt) {
+    const still = $('#still').checked && mode !== 'hunt', ws = hab && hab.water ? waters() : null;
+    crawlers.forEach(function (c) {
+      if (!c.alive) { c.pop += dt; return; }
+      if (mode === 'lineup') { const k = Math.min(1, dt * 5); c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; c.a += turn(-Math.PI / 2, c.a) * k; c.w = ''; return; }
+      if (still && c.alert <= 0) { c.moving = false; return; }
+      const v = c.v, sp = MAP.crawl[0] + MAP.crawl[1] * v.speed; let move = 0; c.t -= dt;
+      if (c.alert > 0) { c.alert -= dt; move = sp * MAP.burst; c.w = c.w === 'dive' ? 'out' : c.w; }
+      else if (ws && v.gills) {                               // gills: into the water, and mostly under it
+        let w = ws[0], bd = 1e9; ws.forEach(function (q) { const d = Math.hypot(q.x - c.x, q.y - c.y); if (d < bd) { bd = d; w = q; } });
+        if (c.w === 'dive') { move = sp * 0.15; if (bd > w.ry * 0.7) c.a += turn(Math.atan2(w.y - c.y, w.x - c.x), c.a) * 0.2; if (c.t <= 0) { c.w = 'out'; c.t = 1.2 + Math.random() * 1.2; c.a = Math.random() * 6.283; } }
+        else if (c.w === 'out' && c.t > 0) move = sp;
+        else { c.w = 'to'; move = sp * 1.6; c.a += turn(Math.atan2(w.y - c.y, w.x - c.x), c.a) * Math.min(1, dt * 4); if (bd < w.ry * 0.75) { c.w = 'dive'; c.t = (1.2 + Math.random() * 1.2) * MAP.waterShare / (1 - MAP.waterShare); } }
+      } else if (c.st === 'crawl') { move = sp; c.a += (Math.random() - 0.5) * dt * 1.6; if (c.t <= 0) { const sh = MAP.rest[0] + MAP.rest[1] * v.stealth, d = 1.5 + Math.random() * 2.5; c.st = 'rest'; c.t = d * sh / (1 - sh); } }
+      else if (c.t <= 0) { c.st = 'crawl'; c.t = 1.5 + Math.random() * 2.5; c.a += (Math.random() - 0.5) * 2; }
+      c.moving = move > 0;
+      c.ph += dt * (move > 0 ? 5 + move / 14 : v.striped ? 5 : 0);
+      c.x += Math.cos(c.a) * move * dt; c.y += Math.sin(c.a) * move * dt;
+      const m = 34; if (c.x < m || c.x > W - m || c.y < m || c.y > HH - m) { c.a += turn(Math.atan2(HH / 2 - c.y, W / 2 - c.x), c.a) * Math.min(1, dt * 5); c.x = Math.max(8, Math.min(W - 8, c.x)); c.y = Math.max(8, Math.min(HH - 8, c.y)); }
+    });
+    fx = fx.filter(f => (f.t += dt) < 0.5);
+    if (RUN && RUN.go && !RUN.done) { RUN.left -= dt; if (RUN.left <= 0) endRound(); }
+  }
+  function drawOne(c, t) {
+    const v = c.v, n = 9, seg = c.L / n, ca = Math.cos(c.a), sa = Math.sin(c.a), k0 = c.L / 70;
+    const moving = mode !== 'lineup' && c.moving, flat = !moving && !v.striped, pts = [];
+    for (let i = 0; i <= n; i++) {
+      const d = (i - n * 0.35) * seg, k = i / n, tail = Math.max(0, (k - 0.45) / 0.55);
+      const wob = moving ? Math.sin(c.ph - i * 0.8) * 3.2 * (0.35 + k) : v.striped && mode !== 'lineup' ? Math.sin(c.ph - i * 0.8) * 4 * tail : 0;
+      pts.push([c.x - ca * d - sa * wob, c.y - sa * d + ca * wob]);
+    }
+    const wd = i => (i <= 4 ? 10 : 10 - (i - 4) * 1.6) * k0 * (flat ? 1.2 : 1);
+    const night = hab && hab.night && mode !== 'lineup';
+    if (night && v.glow !== 'none') {                          // the glow halo, at night only
+      const r = c.L * 0.62, halo = function (p, k) { cx.drawImage(HALO[k], p[0] - r, p[1] - r, 2 * r, 2 * r); };
+      cx.globalAlpha = 0.3 + 0.14 * Math.sin(t * 2.2 + c.ph);
+      if (v.glow !== 'foxfire') halo(pts[2], 0); if (v.glow !== 'ember') halo(pts[v.glow === 'both' ? 7 : 3], 1);
+    }
+    cx.globalAlpha = c.w === 'dive' ? 0.3 : hab && mode !== 'lineup' ? H.drawAlpha(v, hab) : 1;
+    cx.lineCap = 'round'; cx.strokeStyle = v.striped ? '#45423c' : '#33383d';
+    [2, 5].forEach(function (i) { const sw = moving ? Math.sin(c.ph + i) * 3 : 0, lx = -sa * (wd(i) / 2 + 5) * (flat ? 1.25 : 1), ly = ca * (wd(i) / 2 + 5) * (flat ? 1.25 : 1); cx.lineWidth = 2.6 * k0; cx.beginPath(); cx.moveTo(pts[i][0] + lx + ca * sw, pts[i][1] + ly + sa * sw); cx.lineTo(pts[i][0] - lx - ca * sw, pts[i][1] - ly - sa * sw); cx.stroke(); });
+    for (let i = 0; i < n; i++) { cx.lineWidth = wd(i); cx.beginPath(); cx.moveTo(pts[i][0], pts[i][1]); cx.lineTo(pts[i + 1][0], pts[i + 1][1]); cx.stroke(); }
+    cx.strokeStyle = EMBER[v.color];
+    if (v.striped) { for (let i = 1; i < n - 1; i++) { cx.lineWidth = wd(i) / 3 + 0.8; cx.beginPath(); cx.moveTo(pts[i][0], pts[i][1]); cx.lineTo(pts[i + 1][0], pts[i + 1][1]); cx.stroke(); } }
+    cx.lineWidth = wd(n - 1) + 0.6; cx.beginPath(); cx.moveTo(pts[n - 1][0], pts[n - 1][1]); cx.lineTo(pts[n][0], pts[n][1]); cx.stroke();      // tail tip
+    cx.fillStyle = EMBER[v.color]; [-1, 1].forEach(function (s) { cx.beginPath(); cx.arc(pts[0][0] - sa * s * 3.4 * k0, pts[0][1] + ca * s * 3.4 * k0, 2.1 * k0, 0, 6.283); cx.fill(); });   // cheeks
+    if (v.gills) { cx.strokeStyle = '#e0524a'; cx.lineWidth = 1.5 * k0; [-1, 1].forEach(function (s) { for (let j = 0; j < 3; j++) { const b = pts[1], ang = c.a + Math.PI + s * (0.7 + j * 0.35); cx.beginPath(); cx.moveTo(b[0] - sa * s * 4 * k0, b[1] + ca * s * 4 * k0); cx.lineTo(b[0] - sa * s * 4 * k0 + Math.cos(ang) * 8 * k0, b[1] + ca * s * 4 * k0 + Math.sin(ang) * 8 * k0); cx.stroke(); } }); }
+    cx.globalAlpha = 1;
+    if (c.kept) { cx.strokeStyle = '#c8f03c'; cx.lineWidth = 3; cx.beginPath(); cx.arc(c.x, c.y, c.L * 0.55, 0, 6.283); cx.stroke(); }
+    if (c.w === 'dive') { cx.strokeStyle = 'rgba(210,240,250,.7)'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(c.x, c.y, 10 + 6 * Math.sin(t * 3 + c.ph), 0, 6.283); cx.stroke(); }
+  }
+  let last = 0;
+  function frame(ms) {
+    const t = ms / 1000, dt = Math.min(0.05, last ? t - last : 0.016); last = t;
+    if (!$('#stage').classList.contains('hidden')) {
+      fps.n++; fps.t += dt; if (fps.t >= 1) { fps.v = fps.n / fps.t; fps.n = 0; fps.t = 0; }
+      step(dt);
+      if (!bg) paintBg();
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(bg, 0, 0); const k = cv.width / W; cx.setTransform(k, 0, 0, k, 0, 0);
+      if (labels.length) { cx.fillStyle = '#1d2925'; cx.font = '700 22px Verdana, system-ui, sans-serif'; cx.textAlign = 'center'; labels.forEach(function (l) { cx.fillText(l.text, l.x, 34); }); }
+      crawlers.forEach(function (c) { if (c.alive) drawOne(c, t); else if (c.pop < 0.4) { cx.strokeStyle = 'rgba(255,255,255,' + (1 - c.pop / 0.4) + ')'; cx.lineWidth = 3; cx.beginPath(); cx.arc(c.x, c.y, 10 + c.pop * 90, 0, 6.283); cx.stroke(); } });
+      fx.forEach(function (f) { cx.strokeStyle = (f.k === 'puff' ? 'rgba(255,230,150,' : 'rgba(200,235,250,') + (1 - f.t / 0.5) + ')'; cx.lineWidth = 2; cx.setLineDash(f.k === 'puff' ? [4, 5] : []); cx.beginPath(); cx.arc(f.x, f.y, 8 + f.t * 70, 0, 6.283); cx.stroke(); cx.setLineDash([]); });
+      hud();
+    }
+    requestAnimationFrame(frame);
+  }
+  function hud() {
+    let l = '', r = '';
+    if (S.setup && S.phase !== 'setup') { const g = G(); l = mode === 'lineup' ? '' : S.phase === 'play' || S.phase === 'ready' ? 'Round ' + (g + 1) + ' of ' + ROUNDS[S.setup.mode] + (hab ? ' · ' + hab.name : '') : 'Generation ' + g; }
+    if (RUN && RUN.go) r = 'caught ' + RUN.caught.length + ' of ' + H.CATCH_CAP + ' · ' + Math.max(0, Math.ceil(RUN.left)) + ' s';
+    else if (mode === 'keep') r = 'kept ' + crawlers.filter(c => c.kept).length + ' of ' + H.KEEP;
+    if ($('#hudl').textContent !== l) $('#hudl').textContent = l; if ($('#hudr').textContent !== r) $('#hudr').textContent = r;
+  }
+
+  /* ---------- fingers ---------- */
+  const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * HH / r.height]; };
+  function hit(x, y) {
+    const R = Math.max(24, 24 * W / (cv.getBoundingClientRect().width || W)); let best = null, bd = 1e9;
+    crawlers.forEach(function (c) {
+      if (!c.alive) return;
+      const hx = c.x + Math.cos(c.a) * c.L * 0.35, hy = c.y + Math.sin(c.a) * c.L * 0.35, tx = c.x - Math.cos(c.a) * c.L * 0.5, ty = c.y - Math.sin(c.a) * c.L * 0.5;
+      const u = Math.max(0, Math.min(1, ((x - hx) * (tx - hx) + (y - hy) * (ty - hy)) / (c.L * c.L * 0.7225))), d = Math.hypot(x - (hx + (tx - hx) * u), y - (hy + (ty - hy) * u));
+      if (d < bd) { bd = d; best = c; }
+    });
+    return bd <= R ? best : null;
+  }
+  const words = c => ['COL', 'STR', 'GLO', 'CLW', 'GIL'].map(g => BRSF.traitWord(c.an, g)).join(' · ') + ' · ' + c.v.length + ' cm';
+  let tipT = 0; const holds = {};
+  function tip(c, p) { const el = $('#tip'), r = cv.getBoundingClientRect(); el.textContent = words(c); el.classList.remove('hidden'); el.style.left = Math.max(4, Math.min(r.width - 250, p[0] * r.width / W - 60)) + 'px'; el.style.top = Math.max(4, p[1] * r.height / HH - 64) + 'px'; clearTimeout(tipT); tipT = setTimeout(() => el.classList.add('hidden'), 2600); }
+  function tapHunt(c, p) {
+    if (!RUN || !RUN.go || RUN.done) return;
+    if (!c) { crawlers.forEach(function (o) { if (o.alive && o.w !== 'dive' && (o.moving || o.v.striped) && Math.hypot(o.x - p[0], o.y - p[1]) < MAP.scare && Math.random() < o.v.speed / 10) { o.alert = MAP.burstSec; o.a = Math.atan2(o.y - p[1], o.x - p[0]); } }); return; }
+    if (c.w === 'dive') { fx.push({ k: 'ring', x: p[0], y: p[1], t: 0 }); return; }
+    c.taps++;
+    if (H.dodges(S.setup, G(), c.slot, c.taps, c.v.speed)) { c.alert = MAP.burstSec; c.a = Math.atan2(c.y - p[1], c.x - p[0]) + (Math.random() - 0.5) * 0.8; c.st = 'crawl'; c.t = 2; RUN.bolts++; fx.push({ k: 'puff', x: p[0], y: p[1], t: 0 }); return; }
+    c.alive = false; c.pop = 0; RUN.caught.push(c.slot);
+    if (RUN.caught.length >= H.CATCH_CAP) endRound();
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); const p = at(e), c = hit(p[0], p[1]);
+    if (mode === 'hunt') return tapHunt(c, p);
+    if (!c) return;
+    if (mode === 'keep') holds[e.pointerId] = { c: c, t: setTimeout(function () { holds[e.pointerId].held = true; tip(c, p); }, 450) };
+    else tip(c, p);
+  });
+  const lift = function (e) { const h = holds[e.pointerId]; if (!h) return; clearTimeout(h.t); delete holds[e.pointerId]; if (e.type === 'pointerup' && !h.held && mode === 'keep') { if (h.c.kept || crawlers.filter(c => c.kept).length < H.KEEP) h.c.kept = !h.c.kept; render(); } };
+  cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+  ['gesturestart', 'gesturechange', 'dblclick', 'contextmenu', 'selectstart', 'touchmove'].forEach(function (ev) { box.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
+
+  /* ---------- a round ---------- */
+  function ready() { S.phase = 'ready'; crawlers.forEach(function (c) { c.x = 60 + Math.random() * (W - 120); c.y = 60 + Math.random() * (HH - 120); c.a = Math.random() * 6.283; c.w = ''; }); setHab(roundHab(G() + 1)); if (hab && hab.water) { const ws = waters(); crawlers.forEach(function (c) { if (!c.v.gills) return; const w = ws[Math.floor(Math.random() * ws.length)], a = Math.random() * 6.283, d = Math.random() * 0.6; c.x = w.x + Math.cos(a) * w.rx * d; c.y = w.y + Math.sin(a) * w.ry * d; c.w = 'dive'; c.t = Math.random() * 6; }); } setMode(S.setup.mode === 'keep' ? 'keep' : 'crawl'); render(); }
+  function startRound() {
+    S.phase = 'play'; setMode('hunt'); RUN = { go: false, left: S.roundSec, caught: [], bolts: 0, done: false }; render();
+    const big = $('#big'); let n = 3; big.classList.remove('hidden'); big.textContent = n;
+    const tick = function () { n--; if (n > 0) { big.textContent = n; setTimeout(tick, 600); } else { big.classList.add('hidden'); if (RUN) RUN.go = true; } };
+    setTimeout(tick, 600); box.scrollIntoView({ block: 'nearest' });
+  }
+  function endRound() { if (!RUN || RUN.done) return; RUN.done = true; RUN.go = false; RUN.used = Math.round(S.roundSec - Math.max(0, RUN.left)); setMode('crawl'); S.phase = 'caught'; render(); }
+  function breedNext() {
+    const m = S.setup.mode, pick = m === 'hunt' ? { caught: RUN.caught.slice() } : m === 'keep' ? { kept: crawlers.filter(c => c.kept).map(c => c.slot) } : {};
+    const r = H.nextGen(S.setup, cur(), S.gens.length, pick);
+    if (!r.ok) { S.say = r.oneSex ? 'Every animal left is ' + r.sex + '. A hollow with one sex cannot go on. ' + (m === 'keep' ? 'Change at least one keeper.' : 'Start again from the same hollow word.') : (r.why || ''); return render(); }
+    if (m === 'hunt') { S.catches.push(RUN.caught.length); S.secs.push(RUN.used); }
+    S.picks.push(pick); S.gens.push(r.animals); RUN = null; S.say = ''; openLoop();
+  }
+  function openLoop() { S.phase = 'loop'; S.gene = 'COL'; makeCrawlers(cur()); setHab(null); setMode('lineup'); lineUp('COL'); save(); render(); }
+
+  /* ---------- the data loop: line up, count, calculate, draw, check, predict ---------- */
+  const TOL = 0.0056;
+  function loopOf(gid, g) { const key = gid === 'COL' ? 'COL' : 'G2', a = S.loops[key]; if (!a[g]) a[g] = { step: 0, miss: 0, c: {}, p: '', q: '', drawn: false, laid: false, pmiss: 0, pred: null, shown: false }; return a[g]; }
+  function sqSVG(p, o) {
+    o = o || {}; const Sz = o.size || 210, pad = o.small ? 2 : 30, g = GENE[o.gene || 'COL'], rc = H.squareRects(p, Sz), fills = [g.fill[0], g.fill[1], g.fill[1], g.fill[2]], lab = ['p²', 'pq', 'pq', 'q²'];
+    let h = '<svg class="sq" data-p="' + p + '" viewBox="' + (-pad) + ' ' + (-pad) + ' ' + (Sz + pad + 2) + ' ' + (Sz + pad + 2) + '" width="' + (o.small ? 84 : Sz + pad) + '" role="img" aria-label="Gene pool square"><g>';
+    rc.forEach(function (r, i) { h += '<rect data-k="' + r.k + '" x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="' + fills[i] + '" stroke="#1d2925" stroke-width="1"/>'; if (!o.small && r.w > 26 && r.h > 18) h += '<text x="' + (r.x + r.w / 2) + '" y="' + (r.y + r.h / 2 + 5) + '" text-anchor="middle">' + lab[i] + '</text>'; });
+    if (o.p0 != null) { const z = o.p0 * Sz; h += '<path d="M' + z + ' 0V' + Sz + 'M0 ' + z + 'H' + Sz + '" stroke="#1d2925" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>'; }
+    if (o.over != null) { const z = o.over * Sz; h += '<path class="over" d="M' + z + ' 0V' + Sz + 'M0 ' + z + 'H' + Sz + '" stroke="#0b57d0" stroke-width="3" fill="none"/><rect x="0" y="0" width="' + Sz + '" height="' + Sz + '" fill="none" stroke="#0b57d0" stroke-width="3"/>'; }
+    if (!o.small) h += '<text class="ax" x="' + (p * Sz / 2) + '" y="-9" text-anchor="middle">p ' + g.a[0] + '</text><text class="ax" x="' + (p * Sz + (1 - p) * Sz / 2) + '" y="-9" text-anchor="middle">q ' + g.a[1] + '</text><text class="ax" x="-8" y="' + (p * Sz / 2 + 5) + '" text-anchor="end">p</text><text class="ax" x="-8" y="' + (p * Sz + (1 - p) * Sz / 2 + 5) + '" text-anchor="end">q</text>';
+    return h + '</g></svg>';
+  }
+  const truth = (gid, g) => { const c = H.counts(S.gens[g]); return { c: c, p: GENE[gid].pOf(c) }; };
+  function loopHTML() {
+    const g = G(), gid = S.gene, gn = GENE[gid], L = loopOf(gid, g), T = truth(gid, g), names = ['Line up and count', 'p and q', 'Square', 'Predict', 'On the record'];
+    const hasPredict = gid === 'COL' && !lastGen(), stepN = L.step >= 3 && !hasPredict ? 4 : L.step;
+    let h = '<div class="block"><ol class="steps">' + names.map((n, i) => (i === 3 && !hasPredict) ? '' : '<li class="' + (i < stepN ? 'done' : i === stepN ? 'now' : '') + '">' + n + '</li>').join('') + '</ol>';
+    const keyLine = S.key || (LEVEL === 'sol' && S.showPQ) ? '<p class="note small">' + (S.key ? 'Key' : 'Shown') + ': p = ' + f2(T.p) + ', q = ' + f2(1 - T.p) + '. Expected next: ' + f1(40 * T.p * T.p) + ', ' + f1(80 * T.p * (1 - T.p)) + ', ' + f1(40 * (1 - T.p) * (1 - T.p)) + '.</p>' : '';
+    const say = S.say ? '<p class="say hint" id="say">' + esc(S.say) + '</p>' : '<p class="say" id="say"></p>';
+    if (stepN === 0) {
+      const prev = gid === 'COL' && g > 0 && S.loops.COL[g - 1] && S.loops.COL[g - 1].pred;
+      h += '<h2>Generation ' + g + ' · ' + gn.name + ': count each group in the line-up</h2><p>The hollow stands in rows of ' + (W >= 900 ? 'ten' : 'five') + ', one group for each ' + (gid === 'COL' ? 'ember color' : 'form') + '. Press and hold an animal to read its traits. The counter counts; the recorder types the counts into the class table.</p><div class="row">' +
+        gn.groups.map(x => '<label>' + esc(x[1]) + '<input class="n" type="number" inputmode="numeric" min="0" max="40" id="c_' + x[0] + '" value="' + (L.c[x[0]] == null ? '' : L.c[x[0]]) + '"></label>').join('') + '<button class="go" data-act="count">Check the count</button>' + (L.miss >= 2 ? '<button class="ghost" data-act="showcount">Show me</button>' : '') + '</div>' + say +
+        (prev ? '<p class="note">Predicted for this generation from the last one: ' + prev.map(f1).join(' · ') + ' (red · orange · yellow). Set the count beside it once it is checked.</p>' : '');
+    } else if (stepN === 1 || stepN === 2) {
+      h += '<h2>' + (gid === 'COL' ? 'Two alleles in every animal: 40 animals carry 80' : 'Only the recessive form shows its genotype, so q comes from a square root') + '</h2><p>' + gn.ask + '</p><p class="small muted">Counted: ' + gn.groups.map(x => L.c[x[0]] + ' ' + x[1]).join(' · ') + '</p>' +
+        '<div class="row"><label>p (' + gn.a[0] + ')<input class="n" type="number" inputmode="decimal" step="0.01" min="0" max="1" id="in_p" value="' + L.p + '"></label><label>q (' + gn.a[1] + ')<input class="n" type="number" inputmode="decimal" step="0.01" min="0" max="1" id="in_q" value="' + L.q + '"></label>' +
+        '<button class="' + (L.drawn ? 'ghost' : 'go') + '" data-act="draw">Draw my square</button>' + (L.drawn ? '<button class="go" data-act="lay">Lay the hollow’s square over mine</button>' : '') + (L.miss >= 2 ? '<button class="ghost" data-act="showpq">Show me</button>' : '') + '</div>' + say +
+        (L.drawn ? '<h3>A square with sides p and q holds every pairing of two alleles</h3><div id="mysq">' + sqSVG(+L.p, { gene: gid, p0: g > 0 && S.loops[gid === 'COL' ? 'COL' : 'G2'][0] && S.loops[gid === 'COL' ? 'COL' : 'G2'][0].ok ? GENE[gid].pOf(H.counts(S.gens[0])) : null, over: L.laid ? T.p : null }) + '</div><p class="small muted">Dashed lines: generation 0. ' + (L.laid ? 'Blue lines: the hollow.' : '') + '</p>' : '');
+    } else if (stepN === 3) {
+      h += '<h2>If mating is random, the next 40 follow p², 2pq and q²</h2><p>Use p = ' + f2(+L.p) + ' and q = ' + f2(+L.q) + '. How many of the next 40 animals should be red, orange and yellow? One decimal place is enough. The next line-up is the test.</p><div id="mysq">' + sqSVG(T.p, { gene: gid }) + '</div><div class="row">' +
+        ['red', 'orange', 'yellow'].map(k => '<label>' + k + '<input class="n" type="number" inputmode="decimal" step="0.1" min="0" max="40" id="pr_' + k + '"></label>').join('') + '<button class="go" data-act="predict">Check the prediction</button>' + (L.pmiss >= 2 ? '<button class="ghost" data-act="showpred">Show me</button>' : '') + '</div>' + say;
+    } else {
+      const g2 = gene2(), done2 = S.loops.G2[g] && S.loops.G2[g].step >= 3, last = lastGen();
+      h += '<h2>Generation ' + g + ' is on the record</h2><p class="ok">' + gn.name + ': p = ' + f2(T.p) + ', q = ' + f2(1 - T.p) + (L.shown ? ' (shown)' : '') + '.</p>' + say + '<div class="btnrow">' +
+        (gid === 'COL' && !done2 ? '<button class="ghost" data-act="gene2">Second gene: ' + GENE[g2].name.toLowerCase() + ', by square root</button>' : '') +
+        '<button class="go" data-act="' + (last ? 'end' : 'ready') + '">' + (last ? 'See the whole record' : 'On to round ' + (g + 1)) + '</button></div>';
+    }
+    return h + keyLine + (LEVEL === 'sol' ? '<label class="sw small"><input type="checkbox" id="showpq"' + (S.showPQ ? ' checked' : '') + '> Show p and q</label>' : '') + '</div>';
+  }
+  function loopAct(act) {
+    const g = G(), gid = S.gene, gn = GENE[gid], L = loopOf(gid, g), T = truth(gid, g); S.say = '';
+    if (act === 'count' || act === 'showcount') {
+      if (act === 'showcount') { gn.groups.forEach(x => { L.c[x[0]] = T.c[x[0]]; }); L.shown = true; }
+      else gn.groups.forEach(x => { L.c[x[0]] = num('c_' + x[0]); });
+      const sum = gn.groups.reduce((t, x) => t + (L.c[x[0]] || 0), 0), good = gn.groups.every(x => L.c[x[0]] === T.c[x[0]]);
+      if (good) { L.step = 1; L.miss = 0; }
+      else { L.miss++; S.say = gn.groups.some(x => isNaN(L.c[x[0]])) ? 'Each group needs a count.' : sum !== T.c.n ? 'Forty animals stand in the line-up. These counts add to ' + sum + '.' : 'The counts add to 40, and one group holds a different number. Count the rows again, group by group.'; }
+    } else if (act === 'draw' || act === 'showpq') {
+      if (act === 'showpq') { L.p = f2(T.p); L.q = f2(1 - T.p); L.shown = true; S.say = gn.show(T.c); }
+      else { L.p = $('#in_p').value.trim(); L.q = $('#in_q').value.trim(); }
+      const p = +L.p, q = +L.q; L.laid = false;
+      if (L.p === '' || L.q === '' || !(p >= 0 && p <= 1 && q >= 0 && q <= 1)) { L.drawn = false; S.say = 'p and q are each a share between 0 and 1.'; }
+      else if (Math.abs(p + q - 1) > 0.011) { L.drawn = false; S.say = gn.a[0] + ' and ' + gn.a[1] + ' are the only two alleles of this gene, so p + q = 1.'; }
+      else { L.drawn = true; L.step = 2; }
+    } else if (act === 'lay') {
+      L.laid = true;
+      if (Math.abs(+L.p - T.p) <= TOL) { L.ok = true; L.miss = 0; L.step = 3; S.say = ''; if (gid !== 'COL' || lastGen()) L.step = 4; }
+      else { L.miss++; L.step = 1; S.say = 'The blue lines sit ' + (+L.p > T.p ? 'inside' : 'outside') + ' this square’s p, so the hollow holds ' + (+L.p > T.p ? 'fewer ' : 'more ') + gn.a[0] + ' alleles than that. ' + gn.hint; }
+    } else if (act === 'predict' || act === 'showpred') {
+      const p = T.p, want = [40 * p * p, 80 * p * (1 - p), 40 * (1 - p) * (1 - p)], got = act === 'showpred' ? want : ['red', 'orange', 'yellow'].map(k => num('pr_' + k));
+      if (got.every((x, i) => Math.abs(x - want[i]) <= 0.6)) { L.pred = got; L.step = 4; if (act === 'showpred') { L.shown = true; S.say = '40 × p × p = ' + f1(want[0]) + ', 80 × p × q = ' + f1(want[1]) + ', 40 × q × q = ' + f1(want[2]) + '.'; } }
+      else { L.pmiss++; S.say = got.some(isNaN) ? 'Each color needs a number.' : Math.abs(got[0] + got[1] + got[2] - 40) > 1 ? 'The three numbers should add to 40 animals. Red is 40 × p × p.' : 'p × p is the chance that both of an animal’s alleles are R, and q × q that both are Y. Orange can be made two ways, so it is 2 × p × q. Multiply each by 40.'; }
+    } else if (act === 'gene2') { S.gene = gene2(); lineUp(S.gene); }
+    else if (act === 'ready') { S.gene = 'COL'; save(); return ready(); }
+    else if (act === 'end') { S.phase = 'end'; setMode('lineup'); lineUp('COL'); }
+    if (L.step === 4 && S.gene !== 'COL' && act === 'lay') { S.gene = 'COL'; lineUp('COL'); S.say = GENE[gid].name + ' is on the record: q = ' + f2(1 - T.p) + ' by square root.'; }
+    save(); render();
+  }
+
+  /* ---------- the record: squares, the behavior strip, the counts, the line ---------- */
+  const doneGens = () => S.gens.map((x, g) => g).filter(g => S.loops.COL[g] && S.loops.COL[g].step >= 3);
+  function recordHTML(full) {
+    const dg = full ? S.gens.map((x, g) => g) : doneGens(); if (!dg.length) return '';
+    const water = gene2() === 'GIL', p0 = GENE.COL.pOf(H.counts(S.gens[0]));
+    let h = '<div class="block"><h3>The gene pool square, generation by generation</h3><div class="sqrow">' + dg.map(g => '<figure>' + sqSVG(truth('COL', g).p, { small: true, size: 80, p0: g ? p0 : null }) + '<figcaption>gen ' + g + '</figcaption></figure>').join('') + '</div>';
+    if (S.setup.mode === 'hunt') { const g2 = gene2(), d2 = dg.filter(g => full || (S.loops.G2[g] && S.loops.G2[g].step >= 3)); if (d2.length) h += '<h3>' + GENE[g2].name + ', from the square root of the ' + GENE[g2].groups[1][1] + ' share</h3><div class="sqrow" id="sq2">' + d2.map(g => '<figure>' + sqSVG(truth(g2, g).p, { small: true, size: 80, gene: g2 }) + '<figcaption>gen ' + g + '</figcaption></figure>').join('') + '</div><p class="small muted">An estimate: it is exact only while the hollow is in Hardy-Weinberg proportions.</p>'; }
+    h += '<h3>Behavior follows the genes</h3><div class="scroll"><table class="tbl" id="strip"><thead><tr><th>Generation</th><th>Mean land speed (of 10)</th><th>Lead-backed, still at rest</th><th>Glowing</th></tr></thead><tbody>' +
+      dg.map(function (g) { const s = H.strip(S.gens[g]); return '<tr><td>' + g + '</td><td><span class="barcell">' + f1(s.speed) + '<i style="width:' + Math.round(s.speed * 8) + 'px"></i></span></td><td><span class="barcell">' + Math.round(s.frozen * 100) + '%<i style="width:' + Math.round(s.frozen * 80) + 'px"></i></span></td><td><span class="barcell">' + Math.round(s.glowing * 100) + '%<i style="width:' + Math.round(s.glowing * 80) + 'px"></i></span></td></tr>'; }).join('') + '</tbody></table></div>';
+    h += '<h3>Counts for the lab tables</h3><p class="small muted">Model data from the hollow, not field measurements. ' + (S.setup.mode === 'hunt' ? 'Lab 10: these fill the prey tables, one row a generation.' : 'Lab 11: these fill the predicted and observed tables.') + '</p><div class="scroll"><table class="tbl" id="counts"><thead><tr><th>Generation</th><th>Red</th><th>Orange</th><th>Yellow</th><th>Striped</th><th>Lead-backed</th>' + (water ? '<th>Gills kept</th>' : '') + (S.setup.mode === 'hunt' ? '<th>Caught</th><th>Seconds</th>' : '') + '<th>Predicted R · O · Y</th></tr></thead><tbody>' +
+      dg.map(function (g) { const c = H.counts(S.gens[g]), pr = g > 0 && S.loops.COL[g - 1] && S.loops.COL[g - 1].pred; return '<tr><td>' + g + '</td><td>' + c.red + '</td><td>' + c.orange + '</td><td>' + c.yellow + '</td><td>' + c.striped + '</td><td>' + c.lead + '</td>' + (water ? '<td>' + c.gills + '</td>' : '') + (S.setup.mode === 'hunt' ? '<td>' + (g ? S.catches[g - 1] : '') + '</td><td>' + (g ? S.secs[g - 1] : '') + '</td>' : '') + '<td>' + (pr ? pr.map(f1).join(' · ') : '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    return h;
+  }
+  const ASK = {
+    hunt: { q: 'Before the first hunt: after six rounds on this background, the hollow’s mix of ember colors and back stripes will be', o: ['the same as it started, because the hunters catch at random', 'different, in the direction of whatever hid best', 'different, but in no direction anyone could have called'] },
+    keep: { q: 'Before the first choice: after five generations of this table keeping 20 of 40, p for the R allele will be', o: ['higher than it started', 'close to where it started', 'lower than it started'] },
+    off: { q: 'Before generation 1: with nobody choosing, p for the R allele after five generations will be', o: ['exactly where it started', 'near where it started, a little up or down', 'far from where it started'] }
+  };
+  const TALK = {
+    hunt: 'Table talk: which animals were hardest to catch in the last round, and was that their color, their stripe or their speed? Find one trait in the behavior table that changed although nobody aimed at it.',
+    keep: 'Table talk: did the table agree on what to keep? Say what the table’s taste did to p, and whether an orange-loving table could ever make every animal orange.',
+    off: 'Table talk: nobody chose, and p still moved. Compare with another table that used the same hollow word. Did p move the same way there?'
+  };
+  const CLOSE = {
+    hunt: 'On paper, one sentence: what happened to the hollow, using allele frequency, natural selection and the name of the background.',
+    keep: 'On paper, one sentence: what the table’s choices did, using allele frequency, selection and heterozygote.',
+    off: 'On paper, one sentence: why p changed, using allele frequency, genetic drift and population size.'
+  };
+  function endHTML() {
+    const m = S.setup.mode, line = H.resultLine(S.setup, S.gens, S.catches), p0 = truth('COL', 0).p, p1 = truth('COL', G()).p;
+    return recordHTML(true) + '<div class="block"><h2>From ' + f2(p0) + ' to ' + f2(p1) + ': what moved p</h2><p class="note">' + (S.ask == null ? '' : 'The table’s call before the start: “' + esc(ASK[m].o[S.ask]) + '.” Set it beside the squares. ') + '</p><p>' + TALK[m] + '</p><p>' + CLOSE[m] + '</p></div>' +
+      '<div class="block"><h3>Hollow model row for the class table</h3><p class="small muted">One line, no names: period, table, setting, habitat code, the counts each generation (R red, O orange, Y yellow, L lead-backed), the catches, and a check.</p><div class="line" id="line">' + esc(line) + '</div><div class="btnrow"><button data-act="copy">Copy the line</button><button data-act="share">Save the squares as a picture</button><button class="ghost" data-act="again">Start a new hollow</button></div><p class="say small" id="say">' + esc(S.say) + '</p><div id="pic"></div></div>';
+  }
+  function squaresPNG() {
+    const gens = S.gens.map((x, g) => g), n = gens.length, cell = 150, pad = 24, c = document.createElement('canvas'); c.width = pad * 2 + n * (cell + 14); c.height = cell + 120;
+    const g = c.getContext('2d'); g.fillStyle = '#fbfaf2'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#1d2925'; g.font = '700 22px Verdana, sans-serif';
+    g.fillText('Salamander Hollow · ' + S.setup.period + ' table ' + S.setup.table + ' · ' + H.MODE_WORD[S.setup.mode] + (S.setup.code ? ' ' + S.setup.code : ''), pad, 34); g.font = '15px Verdana, sans-serif'; g.fillText('Ember color: p² red, 2pq orange, q² yellow. Model data.', pad, 58);
+    gens.forEach(function (gen, i) { const p = truth('COL', gen).p, x0 = pad + i * (cell + 14), y0 = 74, f = [EMBER.red, EMBER.orange, EMBER.orange, EMBER.yellow]; H.squareRects(p, cell).forEach(function (r, j) { g.fillStyle = f[j]; g.fillRect(x0 + r.x, y0 + r.y, r.w, r.h); g.strokeStyle = '#1d2925'; g.strokeRect(x0 + r.x, y0 + r.y, r.w, r.h); }); g.fillStyle = '#1d2925'; g.fillText('gen ' + gen + '  p ' + f2(p), x0, y0 + cell + 22); });
+    return c;
+  }
+  function share() {
+    const c = squaresPNG(), name = 'salamander-hollow-squares.png';
+    const fallback = function () { $('#pic').innerHTML = '<img alt="The gene pool squares" style="max-width:100%;border:1.5px solid var(--rule)" src="' + c.toDataURL('image/png') + '"><p class="small">Press and hold the picture, then choose Save to Photos.</p>'; };
+    c.toBlob(function (b) { try { const f = new File([b], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(fallback); } catch (e) { /* fall through */ } fallback(); }, 'image/png');
+  }
+
+  /* ---------- setup, and the teacher's part ---------- */
+  const opt = (v, t, sel) => '<option value="' + v + '"' + (sel ? ' selected' : '') + '>' + esc(t) + '</option>';
+  function setupHTML() {
+    let h = '<div class="block"><h2>Forty salamanders, one gene pool</h2><p>Every iPad that types the same hollow word starts with the same 40 animals. What happens to them after that depends on the table. No names go in: a period and a table number.</p><div class="grid">' +
+      '<label>Hollow word<input type="text" id="word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24"></label>' +
+      '<label>Period<select id="period">' + BRS.PERIODS.map(p => opt(p, p)).join('') + '</select></label>' +
+      '<label>Table<select id="table">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => opt(n, 'Table ' + n)).join('') + opt(0, 'Solo, one player') + '</select></label>' +
+      '<label>Students at the table<select id="seats">' + opt(4, '4') + opt(3, '3') + opt(2, '2') + '</select></label>' +
+      '<label>What the table does<select id="mode">' + opt('hunt', 'Hunt: catch them on a background') + opt('keep', 'Keepers: keep 20 of 40') + opt('off', 'Hands off: nobody chooses') + '</select></label>' +
+      '<label id="codelab">Habitat code, from the board<input type="text" id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="7" placeholder="BW3-7Q"></label>' +
+      '<label id="hablab" class="hidden">Background, solo practice<select id="hab">' + H.HAB_IDS.map(k => opt(k, H.HAB[k].name)).join('') + '</select></label></div>' +
+      '<p class="say hint' + (S.say ? '' : ' hidden') + '" id="say">' + esc(S.say) + '</p><div class="btnrow"><button class="go" data-act="start">Open the hollow</button>' + (saved() ? '<button class="ghost" data-act="resume">Pick up this iPad’s last hollow</button>' : '') + '</div></div>';
+    if (TEACHER) h += '<div class="block" id="teacher"><h2>Teacher: the environment is set from the board</h2><p>Type the period’s hollow word. A table can hunt only on the background its code names, and a code made for one hollow word opens no other. A flip code changes the background on every iPad after the stated round.</p><div class="grid"><label>Hollow word<input type="text" id="tword" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"></label>' +
+      '<label>Start site<select id="tsite">' + BRS.SITES.map(s => opt(s.id, s.pop + ' (' + s.id + ')', s.id === S.site)).join('') + '</select></label><label>Seconds a round<select id="tsec">' + opt(20, '20', S.roundSec === 20) + opt(15, '15', S.roundSec === 15) + '</select></label>' +
+      '<label>Level<select id="tlevel">' + opt('de', 'DE Biology', LEVEL === 'de') + opt('sol', 'SOL Bio', LEVEL === 'sol') + '</select></label></div><label class="sw"><input type="checkbox" id="tkey"' + (S.key ? ' checked' : '') + '> Show the key (p, q and expected counts) on this iPad</label><div id="tcodes"></div></div>';
+    return h;
+  }
+  function teacherCodes() {
+    const w = H.normWord($('#tword').value), el = $('#tcodes'); if (!w) { el.innerHTML = ''; return; }
+    const row = (name, a, b, k) => '<tr><td>' + esc(name) + '</td><td class="codebig">' + H.habCode(w, a, b, k) + '</td></tr>';
+    el.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr><th>Background</th><th>Code</th></tr></thead><tbody>' + H.HAB_IDS.map(k => row(H.HAB[k].name, k, k, 0)).join('') + row('Black for 3 rounds, then White', 'B', 'W', 3) + row('White for 3 rounds, then Black', 'W', 'B', 3) + row('Dark leaf litter for 3 rounds, then pale talus', 'D', 'P', 3) + '</tbody></table></div><p class="small muted">A room of six: dark leaf litter, pale lichen talus and autumn leaves, two tables each.</p>';
+  }
+  function start() {
+    const word = $('#word').value, mode = $('#mode').value, table = +$('#table').value, solo = table === 0;
+    const setup = { word: H.normWord(word), site: S.site, mode: mode, period: $('#period').value, table: table, solo: solo, seats: +$('#seats').value, code: '', hc: null };
+    const fail = function (m) { const e = $('#say'); e.textContent = m; e.classList.remove('hidden'); };
+    const st = H.startHollow(word, S.site); if (!st.ok) return fail(st.why);
+    if (mode === 'hunt') {
+      const hc = solo && !$('#code').value.trim() ? H.readHabCode(word, H.habCode(word, $('#hab').value, $('#hab').value, 0)) : H.readHabCode(word, $('#code').value);
+      if (!hc.ok) return fail(hc.why);
+      setup.hc = hc; setup.code = hc.code;
+    }
+    Object.assign(S, { setup: setup, gens: [st.animals], picks: [], catches: [], secs: [], loops: { COL: [], G2: [] }, ask: null, say: '', phase: 'ask' });
+    $('#stage').classList.remove('hidden'); fit(); makeCrawlers(cur()); setHab(roundHab(1)); setMode('crawl'); render();
+  }
+  function roles() { const n = S.setup.seats, r = G(), s = 'ABCD'; return S.setup.solo ? '' : '<p class="note">Roles for round ' + (r + 1) + ': ' + (S.setup.mode === 'hunt' ? 'every seat hunts. ' : S.setup.mode === 'keep' ? 'every seat has a say. ' : '') + 'Counter: seat ' + s[r % n] + '. Recorder: seat ' + s[(r + 1) % n] + '. Square reader: seat ' + s[(r + 2) % n] + '.</p>'; }
+  function playHTML() {
+    const m = S.setup.mode, r = G() + 1, hb = roundHab(r), flip = S.setup.hc && S.setup.hc.flipAfter && r === S.setup.hc.flipAfter + 1;
+    const say = S.say ? '<p class="say hint">' + esc(S.say) + '</p>' : '';
+    if (S.phase === 'play') return '<div class="block"><h2>Round ' + r + ': ' + S.roundSec + ' seconds, at most ' + H.CATCH_CAP + ' catches</h2><p>A tap on an animal catches it, unless it bolts. The fast ones bolt most. An animal under water cannot be caught.</p></div>';
+    if (S.phase === 'caught') return '<div class="block"><h2>Round ' + r + ': ' + RUN.caught.length + ' caught in ' + RUN.used + ' seconds, ' + RUN.bolts + ' bolted</h2><p>The ' + (40 - RUN.caught.length) + ' animals still in the hollow are the parents of the next 40. Each new animal has a mother and a father drawn at random from them.</p>' + say + '<div class="btnrow"><button class="go" data-act="breed">Breed the survivors</button></div></div>';
+    if (m === 'hunt') return '<div class="block"><h2>Round ' + r + ' of ' + ROUNDS.hunt + ' on ' + hb.name.toLowerCase() + ': what shows gets caught</h2>' + (flip ? '<p class="note"><b>The background has changed to ' + esc(hb.name) + '.</b></p>' : '') + '<p>Watch the hollow first. Striped tails keep moving; lead-backed animals press flat and hold still; long animals crawl slower; ' + (hb.night ? 'a glow shows at night' : hb.water ? 'gilled animals slip under the water' : 'by day no glow shows') + '.</p>' + roles() + say + '<div class="btnrow"><button class="go" data-act="round">Start the ' + S.roundSec + ' seconds</button></div></div>';
+    if (m === 'keep') { const k = crawlers.filter(c => c.kept).length; return '<div class="block"><h2>Round ' + r + ' of ' + ROUNDS.keep + ': the 20 the table keeps are the only parents</h2><p>Tap an animal to keep it, and tap again to let it go. Press and hold to read its traits. The table decides what is worth keeping, and need not say why.</p>' + roles() + say + '<div class="btnrow"><button class="' + (k === H.KEEP ? 'go' : '') + '" data-act="breed"' + (k === H.KEEP ? '' : ' disabled') + '>Breed these ' + H.KEEP + ' (kept ' + k + ')</button></div></div>'; }
+    return '<div class="block"><h2>Generation ' + r + ' of ' + ROUNDS.off + ': all 40 are parents, and nobody chooses</h2><p>Each new animal has a mother and a father drawn at random from the 40. Nothing is caught and nothing is kept.</p>' + roles() + say + '<div class="btnrow"><button class="go" data-act="breed">Let all 40 breed</button></div></div>';
+  }
+  function askHTML() { const a = ASK[S.setup.mode]; return '<div class="block"><h2>Call it before the hollow changes</h2><p>' + a.q + ':</p><div class="btnrow">' + a.o.map((o, i) => '<button class="ghost" data-act="ask" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div><p class="small muted">The call is kept beside the squares at the end. Any of the three is a fair call now.</p></div>'; }
+
+  /* ---------- this tab only ---------- */
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ v: 1, setup: S.setup, picks: S.picks, catches: S.catches, secs: S.secs, loops: S.loops, ask: S.ask, roundSec: S.roundSec })); } catch (e) { /* private mode: the game still runs */ } }
+  function saved() { try { const o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return o && o.v === 1 && o.setup ? o : null; } catch (e) { return null; } }
+  function resume() {
+    const o = saved(); if (!o) return; const r = H.play(o.setup, o.picks); if (!r.ok) { S.say = 'That hollow could not be brought back.'; return render(); }
+    Object.assign(S, { setup: o.setup, gens: r.gens, picks: o.picks, catches: o.catches, secs: o.secs, loops: o.loops, ask: o.ask, roundSec: o.roundSec || 20, site: o.setup.site, say: '' });
+    $('#stage').classList.remove('hidden'); fit(); openLoop();
+  }
+
+  /* ---------- drawing the page ---------- */
+  function render() {
+    const ph = S.phase, P = $('#panel');
+    $('#chips').innerHTML = '<span class="chip now">' + (LEVEL === 'sol' ? 'SOL Bio' : 'DE Biology') + '</span>' + (S.setup && ph !== 'setup' ? '<span class="chip">' + esc(S.setup.period) + (S.setup.solo ? ' · solo' : ' · table ' + S.setup.table) + '</span><span class="chip">' + { hunt: 'Hunt', keep: 'Keepers', off: 'Hands off' }[S.setup.mode] + (S.setup.code ? ' ' + S.setup.code : '') + '</span>' : '') + (TEACHER ? '<span class="chip">teacher</span>' : '');
+    $('#toolsay').textContent = mode === 'keep' ? 'Tap to keep. Press and hold to read an animal.' : 'Press and hold an animal to read its traits.';
+    if (ph === 'setup') { P.innerHTML = setupHTML(); const sync = function () { const solo = $('#table').value === '0', hunt = $('#mode').value === 'hunt'; $('#codelab').classList.toggle('hidden', !hunt || solo); $('#hablab').classList.toggle('hidden', !hunt || !solo); }; $('#table').onchange = sync; $('#mode').onchange = sync; sync(); if (TEACHER) { $('#tword').oninput = teacherCodes; $('#tsite').onchange = e => { S.site = e.target.value; }; $('#tsec').onchange = e => { S.roundSec = +e.target.value; }; $('#tlevel').onchange = e => { LEVEL = e.target.value; render(); }; $('#tkey').onchange = e => { S.key = e.target.checked; }; } return; }
+    P.innerHTML = (ph === 'ask' ? askHTML() : ph === 'loop' ? loopHTML() + recordHTML(false) : ph === 'end' ? endHTML() : playHTML() + recordHTML(false));
+    const sp = $('#showpq'); if (sp) sp.onchange = e => { S.showPQ = e.target.checked; render(); };
+  }
+  $('#panel').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const act = b.getAttribute('data-act');
+    if (act === 'start') return start();
+    if (act === 'resume') return resume();
+    if (act === 'ask') { S.ask = +b.getAttribute('data-i'); return openLoop(); }
+    if (act === 'round') return startRound();
+    if (act === 'breed') return breedNext();
+    if (act === 'copy') { const t = $('#line').textContent; const done = () => { $('#say').textContent = 'Copied. Paste it into one cell of the class table.'; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => { $('#say').textContent = 'Press and hold the line to copy it.'; }); else $('#say').textContent = 'Press and hold the line to copy it.'; return; }
+    if (act === 'share') return share();
+    if (act === 'again') { try { sessionStorage.removeItem(KEY); } catch (z) { /* ignore */ } S.phase = 'setup'; S.setup = null; S.say = ''; RUN = null; $('#stage').classList.add('hidden'); $('#tools').classList.add('hidden'); return render(); }
+    loopAct(act);
+  });
+  $('#panel').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { const go = $('#panel button.go'); if (go) go.click(); } });
+  window.addEventListener('resize', function () { if (S.setup) fit(); });
+  window.__brsh = { S: S, H: H, GENE: GENE, crawlers: () => crawlers, mode: () => mode, hab: () => hab, run: () => RUN, fps: () => fps.v, size: () => [W, HH], truth: truth, loopOf: loopOf, sqSVG: sqSVG, hit: hit, endRound: endRound, level: () => LEVEL, squaresPNG: squaresPNG };
+  render(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
