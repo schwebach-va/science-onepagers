@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/leaf-bench.html">
+<meta name="description" content="Leaf Bench: breathe CO&#8322; into bromothymol blue, set up Elodea tubes under a lamp, then run a leaf extract through a spectrophotometer from 400 to 750 nm and graph its absorption spectrum. The virtual lab for DE Biology Lab 7b, Photosynthesis.">
+<meta name="author" content="J. R. Schwebach">
+<meta name="copyright" content="Copyright 2026 J. R. Schwebach. Licensed CC BY-NC 4.0. All graphics are drawn in code from scratch.">
+<title>Leaf Bench: CO&#8322; in a tube, light through a leaf | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--shell:#D2CCC0;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#3F7A55;--solid-soft:#E2EDE6;
+  --gold-soft:#FBF0DA;--gold-ink:#7A5212;--next:#B8E600;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:54rem;margin:0 auto;padding:.8rem 1rem 3rem}
+html.proj body{font-size:24px}
+html.proj .wrap{max-width:none}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.12;letter-spacing:-0.015em;margin:0}
+h2{font-family:var(--sans);font-weight:700;font-size:1.3rem;letter-spacing:-0.01em;margin:.2rem 0 .4rem}
+h3{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:.7rem 0 .3rem}
+p{margin:0 0 .7rem}
+a{color:var(--bond)}
+.fine{font-size:.86rem;color:var(--ink-soft);line-height:1.45}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .6rem}
+.sop-back{display:inline-block;margin:0 .9rem .1rem 0;font-family:var(--sans);font-size:.86rem;font-weight:600;color:var(--bond);text-decoration:none}
+.sop-eyebrow{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .15rem}
+.seg{display:inline-flex;border:1.5px solid var(--shell);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;font-family:var(--sans);font-size:.84rem;font-weight:700;padding:.5rem .75rem;min-height:44px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:#fff}
+.secbar{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:0 0 .7rem}
+.secbar a,.secbar span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:.3rem .25rem;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.86rem;font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none}
+.secbar a[aria-current="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.secbar span{color:var(--ink-soft);background:none;border-style:dashed;font-weight:600}
+.secbar small{font-weight:500;font-size:.72rem}
+.panel{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:.8rem .9rem 1rem}
+.stepline{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-family:var(--sans);margin-bottom:.4rem}
+.chip{font-size:.8rem;font-weight:700;padding:.2rem .55rem;border-radius:4px;background:var(--bond-soft);color:var(--bond);white-space:nowrap}
+.dots{display:inline-flex;gap:5px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--shell)}
+.dots i.on{background:var(--bond)}
+.say{font-family:var(--sans);font-weight:600;font-size:1.16rem;line-height:1.35;margin:0 0 .55rem;max-width:46rem}
+.say b{color:var(--bond)}
+.say.sm{font-size:1rem;font-weight:500}
+.stage{border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.stage svg{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto}
+html.proj .stage svg{max-height:62vh}
+.stage.wide{overflow-x:auto}
+.stage.wide svg{min-width:560px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.duo .stage{min-width:0}
+.ptitle{font-family:var(--sans);font-size:.86rem;font-weight:700;color:var(--ink-soft);padding:.3rem .55rem .1rem;margin:0}
+.fb{font-family:var(--sans);font-size:1.02rem;min-height:1.5rem;margin:.55rem 0 .2rem;line-height:1.4}
+.fb.ok{color:var(--solid)}
+.fb.no{color:var(--flag)}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;align-items:center}
+.btn{font-family:var(--sans);font-weight:700;font-size:1.02rem;min-height:52px;padding:.55rem 1.05rem;border-radius:8px;border:1.5px solid var(--shell);background:var(--card);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.act{background:var(--bond);border-color:var(--bond);color:#fff}
+.btn.act:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+.btn[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.btn.go{margin-left:auto;background:var(--next);border-color:#8FB300;color:#1D1A15;padding:.55rem 1.4rem}
+.btn.go:disabled{background:var(--rule);border-color:var(--rule);color:var(--ink-soft);cursor:default}
+@keyframes ecpulse{from{box-shadow:0 0 0 0 rgba(184,230,0,.95)}to{box-shadow:0 0 0 9px rgba(184,230,0,0)}}
+.btn.nextup:not(:disabled){animation:ecpulse 1.1s ease-out infinite;outline:3px solid var(--next);outline-offset:1px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.choices.one{grid-template-columns:1fr}
+.choice{display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:.5rem .75rem;border-radius:8px;border:2px solid var(--shell);background:var(--card);font-family:var(--sans);font-weight:600;font-size:1.05rem;line-height:1.25}
+.choices.one .choice{justify-content:flex-start;text-align:left}
+.choice.pick{border-color:var(--bond);background:var(--bond-soft)}
+.choice.right{border-color:var(--solid);background:var(--solid-soft)}
+.choice.wrong{border-color:var(--flag);background:var(--flag-soft);opacity:.75}
+.choice:disabled{cursor:default;color:inherit}
+.talk{border-left:5px solid var(--gold-ink);background:var(--gold-soft);padding:.5rem .7rem;border-radius:0 6px 6px 0;font-family:var(--sans);font-weight:600;margin:.6rem 0 .2rem}
+.note{border-left:5px solid var(--bond);background:var(--bond-soft);padding:.5rem .7rem;border-radius:0 6px 6px 0;font-size:.98rem;margin:.6rem 0 .2rem}
+.slider{width:100%;margin:.2rem 0 .1rem;accent-color:var(--bond);height:40px}
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem 1rem;margin-top:.5rem;font-family:var(--sans)}
+.ctl label{display:block;font-size:.92rem;font-weight:700}
+.ctl label span{font-weight:500;color:var(--ink-soft)}
+.stopsb{display:grid;gap:.3rem;margin:.1rem 0 .55rem}
+.stopsb button{min-height:48px;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.86rem;font-weight:700;line-height:1.1;color:var(--ink-soft);padding:.2rem .15rem}
+.stopsb button[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.stopsb button.nextup{outline:3px solid var(--next);outline-offset:1px;animation:ecpulse 1.1s ease-out infinite}
+.cap{font-family:var(--sans);font-size:1rem;font-weight:500;line-height:1.35;min-height:1.4rem;margin:.5rem 0 0}
+.ten{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:.5rem 0 0}
+.ten svg{width:30px;height:30px;flex:none}
+.pools{display:grid;gap:.3rem;margin:.6rem 0 0;font-family:var(--sans)}
+.pools.few{max-width:24rem}
+.pools.few .col{height:90px}
+.pool{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.pool .col{width:100%;height:120px;display:flex;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.pool .bar{width:100%;background:var(--bond);border-radius:4px 4px 0 0;transition:height .5s ease;min-height:2px}
+.pool.first .bar{background:#E8890C}
+.pool.last .bar{background:var(--gold-ink)}
+.pool b{font-size:.86rem;line-height:1.15;text-align:center;margin-top:.25rem;overflow-wrap:anywhere}
+.pool small{font-size:.86rem;color:var(--ink-soft)}
+.dtab{border-collapse:collapse;font-family:var(--sans);font-size:1rem;margin:.3rem 0;width:100%;max-width:26rem}
+.dtab th,.dtab td{border:1.5px solid var(--rule);padding:.3rem .5rem;text-align:center}
+.dtab th{background:var(--paper)}
+.links{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.45rem}
+.links li{border:1.5px solid var(--rule);border-radius:6px;padding:.45rem .6rem;font-size:.98rem;line-height:1.4}
+.links b{font-family:var(--sans)}
+.links .rc{font-family:var(--sans);font-size:.86rem;white-space:nowrap}
+.hist{margin:.3rem 0 0;padding-left:1.1rem;font-size:.98rem}
+.hist li{margin-bottom:.2rem}
+.sop-foot{margin-top:1.6rem;padding-top:.7rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.8rem;line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+#teacher{margin-top:1rem;background:var(--gold-soft);border:1.5px solid var(--gold-ink);border-radius:8px;padding:.8rem .9rem;font-size:.95rem}
+#teacher h2{margin-top:0}
+#teacher li{margin-bottom:.3rem}
+@media (max-width:700px){.duo{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.ctl{grid-template-columns:1fr}.secbar{grid-template-columns:repeat(3,1fr)}.secbar a,.secbar span{font-size:.8rem}.pool b{font-size:.74rem}.pool .col{height:90px}}
+html.proj .say{font-size:1.5rem}
+
+.stage canvas{max-height:60vh;object-fit:contain}
+.seg{flex-wrap:wrap}
+@media (max-width:700px){.stopsb{grid-template-columns:repeat(2,1fr)!important}}
+
+/* Leaf Bench */
+.secbar{grid-template-columns:repeat(4,1fr)}
+@media (max-width:700px){.secbar{grid-template-columns:repeat(2,1fr)}}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin:0 0 .6rem;font-family:var(--sans)}
+.key div{display:flex;gap:.45rem;align-items:center;border:1.5px solid var(--rule);border-radius:6px;padding:.3rem .45rem;font-size:.86rem;line-height:1.2;background:var(--card)}
+.key i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink)}
+.key b{display:block}
+@media (max-width:700px){.key{grid-template-columns:1fr}}
+.rack{display:grid;gap:.4rem;margin:.2rem 0 0;font-family:var(--sans)}
+.tube{border:1.5px solid var(--rule);border-radius:6px;padding:.35rem .3rem .45rem;text-align:center;background:#fff;min-width:0}
+.tube svg{display:block;margin:0 auto;width:64px;height:150px}
+.tube b{display:block;font-size:.95rem}
+.tube span{display:block;font-size:.86rem;line-height:1.2;color:var(--ink-soft);overflow-wrap:anywhere}
+.tube .cw{display:inline-block;margin-top:.25rem;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:.05rem .35rem;background:var(--paper)}
+.tube .mini{display:grid;gap:.25rem;margin-top:.35rem}
+.tube .mini button{min-height:44px;border:1.5px solid var(--shell);border-radius:6px;background:var(--card);font-family:var(--sans);font-size:.86rem;font-weight:700;line-height:1.1;padding:.2rem .15rem;color:var(--ink-soft)}
+.tube .mini button[aria-pressed="true"]{border-color:var(--bond);background:var(--bond-soft);color:var(--bond)}
+.lampbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-family:var(--sans);font-weight:700;font-size:.95rem;border:1.5px solid var(--rule);border-radius:6px;padding:.35rem .6rem;margin:.5rem 0 .4rem;background:var(--paper)}
+.lampbar.on{background:#FFF6CF;border-color:#C9A227}
+.lampbar svg{flex:none}
+.hyp{width:100%;min-height:4.6rem;font:inherit;font-size:1rem;padding:.5rem .6rem;border:2px solid var(--shell);border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+.hyp:focus{outline:3px solid var(--bond-soft);border-color:var(--bond)}
+.lbl{font-family:var(--sans);font-weight:700;font-size:.95rem;margin:.7rem 0 .25rem;display:block}
+.dtab{max-width:none}
+.dtab td,.dtab th{font-size:.95rem}
+.dtab td.v{font-variant-numeric:tabular-nums;font-weight:700}
+.dtab td.now{background:var(--gold-soft)}
+.t2{table-layout:fixed}
+.lcd{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .8rem;background:#1D1A15;color:#D9F2C4;border-radius:8px;padding:.55rem .8rem;font-family:var(--sans);margin:.1rem 0 .45rem}
+.lcd small{display:block;font-size:.8rem;font-weight:600;color:#A9B8A0;letter-spacing:.04em;text-transform:uppercase}
+.lcd b{font-size:1.5rem;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.lcd p{grid-column:1/-1;margin:0;font-size:.9rem;color:#D9F2C4;min-height:1.3em}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.5rem 0 0}
+.keys .btn{justify-content:center;text-align:center;padding:.4rem .3rem;font-size:.95rem;line-height:1.15}
+@media (max-width:700px){.keys{grid-template-columns:repeat(2,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-family:var(--sans);font-size:.9rem;font-weight:600;margin:.35rem 0 0}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.copybox{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;padding:.4rem .5rem;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);resize:none;white-space:pre;overflow-x:auto}
+.model{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold-ink);border:1.5px solid var(--gold-ink);border-radius:4px;padding:.1rem .4rem;margin:0 0 .3rem}
+.ring{flex:none}
+.warm{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-family:var(--sans);font-weight:600}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}
+.bub{animation:rise 1.6s linear infinite}
+.liq{transition:fill 1.2s ease}
+.stage svg{max-height:none}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Leaf Bench: CO&#8322; in a tube, light through a leaf">
+<meta property="og:description" content="Breathe CO&#8322; into bromothymol blue, set up Elodea tubes under a lamp, then run a leaf extract through a spectrophotometer and graph its absorption spectrum. The virtual lab for DE Biology Lab 7b, Photosynthesis.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/leaf-bench.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <a class="sop-back" id="backlink" href="../de-biology-101-resources.html#unit-8">&larr; DE Biology 101 Resources</a>
+      <p class="sop-eyebrow">Bio Tool #52 &middot; Photosynthesis &middot; Virtual lab &middot; nothing submitted</p>
+      <h1>Leaf Bench <span style="font-weight:500;font-size:.72em;color:var(--ink-soft)">CO&#8322; in a tube, light through a leaf</span></h1>
+    </div>
+    <div class="seg" id="levelsw" role="group" aria-label="Level">
+      <button type="button" data-level="sol" aria-pressed="false">SOL Bio</button>
+      <button type="button" data-level="de" aria-pressed="false">DE Biology</button>
+    </div>
+  </div>
+  <nav class="secbar" id="secbar" aria-label="Sections"></nav>
+
+  <section class="panel"><div id="root"><noscript>JavaScript needs to be turned on for the bench to run.</noscript></div></section>
+
+  <div id="teacher" class="hidden"></div>
+
+  <footer class="sop-foot">Biology I and DE Biology 101 &middot; Photosynthesis &middot; SOL BIO.2e &middot; AP Bio Topic 3.4 &middot; DE Bio 101 Lab 7b &middot; nothing is saved or submitted. Tube colors and absorbances are a bench model, not measurements. The absorbance model mixes published spectra of chlorophyll <i>a</i> and <i>b</i> in diethyl ether (PhotochemCAD: Du et al. 1998; Dixon et al. 2005) with lutein, &beta;-carotene and violaxanthin (LipidBank), in leaf-like proportions (Lichtenthaler &amp; Buschmann 2001). Bromothymol blue changes between pH 6.0 and 7.6. Engelmann&rsquo;s experiment: <i>Botanische Zeitung</i> 40, 419&ndash;426 (1882). Every figure is drawn in code. &copy; 2026 J.&nbsp;R. Schwebach &middot; <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a> &middot; <a href="../../index.html">scienceonepagers.org</a></footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* Leaf Bench · Bio Tool #52 · (c) J. R. Schwebach, CC BY-NC 4.0. Every figure is drawn here in code.
+   MODEL DATA, not measurements.
+   EXT  = absorbance of a leaf pigment extract, 400-750 nm in 5 nm steps: 3 chl a : 1 chl b : 1.27 carotenoids (molar),
+          carotenoids 55% lutein, 30% beta-carotene, 15% violaxanthin; 5 nm band-pass; scaled to a peak of 1.2.
+          Chlorophyll spectra: PhotochemCAD (Du et al. 1998; Dixon et al. 2005), diethyl ether.
+          Carotenoid spectra: LipidBank (Watanabe et al. 2000), scaled to textbook molar absorptivities.
+   CHLA = the chlorophyll a share of EXT.
+   ACT  = a SKETCH of a green alga's action spectrum (shape only): EXT smoothed (8 nm), shifted 6-15 nm toward the
+          in-vivo peaks, saturated (1 - 10^(-1.3 A)), trimmed 20% near 480 nm (inactive carotenoid absorption) and cut off
+          past 700 nm; after Engelmann (1882) and Haxo & Blinks (1950). Not digitized data. */
+const EXT=[0.627,0.712,0.766,0.816,0.943,1.133,1.188,0.938,0.711,0.687,0.728,0.706,0.619,0.531,0.454,0.374,0.293,0.215,0.15,0.096,0.07,0.047,0.037,0.033,0.034,0.037,0.038,0.039,0.038,0.035,0.035,0.04,0.048,0.057,0.064,0.066,0.065,0.06,0.06,0.071,0.085,0.099,0.108,0.109,0.102,0.093,0.098,0.134,0.202,0.262,0.331,0.482,0.584,0.452,0.222,0.073,0.026,0.013,0.008,0.006,0.004,0.004,0.004,0.004,0.004,0.004,0.004,0.004,0.004,0.004,0.004];
+const CHLA=[0.431,0.475,0.485,0.486,0.568,0.722,0.739,0.434,0.148,0.048,0.022,0.012,0.009,0.007,0.007,0.007,0.009,0.01,0.012,0.013,0.012,0.013,0.014,0.015,0.021,0.025,0.026,0.026,0.022,0.019,0.019,0.023,0.03,0.039,0.046,0.049,0.045,0.037,0.035,0.045,0.063,0.078,0.087,0.09,0.084,0.068,0.058,0.06,0.083,0.139,0.257,0.456,0.581,0.449,0.215,0.066,0.023,0.011,0.006,0.004,0.003,0.003,0.003,0.003,0.003,0.003,0.003,0.003,0.003,0.003,0.003];
+const ACT=[0.85,0.891,0.924,0.951,0.974,0.991,1.0,0.996,0.979,0.947,0.906,0.863,0.819,0.77,0.716,0.66,0.605,0.55,0.49,0.422,0.347,0.273,0.209,0.161,0.13,0.114,0.108,0.108,0.11,0.111,0.111,0.112,0.116,0.125,0.138,0.154,0.168,0.177,0.181,0.183,0.188,0.201,0.221,0.244,0.263,0.275,0.28,0.284,0.3,0.341,0.411,0.502,0.599,0.685,0.74,0.747,0.692,0.565,0.381,0.198,0.078,0.024,0.007,0.002,0.001,0.0,0.0,0.0,0.0,0.0,0.0];
+const WLS=[];for(let w=400;w<=750;w+=25)WLS.push(w);
+const INK="#1D1A15",SOFT="#5A544A",BOND="#1F7A8C",GOLD="#7A5212",FLAG="#B85042",SOLID="#3F7A55",SHELL="#D2CCC0",RULE="#DDD8CE";
+const LEVELS={sol:{label:"SOL Bio"},de:{label:"DE Biology"}};
+const TABS=[
+ {id:"co2",name:"CO&#8322; you<br>can see"},
+ {id:"light",name:"Light through<br>a leaf"},
+ {id:"action",name:"Which light<br>does the work",de:true},
+ {id:"close",name:"Rows and<br>one sentence"}];
+let Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:()=>null};}
+const PROJ=Q.get("projector")==="1",TEACHER=Q.get("teacher")==="1";
+if(PROJ)document.documentElement.classList.add("proj");
+function remembered(){try{const v=localStorage.getItem("lb-level");return LEVELS[v]?v:null;}catch(e){return null;}}
+function remember(v){try{localStorage.setItem("lb-level",v);}catch(e){}}
+/* reading noise: seeded, so one visit keeps its numbers and two groups differ */
+let seed=(+Q.get("seed"))||Math.floor(Math.random()*2147483647)+1;
+function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function randn(){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v);}
+const NOISE={};WLS.forEach(w=>NOISE[w]=[randn(),randn()]);
+const modelA=w=>EXT[Math.round((w-400)/5)];
+function readA(w){return Math.max(0,+(modelA(w)*(1+.015*NOISE[w][0])+.003*NOISE[w][1]).toFixed(3));}
+
+function fresh(){return {i:{co2:0,light:0,action:0,close:0},hook:null,hook2:null,asks:{},
+ breaths:0,rack:[0,1,2,3].map(()=>({plant:false,wrap:"none"})),rackOK:false,rackTries:0,rackMsg:"",
+ hyp:"",pred:[null,null,null,null],run:{t:0,on:false,done:false},
+ spec:{on:false,warm:0,warmDone:false,skipped:false,blank:false,ext:false,wl:400,blankAt:null,cell:"B",read:{},msg:"",msgNo:false,stage:0,marks:{},markTries:0,markMsg:"",fine:false},
+ eng:{released:false},chla:false,wrong:"A",copied:""};}
+const S=Object.assign({level:LEVELS[Q.get("level")]?Q.get("level"):(remembered()||"de"),tab:"co2",busy:false},fresh());
+const root=document.getElementById("root");
+const $=s=>root.querySelector(s),$$=s=>root.querySelectorAll(s);
+const DE=()=>S.level==="de";
+const NT=()=>DE()?4:3;
+const tabsNow=()=>TABS.filter(t=>!t.de||DE());
+const CW=()=>Math.max(280,Math.floor(root.clientWidth||600));
+const GW=()=>CW()-4;
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+/* ---------- bromothymol blue ---------- */
+const BTB_Y=[233,201,43],BTB_G=[78,159,79],BTB_B=[42,98,184];
+const mix=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+function btb(f){const c=f<.5?mix(BTB_Y,BTB_G,f/.5):mix(BTB_G,BTB_B,(f-.5)/.5);return `rgb(${c[0]},${c[1]},${c[2]})`;}
+function btbWord(f){return f>.75?"blue":f>.55?"blue-green":f>.35?"green":f>=.1?"yellow-green":"yellow";}
+const fOf=pH=>1/(1+Math.pow(10,7.1-pH));
+const beakerPH=()=>Math.max(5.4,8.0-.33*S.breaths);
+const F_START=fOf(8.0-.33*6);
+/* tube plan and the model reading at one hour */
+const PLAN=[{plant:false,wrap:"none",what:"no plant",role:"control"},
+ {plant:true,wrap:"film",what:"Elodea, green film",role:"filtered light"},
+ {plant:true,wrap:"none",what:"Elodea, no film",role:"full light"},
+ {plant:true,wrap:"foil",what:"Elodea, foil",role:"dark"}];
+const END=[{f:F_START,word:"yellow",note:"unchanged"},{f:.45,word:"green",note:""},{f:.9,word:"blue",note:""},{f:.02,word:"deeper yellow",note:""}];
+function tubeSVG(o){/* o: f, plant, wrap, lit, hide */
+ const liq=o.empty?"#F4F1EA":btb(o.f);let h=`<svg viewBox="0 0 64 150" role="img" aria-label="${o.label||"test tube"}">`;
+ h+=`<path d="M17 6 V122 a15 15 0 0 0 30 0 V6" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+ h+=`<path class="liq" d="M18.5 46 V122 a13.5 13.5 0 0 0 27 0 V46 Z" fill="${liq}"/>`;
+ if(o.plant){h+=`<path d="M32 128 V52" stroke="#2E6B3A" stroke-width="2.2" fill="none"/>`;
+  for(let y=58;y<126;y+=9)h+=`<path d="M32 ${y} q-9 -5 -11 2 M32 ${y} q9 -5 11 2" stroke="#2E6B3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  if(o.lit&&o.wrap!=="foil"){const n=o.wrap==="film"?1:3;for(let k=0;k<n;k++)h+=`<circle class="bub" cx="${24+k*8}" cy="${96-k*7}" r="2.2" fill="#fff" stroke="${SOFT}" stroke-width="1" style="animation-delay:${k*.5}s"/>`;}}
+ if(o.wrap==="film"&&o.open)h+=`<rect x="12" y="40" width="40" height="100" rx="6" fill="none" stroke="#2E7B3D" stroke-width="2" stroke-dasharray="3 4"/>`;
+ if(o.wrap==="film"&&!o.open)h+=`<rect x="12" y="40" width="40" height="100" rx="6" fill="rgba(63,160,80,.32)" stroke="#2E7B3D" stroke-width="2" stroke-dasharray="5 3"/>`;
+ if(o.wrap==="foil"&&!o.open)h+=`<rect x="12" y="38" width="40" height="104" rx="6" fill="#B9BDC1" stroke="${INK}" stroke-width="2"/><path d="M16 60 l10 8 l-6 12 l12 6 M40 50 l-6 14 l10 10 l-8 16 M20 104 l14 8 l8 -10" stroke="#7E848A" stroke-width="1.5" fill="none"/>`;
+ if(o.wrap==="foil"&&o.open)h+=`<rect x="12" y="38" width="40" height="104" rx="6" fill="none" stroke="#7E848A" stroke-width="2" stroke-dasharray="3 4"/>`;
+ return h+`<path d="M12 6 H52" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>`;}
+function keyHTML(){return `<div class="key" aria-label="Bromothymol blue color key">
+ <div><i style="background:${btb(0)}"></i><span><b>Yellow</b>pH below 6.0 &middot; more CO&#8322;</span></div>
+ <div><i style="background:${btb(.5)}"></i><span><b>Green</b>near pH 7 &middot; in between</span></div>
+ <div><i style="background:${btb(1)}"></i><span><b>Blue</b>pH above 7.6 &middot; less CO&#8322;</span></div></div>`;}
+function beakerSVG(blow){const W=Math.min(GW(),520),f=fOf(beakerPH());
+ let h=`<svg style="width:auto;max-width:100%" width="${W}" height="210" viewBox="0 0 ${W} 210" role="img" aria-label="Beaker of bromothymol blue solution, now ${btbWord(f)}, with a straw">`;
+ const cx=W/2;h+=`<path d="M${cx-80} 30 V190 H${cx+80} V30" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
+ h+=`<rect class="liq" x="${cx-78.5}" y="80" width="157" height="108.5" fill="${btb(f)}"/>`;
+ h+=`<path d="M${cx+34} 4 L${cx+6} 176" stroke="#C9412F" stroke-width="7" stroke-linecap="round"/><path d="M${cx+34} 4 L${cx+6} 176" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/>`;
+ if(blow)for(let k=0;k<5;k++)h+=`<circle class="bub" cx="${cx-6+k*7}" cy="${168-k*6}" r="${3+k%2}" fill="#fff" stroke="${SOFT}" stroke-width="1" style="animation-delay:${k*.18}s"/>`;
+ h+=`<text x="${cx}" y="206" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="15" fill="${INK}">Beaker: ${btbWord(f)}</text>`;
+ return h+`</svg>`;}
+function rackHTML(mode){/* mode: setup | ready | lit | read */
+ const n=NT();let h=`<div class="rack" style="grid-template-columns:repeat(${n},1fr)">`;
+ for(let k=0;k<n;k++){const st=mode==="setup"?S.rack[k]:PLAN[k];const end=mode==="read";const f=end?END[k].f:F_START;
+  h+=`<div class="tube">${tubeSVG({f,plant:st.plant,wrap:st.wrap,lit:mode==="lit",open:end,label:"Tube "+(k+1)})}<b>Tube ${k+1}</b>`;
+  if(mode==="setup"){h+=`<div class="mini"><button type="button" data-plant="${k}" aria-pressed="${st.plant}">${st.plant?"Elodea in":"Add Elodea"}</button>
+    <button type="button" data-wrap="${k}" data-w="film" aria-pressed="${st.wrap==="film"}">Green film</button>${DE()?`<button type="button" data-wrap="${k}" data-w="foil" aria-pressed="${st.wrap==="foil"}">Foil</button>`:""}</div>`;}
+  else{h+=`<span>${PLAN[k].what}</span>`;
+   h+=`<span class="cw">${end?END[k].word:(st.wrap==="foil"?"yellow inside":st.wrap==="film"?"yellow under the film":"yellow")}</span>`;}
+  h+=`</div>`;}
+ return h+`</div>`;}
+function lampHTML(on,min){const a=min/60*2*Math.PI;
+ return `<div class="lampbar ${on?"on":""}" id="lampbar"><svg width="46" height="46" viewBox="0 0 46 46" role="img" aria-label="clock"><circle cx="23" cy="23" r="20" fill="#fff" stroke="${INK}" stroke-width="2"/>${[0,1,2,3].map(q=>`<path d="M23 5 V9" stroke="${INK}" stroke-width="2" transform="rotate(${q*90} 23 23)"/>`).join("")}<path id="hand" d="M23 23 V8" stroke="${FLAG}" stroke-width="3" stroke-linecap="round" transform="rotate(${a*180/Math.PI} 23 23)"/><circle cx="23" cy="23" r="2.5" fill="${INK}"/></svg>
+ <span id="lamptxt">${on?"Lamp on":"Lamp off"} &middot; ${Math.floor(min)} of 60 minutes</span></div>`;}
+
+/* ---------- light, colour and the graph ---------- */
+function wlRGB(w){let r=0,g=0,b=0;if(w<440){r=-(w-440)/60;b=1;}else if(w<490){g=(w-440)/50;b=1;}else if(w<510){g=1;b=-(w-510)/20;}else if(w<580){r=(w-510)/70;g=1;}else if(w<645){r=1;g=-(w-645)/65;}else{r=1;}
+ let f=1;if(w<420)f=.3+.7*(w-380)/40;else if(w>700)f=Math.max(.18,.3+.7*(780-w)/80);
+ const c=v=>Math.round(255*Math.pow(Math.max(0,v)*f,.8));return `rgb(${c(r)},${c(g)},${c(b)})`;}
+function wlWord(w){return w<450?"violet":w<495?"blue":w<570?"green":w<590?"yellow":w<620?"orange":w<=700?"red":"far red, almost invisible";}
+const T=(x,y,s,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-family="Archivo,Arial,sans-serif" font-weight="${o.w||600}" font-size="${o.z||14}" fill="${o.c||SOFT}">${s}</text>`;};
+function bandSVG(x,y,h,X){let s="";for(let w=400;w<750;w+=5)s+=`<rect x="${X(w)}" y="${y}" width="${X(w+5)-X(w)+.6}" height="${h}" fill="${wlRGB(w+2.5)}"/>`;
+ s+=`<rect x="${X(400)}" y="${y}" width="${X(750)-X(400)}" height="${h}" fill="none" stroke="${INK}" stroke-width="1"/>`;
+ [[400,495,"violet-blue",0],[495,570,"green",1],[570,620,"yellow-orange",0],[620,750,"red",1]].forEach(([a,b,n,row])=>{
+  s+=`<path d="M${X(a)} ${y+h} v4" stroke="${INK}" stroke-width="1.5"/>`+T((X(a)+X(b))/2,y+h+16+row*17,n,{c:INK});});
+ return s;}
+function graphSVG(o){/* o: pts[[w,A]], curves[{d,col,dash,wd}], marks{w:label}, hit, bad[[w,A]], ymin, ymax, title */
+ const W=o.W||GW(),L=44,R=12,top=36,PH=o.PH||190,ymin=o.ymin||0,ymax=o.ymax||1.4;
+ const X=w=>L+(w-400)/350*(W-L-R),Y=a=>top+PH-(Math.max(ymin,Math.min(ymax,a))-ymin)/(ymax-ymin)*PH;
+ const H=top+PH+8+14+40+24;
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.title||"Absorbance against wavelength"}">`;
+ s+=T(4,16,"Absorbance",{a:"start",w:700,c:INK});
+ for(let a=Math.ceil(ymin*2)/2;a<=ymax+1e-9;a+=.5){s+=`<path d="M${L} ${Y(a)} H${W-R}" stroke="${a===0?INK:RULE}" stroke-width="${a===0?1.5:1}"/>`+T(L-6,Y(a)+5,a.toFixed(1),{a:"end"});}
+ s+=`<path d="M${L} ${top} V${top+PH}" stroke="${INK}" stroke-width="1.5"/>`;
+ const by=top+PH+8;s+=bandSVG(L,by,14,X);
+ const stepLab=W<430?100:50;for(let w=400;w<=750;w+=50){s+=`<path d="M${X(w)} ${top+PH} v5" stroke="${INK}" stroke-width="1.5"/>`;if(w===750)s+=T(W-R+8,by+14+52,W<430?"nm":"750 nm",{c:INK,a:"end"});else if((w-400)%stepLab===0)s+=T(X(w),by+14+52,w,{c:INK,a:w===400?"start":"middle"});}
+ (o.curves||[]).forEach(c=>{let d="";c.d.forEach((v,k)=>{d+=(k?"L":"M")+X(400+k*5).toFixed(1)+" "+Y(v*(c.k||1)).toFixed(1);});s+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.wd||2.5}" ${c.dash?`stroke-dasharray="${c.dash}"`:""} stroke-linejoin="round"/>`;});
+ const pts=(o.pts||[]).slice().sort((a,b)=>a[0]-b[0]);
+ if(pts.length>1&&!o.noline){let d="",prev=null;pts.forEach(p=>{d+=(prev!==null&&p[0]-prev===25?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);prev=p[0];});s+=`<path d="${d}" fill="none" stroke="${BOND}" stroke-width="2.5" stroke-linejoin="round" ${o.faint?'opacity=".45"':""}/>`;}
+ pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${o.faint?3.5:5}" fill="${BOND}" stroke="#fff" stroke-width="1.5" ${o.faint?'opacity=".55"':""}/>`;});
+ if(o.bad){let d="";o.bad.forEach((p,k)=>{d+=(k?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);});s+=`<path d="${d}" fill="none" stroke="${FLAG}" stroke-width="2.5" stroke-dasharray="7 4"/>`;
+  o.bad.forEach(p=>{s+=`<rect x="${X(p[0])-5}" y="${Y(p[1])-5}" width="10" height="10" fill="${FLAG}" stroke="#fff" stroke-width="1.5"/>`;});}
+ Object.keys(o.marks||{}).forEach(w=>{const p=pts.find(q=>q[0]===+w);if(!p)return;const x=X(+w),y=Y(p[1]),lab=o.marks[w];const ty=Math.max(top+12,y-16);
+  s+=`<path d="M${x} ${top+PH} V${ty+4}" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${GOLD}" stroke-width="2.5"/>`+T(Math.max(L+28,Math.min(W-R-28,x)),ty,lab,{c:GOLD,w:700});});
+ if(o.now)s+=`<path d="M${X(o.now)} ${top} V${top+PH}" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+ if(o.hit){const cw=(X(425)-X(400));WLS.forEach(w=>{s+=`<rect data-hit="${w}" x="${X(w)-cw/2}" y="${top}" width="${cw}" height="${PH+22}" fill="transparent" style="cursor:pointer"><title>${w} nm</title></rect>`;});}
+ return s+`</svg>`;}
+const readPts=()=>WLS.filter(w=>S.spec.read[w]!==undefined).map(w=>[w,S.spec.read[w]]);
+const fullPts=()=>WLS.map(w=>[w,S.spec.read[w]!==undefined?S.spec.read[w]:readA(w)]);
+const scanDone=()=>WLS.every(w=>S.spec.read[w]!==undefined);
+
+/* ---------- the spectrophotometer ---------- */
+function pathSVG(){const W=GW(),sp=S.spec,H=118,col=sp.on?wlRGB(sp.wl):"#CFCAC0";const x1=30,x2=W*.34,x3=W*.62,x4=W-34;const y=46;
+ const inBeam=sp.cell==="1"&&sp.ext?"1":"B";const have=inBeam==="B"?sp.blank:sp.ext;
+ const out=sp.on&&have?(inBeam==="1"?Math.max(.12,Math.pow(10,-modelA(sp.wl))):.96):(sp.on?1:0);
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Light path: lamp, wavelength selector, cuvette, detector">`;
+ s+=`<circle cx="${x1}" cy="${y}" r="15" fill="${sp.on?"#FFE9A3":"#EEE9DD"}" stroke="${INK}" stroke-width="2"/><path d="M${x1-6} ${y+4} q6 -14 12 0" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+ if(sp.on){s+=`<path d="M${x1+16} ${y} H${x2-14}" stroke="#F2D86B" stroke-width="9"/>`;
+  s+=`<path d="M${x2+14} ${y} H${x3-17}" stroke="${col}" stroke-width="7"/>`;
+  s+=`<path d="M${x3+17} ${y} H${x4-16}" stroke="${col}" stroke-width="7" opacity="${out}"/>`;}
+ s+=`<path d="M${x2-14} ${y+16} L${x2} ${y-18} L${x2+14} ${y+16} Z" fill="#E9F1F3" stroke="${INK}" stroke-width="2"/>`;
+ s+=`<rect x="${x3-15}" y="${y-24}" width="30" height="46" rx="3" fill="${have?(inBeam==="1"?"#6FA35A":"#F3F6F2"):"#fff"}" stroke="${INK}" stroke-width="2" ${have?"":'stroke-dasharray="4 3"'}/>`;
+ s+=T(x3,y+5,have?inBeam:"",{c:INK,w:700,z:16});
+ s+=`<rect x="${x4-14}" y="${y-18}" width="26" height="36" rx="3" fill="#3B3A36" stroke="${INK}" stroke-width="2"/>`;
+ const lab=W<430;
+ s+=T(x1,H-28,"lamp",{c:INK,a:x1<34?"start":"middle"})+T(x2,H-28,lab?"selector":"wavelength selector",{c:INK})+T(x3,H-28,have?(inBeam==="1"?"extract":"blank"):"holder",{c:INK})+T(x4,H-28,"detector",{c:INK,a:"end"});
+ s+=T(W/2,H-8,sp.on?`${sp.wl} nm is ${wlWord(sp.wl)} light`:"instrument off",{c:SOFT});
+ return s+`</svg>`;}
+function lcdHTML(){const sp=S.spec;const cur=sp.read[sp.wl];
+ const abs=!sp.on?"&mdash;":(sp.cell==="B"&&sp.blankAt===sp.wl?"0.000":(sp.cell==="1"&&cur!==undefined&&sp.blankAt===sp.wl?cur.toFixed(3):"&ndash; &ndash; &ndash;"));
+ return `<div class="lcd" aria-live="polite"><div><small>Wavelength</small><b>${sp.on?sp.wl+" nm":"&mdash;"}</b></div><div><small>Absorbance</small><b id="lcdabs">${abs}</b></div><p id="lcdmsg" ${sp.msgNo?'style="color:#FFD0C7"':""}>${sp.msg||""}</p></div>`;}
+function nextKey(){const sp=S.spec;if(sp.read[sp.wl]===undefined)return sp.blankAt===sp.wl?"read":"blank";return sp.wl<750?"up":"";}
+function table2HTML(){const sp=S.spec;let h=`<table class="dtab t2" aria-label="Table 2, absorbance of leaf extract"><thead><tr>${[0,1,2].map(()=>`<th>nm</th><th>Abs</th>`).join("")}</tr></thead><tbody>`;
+ for(let r=0;r<5;r++){h+="<tr>";for(let c=0;c<3;c++){const w=400+(c*5+r)*25,v=sp.read[w];h+=`<td class="${w===sp.wl&&S.tab==="light"?"now":""}">${w}</td><td class="v ${w===sp.wl&&S.tab==="light"?"now":""}">${v===undefined?"":v.toFixed(3)}</td>`;}h+="</tr>";}
+ return h+`</tbody></table>`;}
+/* the three runs that went wrong */
+const lampI=w=>Math.exp(-Math.pow((w-640)/170,2));
+function wrongPts(kind){return WLS.map(w=>{const a=S.spec.read[w]!==undefined?S.spec.read[w]:readA(w);
+  if(kind==="A")return [w,+(a-Math.log10(lampI(w)/lampI(400))).toFixed(3)];
+  if(kind==="B")return [w,+(a+.11+.05*(750-w)/350).toFixed(3)];
+  return [w,+Math.min(1.98,a*.35+1.45+.03*NOISE[w][0]).toFixed(3)];});}
+
+/* ---------- Engelmann's strand ---------- */
+let BACT=null;
+function makeBact(){const n=150,cum=[];let t=0;ACT.forEach(v=>{t+=v*v;cum.push(t);});BACT=[];
+ for(let k=0;k<n;k++){const r=rnd()*t;let j=cum.findIndex(c=>c>=r);const tw=400+j*5+(rnd()-.5)*5;const side=rnd()<.5?-1:1;
+  BACT.push({u0:rnd(),v0:side*(.25+rnd()*.75),u1:(tw-400)/350,v1:side*(.12+Math.abs(randn())*.22),a:rnd()*3.14});}}
+function engSVG(p){const W=GW(),L=12,R=12,H=236;const X=w=>L+(w-400)/350*(W-L-R);if(!BACT)makeBact();
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="A strand of the alga Cladophora lit by a spectrum, with bacteria ${p>0?"gathered beside the violet-blue and red parts":"scattered evenly"}">`;
+ s+=bandSVG(L,6,14,X);const fy=140;
+ const nc=Math.max(8,Math.round((W-L-R)/34)),cw=(W-L-R)/nc;
+ for(let k=0;k<nc;k++){const x=L+k*cw;s+=`<rect x="${x+1}" y="${fy-15}" width="${cw-2}" height="30" rx="5" fill="#DCEBD2" stroke="#2E6B3A" stroke-width="2"/><path d="M${x+5} ${fy-6} q${cw/4-2.5} 12 ${cw/2-5} 0 t${cw/2-5} 0 M${x+5} ${fy+6} q${cw/4-2.5} -12 ${cw/2-5} 0 t${cw/2-5} 0" fill="none" stroke="#3F8A4C" stroke-width="2"/>`;}
+ BACT.forEach(b=>{const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const u=b.u0+(b.u1-b.u0)*e,v=b.v0+(b.v1-b.v0)*e;const x=L+Math.max(0,Math.min(1,u))*(W-L-R),y=fy+(v<0?-18:18)+v*52;
+  s+=`<rect x="${(x-3).toFixed(1)}" y="${(y-1.3).toFixed(1)}" width="6" height="2.6" rx="1.3" fill="${INK}" transform="rotate(${(b.a*57.3).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;});
+ s+=T(L,H-6,"400 nm",{a:"start",c:INK})+T(W-R,H-6,"750 nm",{a:"end",c:INK})+T(W/2,H-6,"one strand of alga cells",{c:SOFT});
+ return s+`</svg>`;}
+
+/* ---------- questions with a hint, then Show me ---------- */
+function A(id){return S.asks[id]||(S.asks[id]={tries:0,done:false,wrong:{}});}
+function askHTML(a){const st=A(a.id);
+ let h=`<p class="say sm" style="margin-top:.8rem"><b>${a.prompt}</b></p><div class="choices one">${a.opts.map((o,k)=>`<button type="button" class="choice ${st.done&&k===a.right?"right":st.wrong[k]?"wrong":""}" data-ask="${a.id}" data-k="${k}" ${st.done||st.wrong[k]?"disabled":""}><span>${o}</span></button>`).join("")}</div>`;
+ h+=`<p class="fb ${st.done?"ok":st.tries?"no":""}">${st.done?a.why:st.tries===1?"Not yet. "+a.hint:st.tries>=2?"Try once more, or tap Show me.":""}</p>`;
+ if(st.tries>=2&&!st.done)h+=`<div class="btnrow"><button type="button" class="btn nextup" data-show="${a.id}">Show me</button></div>`;
+ return h;}
+function wireAsks(list){list.forEach(a=>{$$(`[data-ask="${a.id}"]`).forEach(b=>b.onclick=()=>{const st=A(a.id),k=+b.dataset.k;if(k===a.right)st.done=true;else if(!st.wrong[k]){st.wrong[k]=1;st.tries++;}render(true);});
+  const sh=$(`[data-show="${a.id}"]`);if(sh)sh.onclick=()=>{A(a.id).done=true;render(true);};});}
+const done=id=>A(id).done;
+const HOOK=["It uses green light the most","It uses green light the least","It uses every color about equally"];
+
+/* ---------- the questions ---------- */
+function ASK(){const de=DE();return {
+ breath:{id:"breath",prompt:"Your breath turned the water yellow. What did it add?",opts:["CO&#8322;, which forms carbonic acid in water and lowers the pH","Oxygen, which bleaches the indicator","Heat, which breaks the indicator down"],right:0,
+  hint:"Exhaled air carries a gas your cells release in respiration. What does that gas form in water?",
+  why:"Exhaled air is rich in CO&#8322;. In water, CO&#8322; forms carbonic acid (H&#8322;CO&#8323;), which releases H&#8314;. More H&#8314; means a lower pH, and bromothymol blue is yellow below pH 6.0."},
+ left:{id:"left",prompt:"Tube 3 went from yellow to blue. What happened in the water?",opts:["The lamp bleached the indicator back to blue","The Elodea took CO&#8322; out of the water for photosynthesis, so the pH rose","The Elodea released CO&#8322;, so the pH rose"],right:1,
+  hint:"Yellow meant more CO&#8322;. Blue means less. Where could the CO&#8322; have gone?",
+  why:"In light, the Elodea took up CO&#8322; faster than its own respiration put it back. Less CO&#8322; means less carbonic acid, a higher pH, and a blue indicator."+(de?" The CO&#8322; went into the Calvin cycle, which runs on the ATP and NADPH the light reactions were making.":"")},
+ film:{id:"film",prompt:"Tube 2 ended green, part of the way. What did the green film change?",opts:["It kept the tube warmer","It added CO&#8322; to the water","Less light reached the plant, and most of it was green light"],right:2,
+  hint:"Both tubes held the same sprigs in the same water. What does a colored film do to the lamp's light?",
+  why:"A green filter passes mostly light between about 480 and 570 nm and dims even that, so Tube 2 received less light, nearly all of it green. Whether green is good light for a leaf is the question for the spectrophotometer."},
+ dark:{id:"dark",prompt:"Tube 4 sat in foil and stayed yellow. Was the Elodea inside doing nothing?",opts:["Yes. With no light, the plant's cells shut down","No. It kept respiring and adding CO&#8322;, and with no light nothing took CO&#8322; back out","No. It photosynthesized slowly using heat from the lamp"],right:1,
+  hint:"Do plant cells have mitochondria? Do mitochondria wait for light?",
+  why:"Plant cells respire around the clock, releasing CO&#8322;. In the lit tubes photosynthesis removed CO&#8322; faster than respiration added it. In the dark only respiration ran, so CO&#8322; rose. The indicator was already yellow, so the color could only deepen; a pH meter would show the drop."},
+ faces:{id:"faces",prompt:"Which faces of the cuvette belong in the light path?",opts:["The frosted faces","The clear faces","Any faces: a cuvette works in every direction"],right:1,
+  hint:"The beam has to pass straight through the liquid to the detector. Which faces let it?",
+  why:"The beam goes through the two clear faces. Hold a cuvette by its frosted sides: a fingerprint on a clear face blocks and scatters light, and the detector counts that lost light as absorbance. Both cuvettes go in facing the same way."},
+ blank:{id:"blank",prompt:"Why set zero on the blank again at every wavelength?",opts:["The extract fades a little with each reading","The lamp and detector are stronger at some wavelengths than others, and the solvent and cuvette absorb a little too","The blank warms up and has to cool between readings"],right:1,
+  hint:"Zero means &ldquo;everything except the pigments.&rdquo; Is everything except the pigments the same at 400 nm as at 650 nm?",
+  why:"Absorbance compares the light through the extract with the light through the blank. The lamp's brightness, the detector's sensitivity and the small amount the solvent and cuvette absorb all change with wavelength, so a zero set at one wavelength is the wrong zero at the next."},
+ engel:{id:"engel",prompt:"Where will the bacteria gather?",opts:["Evenly along the strand","Beside the cells in green light","Beside the cells in violet-blue light and in red light"],right:2,
+  hint:"The bacteria swim to oxygen. Which cells are making the most O&#8322;? Your absorption graph has the clue.",
+  why:"The bacteria piled up where the alga released the most O&#8322;: beside the cells lit by violet-blue and by red light. Living bacteria had drawn the first <b>action spectrum</b>, a record of how well each wavelength drives photosynthesis."},
+ match:{id:"match",prompt:"The two curves rise and fall together. Why?",opts:["Light has to be absorbed by a pigment before it can power the light reactions","Oxygen makes the pigments absorb more light","The bacteria prefer blue and red light for their own sake"],right:0,
+  hint:"What is the first thing that has to happen to a photon before a chloroplast can use its energy?",
+  why:"Only absorbed light can excite electrons in the photosystems. Wavelengths the pigments absorb well drive the light reactions hard, so O&#8322; comes off fastest there. Green light mostly passes by, so little happens."},
+ fill:{id:"fill",prompt:"Between 450 and 500 nm chlorophyll <i>a</i> alone absorbs almost nothing, yet photosynthesis stays strong there. What fills the gap?",opts:["Water absorbs those wavelengths and splits","Chlorophyll <i>a</i> absorbs more inside a warm living cell","Chlorophyll <i>b</i> and carotenoids absorb there and pass the energy to chlorophyll <i>a</i>"],right:2,
+  hint:"Turn <b>chlorophyll <i>a</i> alone</b> on and off. The whole extract holds more than one pigment.",
+  why:"Chlorophyll <i>b</i> and the carotenoids absorb between about 450 and 500 nm and hand the energy on to chlorophyll <i>a</i> in the reaction centers. More pigments means a wider share of sunlight put to work."},
+ ck1:{id:"ck1",prompt:"A sprig of Elodea sits in yellow bromothymol blue under a bright lamp. An hour later the water is blue. Which statement fits?",opts:["The plant released O&#8322;, and O&#8322; turns the indicator blue","Respiration stopped while the lamp was on","Photosynthesis removed CO&#8322; faster than respiration added it","The lamp warmed the water, and warm water turns the indicator blue"],right:2,
+  hint:"The indicator answers to pH, and the pH here follows one dissolved gas.",
+  why:"The indicator tracks CO&#8322; through pH. In bright light the plant fixes CO&#8322; faster than its own cells release it, so the water loses CO&#8322; and turns blue. Respiration never stopped."},
+ ck2:{id:"ck2",prompt:"A plant is lit only through a filter that passes green light. Compared with white light of the same brightness, photosynthesis will",opts:["speed up, because leaves are green","slow down, because leaf pigments absorb little green light","stay the same, because all visible light works equally well","stop completely, because green light carries no energy"],right:1,
+  hint:"Find the lowest stretch of your Table 2.",
+  why:"Chlorophylls and carotenoids absorb violet-blue and red light well and green light poorly. Less absorbed light means fewer excited electrons"+(de?" in the light reactions, so less ATP and NADPH reach the Calvin cycle.":", so less sugar is made.")}};}
+const WRONG={A:{right:2,tell:"Readings slide below zero. A negative absorbance says more light reached the detector than came through the blank, so the zero belongs to a different wavelength. The run was blanked once, at 400 nm, and never again."},
+ B:{right:0,tell:"The peaks sit where they should, but the whole curve is lifted and never comes down to zero, even past 700 nm where the pigments absorb nothing. A fingerprint on the clear face blocks a little light at every wavelength."},
+ C:{right:1,tell:"Every reading is high and the peaks are nearly flattened. The frosted faces were in the beam. They scatter most of the light, at every wavelength, before the pigments get a chance to sort it."}};
+const WOPTS=["A fingerprint on the clear face of the extract cuvette","The extract cuvette went in turned a quarter turn, frosted faces in the beam","The blank was skipped after the first wavelength"];
+
+/* ---------- the steps ---------- */
+function STEPS(){const Q_=ASK(),de=DE(),sp=S.spec;
+const co2=[
+ {id:"hook",title:"A question to hold",
+  html:()=>`<p class="say">A leaf is green. Is green the color of light a leaf uses <b>most</b>, or <b>least</b>?</p>
+   <div class="choices one">${HOOK.map((o,k)=>`<button type="button" class="choice ${S.hook===k?"pick":""}" data-hook="${k}">${o}</button>`).join("")}</div>
+   <p class="fb">${S.hook===null?"":"Hold that answer. It comes back once the spectrophotometer has had its say."}</p>`,
+  ready:()=>S.hook!==null,mount(){$$("[data-hook]").forEach(b=>b.onclick=()=>{S.hook=+b.dataset.hook;render(true);});}},
+ {id:"beaker",title:"Breath turns the water yellow",
+  html:()=>{const f=fOf(beakerPH()),just=f<.1,over=S.breaths>=8;
+   return `<p class="say">Tap water with bromothymol blue starts <b>blue</b>. Blow gently through the straw, one breath at a time, and stop when the water <b>just turns yellow</b>.</p>
+   <div class="stage" id="bk">${beakerSVG(false)}</div>
+   <div class="btnrow"><button type="button" class="btn act ${just?"":"nextup"}" id="blow">Blow through the straw</button><button type="button" class="btn" id="pour">Pour a fresh beaker</button></div>
+   <p class="fb ${just?"ok":""}">${over?"Past yellow. Below pH 6.0 the indicator has no more color to show, so the extra CO&#8322; is invisible. On a real bench it still counts: the plant has more CO&#8322; to remove before the color can move. The rows ahead assume a beaker stopped at just yellow.":just?"Just yellow. Record it in Table 1: <b>blue</b> before exhaling, <b>yellow</b> after.":S.breaths?"Now "+btbWord(f)+". Keep going.":""}</p>
+   ${just?askHTML(Q_.breath):""}`;},
+  ready:()=>fOf(beakerPH())<.1&&done("breath"),
+  mount(){$("#blow").onclick=()=>{S.breaths++;$("#bk").innerHTML=beakerSVG(true);setTimeout(()=>render(true),650);};$("#pour").onclick=()=>{S.breaths=0;render(true);};wireAsks([Q_.breath]);}},
+ {id:"rack",title:"One difference at a time",
+  html:()=>`<p class="say">Fill ${de?"four":"three"} tubes two-thirds full from the beaker. <b>Tube 1</b> gets no plant. <b>Tubes 2 and 3</b> each get two Elodea sprigs, fully under water. Wrap <b>Tube 2</b> alone in green film.${de?" <b>Tube 4</b> gets sprigs and a foil wrap, so no light reaches it.":""}</p>
+   ${rackHTML(S.rackOK?"ready":"setup")}
+   ${S.rackOK?"":`<div class="btnrow"><button type="button" class="btn act" id="chk">Check the rack</button>${S.rackTries>=2?`<button type="button" class="btn nextup" id="rshow">Show me</button>`:""}</div>`}
+   <p class="fb ${S.rackOK?"ok":S.rackMsg?"no":""}">${S.rackOK?"The rack is set. Tube 1 and Tube 3 differ only by the plant. Tube 2 and Tube 3 differ only by the film."+(de?" Tube 3 and Tube 4 differ only by light.":""):S.rackMsg}</p>`,
+  ready:()=>S.rackOK,
+  mount(){$$("[data-plant]").forEach(b=>b.onclick=()=>{const r=S.rack[+b.dataset.plant];r.plant=!r.plant;S.rackMsg="";render(true);});
+   $$("[data-wrap]").forEach(b=>b.onclick=()=>{const r=S.rack[+b.dataset.wrap];r.wrap=r.wrap===b.dataset.w?"none":b.dataset.w;S.rackMsg="";render(true);});
+   const c=$("#chk");if(c)c.onclick=()=>{let m="";for(let k=0;k<NT()&&!m;k++){const r=S.rack[k],p=PLAN[k];
+     if(r.plant!==p.plant)m=p.plant?`Tube ${k+1} needs its Elodea sprigs.`:"Tube 1 stays without a plant. It shows what the water does with nothing living in it.";
+     else if(r.wrap!==p.wrap)m=p.wrap==="none"?`Tube ${k+1} takes no wrap. ${k===2?"It is the full-light tube.":"Nothing should differ from Tube 3 except the plant."}`:`Tube ${k+1} needs its ${p.wrap==="film"?"green film":"foil"} wrap${r.wrap!=="none"?", and only that wrap":""}.`;}
+    if(m){S.rackTries++;S.rackMsg="Not yet. "+m;}else S.rackOK=true;render(true);};
+   const sh=$("#rshow");if(sh)sh.onclick=()=>{S.rackOK=true;render(true);};}},
+ {id:"run",title:"Predict, then light",
+  html:()=>{const n=NT(),ok=S.hyp.trim().length>=10&&S.pred.slice(0,n).every(v=>v!==null),r=S.run;
+   let h=`<p class="say">${r.done?"One hour under the lamp. Unwrap the tubes and read each color against the key.":r.on?"The lamp is on. One hour passes in about thirty seconds.":"Before the lamp goes on, commit. What color will each tube be after <b>1 hour</b> of light?"}</p>`;
+   h+=lampHTML(r.on,r.done?60:r.t);
+   h+=rackHTML(r.done?"read":r.on?"lit":"ready");
+   if(!r.on&&!r.done){h+=`<table class="dtab" style="margin-top:.6rem"><thead><tr><th style="text-align:left">After 1 hour</th><th>yellow</th><th>green</th><th>blue</th></tr></thead><tbody>${PLAN.slice(0,n).map((p,k)=>`<tr><td style="text-align:left"><b>Tube ${k+1}</b> &middot; ${p.what}</td>${["yellow","green","blue"].map(c=>`<td><button type="button" class="btn" style="min-height:44px;padding:.2rem .6rem" data-pred="${k}" data-c="${c}" aria-pressed="${S.pred[k]===c}" aria-label="Tube ${k+1} ${c}">${S.pred[k]===c?"&#10003;":"&nbsp;&nbsp;"}</button></td>`).join("")}</tr>`).join("")}</tbody></table>
+    <label class="lbl" for="hyp">My hypothesis, in a sentence: which tube changes most, and why?</label><textarea class="hyp" id="hyp" placeholder="If light drives photosynthesis, then…">${esc(S.hyp)}</textarea>`;}
+   if(!r.done)h+=`<div class="btnrow"><button type="button" class="btn act ${ok&&!r.on?"nextup":""}" id="lamp" ${ok&&!r.on?"":"disabled"}>Turn on the lamp</button>${TEACHER&&r.on?`<button type="button" class="btn" id="jump">Teacher: jump to 1 hour</button>`:""}</div>`;
+   h+=`<p class="fb ${r.done?"ok":""}" id="runfb">${r.done?"":r.on?"Bubbles on the lit sprigs are oxygen.":ok?"":"The lamp stays off until every tube has a predicted color and a hypothesis is written."}</p>`;
+   return h;},
+  ready:()=>S.run.done,
+  mount(){$$("[data-pred]").forEach(b=>b.onclick=()=>{S.pred[+b.dataset.pred]=b.dataset.c;render(true);});
+   const ta=$("#hyp");if(ta)ta.oninput=()=>{S.hyp=ta.value;const n=NT(),ok=S.hyp.trim().length>=10&&S.pred.slice(0,n).every(v=>v!==null);const L=$("#lamp");L.disabled=!ok;L.classList.toggle("nextup",ok);$("#runfb").textContent=ok?"":"The lamp stays off until every tube has a predicted color and a hypothesis is written.";};
+   const L=$("#lamp");if(L)L.onclick=()=>{if(L.disabled)return;S.run.on=true;S.run.t=0;render(true);};
+   const j=$("#jump");if(j)j.onclick=()=>{S.run.t=60;};
+   if(S.run.on&&!S.run.done)runClock();}},
+ {id:"read",title:"Read the tubes",
+  html:()=>{const n=NT();return `<p class="say">Table 1, after 1 hour of light.</p>${rackHTML("read")}
+   <span class="model" style="margin-top:.6rem">Bench model, not your data</span>
+   <table class="dtab"><thead><tr><th style="text-align:left">Tube</th><th>You predicted</th><th>Bench model at 1 hour</th></tr></thead><tbody>${PLAN.slice(0,n).map((p,k)=>`<tr><td style="text-align:left"><b>${k+1}</b> &middot; ${p.what}</td><td>${S.pred[k]||"&mdash;"}</td><td class="v">${END[k].word}${END[k].note?", "+END[k].note:""}</td></tr>`).join("")}</tbody></table>
+   <p class="fine">Real tubes move from yellow through green toward blue. How far they get in an hour depends on the lamp, the sprigs and how much breath went in.</p>
+   ${askHTML(Q_.left)}`;},
+  ready:()=>done("left"),mount(){wireAsks([Q_.left]);}},
+ {id:"film",title:"What the film changed",
+  html:()=>`<p class="say">Tubes 2 and 3 held the same sprigs in the same water under the same lamp.</p>${rackHTML("read")}${askHTML(Q_.film)}
+   ${done("film")?`<div class="talk">Table talk: What does the no-plant tube rule out?</div>`:""}`,
+  ready:()=>done("film"),mount(){wireAsks([Q_.film]);}}];
+if(de)co2.push({id:"dark",title:"A plant in the dark still respires",
+  html:()=>`<p class="say">Tube 4 had sprigs, water and CO&#8322;, and no light.</p>${rackHTML("read")}${askHTML(Q_.dark)}
+   ${done("dark")?`<div class="note">Respiration, step by step, with every carbon counted: <a href="follow-the-carbon.html" target="_blank" rel="noopener">Follow the Carbon</a> (opens in a new tab).</div>`:""}`,
+  ready:()=>done("dark"),mount(){wireAsks([Q_.dark]);}});
+
+const light=[
+ {id:"warm",title:"One wavelength at a time",
+  html:()=>`<p class="say">A spectrophotometer sends one <b>wavelength</b> of light at a time through a sample and measures how much comes out the far side. Switch it on first: the lamp needs <b>15 minutes</b> to warm up.</p>
+   <div class="stage">${pathSVG()}</div>
+   <div class="warm" style="margin-top:.6rem"><svg class="ring" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="warm-up timer"><circle cx="32" cy="32" r="26" fill="none" stroke="${RULE}" stroke-width="8"/><circle id="arc" cx="32" cy="32" r="26" fill="none" stroke="${GOLD}" stroke-width="8" stroke-dasharray="${(163.4*sp.warm).toFixed(1)} 163.4" transform="rotate(-90 32 32)"/></svg>
+   <span id="warmtxt">${sp.warmDone?(sp.skipped?"Warm-up skipped":"Warm: 15 of 15 minutes"):sp.on?"Warming: "+Math.round(sp.warm*15)+" of 15 minutes":"Off"}</span></div>
+   <div class="btnrow"><button type="button" class="btn act ${sp.on?"":"nextup"}" id="pwr" ${sp.on?"disabled":""}>Switch on</button>${sp.on&&!sp.warmDone?`<button type="button" class="btn" id="skip">Skip the warm-up</button>`:""}</div>
+   <p class="fb ${sp.warmDone&&!sp.skipped?"ok":""}">${sp.warmDone?(sp.skipped?"Skipped here, where nothing drifts. On a real bench a lamp and detector that are still heating up keep changing, so a zero set early slides, and every reading slides with it. On lab day, switch the instrument on before anything else.":"Warm and steady. On lab day, switch the instrument on before anything else and set up the tubes while it heats."):""}</p>`,
+  ready:()=>sp.warmDone,
+  mount(){$("#pwr").onclick=()=>{sp.on=true;sp.msg="Warming up";render(true);};const k=$("#skip");if(k)k.onclick=()=>{sp.warmDone=true;sp.skipped=true;sp.warm=1;sp.msg="Ready";render(true);};
+   if(sp.on&&!sp.warmDone)runWarm();}},
+ {id:"load",title:"A blank and a sample",
+  html:()=>`<p class="say">Two cuvettes. The <b>blank</b> holds only the solvent. The other holds the green <b>leaf extract</b>, pigments dissolved out of a leaf. The blank goes in holder <b>B</b>, the extract in holder <b>1</b>.</p>
+   <div class="stage">${pathSVG()}</div>
+   <div class="btnrow"><button type="button" class="btn act ${sp.blank?"":"nextup"}" id="lb" ${sp.blank?"disabled":""}>Blank into holder B</button><button type="button" class="btn act ${sp.blank&&!sp.ext?"nextup":""}" id="le" ${sp.ext?"disabled":""}>Extract into holder 1</button></div>
+   ${sp.blank&&sp.ext?askHTML(Q_.faces):`<p class="fb"></p>`}`,
+  ready:()=>sp.blank&&sp.ext&&done("faces"),
+  mount(){$("#lb").onclick=()=>{sp.blank=true;sp.cell="B";render(true);};$("#le").onclick=()=>{sp.ext=true;sp.cell=sp.blank?"B":"1";render(true);};wireAsks([Q_.faces]);}},
+ {id:"scan",title:"Zero, read, step up",
+  html:()=>{const nk=nextKey(),n=readPts().length,all=scanDone();
+   return `<p class="say">At each wavelength: set zero on the <b>blank</b>, then read the <b>extract</b>. Step up 25 nm and do both again, from 400 to 750 nm.</p>
+   ${lcdHTML()}<div class="stage">${pathSVG()}</div>
+   <div class="keys"><button type="button" class="btn" id="dn" ${sp.wl<=400?"disabled":""}>&minus; 25 nm</button><button type="button" class="btn ${nk==="up"?"nextup":""}" id="up" ${sp.wl>=750?"disabled":""}>+ 25 nm</button>
+   <button type="button" class="btn act ${nk==="blank"?"nextup":""}" id="kb">B &middot; Measure blank</button><button type="button" class="btn act ${nk==="read"?"nextup":""}" id="k1">1 &middot; Read extract</button></div>
+   ${TEACHER&&!all?`<div class="btnrow"><button type="button" class="btn" id="fillall">Teacher: finish the scan the same way</button></div>`:""}
+   <div class="duo" style="margin-top:.7rem"><div><span class="model">Bench model, not your data</span>${table2HTML()}<p class="fine">Table 2 &middot; ${n} of 15 read</p></div><div class="stage" id="g">${graphSVG({W:CW()>700?Math.floor((CW()-18)/2):GW(),pts:readPts(),now:sp.wl,PH:CW()>700?170:190})}</div></div>
+   ${all?askHTML(Q_.blank):""}`;},
+  ready:()=>scanDone()&&done("blank"),
+  mount(){const say=(m,no)=>{sp.msg=m;sp.msgNo=!!no;};
+   $("#up").onclick=()=>{if(sp.wl<750){sp.wl+=25;sp.cell="B";say(sp.wl+" nm. Zero is not set here yet.");render(true);}};
+   $("#dn").onclick=()=>{if(sp.wl>400){sp.wl-=25;sp.cell="B";say(sp.wl+" nm."+(sp.blankAt===sp.wl?"":" Zero is not set here yet."));render(true);}};
+   $("#kb").onclick=()=>{sp.blankAt=sp.wl;sp.cell="B";say("Blank in the beam. Zero set at "+sp.wl+" nm.");render(true);};
+   $("#k1").onclick=()=>{if(sp.blankAt!==sp.wl){sp.cell="B";say("No reading. Set zero on the blank at "+sp.wl+" nm first."+(sp.blankAt?" The zero from "+sp.blankAt+" nm does not hold here.":""),true);render(true);return;}
+    sp.cell="1";sp.read[sp.wl]=readA(sp.wl);say("Extract in the beam. Recorded in Table 2.");render(true);};
+   const fa=$("#fillall");if(fa)fa.onclick=()=>{WLS.forEach(w=>{if(sp.read[w]===undefined)sp.read[w]=readA(w);});sp.wl=750;sp.blankAt=750;sp.cell="1";say("Scan finished.");render(true);};
+   wireAsks([Q_.blank]);}},
+ {id:"mark",title:"Two peaks and a gap",
+  html:()=>{const st=sp.stage,pr=["Tap the graph at the wavelength the extract absorbed <b>most</b>.","Now tap the second peak, on the <b>red</b> side.","Tap a wavelength inside the <b>green gap</b>, where almost nothing was absorbed.","Two peaks and a gap."][st];
+   const curves=sp.fine?[{d:EXT,col:GOLD,dash:"2 4",wd:2.5}]:[];
+   return `<p class="say">${pr}</p><span class="model">Bench model, not your data</span><div class="stage" id="g">${graphSVG({pts:fullPts(),marks:sp.marks,hit:st<3,curves,PH:210})}</div>
+   <p class="fb ${st>=3?"ok":sp.markMsg?"no":""}">${st>=3?"The extract absorbs violet-blue light near 425 nm and red light near 650 nm best. Green light, from about 500 to 575 nm, is hardly absorbed at all, and nothing is absorbed past 700 nm.":sp.markMsg}</p>
+   ${sp.markTries>=2&&st<3?`<div class="btnrow"><button type="button" class="btn nextup" id="mshow">Show me</button></div>`:""}
+   ${de&&st>=3?`<div class="btnrow"><button type="button" class="btn" id="fine" aria-pressed="${sp.fine}">Fill in between the points (5 nm steps)</button></div>${sp.fine?`<div class="note">With 5 nm steps the red peak stands near <b>660 nm</b>, between two stops of the 25 nm scan, and nearly twice as tall as the reading at 650 nm. Wide steps can walk right over a narrow peak. The model assumes pigments in diethyl ether, the solvent of the published reference spectra; in acetone or ethanol the red peak sits 2 to 5 nm further toward red.</div>`:""}`:""}`;},
+  ready:()=>sp.stage>=3,
+  mount(){const want=[[425],[650,675],[500,525,550,575]],lab=["peak","peak","gap"];
+   const hit=w=>{const st=sp.stage;if(st>=3)return;if(want[st].includes(w)){sp.marks[w]=lab[st];sp.stage++;sp.markTries=0;sp.markMsg="";}
+     else{sp.markTries++;sp.markMsg="Not yet. "+(st===0?"Find the tallest point on the whole graph.":st===1?(w<600?"That one is on the blue side. Look between 600 and 700 nm for a second rise.":"Close. Find the tallest point between 600 and 700 nm."):(w===600||w===625?"Low, but that is orange light. Find the stretch under the green band.":"Find the lowest stretch of the graph, under the green band."));}
+     render(true);};
+   $$("[data-hit]").forEach(r=>r.onclick=()=>hit(+r.dataset.hit));
+   const ms=$("#mshow");if(ms)ms.onclick=()=>{const st=sp.stage;sp.marks[want[st][st===2?1:0]]=lab[st];sp.stage++;sp.markTries=0;sp.markMsg="";render(true);};
+   const f=$("#fine");if(f)f.onclick=()=>{sp.fine=!sp.fine;render(true);};}},
+ {id:"hook2",title:"Green is what is left over",
+  html:()=>`<p class="say">A leaf is green. Is green the color of light a leaf uses most, or least? You said: <b>${S.hook===null?"&mdash;":HOOK[S.hook]}</b>. Keep it or change it?</p>
+   <div class="choices one">${HOOK.map((o,k)=>`<button type="button" class="choice ${S.hook2===k?(k===1?"right":"pick"):""}" data-hook2="${k}">${o}</button>`).join("")}</div>
+   <p class="fb ${S.hook2===1?"ok":S.hook2!==null?"no":""}">${S.hook2===null?"":S.hook2===1?"Least. The pigments take violet-blue and red light and leave most of the green. Leftover green light passes through the leaf or bounces off it, and that leftover light is the color you see.":S.hook2===0?"Look at 525 and 550 nm on your graph: almost no green light was absorbed. Light that is not absorbed cannot be used. Try the other answers.":"Your graph is not flat: two tall peaks and a deep gap. The pigments treat the colors very differently. Try the other answers."}</p>
+   ${S.hook2===1?`<div class="note">Back to Tube 2. The green film passed mostly the light the pigments absorb least, and less light overall. Its Elodea had little to work with, so little CO&#8322; left the water.</div>`:""}`,
+  ready:()=>S.hook2===1,mount(){$$("[data-hook2]").forEach(b=>b.onclick=()=>{S.hook2=+b.dataset.hook2;render(true);});}},
+ {id:"wrong",title:"Three runs that went wrong (optional)",
+  html:()=>{const k=S.wrong,a={id:"w"+k,prompt:"What happened in Run "+k+"?",opts:WOPTS,right:WRONG[k].right,hint:k==="A"?"Can a sample absorb less than nothing? What would make the instrument say so?":k==="B"?"The shape is right. What could add the same small amount at every wavelength?":"Where did the peaks go? What could block most of the light at every wavelength?",why:WRONG[k].tell};
+   const bad=wrongPts(k),lo=Math.min(0,...bad.map(p=>p[1]));
+   return `<p class="say">Same extract, same instrument, three different slips. Each one leaves its mark on the graph. Squares are the run that went wrong; the faint line is your scan.</p>
+   <div class="seg" role="group" aria-label="Run">${["A","B","C"].map(x=>`<button type="button" data-run="${x}" aria-pressed="${k===x}">Run ${x}${done("w"+x)?" &#10003;":""}</button>`).join("")}</div>
+   <div class="stage" style="margin-top:.5rem">${graphSVG({pts:fullPts(),faint:true,bad,ymin:lo<0?-1:0,ymax:lo<0?1.5:2,PH:210,title:"Run "+k+" against your scan"})}</div>
+   <div class="legend"><span><svg width="30" height="12"><path d="M0 6 H30" stroke="${FLAG}" stroke-width="2.5" stroke-dasharray="7 4"/><rect x="10" y="1" width="10" height="10" fill="${FLAG}"/></svg>Run ${k}</span><span><svg width="30" height="12"><path d="M0 6 H30" stroke="${BOND}" stroke-width="2.5" opacity=".5"/><circle cx="15" cy="6" r="3.5" fill="${BOND}" opacity=".6"/></svg>your scan</span></div>
+   ${askHTML(a)}`;},
+  ready:()=>true,
+  mount(){$$("[data-run]").forEach(b=>b.onclick=()=>{S.wrong=b.dataset.run;render(true);});const k=S.wrong;wireAsks([{id:"w"+k,right:WRONG[k].right}]);}}];
+
+const action=[
+ {id:"engel",title:"Bacteria that find oxygen",
+  html:()=>`<p class="say">In 1882 Theodor Engelmann laid a strand of the green alga <i>Cladophora</i> under a microscope and spread a tiny spectrum along it, violet at one end and red at the other. Then he added bacteria that swim toward oxygen.</p>
+   <div class="stage" id="eng">${engSVG(S.eng.released?1:0)}</div>
+   ${askHTML(Q_.engel)}
+   ${done("engel")?`<p class="fine">Engelmann lit his strand with sunlight, which is not equally bright at every color. Later measurements with equal light energy at each wavelength found the same two peaks in green algae (Haxo and Blinks, 1950).</p>`:""}`,
+  ready:()=>done("engel"),
+  mount(){wireAsks([Q_.engel]);if(done("engel")&&!S.eng.released)runBact();}},
+ {id:"overlay",title:"Absorbed light is the light that works",
+  html:()=>{const curves=[{d:EXT,col:BOND,wd:2.5},{d:ACT,col:GOLD,dash:"2 5",wd:3.5,k:1.19}];if(S.chla)curves.push({d:CHLA,col:INK,dash:"9 5",wd:2});
+   return `<p class="say">Engelmann's result drawn as a curve, laid over the absorption spectrum of the extract.</p>
+   <div class="stage">${graphSVG({pts:fullPts(),noline:true,curves,PH:210,title:"Absorption spectrum of the extract with a sketch of the action spectrum"})}</div>
+   <div class="legend"><span><svg width="34" height="12"><path d="M0 6 H34" stroke="${BOND}" stroke-width="2.5"/><circle cx="17" cy="6" r="4" fill="${BOND}"/></svg>extract absorbs (model; dots are your scan)</span><span><svg width="34" height="12"><path d="M0 6 H34" stroke="${GOLD}" stroke-width="3.5" stroke-dasharray="2 5"/></svg>photosynthesis rate (action spectrum, sketch)</span>${S.chla?`<span><svg width="34" height="12"><path d="M0 6 H34" stroke="${INK}" stroke-width="2" stroke-dasharray="9 5"/></svg>chlorophyll <i>a</i> alone</span>`:""}</div>
+   <div class="btnrow"><button type="button" class="btn" id="chla" aria-pressed="${S.chla}"><span>Chlorophyll <i>a</i> alone</span></button></div>
+   ${askHTML(Q_.match)}${done("match")?askHTML(Q_.fill):""}
+   ${done("fill")?`<div class="talk">Table talk: Engelmann had no oxygen meter. What did the bacteria measure for him?</div>`:""}
+   <p class="fine">The action curve is a sketch of the shape for a green alga, drawn to the height of the extract's peak, after Engelmann (1882) and Haxo and Blinks (1950). It has no scale of its own. Inside a living cell the pigments are bound to proteins, which moves the red peak a little toward longer wavelengths than in the extract.</p>`;},
+  ready:()=>done("match")&&done("fill"),
+  mount(){$("#chla").onclick=()=>{S.chla=!S.chla;render(true);};wireAsks([Q_.match,Q_.fill]);}}];
+
+const close=[
+ {id:"rows",title:"Model rows for the report",
+  html:()=>{const n=NT(),r1=S.run.done,r2=scanDone();const t1=r1?row1():"",t2=r2?row2():"",t2b=r2?block2():"";
+   return `<p class="say">Two rows for your Lab 7b report. Each one is labeled as model data, to set beside real observations.</p>
+   <h3>Table 1 &middot; tube colors after 1 hour</h3>
+   ${r1?`<textarea class="copybox" id="c1" rows="2" readonly aria-label="Table 1 model row">${t1}</textarea><div class="btnrow"><button type="button" class="btn act" data-copy="c1">Copy row</button><span class="fb ok" style="margin:0">${S.copied==="c1"?"Copied. In the report, select the cells of one row of Table 1, then paste.":""}</span></div><p class="fine">Columns: label, Tube 1, Tube 2, Tube 3${n===4?", Tube 4 (dark)":""}. Before exhaling the beaker was blue; after exhaling, yellow.</p>`:`<p class="fb no">Run the tubes in section 1 to fill this row.</p>`}
+   <h3>Table 2 &middot; absorbance, 400 to 750 nm</h3>
+   ${r2?`<textarea class="copybox" id="c2" rows="2" readonly aria-label="Table 2 model row">${t2}</textarea><div class="btnrow"><button type="button" class="btn act" data-copy="c2">Copy row</button><button type="button" class="btn" data-copy="c3">Copy in Table 2's layout</button><span class="fb ok" style="margin:0">${S.copied==="c2"?"Copied: one row, 400 to 750 nm in 25 nm steps.":S.copied==="c3"?"Copied: five rows of wavelength and absorbance, three pairs across.":""}</span></div><textarea class="copybox hidden" id="c3" readonly>${t2b}</textarea><p class="fine">The row runs label first, then the 15 absorbances from 400 to 750 nm. The layout copy matches the worksheet's Table 2, five rows by six columns: select those cells in the report, then paste.</p>`:`<p class="fb no">Finish the scan in section 2 to fill this row.</p>`}`;},
+  ready:()=>true,
+  mount(){$$("[data-copy]").forEach(b=>b.onclick=()=>{const id=b.dataset.copy;copyText($("#"+id).value,()=>{S.copied=id;render(true);});});}},
+ {id:"ck1",title:"One check on the tubes",html:()=>askHTML(Q_.ck1),ready:()=>done("ck1"),mount(){wireAsks([Q_.ck1]);}},
+ {id:"ck2",title:"One check on the spectrum",html:()=>askHTML(Q_.ck2),ready:()=>done("ck2"),mount(){wireAsks([Q_.ck2]);}},
+ {id:"write",title:"Write it",
+  html:()=>`<p class="say">Write one sentence that joins both experiments: why did the full-light tube turn blue while the green-film tube fell behind?</p>
+   <div class="talk">Use these words: <b>absorb</b>, <b>wavelength</b>, <b>CO&#8322;</b>${de?", and either <b>light reactions</b> or <b>Calvin cycle</b>":""}.</div>
+   <p class="fine">Write it on paper or wherever your teacher asks. Nothing here is saved.</p>
+   <h3>Where the pathway is taught</h3>
+   <ul class="links"><li><b><a href="follow-the-carbon.html#photosynthesis" target="_blank" rel="noopener">Follow the Carbon, photosynthesis half</a></b> &middot; where the CO&#8322; from Tube 3 goes, carbon by carbon <span class="rc">opens in a new tab</span></li>
+   <li><b><a href="photosynthesis-check-diagnostic.html" target="_blank" rel="noopener">Photosynthesis Check</a></b> &middot; twenty-four questions across the eight ideas of the chapter <span class="rc">opens in a new tab</span></li></ul>
+   <h3>The same lab on a real bench (optional)</h3>
+   <ul class="links"><li><a href="https://www.youtube.com/watch?v=GWUawtweJGM" target="_blank" rel="noopener">Setting up the tubes</a> &middot; watch 0:00 to 5:46</li><li><a href="https://www.youtube.com/watch?v=SZsQG_rPJwQ" target="_blank" rel="noopener">The tubes after an hour</a> &middot; watch 0:00 to 2:41</li><li><a href="https://www.youtube.com/watch?v=C-M7EtSuD40" target="_blank" rel="noopener">Running the spectrophotometer</a> &middot; watch 0:00 to 4:43</li></ul>`,
+  ready:()=>false}];
+return {co2,light,action,close};}
+
+/* ---------- model rows ---------- */
+const LABEL="Bench model, not your data";
+function row1(){return [LABEL].concat(END.slice(0,NT()).map(e=>e.word)).join("\t");}
+function row2(){return [LABEL].concat(WLS.map(w=>S.spec.read[w].toFixed(3))).join("\t");}
+function block2(){const rows=[];for(let r=0;r<5;r++){const c=[];for(let k=0;k<3;k++){const w=400+(k*5+r)*25;c.push(w,S.spec.read[w].toFixed(3));}rows.push(c.join("\t"));}return rows.join("\n");}
+function copyText(text,ok){const fb=()=>{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}let good=false;try{good=document.execCommand("copy");}catch(e){}ta.remove();window.LB.lastCopy=text;if(good)ok();else{const box=$("#c2")||$("#c1");if(box){box.focus();box.select();}}};
+ window.LB.lastCopy=text;
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fb);else fb();}
+
+/* ---------- clocks ---------- */
+let raf=0;
+function stopAnim(){if(raf){cancelAnimationFrame(raf);raf=0;}S.busy=false;}
+function runClock(){S.busy=true;let last=performance.now();const tick=t=>{const dt=Math.min(100,t-last);last=t;S.run.t=Math.min(60,S.run.t+dt/500);
+  const h=$("#hand"),x=$("#lamptxt");if(h)h.setAttribute("transform",`rotate(${S.run.t*6} 23 23)`);if(x)x.innerHTML="Lamp on &middot; "+Math.floor(S.run.t)+" of 60 minutes";
+  if(S.run.t>=60){S.run.on=false;S.run.done=true;raf=0;S.busy=false;render(true);return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+function runWarm(){S.busy=true;const sp=S.spec;let last=performance.now();const tick=t=>{const dt=Math.min(100,t-last);last=t;sp.warm=Math.min(1,sp.warm+dt/12000);
+  const a=$("#arc"),x=$("#warmtxt");if(a)a.setAttribute("stroke-dasharray",(163.4*sp.warm).toFixed(1)+" 163.4");if(x)x.textContent="Warming: "+Math.floor(sp.warm*15)+" of 15 minutes";
+  if(sp.warm>=1){sp.warmDone=true;sp.msg="Ready";raf=0;S.busy=false;render(true);return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+function runBact(){S.busy=true;const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/2800);const e=$("#eng");if(e)e.innerHTML=engSVG(p);
+  if(p>=1){S.eng.released=true;raf=0;S.busy=false;return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+
+/* ---------- render ---------- */
+let SC=[];
+function render(keep){stopAnim();const all=STEPS();SC=all[S.tab];if(S.i[S.tab]>=SC.length)S.i[S.tab]=0;const i=S.i[S.tab],s=SC[i];
+ const tabs=tabsNow(),tk=tabs.findIndex(t=>t.id===S.tab);
+ let h=`<div class="stepline"><span class="chip">${tk+1} &middot; ${s.title}</span><span class="dots">${SC.map((x,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</span></div>`;
+ if(S.tab==="co2"&&i>0)h+=keyHTML();
+ h+=s.html();
+ const last=i===SC.length-1,ready=s.ready(),nt=tabs[tk+1];
+ h+=`<div class="btnrow"><button type="button" class="btn" id="back" ${i===0?"disabled":""}>&larr; Back</button>`+
+  (last?(nt?`<a class="btn go ${ready?"nextup":""}" ${ready?`href="#${nt.id}"`:'aria-disabled="true" style="background:var(--rule);border-color:var(--rule);color:var(--ink-soft);pointer-events:none"'}>Next: ${nt.name.replace("<br>"," ")} &rarr;</a>`:`<button type="button" class="btn go" id="again">Start again</button>`)
+   :`<button type="button" class="btn go ${ready?"nextup":""}" id="next" ${ready?"":"disabled"}>Next &rarr;</button>`)+`</div>`;
+ const y=window.scrollY;root.innerHTML=h;
+ $("#back").onclick=()=>go(i-1);const n=$("#next");if(n)n.onclick=()=>go(i+1);
+ const ag=$("#again");if(ag)ag.onclick=()=>{const lv=S.level;Object.assign(S,fresh());S.level=lv;BACT=null;location.hash="#co2";show();};
+ if(s.mount)s.mount();if(keep)window.scrollTo(0,y);}
+function go(i){if(i<0||i>=SC.length)return;S.i[S.tab]=i;render();try{root.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}
+function allowed(id){return tabsNow().some(t=>t.id===id);}
+function paint(){document.querySelectorAll("#levelsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===S.level?"true":"false"));
+ let n=0;document.getElementById("secbar").innerHTML=TABS.map(t=>(!t.de||DE())?`<a href="#${t.id}" aria-current="${t.id===S.tab}">${++n} &middot; ${t.name}</a>`:`<span>${t.name}<small>DE Biology</small></span>`).join("");
+ const bl=document.getElementById("backlink");
+ if(DE()){bl.href="../de-biology-101-resources.html#unit-8";bl.innerHTML="&larr; DE Biology 101 Resources";}else{bl.href="../classroom-tools.html";bl.innerHTML="&larr; Biology Classroom Tools";}}
+function show(){let h="";try{h=location.hash.replace("#","");}catch(e){}S.tab=allowed(h)?h:"co2";paint();render();}
+document.querySelectorAll("#levelsw button").forEach(b=>b.onclick=()=>{if(!LEVELS[b.dataset.level]||b.dataset.level===S.level)return;S.level=b.dataset.level;remember(S.level);
+ if(S.level==="sol"&&S.rackOK===false)S.rack[3]={plant:false,wrap:"none"};
+ if(!allowed(S.tab)){S.tab="co2";try{history.replaceState(null,"","#co2");}catch(e){}}paint();render();});
+window.addEventListener("hashchange",show);
+let lastW=0,rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const w=CW();if(Math.abs(w-lastW)>16&&!S.busy){lastW=w;render(true);}},180);});
+window.LB={state:S,EXT,CHLA,ACT,WLS,readA,modelA,END,PLAN,btbWord,fOf,wrongPts,steps:STEPS,lastCopy:""};
+show();lastW=CW();
+
+if(TEACHER){const t=document.getElementById("teacher");t.classList.remove("hidden");
+ t.innerHTML=`<h2>Teacher key</h2><ul>
+ <li><b>Levels.</b> SOL Bio: three tubes, the spectrophotometer, rows and the close. DE Biology adds Tube 4 in foil, the 5 nm fill-in, and section 3 (Engelmann and the action spectrum).</li>
+ <li><b>1 &middot; CO&#8322; you can see.</b> Breath adds CO&#8322; (carbonic acid, lower pH). Rack: Tube 1 no plant; Tube 2 Elodea and green film; Tube 3 Elodea, no film; DE Tube 4 Elodea in foil. Model at 1 hour: yellow (unchanged), green, blue, deeper yellow. The lamp is locked until every tube has a predicted color and at least ten characters of hypothesis are written. The no-plant tube rules out the lamp, the water, the indicator or time changing the color with nothing living in the tube.</li>
+ <li><b>Why the colors appear only at the hour.</b> Sources give the range (a change is visible in 30 minutes to an hour, and tubes pass through green on the way to blue) but no rate, so the clock runs and the colors are read at the end. Real results vary: a weak lamp or tired sprigs can leave Tube 3 green.</li>
+ <li><b>2 &middot; Light through a leaf.</b> Clear faces in the beam. Blank at every wavelength: the bench refuses to read the extract until zero is set at that wavelength. Marks accepted: 425 nm; 650 or 675 nm; any of 500 to 575 nm. Hook: least.</li>
+ <li><b>The absorbance model.</b> Chlorophyll <i>a</i> and <i>b</i> (PhotochemCAD, diethyl ether) and three carotenoids (LipidBank), mixed 3 : 1 : 1.27 by moles, 5 nm band-pass, peak scaled to 1.2, plus reading noise of about 1.5% and &plusmn;0.003. Continuous peaks: 429 nm and 660 nm; lowest from about 510 to 550 nm. At 25 nm steps the table shows 425 nm (about 1.13) and 650 nm (about 0.33), because the narrow red peak falls between 650 and 675. A real extract in acetone or ethanol has slightly broader bands and a red peak near 663 to 665 nm, so real class data often peak at 675.</li>
+ <li><b>Three runs that went wrong.</b> A: blank skipped (negative readings, sliding baseline). B: fingerprint (whole curve lifted, never reaches zero). C: frosted faces in the beam (everything high, peaks flattened). The sizes of these effects are illustrative.</li>
+ <li><b>3 &middot; Which light does the work (DE).</b> Bacteria gather at violet-blue and red. Curves match because only absorbed light can drive the light reactions. Chlorophyll <i>b</i> and carotenoids fill in 450 to 500 nm. The action curve is a sketch, not data. A thick leaf dips less in the green than this alga sketch or the extract suggest, because light scatters inside the leaf and gets more chances to be absorbed (McCree 1972).</li>
+ <li><b>Checks.</b> Tubes: photosynthesis removed CO&#8322; faster than respiration added it. Spectrum: slow down, pigments absorb little green.</li>
+ <li><b>Rows.</b> Copy row gives tab-separated text with the label first. The second Table 2 button copies five rows by six columns in the worksheet's layout.</li></ul>`;}
+})();
+</script>
+</body>
+</html>
