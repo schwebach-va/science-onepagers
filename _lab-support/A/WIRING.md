@@ -1,5 +1,9 @@
 # WIRING · Card A · Enzyme Bench (Bio Tool #51) and Canvas Original #93
 
+**Updated Sun 12/13, 11:15 am, after Reid's answers to the eight decisions in the report** (all as recommended):
+Experiment 3 stays in four small tubes · the strong-base note and DE control well B4 stay, and B4 is optional (it now has an optional column on the half-sheet; the Lab 6 document should carry an optional B4 column in Table 4) · swatches get recalibrated when Reid sends a trial photo · model rows are **one row per table**, and the four-row button is gone · half-sheet order 3, 2, 4, 1 stays · the iPad paste check goes to the lab assistants · **the freezer finding now runs at SOL Bio too** · the Water Patch change is approved for merge.
+`main` moved to `2387488` (Leaf Bench, Bio Tool #52) after this branch was cut; rebase before merging. No file here overlaps that commit except the hub pages, search index and sitemap, which this branch does not touch.
+
 Branch `lab-support/A-enzyme-bench`. For the control chat to apply in one commit, in tool-number order. No hot file was edited on the branch.
 
 ## Files on the branch
@@ -53,7 +57,7 @@ And a cross-listed row in the Unit 9 `ul.topic-list`, placed by number (the same
 ```html
 <li><span class="idnum">Bio Tool #51</span>
 <a href="tools/enzyme-bench.html?level=sol">Enzyme Bench &mdash; which foods foam in hydrogen peroxide and why sand does not, then a potato enzyme slowed on ice, destroyed at 80 &deg;C and stopped by acid</a>
-<span class="tag">Interactive &middot; works on iPads &middot; nothing submitted &middot; three stations, about 25 minutes &middot; predict before every run &middot; set the toggle to SOL Bio &middot; goes with the catalase lab &middot; SOL BIO.2c</span>
+<span class="tag">Interactive &middot; works on iPads &middot; nothing submitted &middot; three stations, about 25 minutes &middot; predict before every run &middot; set the toggle to SOL Bio &middot; goes with the catalase lab, freezer finding included &middot; SOL BIO.2c</span>
 </li>
 ```
 
@@ -61,7 +65,7 @@ And a cross-listed row in the Unit 9 `ul.topic-list`, placed by number (the same
 
 ## 4 · `search-index.js`
 
-One object, in path order (after `biology/tools/energy-check-diagnostic.html`, before `biology/tools/enzyme-regulation.html`). `build-search-index.py` produces the same thing from the page.
+One object, in path order (after `biology/tools/energy-check-diagnostic.html`, before `biology/tools/enzyme-regulation.html`). Insert it by hand, as Card B did: the Mac's `build-search-index.py` is older than the live index, so a full rebuild would change other entries. Bump the index version in `search.html` (it is `20261213a` after Leaf Bench) so browsers fetch the new index, and add a `KEYWORDS` entry for this page to the current script so the next rebuild keeps the keyword tail of `b`.
 
 ```json
 {"u":"biology/tools/enzyme-bench.html","t":"Enzyme Bench — catalase foam in five tubes, then potato catechol oxidase against a look-alike substrate, four temperatures and three pH levels, each result read as a 0 to 4 score","n":"Bio Tool #51","s":"Biology","e":"Bio Tool #51 · Enzymes · Interactive · nothing submitted Enzyme Bench","d":"Enzyme Bench: catalase foam in five tubes, then potato catechol oxidase tested against a look-alike substrate, four temperatures and three pH levels. Predict first, read each result as a 0 to 4 score, and leave with a model row for the report. Pre-lab for DE Biology Lab 6, Investigating Enzyme Activity.","b":"← DE Biology 101 Resources Bio Tool #51 · Enzymes · Interactive · nothing submitted Enzyme Bench SOL Bio DE Biology catalase catechol oxidase hydroquinone benzoquinone potato extract hydrogen peroxide foam browning scale control active site specific denature optimum pH temperature lemon juice ascorbic acid Lab 6"}
