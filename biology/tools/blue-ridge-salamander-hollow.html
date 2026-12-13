@@ -80,6 +80,12 @@ svg text{font-family:var(--body)}
 .codebig{font:700 1.5rem var(--mono);letter-spacing:.06em}
 .sqrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 .sqrow figure{margin:0;font:600 .72rem var(--mono);text-align:center;color:var(--muted)}
+details.how{border:1.5px solid var(--rule);border-radius:5px;padding:8px 12px;background:var(--paper)}
+details.how summary{font-weight:700;cursor:pointer;min-height:30px}
+details.how ul,details.how ol{margin:6px 0;padding-left:1.3rem}
+.pair{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.pair figure{margin:0}
+.pair figcaption{font-weight:700;margin-top:4px}
 .hidden{display:none!important}
 .draft{font-size:.85rem;color:var(--muted);border-left:3px solid var(--ember);padding:2px 0 2px 10px}
 footer{font-size:.88rem;color:var(--muted);border-top:1.5px solid var(--rule);padding-top:12px}
@@ -1818,6 +1824,20 @@ const BRSH = (function (BRS, BRSF) {
     if (!o.small) h += '<text class="ax" x="' + (p * Sz / 2) + '" y="-9" text-anchor="middle">p ' + g.a[0] + '</text><text class="ax" x="' + (p * Sz + (1 - p) * Sz / 2) + '" y="-9" text-anchor="middle">q ' + g.a[1] + '</text><text class="ax" x="-8" y="' + (p * Sz / 2 + 5) + '" text-anchor="end">p</text><text class="ax" x="-8" y="' + (p * Sz + (1 - p) * Sz / 2 + 5) + '" text-anchor="end">q</text>';
     return h + '</g></svg>';
   }
+  /* Hideable instructions: how to count, and how to get p and q from the counts. Open at generation 0, folded after. */
+  function howCount(gid, g) {
+    return '<details class="how"' + (g === 0 ? ' open' : '') + '><summary>How to count the line-up</summary><ul><li>Each group stands in rows of ' + (W >= 900 ? 'ten' : 'five') + '. Count whole rows, then the last row.</li>' +
+      (gid === 'COL' ? '<li>Ember color shows on the cheeks and the tail tip of every animal, and on the stripe when there is one. A dark, lead-backed animal still belongs to its color group.</li>' : '<li>The hollow has sorted itself into the two forms. A carrier looks the same as any other animal in its group.</li>') +
+      '<li>Press and hold an animal to read its traits.</li><li>The counts add to 40.</li></ul></details>';
+  }
+  function howCalc(gid, c, g) {
+    const gn = GENE[gid], open = g === 0 ? ' open' : '';
+    if (gid === 'COL') return '<details class="how"' + open + '><summary>How to work out p and q, on scrap paper</summary><p>Count alleles, not animals. Each animal carries two, so 40 animals carry 80.</p><div class="scroll"><table class="tbl"><thead><tr><th>Color</th><th>Genotype</th><th>Animals</th><th>R alleles</th><th>Y alleles</th></tr></thead><tbody>' +
+      '<tr><td>red</td><td>RR</td><td>' + c.red + '</td><td>2 × ' + c.red + '</td><td>0</td></tr><tr><td>orange</td><td>RY</td><td>' + c.orange + '</td><td>' + c.orange + '</td><td>' + c.orange + '</td></tr><tr><td>yellow</td><td>YY</td><td>' + c.yellow + '</td><td>0</td><td>2 × ' + c.yellow + '</td></tr><tr><td>Total</td><td></td><td>40</td><td>add these</td><td>add these</td></tr></tbody></table></div>' +
+      '<ol><li>p = total R alleles ÷ 80.</li><li>q = total Y alleles ÷ 80.</li><li>Check: p + q = 1.</li></ol></details>';
+    const word = gn.groups[1][1];
+    return '<details class="how"' + open + '><summary>How to work out q and p, on scrap paper</summary><ol><li>' + c[gn.rec] + ' ' + word + ' ÷ 40 is the share of the hollow that is ' + gn.a[1] + gn.a[1] + '. Under Hardy-Weinberg that share is q².</li><li>q = the square root of that share.</li><li>p = 1 − q.</li></ol><p class="small muted">With other numbers: 10 of 40 is 0.25, and √0.25 = 0.50, so q = 0.50 and p = 0.50.</p></details>';
+  }
   const truth = (gid, g) => { const c = H.counts(S.gens[g]); return { c: c, p: GENE[gid].pOf(c) }; };
   function loopHTML() {
     const g = G(), gid = S.gene, gn = GENE[gid], L = loopOf(gid, g), T = truth(gid, g), names = ['Line up and count', 'p and q', 'Square', 'Predict', 'On the record'];
@@ -1827,14 +1847,24 @@ const BRSH = (function (BRS, BRSF) {
     const say = S.say ? '<p class="say hint" id="say">' + esc(S.say) + '</p>' : '<p class="say" id="say"></p>';
     if (stepN === 0) {
       const prev = gid === 'COL' && g > 0 && S.loops.COL[g - 1] && S.loops.COL[g - 1].pred;
-      h += '<h2>Generation ' + g + ' · ' + gn.name + ': count each group in the line-up</h2><p>The hollow stands in rows of ' + (W >= 900 ? 'ten' : 'five') + ', one group for each ' + (gid === 'COL' ? 'ember color' : 'form') + '. Press and hold an animal to read its traits. The counter counts; the recorder types the counts into the class table.</p><div class="row">' +
-        gn.groups.map(x => '<label>' + esc(x[1]) + '<input class="n" type="number" inputmode="numeric" min="0" max="40" id="c_' + x[0] + '" value="' + (L.c[x[0]] == null ? '' : L.c[x[0]]) + '"></label>').join('') + '<button class="go" data-act="count">Check the count</button>' + (L.miss >= 2 ? '<button class="ghost" data-act="showcount">Show me</button>' : '') + '</div>' + say +
+      h += '<h2>Generation ' + g + ' · ' + gn.name + ': count each group in the line-up</h2><p>The hollow stands in rows of ' + (W >= 900 ? 'ten' : 'five') + ', one group for each ' + (gid === 'COL' ? 'ember color' : 'form') + '. Press and hold an animal to read its traits. The counter counts; the recorder types the counts into the class table.</p>' +
+        howCount(gid, g) + '<div class="row">' + gn.groups.map(x => '<label>' + esc(x[1]) + '<input class="n" type="number" inputmode="numeric" min="0" max="40" id="c_' + x[0] + '" value="' + (L.c[x[0]] == null ? '' : L.c[x[0]]) + '"></label>').join('') + '<button class="go" data-act="count">Check the count</button>' + (L.miss >= 2 ? '<button class="ghost" data-act="showcount">Show me</button>' : '') + '</div>' + say +
         (prev ? '<p class="note">Predicted for this generation from the last one: ' + prev.map(f1).join(' · ') + ' (red · orange · yellow). Set the count beside it once it is checked.</p>' : '');
     } else if (stepN === 1 || stepN === 2) {
       h += '<h2>' + (gid === 'COL' ? 'Two alleles in every animal: 40 animals carry 80' : 'Only the recessive form shows its genotype, so q comes from a square root') + '</h2><p>' + gn.ask + '</p><p class="small muted">Counted: ' + gn.groups.map(x => L.c[x[0]] + ' ' + x[1]).join(' · ') + '</p>' +
+        howCalc(gid, L.c, g) +
         '<div class="row"><label>p (' + gn.a[0] + ')<input class="n" type="number" inputmode="decimal" step="0.01" min="0" max="1" id="in_p" value="' + L.p + '"></label><label>q (' + gn.a[1] + ')<input class="n" type="number" inputmode="decimal" step="0.01" min="0" max="1" id="in_q" value="' + L.q + '"></label>' +
-        '<button class="' + (L.drawn ? 'ghost' : 'go') + '" data-act="draw">Draw my square</button>' + (L.drawn ? '<button class="go" data-act="lay">Lay the hollow’s square over mine</button>' : '') + (L.miss >= 2 ? '<button class="ghost" data-act="showpq">Show me</button>' : '') + '</div>' + say +
-        (L.drawn ? '<h3>A square with sides p and q holds every pairing of two alleles</h3><div id="mysq">' + sqSVG(+L.p, { gene: gid, p0: g > 0 && S.loops[gid === 'COL' ? 'COL' : 'G2'][0] && S.loops[gid === 'COL' ? 'COL' : 'G2'][0].ok ? GENE[gid].pOf(H.counts(S.gens[0])) : null, over: L.laid ? T.p : null }) + '</div><p class="small muted">Dashed lines: generation 0. ' + (L.laid ? 'Blue lines: the hollow.' : '') + '</p>' : '');
+        '<button class="' + (L.drawn ? 'ghost' : 'go') + '" data-act="draw">Draw my square</button>' + (L.drawn && !L.laid ? '<button class="go" data-act="lay">Compare with the hollow’s square</button>' : '') + '</div>' + say;
+      if (L.drawn) {
+        const p0 = g > 0 ? GENE[gid].pOf(H.counts(S.gens[0])) : null, cap = (t, p) => '<figcaption>' + t + '<br>p = ' + f2(p) + ' · q = ' + f2(1 - p) + '</figcaption>';
+        h += '<h3>A square with sides p and q holds every pairing of two alleles</h3><div class="pair"><figure><div id="mysq">' + sqSVG(+L.p, { gene: gid, p0: p0 }) + '</div>' + cap('Your square', +L.p) + '</figure>' +
+          (L.laid ? '<figure><div id="hollowsq">' + sqSVG(T.p, { gene: gid, p0: p0 }) + '</div>' + cap('The hollow’s square', T.p) + '</figure>' : '') + '</div>' + (p0 != null ? '<p class="small muted">Dashed lines: generation 0.</p>' : '');
+        if (L.laid) {
+          const d = +L.p - T.p;
+          h += L.ok ? '<p class="ok" id="verdict">The two squares match: p = ' + f2(T.p) + ' and q = ' + f2(1 - T.p) + '.</p><div class="btnrow"><button class="go" data-act="next">' + (gid === 'COL' && !lastGen() ? 'On to the prediction' : 'Put it on the record') + '</button></div>'
+            : '<p class="hint" id="verdict">Your p is ' + f2(Math.abs(d)) + (d > 0 ? ' above' : ' below') + ' the hollow’s. The hollow: ' + gn.show(T.c) + '</p><div class="btnrow"><span class="small">Change p and q and draw again, or</span><button class="go" data-act="usehollow">Go on with the hollow’s p and q</button></div>';
+        }
+      }
     } else if (stepN === 3) {
       h += '<h2>If mating is random, the next 40 follow p², 2pq and q²</h2><p>Use p = ' + f2(+L.p) + ' and q = ' + f2(+L.q) + '. How many of the next 40 animals should be red, orange and yellow? One decimal place is enough. The next line-up is the test.</p><div id="mysq">' + sqSVG(T.p, { gene: gid }) + '</div><div class="row">' +
         ['red', 'orange', 'yellow'].map(k => '<label>' + k + '<input class="n" type="number" inputmode="decimal" step="0.1" min="0" max="40" id="pr_' + k + '"></label>').join('') + '<button class="go" data-act="predict">Check the prediction</button>' + (L.pmiss >= 2 ? '<button class="ghost" data-act="showpred">Show me</button>' : '') + '</div>' + say;
@@ -1857,14 +1887,15 @@ const BRSH = (function (BRS, BRSF) {
     } else if (act === 'draw' || act === 'showpq') {
       if (act === 'showpq') { L.p = f2(T.p); L.q = f2(1 - T.p); L.shown = true; S.say = gn.show(T.c); }
       else { L.p = $('#in_p').value.trim(); L.q = $('#in_q').value.trim(); }
-      const p = +L.p, q = +L.q; L.laid = false;
+      const p = +L.p, q = +L.q; L.laid = false; L.ok = false;
       if (L.p === '' || L.q === '' || !(p >= 0 && p <= 1 && q >= 0 && q <= 1)) { L.drawn = false; S.say = 'p and q are each a share between 0 and 1.'; }
       else if (Math.abs(p + q - 1) > 0.011) { L.drawn = false; S.say = gn.a[0] + ' and ' + gn.a[1] + ' are the only two alleles of this gene, so p + q = 1.'; }
       else { L.drawn = true; L.step = 2; }
     } else if (act === 'lay') {
-      L.laid = true;
-      if (Math.abs(+L.p - T.p) <= TOL) { L.ok = true; L.miss = 0; L.step = 3; S.say = ''; if (gid !== 'COL' || lastGen()) L.step = 4; }
-      else { L.miss++; L.step = 1; S.say = 'The blue lines sit ' + (+L.p > T.p ? 'inside' : 'outside') + ' this square’s p, so the hollow holds ' + (+L.p > T.p ? 'fewer ' : 'more ') + gn.a[0] + ' alleles than that. ' + gn.hint; }
+      L.laid = true; L.ok = Math.abs(+L.p - T.p) <= TOL; if (!L.ok) L.miss++;
+    } else if (act === 'next' || act === 'usehollow') {
+      if (act === 'usehollow') { L.p = f2(T.p); L.q = f2(1 - T.p); L.shown = true; L.ok = true; }
+      L.miss = 0; L.step = gid === 'COL' && !lastGen() ? 3 : 4;
     } else if (act === 'predict' || act === 'showpred') {
       const p = T.p, want = [40 * p * p, 80 * p * (1 - p), 40 * (1 - p) * (1 - p)], got = act === 'showpred' ? want : ['red', 'orange', 'yellow'].map(k => num('pr_' + k));
       if (got.every((x, i) => Math.abs(x - want[i]) <= 0.6)) { L.pred = got; L.step = 4; if (act === 'showpred') { L.shown = true; S.say = '40 × p × p = ' + f1(want[0]) + ', 80 × p × q = ' + f1(want[1]) + ', 40 × q × q = ' + f1(want[2]) + '.'; } }
@@ -1872,7 +1903,7 @@ const BRSH = (function (BRS, BRSF) {
     } else if (act === 'gene2') { S.gene = gene2(); lineUp(S.gene); }
     else if (act === 'ready') { S.gene = 'COL'; save(); return ready(); }
     else if (act === 'end') { S.phase = 'end'; setMode('lineup'); lineUp('COL'); }
-    if (L.step === 4 && S.gene !== 'COL' && act === 'lay') { S.gene = 'COL'; lineUp('COL'); S.say = GENE[gid].name + ' is on the record: q = ' + f2(1 - T.p) + ' by square root.'; }
+    if (L.step === 4 && S.gene !== 'COL' && (act === 'next' || act === 'usehollow')) { S.gene = 'COL'; lineUp('COL'); S.say = GENE[gid].name + ' is on the record: q = ' + f2(1 - T.p) + ' by square root.'; }
     save(); render();
   }
 
@@ -1935,7 +1966,7 @@ const BRSH = (function (BRS, BRSF) {
       '<label id="hablab" class="hidden">Background, solo practice<select id="hab">' + H.HAB_IDS.map(k => opt(k, H.HAB[k].name)).join('') + '</select></label></div>' +
       '<p class="say hint' + (S.say ? '' : ' hidden') + '" id="say">' + esc(S.say) + '</p><div class="btnrow"><button class="go" data-act="start">Open the hollow</button>' + (saved() ? '<button class="ghost" data-act="resume">Pick up this iPad’s last hollow</button>' : '') + '</div></div>';
     if (TEACHER) h += '<div class="block" id="teacher"><h2>Teacher: the environment is set from the board</h2><p>Type the period’s hollow word. A table can hunt only on the background its code names, and a code made for one hollow word opens no other. A flip code changes the background on every iPad after the stated round.</p><div class="grid"><label>Hollow word<input type="text" id="tword" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24"></label>' +
-      '<label>Start site<select id="tsite">' + BRS.SITES.map(s => opt(s.id, s.pop + ' (' + s.id + ')', s.id === S.site)).join('') + '</select></label><label>Seconds a round<select id="tsec">' + opt(20, '20', S.roundSec === 20) + opt(15, '15', S.roundSec === 15) + '</select></label>' +
+      '<label>Start site<select id="tsite">' + BRS.SITES.map(s => opt(s.id, s.pop + ' (' + s.id + ')', s.id === S.site)).join('') + '</select></label><label>Seconds a round<select id="tsec">' + opt(20, '20', S.roundSec === 20) + opt(15, '15', S.roundSec === 15) + opt(30, '30', S.roundSec === 30) + opt(45, '45', S.roundSec === 45) + '</select></label>' +
       '<label>Level<select id="tlevel">' + opt('de', 'DE Biology', LEVEL === 'de') + opt('sol', 'SOL Bio', LEVEL === 'sol') + '</select></label></div><label class="sw"><input type="checkbox" id="tkey"' + (S.key ? ' checked' : '') + '> Show the key (p, q and expected counts) on this iPad</label><div id="tcodes"></div></div>';
     return h;
   }
