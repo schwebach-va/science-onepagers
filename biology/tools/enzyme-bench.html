@@ -198,7 +198,6 @@ const ROWS={
  t4:{title:"Table 4 &middot; browning score at 0, 5, 10, 15 min",head:["","Low pH<br>HCl","Neutral pH<br>water","High pH<br>KOH"],cells:()=>[seq(M.ph.v[1]),seq(M.ph.v[0]),seq(M.ph.v[2])+"*"],grid:()=>[M.ph.v[1],M.ph.v[0],M.ph.v[2]],foot:"* The color in the KOH well comes from catechol reacting with oxygen in strong base, not from the enzyme."}
 };
 function rowTSV(id){return [LABEL].concat(ROWS[id].cells()).join("\t");}
-function gridTSV(id){const g=ROWS[id].grid();return TIMES.map((t,k)=>[t].concat(g.map(c=>c[k])).join("\t")).join("\n");}
 
 let Q;try{Q=new URLSearchParams(location.search);}catch(e){Q={get:()=>null};}
 const PROJ=Q.get("projector")==="1",TEACHER=Q.get("teacher")==="1";
@@ -361,9 +360,9 @@ function rowHTML(id){const R=ROWS[id],c=R.cells();
  return `<p class="say sm">Set the model beside your group's real readings on lab day. The two will not match exactly, and the differences are worth a sentence in your report.</p>
  <div class="tabwrap"><table class="dtab"><caption class="fine" style="text-align:left;caption-side:top;font-family:var(--sans);font-weight:700">${R.title}</caption><thead><tr>${R.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody><tr class="model"><td>${LABEL}</td>${c.map(x=>`<td>${x}</td>`).join("")}</tr></tbody></table></div>
  ${R.foot?`<p class="fine">${R.foot}</p>`:""}
- <div class="btnrow"><button type="button" class="btn act" data-copy="${id}" data-kind="row">Copy row</button>${R.grid?`<button type="button" class="btn" data-copy="${id}" data-kind="grid">Copy as 4 rows (0, 5, 10, 15 min)</button>`:""}</div>
+ <div class="btnrow"><button type="button" class="btn act" data-copy="${id}" data-kind="row">Copy row</button></div>
  <p class="fb" id="cfb-${id}" aria-live="polite"></p>
- <p class="fine">Copy row puts one tab-separated row on the clipboard. In Word, select the cells of the Bench model row in the table, then paste.${R.grid?" Each cell holds the four readings in time order.":""}</p>`;}
+ <p class="fine">Copy row puts one tab-separated row on the clipboard. In Word, select the cells of the Bench model row in the table, then paste. If the cells do not fill, type the values in; working it out with a partner is fine.${R.grid?" Each cell holds the four readings in time order.":""}</p>`;}
 function copyText(text,id){const done=ok=>{const f=document.getElementById("cfb-"+id);if(!f)return;if(ok){f.className="fb ok";f.textContent="Copied. Paste it into the Bench model row of your report table.";}
   else{f.className="fb hint";f.innerHTML=`Copying is blocked in this browser. Select the text below and copy it by hand.<textarea class="copybox" rows="${text.split("\n").length}" readonly>${text}</textarea>`;const t=f.querySelector("textarea");try{t.focus();t.select();}catch(e){}}};
  const fallback=()=>{try{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.top="0";t.style.opacity="0";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);const ok=document.execCommand("copy");document.body.removeChild(t);done(ok);}catch(e){done(false);}};
@@ -429,7 +428,7 @@ catalase:()=>{const L=[
     "Sand is solid and gritty, and it has no cells. It stays flat, so a solid surface alone does not make the foam. The empty tube shows that peroxide does not foam by sitting for 3 minutes. With both ruled out, something in the living tissue is doing the work. That is the control-group reasoning from Lab 1.")}
    <div class="talk">Table talk: Why is one tube left with peroxide and nothing else?</div>`;},
   ready:()=>qs("c3").done}];
- if(DE())L.push({id:"c4",title:"Lysed cells put more enzyme in play",
+ L.push({id:"c4",title:"Lysed cells put more enzyme in play",
   html:()=>{const r=S.r.frz,P=S.pred,ks=["flex","solid","micro"],all=ks.every(k=>P["frz-"+k]!=null);
    const F=foamSVG(frzItems(),r.p,r.done,"Four tubes of peroxide with shredded potato: fresh, frozen but flexible, frozen solid, microwaved");
    let h=`<p class="say"><b>Mr. Schwebach's freezer finding.</b> Shredded potato, four ways: fresh; laid flat in the freezer until frozen but still flexible; frozen solid; microwaved in a bag. Each goes into peroxide. Predict each one against fresh.</p>
@@ -677,7 +676,7 @@ function wire(){const st=S.t[S.tab];
  $$("[data-show]").forEach(b=>b.onclick=()=>{const q=qs(b.dataset.show);q.done=true;q.shown=true;render();});
  $$("[data-pred]").forEach(b=>b.onclick=()=>{S.pred[b.dataset.pred]=+b.dataset.k;render();});
  $$("[data-ck]").forEach(b=>b.onclick=()=>{const id=b.dataset.ck,k=+b.dataset.k,q=qs(id);q.last=k;if(k===CK[id])q.done=true;else{q.wrong[k]=1;q.tries++;}render();});
- $$("[data-copy]").forEach(b=>b.onclick=()=>{const id=b.dataset.copy;copyText(b.dataset.kind==="grid"?gridTSV(id):rowTSV(id),id);});}
+ $$("[data-copy]").forEach(b=>b.onclick=()=>{const id=b.dataset.copy;copyText(rowTSV(id),id);});}
 function scrollTop(){try{document.querySelector(".panel").scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}
 function go(i){const st=S.t[S.tab];if(i<0||i>=SC.length)return;st.i=i;render();scrollTop();}
 function allowed(id){return TABS.some(t=>t.id===id);}
@@ -693,19 +692,19 @@ show();lastW=stageW();
 
 if(TEACHER){const t=document.getElementById("teacher");t.classList.remove("hidden");
  t.innerHTML=`<h2>Teacher key</h2><ul>
- <li><b>Levels.</b> DE Biology runs all four stations in order. SOL Bio runs Stations 1, 3 and 4; Station 2 stays open as optional. DE adds the freezer finding (Station 1), the move-to-room-temperature step (Station 3), control well B4 and the ascorbic acid question (Station 4), and a specificity check.</li>
+ <li><b>Levels.</b> DE Biology runs all four stations in order. SOL Bio runs Stations 1, 3 and 4; Station 2 stays open as optional. The freezer finding (Station 1) runs at both levels. DE adds the move-to-room-temperature step (Station 3), control well B4 and the ascorbic acid question (Station 4), and a specificity check.</li>
  <li><b>Vessels.</b> Experiment 1 in tubes (foam height). Experiments 2 and 4 in one 24-well plate: A1 to A4 and B1 to B3, 7 wells, plus B4 if a group runs the base control. Experiment 3 in four small tubes, because one plate cannot sit at four temperatures and should not go in an 80 °C bath.</li>
- <li><b>Station 1.</b> Model foam at 3 minutes: mushroom 3, squash 3, banana 2, sand 0, control 0. All living tissue foams; the heights among the three are not from published data. c2 reads the banana tube as 2. c3: sand rules out "any solid makes bubbles". Freezer finding (DE): fresh 2, frozen-flexible 4, frozen solid 0, microwaved 0, from Mr. Schwebach's classroom observation; the partial-freeze time is not recorded yet.</li>
+ <li><b>Station 1.</b> Model foam at 3 minutes: mushroom 3, squash 3, banana 2, sand 0, control 0. All living tissue foams; the heights among the three are not from published data. c2 reads the banana tube as 2. c3: sand rules out "any solid makes bubbles". Freezer finding: fresh 2, frozen-flexible 4, frozen solid 0, microwaved 0, from Mr. Schwebach's classroom observation; the partial-freeze time is not recorded yet.</li>
  <li><b>Station 2.</b> Jobs: A1 blank, A2 no-enzyme control, A3 the test, A4 the look-alike. A1 has neither substrate nor enzyme, so it is a blank, not a true no-substrate control; extract and water with no catechol would be that control, and it would show the extract's own slow browning. Model at 0, 5, 10, 15 min: A1 0-0-0-0, A2 0-0-0-0, A3 0-2-3-4, A4 0-0-0-1. Catechol oxidase acts on ortho-diphenols; para-diphenols such as hydroquinone are substrates of laccase, a different enzyme (Yoruk &amp; Marshall 2003). No source gives a true zero for crude potato extract, so the wording is "much slower, little visible change in 15 minutes". The O to O distances, 2.78 Å and 5.51 Å, are measured from the PubChem conformers. If the printed catechol, hydroquinone and socket plate are on the bench, say that the plate is a model of fit, not the real enzyme.</li>
  <li><b>Station 3.</b> Order: hold 5 minutes, add catechol, read. Tapping catechol first brings the confound hint. Model: ice 0-1-1-2, room 0-2-3-4, 40 °C 0-3-4-4, 80 °C 0-0-0-0; after moving to room temperature (DE) the ice tube goes 2, 3, 4 and the 80 °C tube stays 0. Published optima for potato polyphenol oxidase: 22 °C (Hamza et al. 2009) and 30 to 35 °C (Food Sci Technol 40 suppl 1, 2020), with activity falling sharply by 50 to 60 °C. Do not expect 37 °C to be special. Potato PPO loses 90% of its activity in about 5 minutes near 66 °C (Anthon &amp; Barrett 2002), so 5 minutes at 80 °C leaves essentially none.</li>
  <li><b>Station 4.</b> pH cues: B1 about 6 to 7, B2 about 1 to 2, B3 about 12 to 13; real values depend on the stock concentrations. Model: water 0-2-3-4, HCl 0-0-0-0, KOH 0-1-1-2 with the color flagged as non-enzymatic. Catechol autoxidizes in alkaline solution (Zhou et al. 2021; Merck Index: aqueous catechol browns in air), often with a greenish cast, and how dark it gets depends on how strong the KOH is. Control well B4 (KOH and catechol, no extract) separates that color from enzyme activity. Lemon: pH near 2 puts the enzyme far below its optimum (activity drops sharply below about pH 4); ascorbic acid reduces o-benzoquinone back to catechol until it is used up (Jiang &amp; Penner 2021); citric acid may also bind the enzyme's copper.</li>
  <li><b>Hook.</b> Best supported: changing the enzyme's working conditions. Bacteria are not involved. Air does matter, since oxygen is a reactant, but a film of juice does not seal it out.</li>
  <li><b>Checks.</b> Check 1: DE more catalase (Checkpoint Ch. 6 item 28), SOL lowers activation energy (items 11 and 15). Check 2, DE only: substrate specificity (item 14). Temperature: high optimal temperatures (item 29). pH: each enzyme has an optimal pH (items 15 and 33).</li>
- <li><b>Model rows.</b> Table 1 copies as five scores. Tables 2 to 4 copy as one row whose cells hold the four readings in time order (0-2-3-4), or as four time rows. Students select the cells of the Bench model row in Word, then paste.</li>
+ <li><b>Model rows.</b> Table 1 copies as five scores. Tables 2 to 4 copy as one row whose cells hold the four readings in time order (0-2-3-4). Students select the cells of the Bench model row in Word, then paste, or type the values in. Control well B4 is optional and has its own column on the half-sheet.</li>
  <li><b>What is simplified.</b> The 0 to 4 scores are a model of direction and order. Real color depends on extract strength, drop size and how long the extract has sat. The swatch colors follow published descriptions (light yellow through red-brown; o-benzoquinone absorbs near 420 nm) and should be checked against one trial well.</li></ul>`;}
 
 /* for the automated tests */
-window.EB={model:M,rows:ROWS,rowTSV,gridTSV,scale:SCALE,state:S,tabs:TABS,screens:SCREENS,levels:LEVELS,flow,mol:MOL,render,lastCopy:()=>S.lastCopy,keys:()=>({mc:MC,ck:CK})};
+window.EB={model:M,rows:ROWS,rowTSV,scale:SCALE,state:S,tabs:TABS,screens:SCREENS,levels:LEVELS,flow,mol:MOL,render,lastCopy:()=>S.lastCopy,keys:()=>({mc:MC,ck:CK})};
 })();
 </script>
 </body>
