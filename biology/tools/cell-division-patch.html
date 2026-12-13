@@ -330,6 +330,111 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
   #printarea table{border-collapse:collapse;width:100%;font-size:11pt}
   #printarea th,#printarea td{border:1px solid #888;padding:3pt 5pt;text-align:left}
 }
+
+/* ================= J2b (12/13/2026): the SOL level's calm, shared style =================
+   Every rule below is scoped to html[data-level="sol"] or to parts that exist only in the SOL view,
+   so the DE level renders exactly as before. One type scale at SOL: 15.2px small text, 16px controls,
+   17px card text, 18px body, 20.8px step titles, 27px page title (the page's rem is 16px). */
+.setsw,.setbtn,.setpanel,.stopv,.ctlmore,.morebtn,#finenoteS,.movenote,.svonly{display:none}
+html[data-level="sol"] h1{font-size:1.6875rem;line-height:1.15}
+html[data-level="sol"] .subtitle{font-size:1.125rem}
+html[data-level="sol"] h2{font-size:1.3rem}
+html[data-level="sol"] .lede{font-size:1.0625rem}
+html[data-level="sol"] .fine{font-size:.95rem}
+html[data-level="sol"] .sop-back{font-size:1rem}
+html[data-level="sol"] .sop-eyebrow,html[data-level="sol"] .sop-foot,html[data-level="sol"] .sw .swl,html[data-level="sol"] .gf,
+html[data-level="sol"] .sub,html[data-level="sol"] .badge,html[data-level="sol"] .beyond,html[data-level="sol"] .miss .tag,html[data-level="sol"] .why .tag,
+html[data-level="sol"] .samq .lbl,html[data-level="sol"] .chips .lbl,html[data-level="sol"] .meta,html[data-level="sol"] .lab,
+html[data-level="sol"] .record th,html[data-level="sol"] .panel .pn,html[data-level="sol"] .sortcard .fb,html[data-level="sol"] .sortcard button,
+html[data-level="sol"] .cmp table,html[data-level="sol"] .cmp th,html[data-level="sol"] .cmp .cmph,html[data-level="sol"] .cmp .cmph button,
+html[data-level="sol"] .seg button small,html[data-level="sol"] .why .small,html[data-level="sol"] .errnote,html[data-level="sol"] .legend,
+html[data-level="sol"] .clockform,html[data-level="sol"] .bchip,html[data-level="sol"] .bnote,html[data-level="sol"] .do h4{font-size:.95rem}
+html[data-level="sol"] .sw .swl,html[data-level="sol"] .gf,html[data-level="sol"] .sub,html[data-level="sol"] .miss .tag,html[data-level="sol"] .why .tag,html[data-level="sol"] .chips .lbl,html[data-level="sol"] .sop-eyebrow{letter-spacing:.03em}
+html[data-level="sol"] .seg button,html[data-level="sol"] .ctl .seg button,html[data-level="sol"] .compact .seg button,html[data-level="sol"] .tabs button,
+html[data-level="sol"] .dots button,html[data-level="sol"] .teach,html[data-level="sol"] .ghost,html[data-level="sol"] .chip,html[data-level="sol"] .toast,
+html[data-level="sol"] .chipdef,html[data-level="sol"] .hinttxt,html[data-level="sol"] .goals,html[data-level="sol"] .samq,html[data-level="sol"] .readout,
+html[data-level="sol"] .opener summary,html[data-level="sol"] .clockout,html[data-level="sol"] .cardtab{font-size:1rem}
+html[data-level="sol"][data-dev="ipad"] .ctl .go,html[data-level="sol"][data-dev="ipad"] .ctl .ghost,html[data-level="sol"][data-dev="pc"] .ctl .go,html[data-level="sol"][data-dev="pc"] .ctl .ghost{font-size:1rem}
+html[data-level="sol"] .card h2{font-size:1.3rem}
+html[data-level="sol"] .q,html[data-level="sol"] .opt,html[data-level="sol"] .why p,html[data-level="sol"] .miss,html[data-level="sol"] .explain p,
+html[data-level="sol"] .prompt,html[data-level="sol"] .idea,html[data-level="sol"] .samq p,html[data-level="sol"] .lookback p,html[data-level="sol"] .record table,
+html[data-level="sol"] .further li,html[data-level="sol"] .do p,html[data-level="sol"] .opener .os p,html[data-level="sol"] .go{font-size:1.0625rem}
+html[data-level="sol"] .errnote code{font-size:1em}
+html[data-level="sol"] .callout b{font-size:1.6875rem}
+html[data-level="sol"] .callout span{font-size:1.125rem}
+html[data-level="sol"] .callout.small b{font-size:1.3rem}
+html[data-level="sol"] .callout.small span{font-size:1.0625rem}
+html[data-level="sol"] .callout{width:max-content;bottom:5%;padding:.5rem .8rem}
+@media (max-width:600px){html[data-level="sol"] .callout b,html[data-level="sol"] .callout.small b{font-size:1.125rem}html[data-level="sol"] .callout span,html[data-level="sol"] .callout.small span{font-size:.95rem;line-height:1.3}}
+html[data-level="sol"] .stamp{font-size:1.0625rem}
+html[data-level="sol"] .readout{line-height:1.45;overflow-wrap:anywhere}
+html[data-level="sol"] .meta{flex-wrap:wrap;gap:.2rem 1rem}
+html[data-level="sol"] .chips{margin:0 0 .5rem}
+html[data-level="sol"] .chips .lbl{color:var(--bond);text-transform:none;letter-spacing:0;font-size:1rem;padding:.3rem .1rem}
+html[data-level="sol"] .gf,html[data-level="sol"] .sub,html[data-level="sol"] .miss .tag,html[data-level="sol"] .why .tag,html[data-level="sol"] .sw .swl{text-transform:none;letter-spacing:0}
+.donebox{margin:0 0 .9rem;border:1.5px solid var(--rule);border-radius:3px;background:var(--card)}
+.donebox summary{cursor:pointer;font-family:var(--sans);font-weight:600;font-size:1rem;color:var(--ink-soft);padding:.3rem .8rem;min-height:48px;display:flex;align-items:center}
+.donebox[open]{padding:0 .8rem .4rem}.donebox[open] summary{padding-left:0}
+.opt.picked{border:2.5px dashed var(--ink);background:var(--bond-soft);font-weight:600}
+html[data-level="sol"] .chip{min-width:48px}
+html[data-level="sol"] .sortcard button{flex:1 1 auto;padding:.2rem .45rem}
+html[data-level="sol"] .sortcard canvas{height:min(107px,10svh);width:auto;max-width:100%;align-self:center}
+html[data-level="sol"] .sortcard .fb{line-height:1.25}
+html[data-level="sol"] .sortgrid{padding:.2rem 0;gap:.35rem}
+/* controls: the few a step needs in one row, the rest behind More */
+html[data-level="sol"] .morebtn{display:inline-block}
+html[data-level="sol"] .ctlmore.open{display:flex;border-top:1px dashed var(--rule);padding-top:.45rem}
+html[data-level="sol"] .ctl{gap:.4rem .5rem}
+html[data-level="sol"] .movenote.on{display:block;font-family:var(--sans);font-size:1rem;background:var(--paper);border-left:3px solid var(--gold);padding:.45rem .7rem;margin:0 0 .8rem;color:var(--ink-soft)}
+/* opened from a link that sets the level and the help: the switches move into one Settings button */
+html[data-level="sol"][data-link="1"] .topbar .sw.devsw,html[data-level="sol"][data-link="1"] .levelrow,html[data-level="sol"][data-link="1"] #finenote,
+html[data-level="sol"][data-link="1"] .compact .seg.lvseg,html[data-level="sol"][data-link="1"] .compact .seg.supseg,html[data-level="sol"][data-link="1"] #teach{display:none}
+html[data-level="sol"][data-link="1"] #finenoteS{display:block}
+html[data-level="sol"][data-link="1"] .setsw{display:flex;margin-left:auto}
+html[data-level="sol"][data-link="1"] .setbtn{display:inline-block;min-height:48px;padding:.5rem .9rem;color:var(--ink-soft)}
+html[data-level="sol"][data-link="1"] .compact .setbtn{margin-left:auto}
+html[data-level="sol"][data-link="1"] .setpanel.open{display:block}
+.setpanel{position:fixed;right:max(.8rem,env(safe-area-inset-right,0px));top:max(.8rem,env(safe-area-inset-top,0px));z-index:60;width:min(24rem,calc(100vw - 1.6rem));max-height:calc(100vh - 1.6rem);max-height:calc(100svh - 1.6rem);overflow:auto;background:var(--card);border:1.5px solid var(--bond);border-radius:4px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:.8rem .9rem 1rem}
+.setpanel .seth{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-family:var(--sans);font-weight:700;font-size:1.125rem;margin:0 0 .6rem}
+.setpanel .sw{margin:0 0 .8rem}
+.setpanel .seg{flex-wrap:wrap}
+.setpanel .fine{margin:.2rem 0 0;max-width:none}
+/* ===== Stop the clock (SOL only): a field of 200 cells and a plain tally ===== */
+.stopv.on{display:flex;position:absolute;inset:0;z-index:4;background:var(--card);gap:.7rem 1.1rem;padding:.6rem .8rem .7rem;align-items:stretch;overflow:auto;-webkit-overflow-scrolling:touch}
+.stopv .sv-field{flex:1.5 1 0;min-width:0;display:flex;flex-direction:column;gap:.35rem}
+.stopv .sv-side{flex:1 1 0;min-width:13.5rem;max-width:21rem;display:flex;flex-direction:column;gap:.45rem}
+.stopv p{margin:0;max-width:none}
+.sv-cap{font-family:var(--sans);font-weight:700;font-size:1.0625rem;line-height:1.25;color:var(--ink)}
+.sv-cvwrap{flex:1 1 auto;min-height:0;position:relative;border:1.5px solid var(--rule);border-radius:3px;background:var(--paper);overflow:hidden}
+.sv-cvwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sv-status{font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.35;color:var(--ink-soft);min-height:1.35em}
+.sv-th{display:flex;justify-content:space-between;gap:.6rem;font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--ink-soft);padding:0 .15rem}
+.sv-tally{display:flex;flex-direction:column;gap:.3rem;border-radius:4px}
+.sv-row{display:flex;align-items:center;gap:.55rem;width:100%;min-height:48px;text-align:left;background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:.3rem .6rem;color:var(--ink);font-family:var(--sans);font-size:1.0625rem;font-weight:600;line-height:1.2}
+.sv-row:disabled{cursor:default;opacity:1;color:var(--ink)}
+.sv-row .sw3{flex:0 0 auto;width:1.15rem;height:1.5rem;border-radius:3px;border:1.5px solid var(--edge);background:var(--c)}
+.sv-row .nm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.sv-row .nm small{font-size:.95rem;font-weight:600;color:var(--ink-soft)}
+.sv-row .ct{flex:0 0 auto;font-size:1.375rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;min-width:2.2ch}
+.sv-row .was{flex:0 0 auto;font-size:.95rem;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.sv-row.pred{border:2.5px dashed var(--ink)}
+.sv-row.stopped{border:2.5px solid var(--bond);background:var(--bond-soft)}
+.sv-row.pred.stopped{border-style:solid}
+.sv-row:focus-visible{outline:3px solid var(--bond);outline-offset:2px}
+html[data-dev="pc"] .sv-row:hover:not(:disabled){border-color:var(--bond)}
+.sv-line{font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink);background:var(--paper);border-left:3px solid var(--gold);padding:.4rem .6rem;border-radius:0 3px 3px 0}
+.sv-stuck{display:none;align-items:center;gap:.6rem;font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1.35;color:var(--ink-soft)}
+.sv-stuck.on{display:flex}
+.sv-stuck canvas{flex:0 0 auto;width:84px;height:84px}
+@media (max-width:899.9px),(orientation:portrait){
+  .stage.stopstage{height:auto}
+  .stage.stopstage .stopv.on{position:relative;inset:auto;flex-wrap:wrap;overflow:visible}
+  .stage.stopstage canvas#cv{display:none}
+  .stopv .sv-field{flex:1.5 1 18rem}
+  .stopv .sv-side{flex:1 1 13.5rem;max-width:none}
+  .sv-cvwrap{flex:0 0 auto;height:var(--svh,300px)}
+  .stagecol.free{position:static}
+}
 </style>
 </head>
 <body>
@@ -338,7 +443,7 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
 <a class="sop-back" href="../classroom-tools.html">&larr; Biology Classroom Tools</a>
 
 <div class="topbar">
-  <div class="sw">
+  <div class="sw devsw">
     <span class="swl" id="devL">Running on</span>
     <div class="seg" role="group" aria-labelledby="devL">
       <button type="button" data-dev="ipad" aria-pressed="true" aria-label="Running on iPad">iPad<small>touch &middot; bigger targets</small></button>
@@ -353,6 +458,7 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
       <button type="button" role="tab" data-tab="2" aria-selected="false">3 &middot; Side by side</button>
     </div>
   </div>
+  <div class="sw setsw"><button type="button" class="ghost setbtn" data-setbtn aria-haspopup="dialog" aria-expanded="false" aria-label="Settings: level, help, device and Teaching view">Settings</button></div>
 </div>
 
 <p class="sop-eyebrow" id="eyebrow">Bio Tool #33 &middot; Biology I Unit 5 &middot; SOL BIO.3c, BIO.3e, BIO.5d</p>
@@ -375,6 +481,7 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
     </div></div>
   </div>
   <p class="fine" id="finenote">Nothing is submitted. Progress saves on this device, so a second sitting picks up where the first stopped. Tap any step number to open that step; a number lights up only for a step you have finished. <b>iPad</b> gives every button a bigger touch target; <b>Computer</b> draws a denser picture. <b>Help</b> changes the help around the task, never the task itself. <b>Fill screen</b> hides everything but the tool.</p>
+  <p class="fine" id="finenoteS">Nothing is submitted. Progress saves on this device. Tap a step number to open that step.</p>
   <details class="opener" id="opener" open>
     <summary>Before you start: two statements. Agree or disagree?</summary>
     <div class="ob" id="openerBody"></div>
@@ -390,18 +497,32 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
         <button type="button" data-tab="1" aria-pressed="false">2 &middot; Meiosis</button>
         <button type="button" data-tab="2" aria-pressed="false">3 &middot; Side by side</button>
       </div>
-      <div class="seg" role="group" aria-label="Level">
+      <div class="seg lvseg" role="group" aria-label="Level">
         <button type="button" data-lv="sol" aria-pressed="true">SOL</button>
         <button type="button" data-lv="de" aria-pressed="false">DE</button>
       </div>
-      <div class="seg" role="group" aria-label="Help">
+      <div class="seg supseg" role="group" aria-label="Help">
         <button type="button" data-sup="0" aria-pressed="false">Task only</button>
         <button type="button" data-sup="1" aria-pressed="true">Some help</button>
         <button type="button" data-sup="2" aria-pressed="false">Most help</button>
       </div>
+      <button type="button" class="ghost setbtn" data-setbtn aria-haspopup="dialog" aria-expanded="false" aria-label="Settings: level, help, device and Teaching view">Settings</button>
     </div>
     <div class="stage" id="stage">
       <canvas id="cv" width="1200" height="800" role="img" aria-label="Cell Division: The Meiosis, Mitosis, and Chromosome Patch"></canvas>
+      <div class="stopv" id="stopv">
+        <div class="sv-field">
+          <p class="sv-cap" id="svcap"></p>
+          <div class="sv-cvwrap" id="svwrap"><canvas id="svcv" width="800" height="600" role="img" aria-label="A microscope field of 200 onion root tip cells, colored by phase"></canvas></div>
+          <p class="sv-status" id="svstatus" aria-live="polite"></p>
+        </div>
+        <div class="sv-side">
+          <p class="sv-th"><span>Phase</span><span>Cells, of 200</span></p>
+          <div class="sv-tally" id="svtally" role="group" aria-label="Tally: cells in each phase, of 200"></div>
+          <p class="sv-line" id="svline"></p>
+          <div class="sv-stuck" id="svstuck"><canvas id="svstuckcv" width="168" height="168" role="img" aria-label="A stuck cell: coiled chromosomes scattered, no spindle fibers"></canvas><p id="svstuckcap"></p></div>
+        </div>
+      </div>
       <span class="lab" id="stagelab"></span>
       <span class="stamp" id="stamp" aria-live="polite"></span>
       <div class="panel" id="panel" role="dialog" aria-label="Panel"><div class="ph"><span id="panelT"></span><button type="button" class="ghost" id="panelX" aria-label="Close the panel">Close</button></div><div id="panelB" style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column"></div><p class="pn" id="panelN"></p></div>
@@ -410,6 +531,7 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
     </div>
     <div class="cmp" id="cmp" aria-label="Comparison table"></div>
     <div class="ctl" id="ctl"></div>
+    <div class="ctl ctlmore" id="ctlmore"></div>
     <p class="readout" id="readout" aria-live="polite"></p>
     <div class="steprow">
       <div class="dots" id="dots" role="group" aria-label="Steps: tap any number to open that step"></div>
@@ -422,6 +544,28 @@ html[data-dev="ipad"] .sortcard button{min-height:48px}
   </div>
   <button type="button" class="cardtab" id="cardtab" aria-label="Show the step card">Card &#9656;</button>
   <div class="cardover" id="cardover" role="dialog" aria-label="Step card"><button type="button" class="ghost closeover" id="closeover" aria-label="Close the card">Close card &#9666;</button></div>
+  <div class="setpanel" id="setpanel" role="dialog" aria-label="Settings">
+    <div class="seth"><span>Settings</span><button type="button" class="ghost" id="setclose" aria-label="Close Settings">Close</button></div>
+    <div class="sw"><span class="swl" id="setLv">Level</span>
+      <div class="seg" role="group" aria-labelledby="setLv">
+        <button type="button" data-lv="sol" aria-pressed="true">SOL Bio</button>
+        <button type="button" data-lv="de" aria-pressed="false">DE Bio</button>
+      </div></div>
+    <div class="sw"><span class="swl" id="setHelp">Help</span>
+      <div class="seg" role="group" aria-labelledby="setHelp">
+        <button type="button" data-sup="0" aria-pressed="false">Task only</button>
+        <button type="button" data-sup="1" aria-pressed="true">Some help</button>
+        <button type="button" data-sup="2" aria-pressed="false">Most help</button>
+      </div></div>
+    <div class="sw"><span class="swl" id="setDev">Running on</span>
+      <div class="seg" role="group" aria-labelledby="setDev">
+        <button type="button" data-dev="ipad" aria-pressed="true" aria-label="Running on iPad">iPad</button>
+        <button type="button" data-dev="pc" aria-pressed="false" aria-label="Running on a computer">Computer</button>
+      </div></div>
+    <div class="sw"><span class="swl" id="setTeach">For the teacher</span>
+      <div><button type="button" class="ghost" id="teach2" aria-pressed="false" aria-describedby="setTeach">Teaching view</button></div></div>
+    <p class="fine"><b>Help</b> changes the hints on the step card, never the task or the picture. <b>iPad</b> gives every button a bigger touch target; <b>Computer</b> draws a denser picture. <b>Teaching view</b> opens every part of the current step at once, for showing it to a class.</p>
+  </div>
 </div>
 
 <section id="record" class="record narrow hidden">
@@ -454,7 +598,7 @@ const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 let seed=20261025;
 function rnd(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
 /* ================= the banks (§8, §9): used exactly as written in the brief ================= */
-// SOL bank. Permanent numbers: N1–N18, A1–A2. Never renumber; retire with retired:true.
+// SOL bank. Permanent numbers: N1–N21, A1–A2 (N19–N21 added 12/2026 for the Stop the clock step). Never renumber; retire with retired:true.
 // key = index (0–3) of the right option, options shown in this order. miss = note for each wrong option.
 // step/role = where it appears (pre = prediction before the controls unlock; post = check yourself).
 // adv:true = Advanced Biology only, tagged beyond the SOL, optional. src = for Reid only; NOT rendered.
@@ -782,6 +926,60 @@ const BANKSOL = [
  hint:"Meiosis makes sex cells. Where are sex cells made?",
  study:"Mitosis: body (somatic) cells everywhere. Meiosis: only in the reproductive organs.",
  src:"BIO.5d (conditions for each); Canvas LT 5.4"},
+
+{n:"N19",
+ step:"M1-STOP",
+ role:"pre",
+ topic:"A chemical that stops the spindle",
+ stem:"A chemical called colchicine stops spindle fibers from forming. It is added to a growing onion root tip. In which phase would most of the cells end up stuck?",
+ opts:["Interphase, because the cells cannot copy their DNA",
+       "Prophase, because the chromosomes cannot coil",
+       "Metaphase, because the copies cannot be pulled apart",
+       "Telophase, because the new nuclei cannot form"],
+ key:2,
+ why:"Spindle fibers are what pull the two copies of each chromosome apart. Without them a cell can still copy its DNA, coil its chromosomes and lose its nuclear envelope, but it cannot pull the copies apart. So it stays at metaphase, and over the hours more and more cells arrive there and stay. (With no fibers, the chromosomes do not line up neatly on the middle line; they stay coiled and scattered.)",
+ miss:{0:"Copying happens in S and does not use the spindle. Cells copy their DNA and keep going until they need the spindle.",
+       1:"Coiling does not need spindle fibers. Cells coil their chromosomes and get as far as the moment the copies must be pulled apart.",
+       3:"To reach telophase, the copies must first be pulled to opposite ends in anaphase. Without a spindle, cells never get that far."},
+ hint:"What job do spindle fibers do? Find the first stage that cannot happen without them.",
+ study:"No spindle fibers → the copies cannot separate → cells stay stuck in metaphase.",
+ src:"Released SOL item on a chemical that stops the cell cycle (31% correct, Reid 12/12/2026); colchicine as a spindle poison"},
+
+{n:"N20",
+ step:"M1-STOP",
+ role:"post",
+ topic:"A stop in G1",
+ stem:"A different chemical stops cells in G1. Twelve hours later, what has happened to the counts for S, G2 and the stages of mitosis?",
+ opts:["They grew, because cells rushed ahead into them",
+       "They shrank toward zero as cells left them",
+       "They stayed the same, because the chemical acts only in G1",
+       "They split in half, because each cell divided twice"],
+ key:1,
+ why:"Cells already in S, G2 or mitosis are past the stop, so they finish the cycle and divide. Their new cells start in G1 and stop there. Nothing leaves G1, so nothing refills S, G2 or mitosis: those counts empty out while the number of cells in G1 grows.",
+ miss:{0:"Nothing can get past G1, so nothing can rush ahead. Cells that were already ahead just finish.",
+       2:"Cells keep leaving S, G2 and mitosis as they finish. With nothing coming in from G1 to replace them, those counts drain.",
+       3:"Each cell divides once, at the end of the cycle. Nothing makes it divide twice."},
+ hint:"Picture a traffic light stuck on red at G1. What happens to the road after the light?",
+ study:"Stop one phase: that phase fills up, and the phases after it empty out.",
+ src:"Reid's Stop the clock card J2 (12/12/2026); reworded for the tally, card J2b (12/13/2026)"},
+
+{n:"N21",
+ step:"M1-STOP",
+ role:"post",
+ topic:"Turning a count into a time",
+ stem:"In the untreated onion root tip, 5 of 200 cells were in metaphase. If one cycle takes about 24 hours, about how long does metaphase last?",
+ opts:["About 5 hours",
+       "About 2.5 hours",
+       "About 36 minutes",
+       "About 12 minutes"],
+ key:2,
+ why:"5 of 200 is 2.5% of the cells, so metaphase takes about 2.5% of the cycle: 2.5% × 24 h = 0.6 h, about 36 minutes. This works only while cells move freely around the cycle. Once a chemical stops the clock, a count no longer tells you how long a phase lasts: metaphase fills up because cells are stuck there, not because it got longer.",
+ miss:{0:"5 is the number of cells, not hours. Turn it into a share first: 5 ÷ 200.",
+       1:"2.5 is the percent of cells. Now take 2.5% of the 24-hour cycle.",
+       3:"Check the arithmetic: 2.5% of 24 hours is 0.6 hours, and 0.6 hours is 36 minutes."},
+ hint:"Share of cells = share of time. Work out 5 ÷ 200, then multiply by 24 h.",
+ study:"Percent of cells in a phase × the cycle length ≈ the time spent in that phase, as long as nothing is stopped.",
+ src:"SOL Challenge Q37 counts; Onion Root Lab % × 24 h method"},
 
 {n:"A1",
  step:"M2-MET1",
@@ -1361,7 +1559,7 @@ const BEYONDTAG="beyond the SOL";
 /* pre/post/task/goals/short/head are per level (sol, de). lv:"de" = DE-only step. chip = the meiosis stage name shown at SOL under the beyond-the-SOL tag. goals: [id, label, target?, optional?] */
 const TABS=[
  {key:"M1",name:"Mitosis",
-  lede:{sol:"One cell grows, copies its chromosomes, coils them, lines them up single file, pulls the copies apart and splits in two. Switch between an animal cell and a plant cell at the end. Six steps, about twenty-five minutes.",
+  lede:{sol:"One cell grows, copies its chromosomes, coils them, lines them up single file, pulls the copies apart and splits in two. Switch between an animal cell and a plant cell at the end. Then stop the clock with a chemical and watch where onion root tip cells pile up. Eight steps, about thirty-five minutes.",
         de:"The cell cycle from G1 through cytokinesis, with kinetochores, cohesin and the checkpoints that gate each transition. Seven steps, about thirty minutes."},
   steps:[
  {key:"M1-G1",short:{sol:"New cell grows",de:"G1"},head:{sol:"A new cell grows",de:"A new cell grows (G1)"},
@@ -1418,7 +1616,13 @@ const TABS=[
   task:{de:"Press Detach a fiber, run the step, and see whether anaphase starts. Then reattach."},
   goals:{de:[["hold","With one kinetochore detached, the cell waited at metaphase for 5 s"],["release","After Reattach, anaphase started"]]},
   de:"Three main checkpoints guard the cycle. At G1, the cell decides whether to divide, delay or enter G0. At G2, it checks that DNA is fully replicated and undamaged. At the M checkpoint, anaphase waits until every kinetochore is attached to the spindle. Progress through the cycle is driven by cyclins, which rise and fall, binding cyclin-dependent kinases (Cdks); one cyclin–Cdk complex, MPF, triggers entry into M phase. Cells that ignore these checkpoints are the subject of the Cancer Pathway (Bio Tool #19).",
-  idea:"No anaphase until every kinetochore is attached."}
+  idea:"No anaphase until every kinetochore is attached."},
+ {key:"M1-STOP",lv:"sol",short:{sol:"Stop the clock"},head:{sol:"Stop the clock"},
+  pre:{sol:"N19"},post:{sol:["N20","N21"]},
+  task:{sol:"Press Run 12 hours. Watch the cells change color and the tally count them."},
+  goals:{sol:[["met","Spindle blocker: predicted, then ran 12 hours"],["g1","G1 stop: predicted, then ran",0,true],["s","Copying blocker: predicted, then ran",0,true]]},
+  sol:"While cells move freely around the cell cycle, the share of cells in a phase tells you about how long that phase lasts: percent of cells × the cycle length (about 24 hours in an onion root tip). A chemical that stops the cycle breaks that rule. Cells keep moving until they reach the stop, pile up there, and the phases after it empty out. Colchicine, a chemical from the autumn crocus plant, stops spindle fibers from forming: cells copy their DNA and coil their chromosomes, but the copies cannot be pulled apart, so the cells stay stuck in metaphase. A stop in G1 piles cells up in G1, and a chemical that blocks DNA copying piles them up in S. G1 and S are both parts of interphase, so under the microscope it is the interphase count that grows.",
+  idea:"Stop one phase: cells pile up there, and the phases after it empty."}
  ]},
  {key:"M2",name:"Meiosis",
   lede:{sol:"The cell copies its chromosomes once, then divides twice. Partners pair up and swap pieces, the pairs line up in a random order, the partners separate, and a second division separates the copies. Four sex cells, half the set, each different. Eight steps, about thirty minutes.",
@@ -1583,7 +1787,7 @@ const EGGCAP=["The first polar body may or may not divide.","In humans, meiosis 
 
 /* control labels and readout words per level, listed so the vocabulary test can read them */
 const CTLTEXT={
- sol:["▶ Play","❚❚ Pause","◂ Step","Step ▸","½×","1×","2×","Fill screen","Restore page","Reset this step","Show genes","On","Off","Cell","Animal","Plant","Find this on the clock","Your class's counts","Crossing over","Shuffle the line-up","Run again","Clear the tally","Step both","Step both: running","Sperm","Egg","Fertilize","Nerve","Muscle","Red blood","Skin","Sort the pictures","Print this step","Teaching view","Hide card","Show card","Card ▸","Close card","Close","Apply","Speed","Interphase","Prophase","Metaphase","Anaphase","Telophase","Cycle length (hours)","Words in this step","Hint"],
+ sol:["▶ Play","❚❚ Pause","◂ Step","Step ▸","½×","1×","2×","Fill screen","Restore page","Reset this step","Show genes","On","Off","Cell","Animal","Plant","Find this on the clock","Your class's counts","Crossing over","Shuffle the line-up","Run again","Clear the tally","Step both","Step both: running","Sperm","Egg","Fertilize","Nerve","Muscle","Red blood","Skin","Sort the pictures","Print this step","Teaching view","Hide card","Show card","Card ▸","Close card","Close","Apply","Speed","Interphase","Prophase","Metaphase","Anaphase","Telophase","Cycle length (hours)","Words in this step","Hint","Spindle blocker","G1 stop","Copying blocker","Try another chemical","Run 12 hours","Run it again","▶ Keep going","More ▸","Less ◂","Settings","Close"],
  de:["▶ Play","❚❚ Pause","◂ Step","Step ▸","½×","1×","2×","Fill screen","Restore page","Reset this step","Show genes","On","Off","Cell","Animal","Plant","Find this on the clock","Your class's counts","Crossing over","Shuffle the line-up","Run again","Clear the tally","Step both","Step both: running","Sperm","Egg","n+1 sperm","Fertilize","Neuron","Muscle","Erythrocyte","Epithelial","Sort the pictures","Print this step","Going further","Detach a fiber","Reattach","Normal","Fail in meiosis I","Fail in meiosis II","Gamete","Teaching view","Hide card","Show card","Card ▸","Close card","Close","Apply","Speed","Interphase","Prophase","Metaphase","Anaphase","Telophase","Cycle length (hours)","Words in this step"]
 };
 const READTEXT={
@@ -1594,7 +1798,7 @@ const EYEBROW={sol:["Bio Tool #33 · Biology I Unit 5 · SOL BIO.3c, BIO.3e, BIO
   de:["Bio Tool #33 · DE Bio 101 Unit 9 · The Cell Cycle (Campbell Ch. 9)","Bio Tool #33 · DE Bio 101 Unit 10 · Meiosis and Sexual Life Cycles (Campbell Ch. 10)","Bio Tool #33 · DE Bio 101 Units 9–10"]};
 const FOOT={sol:"Unit 5, Cell Growth, Division and Specialization · Biology I · PWCS LT 5.1–5.4",de:"DE Bio 101 Units 9–10 · Campbell Biology in Focus 3e, Ch. 9 and 10"};
 const SIMPLIFIES={
- sol:"What the model simplifies: real cells have far more chromosomes (46 in a person). The chromosomes are drawn far larger than scale, and everything moves far faster than in a real cell: a real mitosis takes about an hour. The gene letters stand for one gene on each chromosome, when real chromosomes carry hundreds to thousands. Crossing over is shown once, on one pair, at one point, when real pairs usually cross over one to three times. The clock ring uses one onion root tip count.",
+ sol:"What the model simplifies: real cells have far more chromosomes (46 in a person). The chromosomes are drawn far larger than scale, and everything moves far faster than in a real cell: a real mitosis takes about an hour. The gene letters stand for one gene on each chromosome, when real chromosomes carry hundreds to thousands. Crossing over is shown once, on one pair, at one point, when real pairs usually cross over one to three times. The clock ring uses one onion root tip count. In Stop the clock, the picture follows 200 cells: when one divides, it follows one of the two new cells.",
  de:"What the model simplifies: real cells have far more chromosomes (46 in a person). The chromosomes are drawn far larger than scale, and everything moves far faster than in a real cell: a real mitosis takes about an hour. The gene letters stand for one gene on each chromosome, when real chromosomes carry hundreds to thousands. Crossing over is shown once, on one pair, at one point, when real pairs usually cross over one to three times. The clock ring uses one onion root tip count."
 };
 const FURTHER={
@@ -1604,6 +1808,58 @@ const FURTHER={
 /* the clock ring: SOL Challenge Q37's onion root tip counts, 200 cells */
 const CLOCK0={counts:[176,12,5,3,4],hours:24};
 const CLOCKCAP="Onion root tip counts, 200 cells (SOL Challenge Q37).";
+/* ================= Stop the clock (M1-STOP, SOL only) =================
+   The same Q37 counts. The picture is a field of 200 cells, one model cell each, evenly spaced around a 24-hour cycle,
+   so at hour 0 the tally is exactly Q37's: 176, 12, 5, 3, 4. Interphase is one color and one row. Inside the model it is
+   split G1 104, S 48, G2 24 (about 12.5 h, 5.8 h, 2.9 h), which only decides where a G1 stop and a copying blocker hold cells.
+   A chemical caps where cells can go; a run lasts 12 model hours. When a cell divides, the field follows one of the two new cells. */
+const STOPPH=["G1","S","G2","Prophase","Metaphase","Anaphase","Telophase"];
+const STOPROW=["Interphase","Prophase","Metaphase","Anaphase","Telophase"];
+const STOPROW0=[176,12,5,3,4];
+const STOPROWCOL=["ring","mat","egm","pat","egp"];
+const STOPN0=[104,48,24,12,5,3,4];
+const STOPB=(()=>{let c=0;return STOPN0.map(n=>{c+=n;return c/200*24;});})(); /* the end hour of each phase */
+const STOPRUN=12,STOPRATE=1.5; /* model hours per run; model hours per simulation second at 1× */
+const CHEMS={
+ met:{name:"Spindle blocker (colchicine)",short:"Spindle blocker",want:"Metaphase",
+  lc:"spindle blocker",blurb:"Spindle blocker (colchicine): stops spindle fibers from forming.",
+  watch:"cells piling up in metaphase while anaphase and telophase empty.",
+  why:"No spindle fibers, so the copies cannot be pulled apart. Cells keep arriving at metaphase and stay there; anaphase and telophase empty out, and with no cell finishing its division, no new cells start G1."},
+ g1:{name:"G1 stop",short:"G1 stop",want:"Interphase",
+  lc:"G1 stop",blurb:"G1 stop: keeps cells from leaving G1, the first part of interphase.",
+  watch:"the stages of mitosis emptying as the last cells finish dividing.",
+  why:"These cells are stuck early in interphase, in G1. Cells already past G1 finish the cycle and divide, and their new cells stop in G1 too. S, G2 and the stages of mitosis empty out, so every cell ends up in interphase."},
+ s:{name:"Copying blocker",short:"Copying blocker",want:"Interphase",
+  lc:"copying blocker",blurb:"Copying blocker: stops DNA copying, which happens in S, the middle part of interphase.",
+  watch:"the stages of mitosis emptying as the last cells finish dividing.",
+  why:"These cells are stuck in interphase, in S, while copying DNA. Cells already past S finish dividing; their new cells grow in G1 and cannot get through S. G2 and the stages of mitosis empty out, so every cell ends up in interphase."}
+};
+const CHEMORDER=["met","g1","s"];
+const STOPN19ROW=["Interphase","Prophase","Metaphase","Telophase","Anaphase"]; /* the tally row each N19 choice names; 4 = the Anaphase row, which N19 does not list */
+const STOPANAMISS="To reach anaphase, the copies must be pulled apart, and that takes spindle fibers. Without a spindle, cells never get that far.";
+const STOPTEXT=["Onion root tip: 200 cells under the microscope","Phase","Cells, of 200","Interphase","Prophase","Metaphase","Anaphase","Telophase",
+ "No chemical yet. Cells are moving freely around the cycle.","added · hour","of","hours after the","went from","to","cells.",
+ "Metaphase: 5 of 200 cells = 2.5% → about 0.6 h of a 24 h cycle.","The clock is stopped, so these counts no longer tell how long each phase lasts.",
+ "Stuck cell: no spindle fibers, so the copies stay joined.","your prediction","cells pile up here","was","The clock question, answered. Tap to look at it again.",
+ "First, with no chemical","Now add a chemical","Your prediction is locked in.","You tapped Anaphase in the tally.",STOPANAMISS,
+ "Try another chemical (optional)","Under the picture, pick G1 stop or Copying blocker. Predict by tapping a phase in the tally, then run it.",
+ "In the tally, tap the phase where you think the cells will pile up.","Now press Run 12 hours.","You predicted","not tried yet","Not this time.","Right.",
+ "Answer the prediction on the card first.","Tap a phase in the tally first.","Watch:",
+ "A cancer cell does the opposite of these chemicals: it ignores the signals that should stop it and keeps dividing. Watch","Bio Tool #19, The Cancer Pathway","to see where that leads."];
+function stopPhaseOf(a){for(let i=0;i<7;i++)if(a<STOPB[i])return i;return 6;}
+function stopPop(chem){const N=200,cells=[];for(let i=0;i<N;i++){const a=(i+.5)/N*24;cells.push({a,f:chem==="s"&&a>=STOPB[0]&&a<STOPB[1]});}return{chem,t:0,cells};}
+function stopStep(P,h){
+  P.cells.forEach(c=>{if(c.f)return;let a=c.a+h;
+    if(P.chem==="met"&&c.a<STOPB[4])a=Math.min(a,STOPB[4]-1e-6);           /* reach metaphase and stay */
+    else if(P.chem==="g1"&&c.a<STOPB[0])a=Math.min(a,STOPB[0]-1e-6);       /* stay in G1 */
+    else if(P.chem==="s"&&c.a<=STOPB[0])a=Math.min(a,STOPB[0]);            /* reach the start of S and stay */
+    if(a>=24)a-=24;                                                        /* divided: follow one of the two new cells */
+    c.a=a;});
+  P.t+=h;}
+function stopCounts(P){const n=[0,0,0,0,0,0,0];if(!P){STOPN0.forEach((v,i)=>{n[i]=v;});}else P.cells.forEach(c=>{n[stopPhaseOf(c.a)]++;});
+  return{n,rows:[n[0]+n[1]+n[2],n[3],n[4],n[5],n[6]],tot:200};}
+function stopAt(chem,hours){const P=stopPop(chem);let left=hours;while(left>1e-9){const h=Math.min(.05,left);stopStep(P,h);left-=h;}P.t=hours;return P;}
+
 
 /* ================= geometry (lane-local, 1200 x 800) ================= */
 const W1=1200,H1=800,W3=1200,H3=1000;
@@ -1879,7 +2135,7 @@ function readTheme(){try{const cs=getComputedStyle(document.documentElement);con
 readTheme();
 if(window.matchMedia){const mq=window.matchMedia("(prefers-color-scheme: dark)");const h=()=>readTheme();if(mq.addEventListener)mq.addEventListener("change",h);else if(mq.addListener)mq.addListener(h);}
 const COL={mat:["#D2694B","#E8957A"],pat:["#3A6EA5","#7FA8D6"],egm:["#3F8F5A","#6FC08A"],egp:["#7A5AA6","#B69AE0"],spindle:["#8A8F98","#8A8F98"],env:["#6B6F76","#9A9EA6"],memb:["#5E6A73","#9AA6B0"],wall:["#6C8A3E","#8FB05A"],
-  cyto:["#F4F1EA","#23262B"],nuc:["#FBF9F5","#1C1F23"],coh:["#8F7010","#E0C25A"],ink:["#1D1A15","#EDE9E1"],tag:["#FFFFFF","#FFFFFF"],tagInk:["#1D1A15","#1D1A15"],kin:["#3A3631","#F0EADF"],glow:["#1F7A8C","#6FC0CE"],ring:["#D7E4E7","#2A3A3E"],ringM:["#1F7A8C","#6FC0CE"],sperm:["#F7F2E8","#2A2D33"]};
+  cyto:["#F4F1EA","#23262B"],nuc:["#FBF9F5","#1C1F23"],coh:["#8F7010","#E0C25A"],ink:["#1D1A15","#EDE9E1"],tag:["#FFFFFF","#FFFFFF"],tagInk:["#1D1A15","#1D1A15"],kin:["#3A3631","#F0EADF"],glow:["#1F7A8C","#6FC0CE"],ring:["#D7E4E7","#2A3A3E"],ringM:["#1F7A8C","#6FC0CE"],sperm:["#F7F2E8","#2A2D33"],g1:["#DCE8EA","#2A3A3E"],sph:["#B7D1D6","#36505A"],g2:["#93B9C1","#466A74"]};
 const col=k=>COL[k][DARK?1:0];
 const ORIGCOL={m:"mat",p:"pat","egg-m":"egm","egg-p":"egp"};
 const STRIPED={m:false,p:true,"egg-m":false,"egg-p":true};
@@ -1896,7 +2152,8 @@ const TAU=Math.PI*2;
 function lx(x){return OT.ox+x*OT.sc;}
 function ly(y){return OT.oy+y*OT.sc;}
 function sPx(x,y){return[VX.ox+lx(x)*VX.k,VX.oy+ly(y)*VX.k];}
-function labelPx(){return st.teach?(st.tab===2?24:28):16;}
+function labelPx(){return st.level==="sol"?(st.teach?18:16):(st.teach?(st.tab===2?24:28):16);}
+function minorPx(){return st.level==="sol"?15:(st.teach?15:13);}
 function circ(x,y,r,f,e,w){ctx.beginPath();ctx.arc(x,y,r,0,TAU);if(f){ctx.fillStyle=f;ctx.fill();}if(e){ctx.strokeStyle=e;ctx.lineWidth=w||2;ctx.stroke();}}
 function rrect(x,y,w,h,r,f,e,lw){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(f){ctx.fillStyle=f;ctx.fill();}if(e){ctx.strokeStyle=e;ctx.lineWidth=lw||2;ctx.stroke();}}
 /* what sits under a label: the cell's cytoplasm, its nucleus, or the page */
@@ -1905,7 +2162,8 @@ function plateCol(x,y){if(!curLane)return BG;for(const C of curLane.cells){if(in
 function inCell(C,x,y){if(C.shape==="rect"){const w=C.rw||C.r*2.12,h=C.rh||C.r*1.8;return Math.abs(x-C.cx)<w/2&&Math.abs(y-C.cy)<h/2;}return Math.hypot(x-C.cx,y-C.cy)<C.r*C.grow;}
 /* a boxed label at a fixed screen size on a backing plate; registers a hit area */
 function tag(text,x,y,key,align,big,minor){
-  if(!text)return;const[X,Y]=sPx(x,y);const px=minor?(st.teach?15:13):(big?labelPx()+4:labelPx());
+  if(!text)return;const[X,Y]=sPx(x,y);const sol=st.level==="sol";const px=minor?minorPx():(big&&!sol?labelPx()+4:labelPx());
+  if(sol&&TQ){TQ.push({text,X,Y,key,align:align||"center",px,pc:plateCol(x,y)});return;}
   ctx.save();ctx.setTransform(kpx,0,0,kpx,0,0);ctx.font="500 "+px+"px Archivo, 'Helvetica Neue', Arial, sans-serif";ctx.textBaseline="middle";ctx.textAlign=align||"center";
   const w=ctx.measureText(text).width,x0=align==="left"?X:align==="right"?X-w:X-w/2,h=px*1.3;const pc=plateCol(x,y);
   ctx.fillStyle=pc;ctx.globalAlpha=.92;ctx.fillRect(x0-3,Y-h/2,w+6,h);ctx.globalAlpha=1;
@@ -1914,10 +2172,28 @@ function tag(text,x,y,key,align,big,minor){
   ctx.fillStyle=SOFT;ctx.fillText(text,X,Y);ctx.restore();
   if(key)hits.push({key,x0:x0-5,y0:Y-h/2,x1:x0+w+5,y1:Y+h/2});
 }
+/* SOL: labels are placed after the picture is drawn, in the order they were asked for. A label is kept inside the picture,
+   moved a line up or down if it would sit on another label, and left out if there is still no room. */
+let TQ=null,TPLACED=[];
+function flushTags(){const Q=TQ;TQ=null;TPLACED=[];if(!Q)return;const placed=TPLACED;
+  ctx.save();ctx.setTransform(kpx,0,0,kpx,0,0);ctx.textBaseline="middle";ctx.textAlign="left";ctx.lineJoin="round";
+  Q.forEach(t=>{ctx.font="500 "+t.px+"px Archivo, 'Helvetica Neue', Arial, sans-serif";
+    const w=ctx.measureText(t.text).width,h=t.px*1.3;if(w+10>cw||h+4>ch)return;
+    const x0=clamp(t.align==="left"?t.X:t.align==="right"?t.X-w:t.X-w/2,5,cw-w-5);let y0=clamp(t.Y-h/2,2,ch-h-2);
+    const hit=yy=>placed.some(q=>x0<q.x+q.w+6&&x0+w+6>q.x&&yy<q.y+q.h&&yy+h>q.y);
+    if(hit(y0)){let ok=false;for(const d of [1,-1,2,-2]){const yy=y0+d*(h+1);if(yy<2||yy>ch-h-2)continue;if(!hit(yy)){y0=yy;ok=true;break;}}if(!ok)return;}
+    placed.push({x:x0,y:y0,w,h,text:t.text,px:t.px});const Y=y0+h/2;
+    ctx.fillStyle=t.pc;ctx.globalAlpha=.92;ctx.fillRect(x0-3,y0,w+6,h);ctx.globalAlpha=1;
+    if(pinned&&pinned===t.key){ctx.strokeStyle=BOND;ctx.lineWidth=2;ctx.strokeRect(x0-4,y0,w+8,h);}
+    ctx.strokeStyle=t.pc;ctx.lineWidth=Math.max(3,t.px*.22);ctx.strokeText(t.text,x0,Y);
+    ctx.fillStyle=SOFT;ctx.fillText(t.text,x0,Y);
+    if(t.key)hits.push({key:t.key,x0:x0-5,y0:y0,x1:x0+w+5,y1:y0+h});});
+  ctx.restore();}
 function part(key,x,y,r,data){const[X,Y]=sPx(x,y);const R=r*OT.sc*VX.k;hits.push({key,x0:X-R,y0:Y-R,x1:X+R,y1:Y+R,data});}
 
 /* ================= drawing a lane ================= */
-function supports(){return st.teach?2:st.supports;}
+/* SOL: the picture carries the same labels at every Help setting; Help changes the card. */
+function supports(){return st.level==="sol"?1:(st.teach?2:st.supports);}
 function drawLane(L,T,lvl){
   OT=T;curLane=L;ctx.save();ctx.setTransform(kpx*VX.k*T.sc,0,0,kpx*VX.k*T.sc,kpx*(VX.ox+T.ox*VX.k),kpx*(VX.oy+T.oy*VX.k));ctx.lineCap="round";ctx.lineJoin="round";
   L.cells.forEach(C=>drawCellBody(L,C));
@@ -2074,10 +2350,12 @@ function drawClock(L,lvl){
   const m=(arcs[cur][0]+arcs[cur][1])/2;circ(K.x+Math.cos(m)*K.R,K.y+Math.sin(m)*K.R,11,col("ringM"),BG,3);
   part("clock",K.x,K.y,K.R+20);
   tag(LBL[lvl].clock,K.x,K.y-K.R-36,"clock",null,st.teach);
-  tag(PHASEN[0]+": "+D.counts[0],K.x,K.y-10,null,null,false,true);
-  tag("of "+D.tot+" cells",K.x,K.y+12,null,null,false,true);
+  if(lvl==="sol"&&K.R*VX.k*OT.sc<60)return; /* SOL, phone-size picture: the ring and its name only; tapping the ring still gives the count */
+  const mid=lvl==="sol"?minorPx()*.72/(VX.k*OT.sc):0; /* SOL: the two middle lines keep a full line apart at any picture size */
+  tag((lvl==="sol"?"Interphase":PHASEN[0])+": "+D.counts[0],K.x,K.y-(mid||10),null,null,false,true);
+  tag("of "+D.tot+" cells",K.x,K.y+(mid||12),null,null,false,true);
   const hrs=i=>(D.hours*D.counts[i]/D.tot);const showH=!!(st.clock&&st.clock.counts);
-  const lh=Math.max(20,(st.teach?15:13)*1.5/(VX.k*OT.sc)),sw=lh*.55,y0=K.y+K.R+40;
+  const lh=Math.max(20,minorPx()*1.5/(VX.k*OT.sc)),sw=lh*.55,y0=K.y+K.R+40;
   for(let i=1;i<5;i++){const y=y0+(i-1)*lh;tag(PHASEN[i]+" "+D.counts[i]+(showH?" · "+hrs(i).toFixed(1)+" h":""),K.x-K.R-10,y,null,"left",false,true);
     ctx.fillStyle=colsR[i];ctx.fillRect(K.x-K.R-14-sw-8,y-sw/2,sw,sw);}
   if(showH)tag("Interphase about "+hrs(0).toFixed(1)+" h of "+D.hours,K.x-K.R-10,y0+4*lh,null,"left",false,true);
@@ -2134,22 +2412,80 @@ function drawTypeIcon(kind,x,y,s,open){ctx.save();ctx.lineWidth=3;ctx.strokeStyl
   else{ctx.beginPath();for(let i=0;i<6;i++){const a=i/6*TAU;const px=x+Math.cos(a)*s*.62,py=y+Math.sin(a)*s*.42;if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);}ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;circ(x,y,s*.14,col("nuc"),col("env"),1.5);miniChroms(x,y,s*.08);}
   ctx.restore();}
 
+/* ================= Stop the clock: the field of 200 cells and the tally (SOL) ================= */
+let SV=null;
+function stopSeats(){ /* a fixed, scattered seat for each of the 200 cells, and uneven cell lengths down each file, like root tissue */
+  let q=331;const r=()=>{q=(q*1103515245+12345)&0x7fffffff;return q/0x7fffffff;};
+  const seat=[];for(let i=0;i<200;i++)seat.push(i);for(let i=199;i>0;i--){const j=Math.floor(r()*(i+1));const t=seat[i];seat[i]=seat[j];seat[j]=t;}
+  const cuts=[];for(let c=0;c<20;c++){const cl=[0];for(let k=1;k<10;k++)cl.push((k+(r()-.5)*.4)/10);cl.push(1);cuts.push(cl);}
+  const rot=[];for(let i=0;i<200;i++)rot.push(r());
+  return{seat,cuts,rot};}
+function stopBuildView(){
+  const tl=$("svtally");tl.innerHTML="";SV={rows:[],sig:"",seats:SV&&SV.seats||stopSeats(),w:0,h:0,dpr:1,stuck:""};
+  STOPROW.forEach(nm=>{const b=el("button","sv-row");b.type="button";b.dataset.row=nm;
+    const sw=el("span","sw3"),nmE=el("span","nm"),sm=el("small",""),ct=el("span","ct","");nmE.appendChild(el("span","",esc(nm)));nmE.appendChild(sm);
+    b.appendChild(sw);b.appendChild(nmE);b.appendChild(ct);b.addEventListener("click",()=>stopPredict(nm));tl.appendChild(b);SV.rows.push({b,sw,sm,ct});});
+  $("svcap").textContent="Onion root tip: 200 cells under the microscope";
+  $("svstuckcap").textContent="Stuck cell: no spindle fibers, so the copies stay joined.";
+  stopSize();}
+function stopSize(){if(!SV)return;const wr=$("svwrap"),c=$("svcv");const dpr=Math.min(window.devicePixelRatio||1,DEV[st.dev].dpr);const w=wr.clientWidth||400,h=wr.clientHeight||300;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}SV.w=w;SV.h=h;SV.dpr=dpr;}
+function stopCanPredict(Z){if(Z.P&&!Z.done)return false;if(Z.chem==="met")return !st.ans.N19&&(!!st.ans.N21||st.teach);return true;}
+function stopRender(Z){
+  if(!SV)return;const P=Z.P,run=!!P&&P.t>0,C=stopCounts(P),want=CHEMS[Z.chem].want,can=stopCanPredict(Z),nmC=CHEMS[Z.chem].short;
+  const sig=[C.rows.join(","),Z.chem,Z.pred,Z.done,run,can,DARK,P?Math.floor(P.t):""].join("|");
+  if(sig!==SV.sig){SV.sig=sig;
+    SV.rows.forEach((R,i)=>{const nm=STOPROW[i];R.ct.textContent=C.rows[i];R.sw.style.setProperty("--c",col(STOPROWCOL[i]));R.sw.style.setProperty("--edge",col("memb"));
+      const bits=[];if(run)bits.push("was "+STOPROW0[i]);if(Z.pred===nm)bits.push("your prediction");
+      R.sm.textContent=bits.join(" · ");if(Z.done&&want===nm)bits.push("cells pile up here");R.b.classList.toggle("pred",Z.pred===nm);R.b.classList.toggle("stopped",!!Z.done&&want===nm);R.b.disabled=!can;
+      R.b.setAttribute("aria-label",nm+": "+C.rows[i]+" of 200 cells"+(bits.length?" ("+bits.join(", ")+")":""));});
+    let t;if(!P)t=Z.chem==="met"?"No chemical yet. Cells are moving freely around the cycle.":CHEMS[Z.chem].blurb;
+    else if(!Z.done)t=nmC+" added · hour "+Math.floor(P.t)+" of "+STOPRUN;
+    else{const wi=STOPROW.indexOf(want);t=STOPRUN+" hours after the "+CHEMS[Z.chem].lc+": "+want.toLowerCase()+" went from "+STOPROW0[wi]+" to "+C.rows[wi]+" cells.";}
+    $("svstatus").textContent=t;
+    $("svline").textContent=P?"The clock is stopped, so these counts no longer tell how long each phase lasts.":"Metaphase: 5 of 200 cells = 2.5% → about 0.6 h of a 24 h cycle.";
+    const stuck=Z.chem==="met"&&run;$("svstuck").classList.toggle("on",stuck);if(stuck&&SV.stuck!==String(DARK)){SV.stuck=String(DARK);stopDrawStuck();}}
+  stopDrawField(Z);}
+function stopDrawField(Z){
+  const c=$("svcv"),g=c.getContext("2d"),w=SV.w,h=SV.h,P=Z.P,S=SV.seats,cwd=w/20,ink=DARK?"#15130F":"#FFFFFF";
+  g.setTransform(SV.dpr,0,0,SV.dpr,0,0);g.fillStyle=col("memb");g.globalAlpha=.55;g.fillRect(0,0,w,h);g.globalAlpha=1;g.lineCap="round";
+  const blocked=!!P&&P.chem==="met"&&P.t>0;
+  for(let i=0;i<200;i++){const ph=stopPhaseOf(P?P.cells[i].a:(i+.5)/200*24),row=ph<3?0:ph-2,seat=S.seat[i],cx=seat%20,cy=(seat-cx)/20;
+    const x=cx*cwd+.75,y=S.cuts[cx][cy]*h+.75,ww=cwd-1.5,hh=(S.cuts[cx][cy+1]-S.cuts[cx][cy])*h-1.5,m=Math.min(ww,hh),mx=x+ww/2,my=y+hh/2,rr=S.rot[i];
+    g.fillStyle=col(STOPROWCOL[row]);g.fillRect(x,y,ww,hh);
+    if(row===0){g.beginPath();g.arc(mx,my,m*.3,0,TAU);g.fillStyle=col("g2");g.fill();continue;}
+    g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=Math.max(1.6,m*.14);
+    if(row===1){ /* prophase: short coiled pieces in a loose cluster */
+      for(let k=0;k<3;k++){const a=rr*TAU+k*2.1,px=mx+Math.cos(a)*m*.2,py=my+Math.sin(a)*m*.24,b=a*1.7;g.beginPath();g.moveTo(px-Math.cos(b)*m*.13,py-Math.sin(b)*m*.13);g.lineTo(px+Math.cos(b)*m*.13,py+Math.sin(b)*m*.13);g.stroke();}}
+    else if(row===2&&!blocked){g.beginPath();g.moveTo(x+ww*.2,my);g.lineTo(x+ww*.8,my);g.stroke();} /* metaphase: lined up across the middle */
+    else if(row===2){ /* held by the spindle blocker: coiled pieces scattered, no line-up */
+      [[-.2,-.3],[.2,-.12],[-.16,.1],[.18,.3]].forEach((q,k)=>{const sg=rr<.5?1:-1,px=mx+q[0]*ww*sg,py=my+q[1]*hh*.82,b=rr*TAU+k*2.4,d=m*.15;g.beginPath();g.moveTo(px-Math.cos(b)*d,py-Math.sin(b)*d);g.lineTo(px+Math.cos(b)*d,py+Math.sin(b)*d);g.stroke();});}
+    else if(row===3){[.3,.7].forEach(f=>{g.beginPath();g.moveTo(x+ww*.22,y+hh*f);g.lineTo(x+ww*.78,y+hh*f);g.stroke();});} /* anaphase: two sets moving apart */
+    else{[.22,.78].forEach(f=>{g.beginPath();g.arc(mx,y+hh*f,m*.2,0,TAU);g.fill();});g.lineWidth=1.2;g.beginPath();g.moveTo(x+1.5,my);g.lineTo(x+ww-1.5,my);g.stroke();} /* telophase: two nuclei, a new wall between */
+  }}
+/* the stuck cell (spindle blocker): coiled, X-shaped chromosomes scattered in the cell; no spindle, no neat middle line */
+function stopDrawStuck(){const c=$("svstuckcv"),g=c.getContext("2d");g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,84,84);const cx=42,cy=42,r=38;
+  g.beginPath();g.arc(cx,cy,r,0,TAU);g.fillStyle=col("cyto");g.fill();g.strokeStyle=col("memb");g.lineWidth=2;g.stroke();
+  [[-.45,-.3,.5,"mat"],[.35,-.38,-.6,"pat"],[-.2,.4,1.2,"pat"],[.42,.25,-1.1,"mat"]].forEach(q=>{g.save();g.translate(cx+q[0]*r,cy+q[1]*r);g.rotate(q[2]);g.strokeStyle=col(q[3]);g.lineWidth=4.5;g.lineCap="round";
+    g.beginPath();g.moveTo(-6,-8);g.lineTo(6,8);g.moveTo(6,-8);g.lineTo(-6,8);g.stroke();g.restore();});}
+
 /* ================= the frame ================= */
 let SIM=null; /* {tab, lanes:[...], fert, spec} */
 function draw(){
-  const S=SIM;if(!S)return;hits=[];
+  const S=SIM;if(!S)return;hits=[];TQ=st.level==="sol"?[]:null;
   ctx.setTransform(kpx,0,0,kpx,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,cw,ch);
   const stk=st.tab===2,WW=stk?W3:W1,HH=stk?H3:H1;
   const k=Math.min(cw/WW,ch/HH);VX={k,ox:(cw-WW*k)/2,oy:(ch-HH*k)/2};
   const lvl=st.level;
   if(S.kind==="fert"){OT={ox:0,oy:100,sc:1};ctx.save();ctx.setTransform(kpx*k,0,0,kpx*k,kpx*(VX.ox),kpx*(VX.oy+100*k));drawFert(S.fert,lvl);ctx.restore();}
   else if(S.kind==="spec"){OT={ox:0,oy:100,sc:1};ctx.save();ctx.setTransform(kpx*k,0,0,kpx*k,kpx*VX.ox,kpx*(VX.oy+100*k));drawSpec(S.spec,lvl);ctx.restore();}
+  else if(S.kind==="stop"){stopRender(S.stop);}
   else if(S.kind==="sort"){OT={ox:0,oy:0,sc:1};ctx.save();ctx.setTransform(kpx*k,0,0,kpx*k,kpx*VX.ox,kpx*VX.oy);tag(st.level==="sol"?"Open the sort panel to sort the eight pictures.":"Open the sort panel to sort the eight pictures.",600,500,null,null,true);ctx.restore();}
   else if(stk){ /* two lanes: a rule between them */
     ctx.save();ctx.setTransform(kpx*k,0,0,kpx*k,kpx*VX.ox,kpx*VX.oy);ctx.strokeStyle=RULE;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,500);ctx.lineTo(1200,500);ctx.stroke();ctx.restore();
     S.lanes.forEach((L,i)=>drawLane(L,LANE3[i],lvl));}
   else S.lanes.forEach(L=>drawLane(L,{ox:0,oy:0,sc:1},lvl));
-  OT={ox:0,oy:0,sc:1};curLane=null;fpsN++;
+  OT={ox:0,oy:0,sc:1};curLane=null;if(TQ)flushTags();fpsN++;
 }
 let fpsN=0,fpsT=0,fpsHist=[];
 /* the image Print this step prints: the current frame drawn again at the canvas size (deterministic, no glow) */
@@ -2161,12 +2497,12 @@ const ITEMS={};BANKSOL.forEach(it=>{it.id=it.n;it.lvl="sol";ITEMS[it.n]=it;});BA
 /* ================= state and saving (§5.7) ================= */
 const KEY="celldivpatch";
 function blankTally(){return{runs:0,kinds:{AB:0,Ab:0,aB:0,ab:0},last:null,ndj:null};}
-let st={dev:"ipad",tab:0,level:"sol",supports:1,step:[0,0,0],ans:{},goals:{},cnt:{},teach:false,fill:false,cardHidden:false,genes:false,xo:true,cellType:"animal",tally:blankTally(),openers:[null,null],sort:{},rec:[false,false,false],clock:null};
+let st={dev:"ipad",tab:0,level:"sol",supports:1,step:[0,0,0],ans:{},goals:{},cnt:{},teach:false,fill:false,cardHidden:false,genes:false,xo:true,cellType:"animal",tally:blankTally(),openers:[null,null],sort:{},rec:[false,false,false],clock:null,stopRuns:{}};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(s&&typeof s==="object"){
   st.dev=s.dev==="pc"?"pc":"ipad";st.tab=[0,1,2].indexOf(s.tab)>=0?s.tab:0;st.level=s.level==="de"?"de":"sol";st.supports=[0,1,2].indexOf(s.supports)>=0?s.supports:1;
   if(Array.isArray(s.step))st.step=[0,1,2].map(i=>clamp(s.step[i]|0,0,TABS[i].steps.length-1));
-  if(s.ans&&typeof s.ans==="object")Object.keys(s.ans).forEach(k=>{if(ITEMS[k]&&s.ans[k]&&typeof s.ans[k].f==="boolean")st.ans[k]={f:s.ans[k].f,c:clamp(s.ans[k].c|0,0,3)};});
+  if(s.ans&&typeof s.ans==="object")Object.keys(s.ans).forEach(k=>{if(ITEMS[k]&&s.ans[k]&&typeof s.ans[k].f==="boolean")st.ans[k]={f:s.ans[k].f,c:clamp(s.ans[k].c|0,0,k==="N19"?4:3)};});
   if(s.goals&&typeof s.goals==="object")Object.keys(s.goals).forEach(k=>{if(s.goals[k])st.goals[k]=1;});
   if(s.cnt&&typeof s.cnt==="object")Object.keys(s.cnt).forEach(k=>{st.cnt[k]=Math.max(0,s.cnt[k]|0);});
   st.teach=!!s.teach;st.fill=!!s.fill;st.cardHidden=!!s.cardHidden;st.genes=!!s.genes;st.xo=s.xo!==false;st.cellType=s.cellType==="plant"?"plant":"animal";
@@ -2174,9 +2510,16 @@ try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(s&&ty
   if(Array.isArray(s.openers))st.openers=[0,1].map(i=>s.openers[i]==="agree"||s.openers[i]==="disagree"?s.openers[i]:null);
   if(s.sort&&typeof s.sort==="object")Object.keys(s.sort).forEach(k=>{const v=s.sort[k];if(v&&typeof v==="object"&&/^[0-7]$/.test(k))st.sort[k]={c:String(v.c),ok:!!v.ok};});
   if(Array.isArray(s.rec))st.rec=[!!s.rec[0],!!s.rec[1],!!s.rec[2]];
+  if(s.stopRuns&&typeof s.stopRuns==="object")CHEMORDER.forEach(c=>{const r=s.stopRuns[c];if(r&&STOPROW.indexOf(r.pred)>=0)st.stopRuns[c]={pred:r.pred,ok:r.pred===CHEMS[c].want};});
   if(s.clock&&Array.isArray(s.clock.counts)&&s.clock.counts.length===5)st.clock={counts:s.clock.counts.map(n=>Math.max(0,n|0)),hours:Math.max(.1,+s.clock.hours||24)};}}}catch(e){}
 /* ?supports=0|1|2 wins on load, then is saved */
 try{const m=/[?&]supports=([012])\b/.exec(location.search);if(m){st.supports=+m[1];save();}}catch(e){}
+/* ?level=sol|de wins on load, then is saved (general and nine are read as sol). With no level in the link and none saved, SOL. */
+try{const m=/[?&]level=(sol|de|general|nine)\b/i.exec(location.search);if(m){st.level=m[1].toLowerCase()==="de"?"de":"sol";save();}}catch(e){}
+/* a link that sets both the level and the help is a student link: at SOL the switches move into one Settings button,
+   and a Teaching view left on from an earlier sitting does not greet the student. */
+let LINK=false;try{LINK=/[?&]level=(sol|de|general|nine)\b/i.test(location.search)&&/[?&]supports=[012]\b/.test(location.search);}catch(e){}
+if(LINK&&st.level==="sol"&&st.teach){st.teach=false;save();}
 const TAB=()=>TABS[st.tab];
 const visSteps=(ti)=>TABS[ti].steps.filter(S=>!S.lv||S.lv===st.level);
 function fixStep(){const T=TAB();let i=st.step[st.tab];while(i>0&&T.steps[i].lv&&T.steps[i].lv!==st.level)i--;st.step[st.tab]=i;}
@@ -2207,7 +2550,9 @@ function wireLane(Lx){Lx.onGoal=(k,Lz)=>{if(SIM&&SIM.lanes.length>1){if(k==="see
   Lx.onRun=(Lz,gam)=>{onRunDone(Lz,gam);};}
 function newSim(){
   const S=curStep(),k=S.key,tab=st.tab;paused=true;
-  if(tab===0){const before=k==="M1-CHK"?["M1-G1","M1-S","M1-G2","M1-PRO"]:stepsBefore("mitosis",k);const Lx=laneAt(0,"mitosis",before,[k],laneOpts(0),{cx:LAY[0].cx,cy:LAY[0].cy,r:LAY[0].r,tab:0});Lx.live=true;wireLane(Lx);SIM={kind:"lanes",lanes:[Lx],key:k};}
+  if(tab===0&&k==="M1-STOP"){const ran=!!st.goals[gid(S,"met")]; /* a step already run opens on its result */
+    SIM={kind:"stop",lanes:[],stop:{chem:"met",pred:stopN19Row(),P:ran?stopAt("met",STOPRUN):null,done:ran},key:k};}
+  else if(tab===0){const before=k==="M1-CHK"?["M1-G1","M1-S","M1-G2","M1-PRO"]:stepsBefore("mitosis",k);const Lx=laneAt(0,"mitosis",before,[k],laneOpts(0),{cx:LAY[0].cx,cy:LAY[0].cy,r:LAY[0].r,tab:0});Lx.live=true;wireLane(Lx);SIM={kind:"lanes",lanes:[Lx],key:k};}
   else if(tab===1){let before,play,fast=false;if(k==="M2-NDJ"||k==="M2-EGG"){before=[];play=MEI_STEPS.slice();fast=true;}else{before=stepsBefore("meiosis",k);play=[k];}
     const Lx=laneAt(0,"meiosis",before,play,laneOpts(1),{cx:LAY[1].cx,cy:LAY[1].cy,r:LAY[1].r,tab:1},fast);Lx.live=true;wireLane(Lx);SIM={kind:"lanes",lanes:[Lx],key:k};}
   else{
@@ -2219,7 +2564,9 @@ function newSim(){
     else if(k==="M3-SPEC")SIM={kind:"spec",lanes:[],spec:{n:1,f:0,stage:"div",t:0,done:false,open:null,seen:{}},key:k};
     else SIM={kind:"sort",lanes:[],key:k};}
   SIM.events=[];$("stamp").classList.remove("on");if(k==="M2-MET2"){$("stamp").textContent="Copying? No";$("stamp").classList.add("on");}
+  const sv=SIM.kind==="stop";$("stopv").classList.toggle("on",sv);$("stage").classList.toggle("stopstage",sv);if(sv)stopBuildView();
 }
+function stopN19Row(){const r=st.ans.N19;return r?STOPN19ROW[r.c]||null:null;}
 function onRunDone(Lz,gam){ /* a full meiosis run finished (or mitosis ended) */
   if(Lz.mode!=="meiosis"||!gam||Lz.m3)return;
   const S=curStep();
@@ -2254,24 +2601,27 @@ const card=$("card");
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
 function beyondPill(){const b=el("span","beyond",BEYONDTAG);b.setAttribute("title",BEYONDNOTE);b.setAttribute("role","button");b.setAttribute("tabindex","0");b.setAttribute("aria-label",BEYONDTAG+": "+BEYONDNOTE);b.addEventListener("click",()=>toast(BEYONDNOTE));return b;}
 let beyondList=[];
-function mcBlock(it){
+function mcBlock(it,o){o=o||{}; /* o.defer: show the choice, hold the verdict (Stop the clock's prediction). o.hold: show the first part of the reasoning now, the rest after the run */
   const w=el("div","");if(it.adv){w.classList.add("bwrap");w.dataset.beyond="1";w.appendChild(el("span","badge adv","Advanced Biology"));w.appendChild(beyondPill());}
   w.appendChild(el("p","q",esc(it.stem)));
   const box=el("div","opts"),r=st.ans[it.id];box.dataset.item=it.id;
   it.opts.forEach((t,n)=>{const b=el("button","opt");b.type="button";b.textContent=t;b.setAttribute("aria-label","Option "+(n+1)+": "+t);
-    if(r){b.disabled=true;if(n===it.key)b.classList.add("right");else if(n===r.c)b.classList.add("wrong");}
+    if(r){b.disabled=true;if(o.defer){if(n===r.c)b.classList.add("picked");}else if(n===it.key)b.classList.add("right");else if(n===r.c)b.classList.add("wrong");}
     b.addEventListener("click",()=>answer(it.id,n));box.appendChild(b);});
   w.appendChild(box);
+  if(r&&o.defer){w.appendChild(el("p","fine",(r.c>3?"You tapped Anaphase in the tally. ":"")+"Your prediction is locked in."));return w;}
   if(!r&&it.hint&&st.supports===2&&st.level==="sol"){const hr=el("div","hintrow");const hb=el("button","ghost","Hint");hb.type="button";hb.setAttribute("aria-label","Hint for this question");const ht=el("p","hinttxt hidden",esc(it.hint));hb.addEventListener("click",()=>{ht.classList.toggle("hidden");});hr.appendChild(hb);hr.appendChild(ht);w.appendChild(hr);}
   if(r){
-    if(!r.f){const m=el("div","miss");m.appendChild(el("span","tag","Not quite"));m.appendChild(el("p","",esc(it.miss[r.c]||"")));m.querySelector("p").style.margin="0";w.appendChild(m);
+    if(!r.f){const m=el("div","miss");m.appendChild(el("span","tag","Not quite"));m.appendChild(el("p","",esc(it.miss[r.c]||(it.id==="N19"&&r.c===4?"You tapped Anaphase in the tally. "+STOPANAMISS:""))));m.querySelector("p").style.margin="0";w.appendChild(m);
       if(it.sam&&it.sam[r.c]){const s=el("div","samq");s.appendChild(el("span","lbl",'<a href="../../teaching/student-authored-modules.html">Build a SAM from this miss</a>'));s.appendChild(el("p","",esc(it.sam[r.c])));w.appendChild(s);}}
-    const b=el("div","why");b.appendChild(el("span","tag",r.f?"Right. Here is the reasoning":"The reasoning"));b.appendChild(el("p","",esc(it.why)));
+    const b=el("div","why");b.appendChild(el("span","tag",r.f?"Right. Here is the reasoning":"The reasoning"));const cut=o.hold?it.why.indexOf(" This works only"):-1;b.appendChild(el("p","",esc(cut>0?it.why.slice(0,cut):it.why)));
     if(it.study)b.appendChild(el("p","small","<b>Study:</b> "+esc(it.study)));
     w.appendChild(b);}
   return w;
 }
-function answer(id,n){const it=ITEMS[id];if(!it||st.ans[id])return;st.ans[id]={f:n===it.key,c:n};save();renderCard();syncCtl();}
+function answer(id,n){const it=ITEMS[id];if(!it||st.ans[id])return;st.ans[id]={f:n===it.key,c:n};save();
+  if(id==="N19"&&SIM&&SIM.kind==="stop"&&SIM.stop.chem==="met"&&!SIM.stop.P)SIM.stop.pred=stopN19Row();
+  renderCard();syncCtl();}
 function unlocked(){const S=curStep();const pre=preOf(S);return st.teach||!pre||!!st.ans[pre];}
 function goalsList(S){
   const ul=el("ul","goals");
@@ -2284,7 +2634,8 @@ function stepWords(S){ /* every taught word the step's text, labels or items use
   const txt=[S.sol||"",L(S,"task")||"",L(S,"head")||"",S.idea||"",S.chip||""].concat(goalsOf(S).map(g=>g[1]));
   [preOf(S)].concat(postOf(S)).filter(Boolean).forEach(id=>{const it=ITEMS[id];txt.push(it.stem,it.why,it.study||"",it.hint||"");it.opts.forEach(o=>txt.push(o));Object.keys(it.miss).forEach(k=>txt.push(it.miss[k]));});
   const inter=/^(M1-G1|M1-S|M1-G2|M2-S|M3-START)$/.test(S.key),tel=/TEL/.test(S.key)||S.key==="M3-END";
-  ["cell","nucleus","envelope","thread","chrom","chromX","centromere"].concat(inter?[]:["spindle","pole","plate","pair","xo"]).concat(tel?["furrow","cellplate","wall"]:[]).forEach(k=>txt.push(LBL.sol[k]));
+  if(S.key==="M1-STOP"){txt.push(STOPTEXT.join(" "));CHEMORDER.forEach(c=>txt.push(CHEMS[c].name,CHEMS[c].why));}
+  else ["cell","nucleus","envelope","thread","chrom","chromX","centromere"].concat(inter?[]:["spindle","pole","plate","pair","xo"]).concat(tel?["furrow","cellplate","wall"]:[]).forEach(k=>txt.push(LBL.sol[k]));
   const all=txt.join(" ");const ws=[];
   Object.keys(WORDS).forEach(k=>{if(WORDS[k].rx.test(all))ws.push(k);});return ws;
 }
@@ -2296,8 +2647,8 @@ function renderCard(){
   if(S.further)card.appendChild(el("span","badge","Going further"));
   card.appendChild(el("h2","",esc(L(S,"head"))));
   if(lvl==="sol"&&S.chip){const c=el("span","bchip");c.dataset.beyond="1";c.appendChild(el("span","",esc(S.chip)));c.appendChild(beyondPill());card.appendChild(c);beyondList.push(S.chip);}
-  if(TV)card.appendChild(el("p","fine teachnote","Teaching view: every part of this step is open and the labels are board-sized. Tap a label on the picture to pin a big callout. The step lights up only once its prediction, its tasks and its checks are done."));
-  if(lvl==="sol"){const ws=stepWords(S);if(ws.length){const row=el("div","chips");const def=el("div","chipdef hidden");const collapsed=st.supports===0&&!TV;
+  if(TV)card.appendChild(el("p","fine teachnote",lvl==="sol"?"Teaching view: every part of this step is open. Tap a label on the picture to pin a callout. The step lights up only once its prediction, its tasks and its checks are done.":"Teaching view: every part of this step is open and the labels are board-sized. Tap a label on the picture to pin a big callout. The step lights up only once its prediction, its tasks and its checks are done."));
+  if(lvl==="sol"){const ws=stepWords(S);if(ws.length){const row=el("div","chips");const def=el("div","chipdef hidden");const collapsed=st.supports<2&&!TV;
       const lbl=el("button","lbl",collapsed?"Words in this step ▸":"Words in this step");lbl.type="button";lbl.setAttribute("aria-expanded",String(!collapsed));row.appendChild(lbl);
       const chips=[];ws.forEach(k=>{const b=el("button","chip",esc(WORDS[k].w));b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Define: "+WORDS[k].w);if(collapsed)b.classList.add("hidden");
         b.addEventListener("click",()=>{const on=b.getAttribute("aria-expanded")==="true";row.querySelectorAll(".chip").forEach(q=>q.setAttribute("aria-expanded","false"));if(on){def.classList.add("hidden");}else{b.setAttribute("aria-expanded","true");def.innerHTML="<b>"+esc(WORDS[k].w)+":</b> "+esc(WORDS[k].d);def.classList.remove("hidden");}});
@@ -2305,9 +2656,11 @@ function renderCard(){
       lbl.addEventListener("click",()=>{const open=lbl.getAttribute("aria-expanded")==="true";lbl.setAttribute("aria-expanded",String(!open));lbl.textContent=open?"Words in this step ▸":"Words in this step";chips.forEach(b=>b.classList.toggle("hidden",open));if(open)def.classList.add("hidden");});
       card.appendChild(row);card.appendChild(def);
       if(st.supports===2&&!collapsed&&chips.length)chips[0].click();}}
+  MOVEEL=null;
+  if(S.key==="M1-STOP"&&lvl==="sol")renderStopCard(S,TV);else{
   const pre=preOf(S);if(pre)card.appendChild(mcBlock(ITEMS[pre]));
   const open=unlocked();
-  if(open){card.appendChild(el("p","prompt",esc(L(S,"task"))));card.appendChild(goalsList(S));}
+  if(open){card.appendChild(el("p","prompt",esc(L(S,"task"))));if(lvl==="sol"){MOVEEL=el("p","movenote","");card.appendChild(MOVEEL);}card.appendChild(goalsList(S));}
   else card.appendChild(el("p","fine","Answer the prediction first; the controls under the picture unlock once you have committed to an answer."));
   if(goalsMet(S)&&open||TV){const ex=el("div","explain");
     ex.appendChild(el("p","",esc(lvl==="sol"?S.sol:S.de)));
@@ -2315,12 +2668,46 @@ function renderCard(){
     card.appendChild(ex);
     const posts=postOf(S);if(posts.length){card.appendChild(el("p","sub","Check yourself"));posts.forEach(id=>card.appendChild(mcBlock(ITEMS[id])));}
     if(S.key==="M3-SORT"&&sortDoneCount()>=8)card.appendChild(lookBack());}
+  }
   const done=stepDoneS(S),last=i>=vis.length-1;
   const b=el("button","nextbtn go"+(done?"":" ghostnext"));b.type="button";b.textContent=last?"See my record":(done?"Next step":"Skip to the next step");b.style.marginTop=".4rem";
   b.addEventListener("click",()=>{if(!last)goStep(i+1);else showRecord();});card.appendChild(b);
   if(last&&st.tab<2){const b2=el("button","ghost nextmod");b2.type="button";b2.textContent="Go to Module "+(st.tab+2)+": "+TABS[st.tab+1].name;b2.style.margin=".4rem 0 0 .5rem";b2.addEventListener("click",()=>setTab(st.tab+1,true));card.appendChild(b2);}
-  renderDots();renderErr();syncNext();
+  renderDots();renderErr();syncNext();if(MOVEEL)moveNote();if(SIM&&SIM.kind==="stop")stopRender(SIM.stop);
 }
+/* Stop the clock's card (SOL): the clock first, then one prediction, one run, the reasoning, and the other chemicals as an extra */
+let MOVEEL=null;
+function renderStopCard(S,TV){
+  const Z=SIM&&SIM.stop,ran=!!st.goals[gid(S,"met")];
+  const q21=mcBlock(ITEMS.N21,{hold:!ran&&!TV});
+  if(st.ans.N21&&st.ans.N19&&!TV){const d=el("details","donebox");d.appendChild(el("summary","","The clock question, answered. Tap to look at it again."));d.appendChild(q21);card.appendChild(d);}
+  else{card.appendChild(el("p","sub","First, with no chemical"));card.appendChild(q21);}
+  if(!st.ans.N21&&!TV)return;
+  card.appendChild(el("p","sub","Now add a chemical"));
+  card.appendChild(mcBlock(ITEMS.N19,{defer:!ran&&!TV}));
+  if(!st.ans.N19&&!TV)return;
+  if(!ran)card.appendChild(el("p","prompt",esc(L(S,"task"))));
+  MOVEEL=el("p","movenote","");card.appendChild(MOVEEL);
+  if(!ran&&!TV)return;
+  const ex=el("div","explain");ex.appendChild(el("p","",esc(S.sol)));
+  ex.appendChild(el("p","",'A cancer cell does the opposite of these chemicals: it ignores the signals that should stop it and keeps dividing. Watch <a href="cancer-pathway.html">Bio Tool #19, The Cancer Pathway</a> to see where that leads.'));
+  if(st.supports===2&&S.idea)ex.appendChild(el("p","idea",esc(S.idea)));
+  card.appendChild(ex);
+  card.appendChild(el("p","sub","Check yourself"));card.appendChild(mcBlock(ITEMS.N20));
+  const w=el("div","explain");w.appendChild(el("p","sub","Try another chemical (optional)"));
+  const cur=Z&&Z.chem!=="met"?Z.chem:null;
+  if(cur&&!Z.done)w.appendChild(el("p","prompt",esc(CHEMS[cur].blurb+" "+(Z.pred==null?"In the tally, tap the phase where you think the cells will pile up.":"Now press Run 12 hours."))));
+  else if(!cur)w.appendChild(el("p","fine","Under the picture, pick G1 stop or Copying blocker. Predict by tapping a phase in the tally, then run it."));
+  const ul=el("ul","goals");["g1","s"].forEach(c=>{const r=st.stopRuns[c],C=CHEMS[c];
+    ul.appendChild(el("li",r?"ok":"opt2","<b>"+esc(C.short)+":</b> "+(r?("You predicted "+esc(r.pred.toLowerCase())+". "+(r.ok?"Right. ":"Not this time. ")+esc(C.why)):"not tried yet")));});
+  w.appendChild(ul);card.appendChild(w);
+}
+/* Most help (SOL): what is moving is named on the card, not on the picture */
+function moveNote(){if(!MOVEEL||!SIM)return;let t="";
+  if(st.level==="sol"&&(st.supports===2||st.teach)){
+    if(SIM.kind==="lanes"){t=SIM.lanes.map(Lx=>{const sg=Lx.tl[Lx.si];if(!sg||Lx.si>=Lx.tl.length||Lx.done)return"";const mv=MOVING.sol[sg.name+(sg.kind||"")]||MOVING.sol[sg.name];return mv?((SIM.lanes.length>1?(Lx.mode==="mitosis"?"Mitosis: ":"Meiosis: "):"")+mv):"";}).filter(Boolean).join(" · ");}
+    else if(SIM.kind==="stop"){const Z=SIM.stop;if(Z.P&&Z.P.t>0&&!Z.done)t=CHEMS[Z.chem].watch;}}
+  const txt=t?"Watch: "+t:"";if(MOVEEL.textContent!==txt){MOVEEL.textContent=txt;MOVEEL.classList.toggle("on",!!t);}}
 function lookBack(){const w=el("div","lookback");w.appendChild(el("h3","","Look back"));
   OPENERS.forEach((o,i)=>{const a=st.openers[i];const ok=a===o.key;w.appendChild(el("p","",esc(o.s)+"<br><b>Your answer:</b> "+(a?('<span class="'+(ok?"ok":"no")+'">'+esc(a)+"</span>"):"not answered")+" · <b>Right answer:</b> "+esc(o.key)+" ("+esc(o.why)+")"));});
   return w;}
@@ -2359,34 +2746,63 @@ function seg(name,opts,val,fn,aria){const s=el("div","seg");s.setAttribute("role
 function gf(label,inner,solid){const w=el("span","gf"+(solid?" sw2":""));w.appendChild(el("span","",label));w.appendChild(inner);return w;}
 let UI={};
 function playLabel(){return paused?"▶ Play":"❚❚ Pause";}
+let moreOpen=false;
 function buildCtl(){
-  ctl.innerHTML="";UI={};const S=curStep(),k=S.key,lvl=st.level,tab=st.tab,isM3=tab===2;
-  if(SIM&&SIM.kind==="lanes"&&isM3){UI.stepBoth=btn(paused?"Step both":"Step both: running",()=>{paused=!paused;syncPlay();},"go","Step both: run both lanes together");ctl.appendChild(UI.stepBoth);}
-  UI.play=btn(playLabel(),()=>{paused=!paused;syncPlay();},"ghost","Play or pause the animation");ctl.appendChild(UI.play);
-  ctl.appendChild(btn("◂ Step",stepBack,"ghost","Step back to the previous motion event"));
-  ctl.appendChild(btn("Step ▸",stepFwd,"ghost","Step forward to the next motion event"));
-  UI.speed=seg("Speed",[["0.5","½×"],["1","1×"],["2","2×"]],String(speed),v=>{speed=+v;},"Speed");ctl.appendChild(UI.speed);
-  UI.fill=btn(st.fill?"Restore page":"Fill screen",()=>setFill(!st.fill),"ghost","Fill the screen with the tool, or restore the page");ctl.appendChild(UI.fill);
-  ctl.appendChild(btn("Reset this step",()=>{resetStep();},"ghost","Reset this step"));
-  UI.genes=seg("Show genes",[["on","On"],["off","Off"]],st.genes?"on":"off",v=>setCtl("genes",v==="on"),"Show genes");ctl.appendChild(gf("Show genes",UI.genes,true));
-  if(tab===0){UI.cell=seg("Cell",[["animal","Animal"],["plant","Plant"]],st.cellType,v=>setCtl("cellType",v),"Cell type");ctl.appendChild(gf("Cell",UI.cell,true));
-    if(k==="M1-G1"){UI.clockBtn=btn("Find this on the clock",()=>{tapClock();},"ghost","Clock ring: find this moment on the clock");ctl.appendChild(UI.clockBtn);}
-    UI.counts=btn("Your class's counts",()=>openPanel("clock"),"ghost","Your class's counts: redraw the clock ring from your own counts");ctl.appendChild(UI.counts);
-    if(k==="M1-CHK"){UI.detach=seg("Fiber",[["on","Detach a fiber"],["off","Reattach"]],SIMctl.detach?"on":"off",v=>setCtl("detach",v==="on"),"Detach or reattach one spindle fiber");ctl.appendChild(gf("Going further",UI.detach));}}
-  if(tab===1){UI.xo=seg("Crossing over",[["on","On"],["off","Off"]],st.xo?"on":"off",v=>setCtl("xo",v==="on"),"Crossing over");ctl.appendChild(gf("Crossing over",UI.xo,true));
-    const idx=MEI_STEPS.indexOf(k);if(idx>=2||k==="M2-NDJ"||k==="M2-EGG"){UI.shuffle=btn("Shuffle the line-up",()=>shuffle(),"ghost","Shuffle the line-up: re-deal which partner faces which end, and replay from the line-up");ctl.appendChild(UI.shuffle);}
-    if(k==="M2-TEL2"){UI.runAgain=btn("Run again",()=>runAgain(),"go","Run again: a new run from S with a new random line-up");ctl.appendChild(UI.runAgain);UI.clearTally=btn("Clear the tally",()=>{st.tally=blankTally();save();},"ghost","Clear the tally of sex cells made");ctl.appendChild(UI.clearTally);}
-    if(k==="M2-NDJ"){UI.ndj=seg("Separation",[["none","Normal"],["I","Fail in meiosis I"],["II","Fail in meiosis II"]],SIMctl.ndj,v=>setCtl("ndj",v),"Nondisjunction");ctl.appendChild(gf("Going further",UI.ndj));}
-    if(k==="M2-EGG"){UI.gamete=seg("Gamete",[["sperm","Sperm"],["egg","Egg"]],SIMctl.gamete,v=>setCtl("gamete",v),"Gamete: sperm or egg");ctl.appendChild(gf("Going further",UI.gamete));}}
-  if(k==="M3-FERT"&&SIM&&SIM.fert){const F=SIM.fert;const so=F.sperm.map((c,i)=>[String(i),c.n1?"n+1 sperm":"Sperm "+(i+1)]);UI.spermSeg=seg("Sperm",so,F.pick.s==null?"":String(F.pick.s),v=>{F.pick.s=+v;syncNext();},"Pick a sperm");ctl.appendChild(gf("Sperm",UI.spermSeg,true));
-    UI.eggSeg=seg("Egg",KINDS.map((kd,i)=>[String(i),"Egg "+kd]),F.pick.e==null?"":String(F.pick.e),v=>{F.pick.e=+v;syncNext();},"Pick an egg");ctl.appendChild(gf("Egg",UI.eggSeg,true));
-    UI.fert=btn("Fertilize",()=>{if(F.pick.s!=null&&F.pick.e!=null)doFertilize(F.pick.s,F.pick.e);},"go","Fertilize: join the chosen sperm and egg");ctl.appendChild(UI.fert);}
-  if(k==="M3-SPEC"){UI.types={};SPEC[lvl].forEach((s,i)=>{const b=btn(s[1],()=>openType(i),"ghost","Cell type: "+s[1]);UI.types[s[0]]=b;ctl.appendChild(b);});}
-  if(k==="M3-SORT"){UI.sortBtn=btn("Sort the pictures",()=>openPanel("sort"),"go","Sort the pictures: open the eight cards");ctl.appendChild(UI.sortBtn);}
-  if(S.print){UI.print=btn("Print this step",()=>printStep(),"ghost","Print this step: the final frame as an image"+(tab===2?", with the comparison table":""));ctl.appendChild(UI.print);}
-  syncCtl();
+  ctl.innerHTML="";const more=$("ctlmore");more.innerHTML="";UI={};const S=curStep(),k=S.key,lvl=st.level,tab=st.tab,isM3=tab===2,sol=lvl==="sol";
+  /* SOL: a step's own controls stay in the row (p = true); the rest sit behind More. DE: everything in the row, as before. */
+  const add=(n,p)=>{(sol&&!p?more:ctl).appendChild(n);return n;};
+  const fin=()=>{if(sol&&more.childNodes.length){UI.more=btn(moreOpen?"Less ◂":"More ▸",()=>setMore(!moreOpen),"ghost morebtn","More controls: speed, fill screen and other options");UI.more.setAttribute("aria-expanded",String(moreOpen));ctl.appendChild(UI.more);}
+    more.classList.toggle("open",sol&&moreOpen);syncCtl();};
+  if(k==="M1-STOP"){buildStopCtl(add);fin();return;}
+  if(SIM&&SIM.kind==="lanes"&&isM3){UI.stepBoth=btn(paused?"Step both":"Step both: running",()=>{paused=!paused;syncPlay();},"go","Step both: run both lanes together");add(UI.stepBoth,true);}
+  UI.play=btn(playLabel(),()=>{paused=!paused;syncPlay();},"ghost","Play or pause the animation");const anim=!(SIM&&(SIM.kind==="sort"||SIM.kind==="fert")); /* SOL: steps with nothing to play keep Play and Step behind More */
+  add(UI.play,anim&&!UI.stepBoth);
+  add(btn("◂ Step",stepBack,"ghost","Step back to the previous motion event"),anim);
+  add(btn("Step ▸",stepFwd,"ghost","Step forward to the next motion event"),anim);
+  UI.speed=seg("Speed",[["0.5","½×"],["1","1×"],["2","2×"]],String(speed),v=>{speed=+v;},"Speed");add(UI.speed,false);
+  UI.fill=btn(st.fill?"Restore page":"Fill screen",()=>setFill(!st.fill),"ghost","Fill the screen with the tool, or restore the page");add(UI.fill,false);
+  add(btn("Reset this step",()=>{resetStep();},"ghost","Reset this step"),anim);
+  UI.genes=seg("Show genes",[["on","On"],["off","Off"]],st.genes?"on":"off",v=>setCtl("genes",v==="on"),"Show genes");add(gf("Show genes",UI.genes,true),k==="M2-TEL2"||k==="M3-FERT");
+  if(tab===0){UI.cell=seg("Cell",[["animal","Animal"],["plant","Plant"]],st.cellType,v=>setCtl("cellType",v),"Cell type");add(gf("Cell",UI.cell,true),k==="M1-TEL");
+    if(k==="M1-G1"){UI.clockBtn=btn("Find this on the clock",()=>{tapClock();},"ghost","Clock ring: find this moment on the clock");add(UI.clockBtn,true);}
+    UI.counts=btn("Your class's counts",()=>openPanel("clock"),"ghost","Your class's counts: redraw the clock ring from your own counts");add(UI.counts,false);
+    if(k==="M1-CHK"){UI.detach=seg("Fiber",[["on","Detach a fiber"],["off","Reattach"]],SIMctl.detach?"on":"off",v=>setCtl("detach",v==="on"),"Detach or reattach one spindle fiber");add(gf("Going further",UI.detach),true);}}
+  if(tab===1){UI.xo=seg("Crossing over",[["on","On"],["off","Off"]],st.xo?"on":"off",v=>setCtl("xo",v==="on"),"Crossing over");add(gf("Crossing over",UI.xo,true),k==="M2-PRO1"||k==="M2-TEL2");
+    const idx=MEI_STEPS.indexOf(k);if(idx>=2||k==="M2-NDJ"||k==="M2-EGG"){UI.shuffle=btn("Shuffle the line-up",()=>shuffle(),"ghost","Shuffle the line-up: re-deal which partner faces which end, and replay from the line-up");add(UI.shuffle,k==="M2-MET1");}
+    if(k==="M2-TEL2"){UI.runAgain=btn("Run again",()=>runAgain(),"go","Run again: a new run from S with a new random line-up");add(UI.runAgain,true);UI.clearTally=btn("Clear the tally",()=>{st.tally=blankTally();save();},"ghost","Clear the tally of sex cells made");add(UI.clearTally,false);}
+    if(k==="M2-NDJ"){UI.ndj=seg("Separation",[["none","Normal"],["I","Fail in meiosis I"],["II","Fail in meiosis II"]],SIMctl.ndj,v=>setCtl("ndj",v),"Nondisjunction");add(gf("Going further",UI.ndj),true);}
+    if(k==="M2-EGG"){UI.gamete=seg("Gamete",[["sperm","Sperm"],["egg","Egg"]],SIMctl.gamete,v=>setCtl("gamete",v),"Gamete: sperm or egg");add(gf("Going further",UI.gamete),true);}}
+  if(k==="M3-FERT"&&SIM&&SIM.fert){const F=SIM.fert;const so=F.sperm.map((c,i)=>[String(i),c.n1?"n+1 sperm":"Sperm "+(i+1)]);UI.spermSeg=seg("Sperm",so,F.pick.s==null?"":String(F.pick.s),v=>{F.pick.s=+v;syncNext();},"Pick a sperm");add(gf("Sperm",UI.spermSeg,true),true);
+    UI.eggSeg=seg("Egg",KINDS.map((kd,i)=>[String(i),"Egg "+kd]),F.pick.e==null?"":String(F.pick.e),v=>{F.pick.e=+v;syncNext();},"Pick an egg");add(gf("Egg",UI.eggSeg,true),true);
+    UI.fert=btn("Fertilize",()=>{if(F.pick.s!=null&&F.pick.e!=null)doFertilize(F.pick.s,F.pick.e);},"go","Fertilize: join the chosen sperm and egg");add(UI.fert,true);}
+  if(k==="M3-SPEC"){UI.types={};SPEC[lvl].forEach((s,i)=>{const b=btn(s[1],()=>openType(i),"ghost","Cell type: "+s[1]);UI.types[s[0]]=b;add(b,true);});}
+  if(k==="M3-SORT"){UI.sortBtn=btn("Sort the pictures",()=>openPanel("sort"),"go","Sort the pictures: open the eight cards");add(UI.sortBtn,true);}
+  if(S.print){UI.print=btn("Print this step",()=>printStep(),"ghost","Print this step: the final frame as an image"+(tab===2?", with the comparison table":""));add(UI.print,false);}
+  fin();
 }
-function syncPlay(){if(UI.play)UI.play.textContent=playLabel();if(UI.stepBoth)UI.stepBoth.textContent=paused?"Step both":"Step both: running";syncNext();}
+function setMore(on){moreOpen=!!on;$("ctlmore").classList.toggle("open",moreOpen&&st.level==="sol");if(UI.more){UI.more.textContent=moreOpen?"Less ◂":"More ▸";UI.more.setAttribute("aria-expanded",String(moreOpen));}requestAnimationFrame(()=>resize());}
+/* Stop the clock: one Run button; the other two chemicals are offered once the spindle blocker has been run */
+function stopRunLabel(){const Z=SIM&&SIM.stop;if(!Z)return"Run 12 hours";if(Z.P&&!Z.done)return paused?"▶ Keep going":"❚❚ Pause";return Z.done?"Run it again":"Run 12 hours";}
+function buildStopCtl(add){const Z=SIM&&SIM.stop;if(!Z)return;const S=curStep();
+  UI.run=btn(stopRunLabel(),()=>stopRun(),"go","Run 12 hours: add the chemical, then watch the cells and the tally");add(UI.run,true);
+  if(st.goals[gid(S,"met")]||st.teach){UI.chem=seg("Try another chemical",CHEMORDER.map(c=>[c,CHEMS[c].short]),Z.chem,v=>stopChem(v),"Try another chemical");add(gf("Try another chemical",UI.chem,true),true);}
+  UI.speed=seg("Speed",[["0.5","½×"],["1","1×"],["2","2×"]],String(speed),v=>{speed=+v;},"Speed");add(UI.speed,false);
+  UI.fill=btn(st.fill?"Restore page":"Fill screen",()=>setFill(!st.fill),"ghost","Fill the screen with the tool, or restore the page");add(UI.fill,false);
+  add(btn("Reset this step",()=>{resetStep();},"ghost","Reset this step"),false);}
+function stopChem(c){const Z=SIM&&SIM.stop;if(!Z||!CHEMS[c])return;Z.chem=c;Z.pred=c==="met"?stopN19Row():null;Z.P=null;Z.done=false;paused=true;if(UI.chem)UI.chem._set(c);syncPlay();renderCard();}
+function stopPredict(p){const Z=SIM&&SIM.stop;if(!Z||STOPROW.indexOf(p)<0||!stopCanPredict(Z))return;
+  if(Z.chem==="met"){answer("N19",STOPN19ROW.indexOf(p));return;} /* the tally row stands for that choice in the prediction */
+  if(Z.done){Z.P=null;Z.done=false;}Z.pred=p;syncPlay();renderCard();}
+function stopRun(){const Z=SIM&&SIM.stop;if(!Z)return;if(!unlocked())return;
+  if(Z.P&&!Z.done){paused=!paused;syncPlay();return;}
+  if(Z.pred==null&&!st.teach){toast(Z.chem==="met"?"Answer the prediction on the card first.":"Tap a phase in the tally first.");return;}
+  Z.P=stopPop(Z.chem);Z.done=false;paused=false;syncPlay();moveNote();
+  const sc=$("stagecol");if(sc.classList.contains("free")){const r=$("stage").getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.4)window.scrollTo({top:Math.max(0,r.top+window.scrollY-8),behavior:REDUCE?"auto":"smooth"});}}
+function stopFinish(){const Z=SIM.stop;Z.P.t=STOPRUN;Z.done=true;paused=true;const want=CHEMS[Z.chem].want;
+  if(Z.pred!=null){if(!st.stopRuns[Z.chem])st.stopRuns[Z.chem]={pred:Z.pred,ok:Z.pred===want};save();markGoal(Z.chem);}
+  if(!UI.chem)buildCtl();syncPlay();renderCard();readout();}
+
+function syncPlay(){if(UI.run)UI.run.textContent=stopRunLabel();if(UI.play)UI.play.textContent=playLabel();if(UI.stepBoth)UI.stepBoth.textContent=paused?"Step both":"Step both: running";syncNext();}
 function setCtl(name,v){
   if(name==="genes"){st.genes=!!v;save();if(UI.genes)UI.genes._set(st.genes?"on":"off");}
   else if(name==="xo"){st.xo=!!v;save();if(UI.xo)UI.xo._set(st.xo?"on":"off");if(st.tab===1)resetStep();}
@@ -2405,18 +2821,24 @@ function shuffle(){dealLineup();const S=curStep();if(st.tab!==1)return;if(SIM)SI
   else{resetStep();}}
 function runAgain(){dealLineup();if(st.tab!==1)return;const S=curStep();st.step[1]=TAB().steps.findIndex(q=>q.key==="M2-TEL2");save();
   const Lx=laneAt(0,"meiosis",[],MEI_STEPS.slice(),laneOpts(1),{cx:LAY[1].cx,cy:LAY[1].cy,r:LAY[1].r,tab:1},true);Lx.live=true;wireLane(Lx);SIM={kind:"lanes",lanes:[Lx],key:"M2-TEL2",events:[]};paused=false;buildCtl();renderCard();syncPlay();}
-function syncCtl(){const open=unlocked();ctl.classList.toggle("locked",!open);ctl.querySelectorAll("button,input").forEach(x=>{if(!open)x.setAttribute("tabindex","-1");else x.removeAttribute("tabindex");});syncNext();}
+function syncCtl(){const open=unlocked();ctl.classList.toggle("locked",!open);ctl.querySelectorAll("button,input").forEach(x=>{if(!open)x.setAttribute("tabindex","-1");else x.removeAttribute("tabindex");});
+  const more=$("ctlmore");more.classList.toggle("locked",!open);more.querySelectorAll("button,input").forEach(x=>{if(!open)x.setAttribute("tabindex","-1");else x.removeAttribute("tabindex");});syncNext();}
 
 /* ================= the green ring: which control the step is waiting for ================= */
 function segBtn(sg,v){return sg?sg.querySelector('button[data-v="'+v+'"]'):null;}
 function inCard(e){if(e&&card.contains(e)&&st.cardHidden&&!$("cardover").classList.contains("open"))return $("cardtab");return e;}
-function simMoving(){if(!SIM)return false;if(paused)return false;if(SIM.kind==="lanes")return SIM.lanes.some(Lx=>laneRunning(Lx)&&!laneWaiting(Lx));if(SIM.kind==="fert")return SIM.fert.f>0&&!SIM.fert.zygote;if(SIM.kind==="spec")return !SIM.spec.done;return false;}
+function simMoving(){if(!SIM)return false;if(paused)return false;if(SIM.kind==="lanes")return SIM.lanes.some(Lx=>laneRunning(Lx)&&!laneWaiting(Lx));if(SIM.kind==="fert")return SIM.fert.f>0&&!SIM.fert.zygote;if(SIM.kind==="spec")return !SIM.spec.done;if(SIM.kind==="stop")return !!(SIM.stop.P&&!SIM.stop.done);return false;}
 function lanesDone(){return SIM&&SIM.kind==="lanes"&&SIM.lanes.every(q=>q.done);}
 function nextTarget(){
   if(!SIM)return null;const S=curStep(),k=S.key,lvl=st.level;
   const pre=preOf(S);
+  if(SIM.kind==="stop"&&!st.teach&&!st.ans.N21)return inCard(card.querySelector('.opts[data-item="N21"]')); /* Stop the clock opens with the clock question */
   if(!st.teach&&pre&&!st.ans[pre])return inCard(card.querySelector('.opts[data-item="'+pre+'"]'));
   const g=q=>!!st.goals[gid(S,q)];
+  if(SIM.kind==="stop"){const Z=SIM.stop; /* the ring follows the run on the stage, whichever chemical is loaded */
+    if(simMoving())return null;
+    if(Z.P&&!Z.done)return UI.run;
+    if(!Z.done){if(Z.pred==null&&Z.chem!=="met")return $("svtally");if(Z.pred!=null)return UI.run;if(!g("met"))return st.teach?UI.run:null;}}
   if(simMoving())return null;
   const play=()=>st.tab===2&&UI.stepBoth?UI.stepBoth:UI.play;
   if(!goalsMet(S)){
@@ -2437,6 +2859,7 @@ function nextTarget(){
       if(!g("fert")){if(F.pick.s==null||(n1>=0&&F.pick.s===n1))return segBtn(UI.spermSeg,"0");if(F.pick.e==null)return segBtn(UI.eggSeg,"0");return UI.fert;}
       if(n1>=0&&!g("trisomy")){if(F.pick.s!==n1)return segBtn(UI.spermSeg,String(n1));if(F.pick.e==null)return segBtn(UI.eggSeg,"0");return UI.fert;}return null;}
     if(SIM.kind==="spec"){if(!g("seen"))return SIM.spec.done?null:UI.play;const SP=SIM.spec;const nx=SPEC[lvl].find(s=>!SP.seen[s[0]]);return nx?UI.types[nx[0]]:null;}
+    if(SIM.kind==="stop")return UI.run;
     if(SIM.kind==="sort"){const open=$("panel").classList.contains("open")&&panelOpen==="sort";if(!open)return UI.sortBtn;for(let i=0;i<8;i++){if(!(st.sort[i]&&st.sort[i].ok)){const c=$("panelB").querySelector('.sortcard[data-card="'+i+'"]');return c;}}return null;}
     return null;}
   const posts=postOf(S).filter(id=>!ITEMS[id].adv&&!st.ans[id]);
@@ -2449,6 +2872,7 @@ function syncNext(){let t=null;try{t=nextTarget();}catch(e){t=null;}
   if(t!==cv)delete cv.dataset.next;
   if(t===nextEl&&(!t||t.classList.contains("next")))return;
   document.querySelectorAll(".next").forEach(e=>e.classList.remove("next"));document.querySelectorAll(".nextwrap").forEach(e=>e.classList.remove("nextwrap"));
+  if(t&&$("ctlmore").contains(t)&&!moreOpen)setMore(true);
   nextEl=t;if(t){t.classList.add("next");if(t.parentElement&&t.parentElement.classList.contains("seg"))t.parentElement.classList.add("nextwrap");}}
 
 /* ================= readout and the comparison table ================= */
@@ -2461,8 +2885,9 @@ function readout(){
   else if(SIM.kind==="fert"){const F=SIM.fert;if(F.zygote){const c=cellCounts(F.zygote);parts.push("1 cell · "+c.chromosomes+" chromosomes · 1 "+(lvl==="sol"?"copy":"chromatid")+" each · "+(lvl==="sol"?(c.ploidy==="2n"?"Full set (diploid, 2n)":"Full set plus one (2n + 1)"):(c.ploidy==="2n+1"?"2n + 1 (trisomic)":c.ploidy))+(lvl==="de"?" · "+c.dnaC+"C":"")+(st.genes?" · "+F.zygote.genes:""));}
     else parts.push(lvl==="sol"?"Pick a sperm and an egg.":"Pick a sperm and an egg.");}
   else if(SIM.kind==="spec"){const SP=SIM.spec;parts.push(SP.stage==="types"?(lvl==="sol"?"Four kinds of body cell, each with the same chromosomes (the red blood cell has lost its nucleus).":"Four differentiated cell types; the erythrocyte has ejected its nucleus."):(SP.n+" cell"+(SP.n>1?"s":"")+" · 4 chromosomes each · "+(lvl==="sol"?"Full set (diploid, 2n)":"2n")));}
+  else if(SIM.kind==="stop"){ /* the tally beside the picture is the readout */ }
   else parts.push(sortDoneCount()+" of 8 sorted");
-  $("readout").innerHTML=parts.join(" &nbsp;|&nbsp; ");
+  $("readout").innerHTML=parts.join(" &nbsp;|&nbsp; ");moveNote();
 }
 function cmpShown(){const rows={};if(st.tab!==2)return rows;const T=TAB();
   T.steps.forEach(S=>{if(S.rows&&st.goals[gid(S,"seen")])S.rows.forEach(r=>{rows[r]=1;});});
@@ -2545,7 +2970,7 @@ function goStep(i,noScroll){
   const vis=visSteps(st.tab),S=vis[clamp(i,0,vis.length-1)];st.step[st.tab]=TAB().steps.indexOf(S);save();
   closePanel();pinned=null;$("callout").classList.remove("open");
   newSim();
-  $("stagelab").classList.toggle("hidden",st.tab===2);
+  $("stagelab").classList.toggle("hidden",st.tab===2||S.key==="M1-STOP");
   $("stagelab").textContent=st.tab===0?(st.level==="sol"?"One body cell, 2 pairs of chromosomes (2n = 4)":"One somatic cell, 2n = 4"):(st.level==="sol"?"One cell in the reproductive organs, 2 pairs of chromosomes (2n = 4)":"One germ cell, 2n = 4");
   cv.setAttribute("aria-label",L(S,"head"));
   buildCtl();renderCard();renderCmp();$("record").classList.add("hidden");
@@ -2573,13 +2998,13 @@ function setTexts(){
   renderErr();
 }
 function setLevel(lv){st.level=lv==="de"?"de":"sol";save();
-  document.documentElement.setAttribute("data-level",st.level);
+  document.documentElement.setAttribute("data-level",st.level);if(st.level!=="sol")$("setpanel").classList.remove("open");
   document.querySelectorAll("[data-lv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lv===st.level)));
   const before=curStep();fixStep();const after=curStep();
   setTexts();
   if(before!==after)goStep(visSteps(st.tab).indexOf(after),true);else{closePanel();if(SIM&&SIM.kind==="fert"&&st.level!==(SIM.fert.sperm.some(c=>c.n1)?"de":"sol"))newSim();buildCtl();renderCard();cmpLast="";renderCmp();}
   if(!$("record").classList.contains("hidden"))renderRecord();}
-function setSupports(n){st.supports=[0,1,2].indexOf(n)>=0?n:1;save();document.querySelectorAll("[data-sup]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.sup===st.supports)));renderCard();}
+function setSupports(n){st.supports=[0,1,2].indexOf(n)>=0?n:1;save();if(SV)SV.sig="";document.querySelectorAll("[data-sup]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.sup===st.supports)));renderCard();}
 function setDev(d){st.dev=d==="pc"?"pc":"ipad";save();
   document.documentElement.setAttribute("data-dev",st.dev);
   document.querySelectorAll("button[data-dev]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dev===st.dev)));
@@ -2595,7 +3020,8 @@ function openOver(){$("cardover").appendChild(card);$("cardover").classList.add(
 function closeOver(){$("cardcol").appendChild(card);$("cardover").classList.remove("open");syncNext();}
 $("cardtab").addEventListener("click",openOver);$("closeover").addEventListener("click",closeOver);
 $("hidecard").addEventListener("click",()=>setCardHidden(!st.cardHidden));
-function setTeach(on){st.teach=!!on;save();$("teach").setAttribute("aria-pressed",String(st.teach));if(!st.teach){pinned=null;$("callout").classList.remove("open");}renderCard();syncCtl();}
+function setTeach(on){st.teach=!!on;save();$("teach").setAttribute("aria-pressed",String(st.teach));$("teach2").setAttribute("aria-pressed",String(st.teach));if(!st.teach){pinned=null;$("callout").classList.remove("open");}
+  if(SIM&&SIM.kind==="stop"){if(SV)SV.sig="";buildCtl();}renderCard();syncCtl();}
 $("teach").addEventListener("click",()=>setTeach(!st.teach));
 let toastT=0;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),3500);}
 
@@ -2617,7 +3043,7 @@ $("reset").addEventListener("click",()=>{const b=$("reset");
   if(!armed){armed=true;b.textContent="Tap again within 4 seconds to clear this module";armT=setTimeout(()=>{armed=false;b.textContent="Start this module over";},4000);return;}
   clearTimeout(armT);armed=false;b.textContent="Start this module over";
   const T=TAB();T.steps.forEach(S=>{["sol","de"].forEach(lv=>{const p=S.pre&&S.pre[lv];if(p)delete st.ans[p];((S.post&&S.post[lv])||[]).forEach(id=>{delete st.ans[id];});});Object.keys(st.goals).forEach(k=>{if(k.indexOf(T.key+"."+S.key+".")===0)delete st.goals[k];});Object.keys(st.cnt).forEach(k=>{if(k.indexOf(T.key+"."+S.key+".")===0)delete st.cnt[k];});});
-  if(st.tab===2)st.sort={};st.rec[st.tab]=false;st.step[st.tab]=0;save();$("record").classList.add("hidden");goStep(0);window.scrollTo(0,0);});
+  if(st.tab===2)st.sort={};if(st.tab===0)st.stopRuns={};st.rec[st.tab]=false;st.step[st.tab]=0;save();$("record").classList.add("hidden");goStep(0);window.scrollTo(0,0);});
 
 /* ================= pointer: taps on parts, Teaching view callouts, hover on a computer ================= */
 function hitAt(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1)return h;}return null;}
@@ -2642,6 +3068,7 @@ function advance(dt){ /* dt in simulation seconds */
     if(SIM.key==="M2-MET2"&&Lx.stamp){$("stamp").textContent=Lx.stamp;$("stamp").classList.add("on");}
     if(SIM.lanes.length>1&&SIM.lanes.every(q=>q.done)){markGoal("seen");paused=true;syncPlay();}else if(SIM.lanes.length===1&&Lx.done&&!Lx.ended){Lx.ended=true;paused=true;syncPlay();onLaneEnd(Lx);}}
   else if(SIM.kind==="fert"){const F=SIM.fert;if(F.f>0&&!F.zygote){F.f+=dt/1.6;if(F.f>=1)finishFert();}}
+  else if(SIM.kind==="stop"){const Z=SIM.stop;if(Z.P&&!Z.done){const h=Math.min(dt*STOPRATE,STOPRUN-Z.P.t);if(h>0)stopStep(Z.P,h);if(Z.P.t>=STOPRUN-1e-9)stopFinish();}}
   else if(SIM.kind==="spec"){const SP=SIM.spec;if(SP.done)return;SP.t+=dt;const plan=[[.5,1.9],[2.4,3.8],[4.3,5.7]];let pinch=false;
     plan.forEach((p,i)=>{const want=[1,2,4][i];if(SP.t>=p[0]&&SP.t<p[1]&&SP.n===want){SP.f=(SP.t-p[0])/(p[1]-p[0]);pinch=true;}if(SP.t>=p[1]&&SP.n===want){SP.n=want*2;SP.f=0;}});
     if(SP.t>=6.4&&SP.stage==="div"){SP.stage="types";}if(SP.t>=6.8&&!SP.done){SP.done=true;paused=true;syncPlay();markGoal("seen");}}
@@ -2652,7 +3079,7 @@ function onLaneEnd(Lx){const S=curStep();if(S.key==="M1-TEL"){setSub("both:"+st.
 const DT=1/60;let acc=0;
 function frame(now){
   requestAnimationFrame(frame);
-  if(!SIM||!visible||document.hidden){last=now;return;}
+  if(!SIM||(!visible&&SIM.kind!=="stop")||document.hidden){last=now;return;} /* Stop the clock draws in its own view, so it does not wait on the main canvas being on screen */
   let el2=Math.min(.05,(now-last)/1000||0);last=now;
   if(!paused){acc+=el2*speed;let n=0;while(acc>=DT&&n<4){advance(DT);acc-=DT;n++;}if(n>=4)acc=0;}
   draw();
@@ -2662,10 +3089,13 @@ function frame(now){
 function stepFwd(){paused=true;syncPlay();if(!SIM)return;
   if(SIM.kind==="lanes")SIM.lanes.forEach(Lx=>laneStepFwd(Lx));
   else if(SIM.kind==="fert"){const F=SIM.fert;if(F.f>0&&!F.zygote)finishFert();}
+  else if(SIM.kind==="stop"){const Z=SIM.stop;if(!Z.P||Z.done){draw();syncNext();return;}const tgt=Math.min(STOPRUN,Math.floor(Z.P.t/2+1e-6)*2+2);let left=tgt-Z.P.t;while(left>1e-9){const h=Math.min(.05,left);stopStep(Z.P,h);left-=h;}Z.P.t=tgt;if(tgt>=STOPRUN)stopFinish();}
   else if(SIM.kind==="spec"){const SP=SIM.spec;const marks=[1.9,3.8,5.7,6.8];const nx=marks.find(m=>m>SP.t+1e-6);if(nx!=null){advance(nx-SP.t+1e-3);}}
   advance(0);draw();readout();renderCmp();syncNext();}
 /* step back: rebuild the step and replay to the previous segment boundary */
-function stepBack(){paused=true;syncPlay();if(!SIM||SIM.kind!=="lanes")return;
+function stepBack(){paused=true;syncPlay();
+  if(SIM&&SIM.kind==="stop"){const Z=SIM.stop;if(!Z.P)return;const tgt=Math.max(0,Math.ceil(Z.P.t/2-1e-6)*2-2);Z.P=stopAt(Z.chem,tgt);Z.done=false;draw();readout();renderCard();syncNext();return;}
+  if(!SIM||SIM.kind!=="lanes")return;
   const played=SIM.lanes.map(Lx=>Lx.tl.slice(0,Lx.si).reduce((a,s)=>a+s.dur,0)+(Lx.segT>0?Lx.segT:0));
   newSim();buildCtl();
   SIM.lanes.forEach((Lx,i)=>{const back=played[i];let target=0;let acc2=0;for(const s of Lx.tl){if(acc2+s.dur<back-1e-6){acc2+=s.dur;target=acc2;}else break;}
@@ -2680,6 +3110,9 @@ function resize(){
   else stage.style.removeProperty("--stageh");
   const w=stage.clientWidth||1200,h=stage.clientHeight||800,dpr=Math.min(window.devicePixelRatio||1,DEV[st.dev].dpr);
   cw=w;ch=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);kpx=dpr;
+  if(SIM&&SIM.kind==="stop"){const wr=$("svwrap"),sc=$("stagecol");if(stacked)wr.style.setProperty("--svh",Math.round(Math.min(window.innerHeight*.44,Math.max(210,wr.clientWidth*.62)))+"px");
+    sc.classList.toggle("free",stacked&&sc.offsetHeight>window.innerHeight*.62);stopSize();}
+  else $("stagecol").classList.remove("free");
   if(SIM)draw();
 }
 
@@ -2693,7 +3126,14 @@ document.querySelectorAll("button[data-dev]").forEach(b=>b.setAttribute("aria-pr
 document.documentElement.setAttribute("data-level",st.level);
 document.querySelectorAll("[data-lv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lv===st.level)));
 document.querySelectorAll("[data-sup]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.sup===st.supports)));
-$("teach").setAttribute("aria-pressed",String(st.teach));
+$("teach").setAttribute("aria-pressed",String(st.teach));$("teach2").setAttribute("aria-pressed",String(st.teach));
+document.documentElement.setAttribute("data-link",LINK?"1":"0");
+function setOpen(on){on=!!on&&LINK&&st.level==="sol";$("setpanel").classList.toggle("open",on);document.querySelectorAll("[data-setbtn]").forEach(b=>b.setAttribute("aria-expanded",String(on)));if(on)$("setclose").focus();}
+document.querySelectorAll("[data-setbtn]").forEach(b=>b.addEventListener("click",()=>setOpen(!$("setpanel").classList.contains("open"))));
+$("setclose").addEventListener("click",()=>setOpen(false));
+$("teach2").addEventListener("click",()=>setTeach(!st.teach));
+document.addEventListener("pointerdown",e=>{const pn=$("setpanel");if(pn.classList.contains("open")&&!pn.contains(e.target)&&!(e.target.closest&&e.target.closest("[data-setbtn]")))setOpen(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("setpanel").classList.contains("open"))setOpen(false);});
 $("build").classList.toggle("nocard",st.cardHidden);$("hidecard").textContent=st.cardHidden?"Show card":"Hide card";$("hidecard").setAttribute("aria-pressed",String(st.cardHidden));
 document.documentElement.setAttribute("data-fill",st.fill?"1":"0");
 if(st.openers[0]&&st.openers[1])$("opener").removeAttribute("open");
@@ -2708,7 +3148,8 @@ requestAnimationFrame(frame);
 function allText(level){
   const out=[];const add=s=>{if(s==null)return;if(Array.isArray(s))s.forEach(add);else if(typeof s==="object")Object.keys(s).forEach(k=>add(s[k]));else out.push(String(s));};
   TABS.forEach(T=>{add(T.lede[level]);add(T.name);T.steps.forEach(S=>{if(S.lv&&S.lv!==level)return;add(S.short&&S.short[level]);add(S.head&&S.head[level]);add(S.task&&S.task[level]);(S.goals&&S.goals[level]||[]).forEach(g=>add(g[1]));add(S[level]);add(S.idea);if(level==="sol")add(S.chip);});});
-  if(level==="sol"){Object.keys(WORDS).forEach(k=>{add(WORDS[k].w);add(WORDS[k].d);});add(BEYONDTAG);add(BEYONDNOTE);add("Words in this step ▸");add("Hint");}
+  if(level==="sol"){Object.keys(WORDS).forEach(k=>{add(WORDS[k].w);add(WORDS[k].d);});add(BEYONDTAG);add(BEYONDNOTE);add("Words in this step ▸");add("Hint");add(STOPTEXT);add(STOPPH);add(STOPROW);CHEMORDER.forEach(c=>{add(CHEMS[c].name);add(CHEMS[c].short);add(CHEMS[c].why);add(CHEMS[c].blurb);add(CHEMS[c].watch);});
+    add($("finenoteS").textContent);add($("setpanel").textContent.replace(/\s+/g," ").trim());add("Teaching view: every part of this step is open. Tap a label on the picture to pin a callout. The step lights up only once its prediction, its tasks and its checks are done.");}
   add(LBL[level]);add(PARTS[level]);add(READTEXT[level]);add(CTLTEXT[level]);add(MOVING[level]);add(EYEBROW[level]);add(FOOT[level]);add(SIMPLIFIES[level]);add(CMPROWS[level]);add(SPEC[level]);add(SORTLBL[level]);add(PHASEN);add(CLOCKCAP);
   OPENERS.forEach(o=>{add(o.s);add(o.why);});SORTCARDS.forEach(c=>add(c.fb));add($("finenote").textContent);add($("opener").querySelector("summary").textContent);add("Not scored. Your answers are saved and shown again at the end of Module 3.");
   add(["Words in this step","Check yourself","Advanced Biology","Not quite","Right. Here is the reasoning","The reasoning","Study:","Going further","Build a SAM from this miss","Look back","Your answer","Right answer","Answer the prediction first; the controls under the picture unlock once you have committed to an answer.","Teaching view: every part of this step is open and the labels are board-sized. Tap a label on the picture to pin a big callout. The step lights up only once its prediction, its tasks and its checks are done.","Next step","Skip to the next step","See my record","Go to Module","Your record","Comparison table: a row appears when its difference happens on screen","Comparison table","Which one? Sort each picture.","Pictures carry part labels only. Ask: are partners together? Is the set full or half?","Not this one. Try again.","Your class's counts","Use the onion counts","Estimated hours","Spot something wrong? Tell your teacher, and give them this step's code:","Pick a sperm and an egg.","Four kinds of body cell, each with the same chromosomes (the red blood cell has lost its nucleus).","This organism's sex cells (tap one)","The other parent's eggs (tap one)","The zygote divides by mitosis: 1, 2, 4, 8 cells","Open the sort panel to sort the eight pictures.","One body cell, 2 pairs of chromosomes (2n = 4)","One cell in the reproductive organs, 2 pairs of chromosomes (2n = 4)","Chromosome from the mother","Chromosome from the father (striped)","The other parent's egg: her mother's","The other parent's egg: her father's (striped)","Gene tag (A/a, B/b)","of 8 sorted","the four cells","chromosomes","Find this on the clock","Sperm","Egg","Fertilize","Running on iPad","Running on a computer","Level","Help","Module","Running on"]);
@@ -2744,6 +3185,8 @@ window.__CD={
   printFrame,layout,items:level=>JSON.parse(JSON.stringify(level==="de"?BANKDE:BANKSOL)).map(it=>{delete it.id;delete it.lvl;return it;}),allText,beyondText,colours,
   next:()=>{syncNext();const e=document.querySelector(".next");if(!e)return null;if(e===cv)return"Picture: "+(cv.dataset.next||"tap");return e.getAttribute("aria-label")||(e.dataset.item?"item "+e.dataset.item:e.dataset.card?"sort card "+e.dataset.card:e.textContent.trim().slice(0,40));},
   nextEl:()=>{syncNext();return document.querySelector(".next");},moving:simMoving,fpsRaw:()=>({n:fpsHist.length,t:fpsT,last:fpsHist.slice(-6),visible,hidden:document.hidden}),
+  stopChem,stopPredict,stopRun,stopState:()=>{const Z=SIM&&SIM.stop;if(!Z)return null;const c=stopCounts(Z.P);return{chem:Z.chem,pred:Z.pred,t:Z.P?Z.P.t:0,done:Z.done,phases:STOPPH.slice(),counts:c.n,rows:c.rows,rowNames:STOPROW.slice(),total:c.tot};},stopAt:(chem,h)=>{const P=stopAt(chem,h);const c=stopCounts(P);return{counts:c.n,rows:c.rows,total:c.tot};},
+  labels:()=>TPLACED.map(q=>Object.assign({},q)),stageSize:()=>({w:cw,h:ch}),link:()=>LINK,more:setMore,settings:setOpen,
   errorCode,fps:()=>{const n=fpsHist.length,t=fpsHist.reduce((a,b)=>a+b,0);return t>0?n/t:0;},draw,hits:()=>hits.slice(),stepFwd,stepBack,words:()=>Object.keys(WORDS).map(k=>[WORDS[k].w,WORDS[k].rx.source])
 };
 })();
