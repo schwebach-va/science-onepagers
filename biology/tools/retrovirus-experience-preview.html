@@ -92,7 +92,8 @@ input[type=range]{flex:1 1 auto;min-width:0;min-height:44px;margin:0;accent-colo
 #panel.off{transform:translateX(-103%)}
 html.rm #panel{transition:none}
 #pn-clin,#pn-evo{display:flex;flex-direction:column;gap:6px;min-height:0}
-#pn-evo{flex:1 1 auto;gap:8px}
+#pn-clin,#pn-evo{flex:1 1 auto}
+#pn-evo{gap:8px}
 .pn-title{min-width:0;margin:0;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .labs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .labbox{border:1px solid var(--rule);border-radius:10px;padding:5px 10px;background:#0c1322}
@@ -100,7 +101,9 @@ html.rm #panel{transition:none}
 .labbox .k{font-size:.74rem;color:var(--muted);font-weight:700}
 .labbox .v{font-size:1.5rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .labbox .u{font-size:.74rem;color:var(--muted)}
-.chart svg{display:block;width:100%;height:auto}
+.chart{position:relative;flex:1 1 0;min-height:76px}
+#chart1{flex-grow:1.25}
+.chart svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .chart .ct{font:700 11px var(--sans);fill:#e0f2fe}
 .chart .cl{font:11px var(--sans);fill:#94a3b8}
 .chart .grid{stroke:#26324d;stroke-width:1}
@@ -112,8 +115,10 @@ html.rm #panel{transition:none}
 #limit{position:absolute;left:calc(45% + 14px);right:14px;bottom:10px;z-index:2}
 .tabs{display:flex;gap:8px}
 .tabs button{font-size:.86rem;font-weight:700;flex:1 1 0}
-.kmap{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:10px;align-items:start}
-#map svg{display:block;width:100%;height:auto;max-height:20rem}
+#tp-koala{flex:1 1 auto;min-height:0;display:flex}
+.kmap{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:10px;align-items:start}
+#map{height:100%;min-height:0}
+#map svg{display:block;width:100%;height:100%;max-height:20rem}
 #map .land{fill:#1a2540;stroke:#6a80b3;stroke-width:1.2;stroke-linejoin:round}
 #map .qld{fill:rgba(0,229,255,.14);stroke:#00e5ff;stroke-width:1.2;stroke-linejoin:round}
 #map .kis{fill:#1a2540;stroke:#00e5ff;stroke-width:1.4}
@@ -134,12 +139,23 @@ html.rm #panel{transition:none}
 .dialog h2{font-size:1.05rem;margin:0 0 8px}
 .dialog p{margin:0 0 12px;line-height:1.4}
 .btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--focus);color:#04121f;font-weight:700;text-decoration:none}
+/* a 1024-wide iPad: keep the header on one row even with the longest perspective badge */
+@media (min-width:821px) and (max-width:1100px){
+  .bar{padding:6px 10px}
+  .title{max-width:9.4rem}
+  h1{font-size:.84rem}
+  .eyebrow{font-size:.58rem}
+  .seg button,.bar>button{font-size:.75rem;padding:8px 7px}
+  .role{font-size:.75rem;padding:8px 10px}
+}
 @media (max-width:820px){
   body{display:block}
   main{min-height:0}
   #stage{position:relative;inset:auto;height:48vh;min-height:260px}
   #panel{position:static;width:auto;border-right:0;border-top:1px solid var(--rule);transform:none!important;overflow:visible}
   #limit{position:static;margin:8px 12px}
+  .chart{flex:none;height:150px}
+  #map{height:17rem}
   #drawer{grid-template-columns:1fr}
   .navcol{flex-direction:row;flex-wrap:wrap}
 }
@@ -150,7 +166,7 @@ html.rm #panel{transition:none}
 <a class="skip" href="#drawer">Skip to scene controls</a>
 <header class="bar" id="bar">
   <div class="title">
-    <p class="eyebrow">Unlisted preview · six scenes</p>
+    <p class="eyebrow">Unlisted preview</p>
     <h1>Retrovirus Interactive Experience</h1>
   </div>
   <p class="role" id="role" role="status">Perspective: Retrovirus</p>
@@ -1888,8 +1904,9 @@ var panelKey = '';
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function log10(v) { return Math.log(v) / Math.LN10; }
 /* o: { h, title, x0, x1, y0, y1, xt:[[value,label]], yt:[[value,label]], pts:[[x,y]], col, lod:{y,label}, mark:[x,y] } */
+/* the chart is drawn at the pixel size of its box, so text stays 11 px and nothing overflows at any stage size */
 function chartSVG(o) {
-  var W = 440, H = o.h, ML = 46, MR = 12, MT = 20, MB = 20, pw = W - ML - MR, ph = H - MT - MB, i, s = [];
+  var W = Math.max(240, o.el.clientWidth || 440), H = Math.max(70, o.el.clientHeight || o.h), ML = 46, MR = 12, MT = 20, MB = 20, pw = W - ML - MR, ph = H - MT - MB, i, s = [];
   function X(v) { return ML + (v - o.x0) / (o.x1 - o.x0) * pw; }
   function Y(v) { return MT + (1 - (clamp(v, o.y0, o.y1) - o.y0) / (o.y1 - o.y0)) * ph; }
   s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" focusable="false">');
@@ -1933,7 +1950,7 @@ function clinText() {
 }
 function updatePanel() {
   var n = state.scene; if (n !== 4 && n !== 5) return;
-  var key = n + '|' + state.tier + '|' + (n === 4 ? P.days.toFixed(2) + P.art : P.y.toFixed(2) + '|' + P.d.toFixed(2) + P.off);
+  var key = n + '|' + state.tier + '|' + $('chart1').clientWidth + 'x' + $('chart1').clientHeight + '|' + (n === 4 ? P.days.toFixed(2) + P.art : P.y.toFixed(2) + '|' + P.d.toFixed(2) + P.off);
   if (key === panelKey) return; panelKey = key;
   var pts = [], pts2 = [], t, v, i;
   if (n === 4) {
@@ -1943,8 +1960,8 @@ function updatePanel() {
     $('pn-title').textContent = P.art ? 'Patient chart · Week ' + weekOf(days) + ' on ART' : 'Patient chart · before treatment';
     $('lab1-v').textContent = fmtVL(v); $('lab1-u').textContent = v < MODEL.LOD ? 'copies/mL (Undetectable)' : 'copies/mL';
     $('lab2-k').textContent = 'CD4 count'; $('lab2-v').textContent = fmtInt(MODEL.C(days)); $('lab2-u').textContent = 'cells/μL';
-    $('chart1').innerHTML = chartSVG({ h: 120, title: CAP.vl, x0: 0, x1: 365 / 7, y0: 0.8, y1: 6, xt: [[0, '0'], [2, '2'], [12, '12'], [24, '24'], [365 / 7, 'week 52']], yt: VL_TICKS, pts: pts, col: '#ff4fa3', lod: { y: log10(MODEL.LOD), label: CAP.lod }, mark: [days / 7, plotVL(v)] });
-    $('chart2').innerHTML = chartSVG({ h: 96, title: CAP.cd4, x0: 0, x1: 365 / 7, y0: 0, y1: 800, xt: [[0, '0'], [2, '2'], [12, '12'], [24, '24'], [365 / 7, 'week 52']], yt: [[200, '200'], [400, '400'], [600, '600'], [800, '800']], pts: pts2, col: '#00e5ff', mark: [days / 7, MODEL.C(days)] });
+    $('chart1').innerHTML = chartSVG({ el: $('chart1'), h: 120, title: CAP.vl, x0: 0, x1: 365 / 7, y0: 0.8, y1: 6, xt: [[0, '0'], [2, '2'], [12, '12'], [24, '24'], [365 / 7, 'week 52']], yt: VL_TICKS, pts: pts, col: '#ff4fa3', lod: { y: log10(MODEL.LOD), label: CAP.lod }, mark: [days / 7, plotVL(v)] });
+    $('chart2').innerHTML = chartSVG({ el: $('chart2'), h: 96, title: CAP.cd4, x0: 0, x1: 365 / 7, y0: 0, y1: 800, xt: [[0, '0'], [2, '2'], [12, '12'], [24, '24'], [365 / 7, 'week 52']], yt: [[200, '200'], [400, '400'], [600, '600'], [800, '800']], pts: pts2, col: '#00e5ff', mark: [days / 7, MODEL.C(days)] });
     $('limit').hidden = !(v < MODEL.LOD);
   } else {
     var y = P.y, res = MODEL.R(y);
@@ -1953,16 +1970,16 @@ function updatePanel() {
     if (!P.off) {
       v = 1.5; pts = [[0, plotVL(v)], [y, plotVL(v)]];
       $('pn-title').textContent = 'Patient chart · Year ' + Math.round(y) + ' on ART';
-      $('chart1').innerHTML = chartSVG({ h: 120, title: CAP.vl, x0: 0, x1: 10, y0: 0.8, y1: 6, xt: [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, 'year 10']], yt: VL_TICKS, pts: pts, col: '#ff4fa3', lod: { y: log10(MODEL.LOD), label: CAP.lod }, mark: [y, plotVL(v)] });
+      $('chart1').innerHTML = chartSVG({ el: $('chart1'), h: 120, title: CAP.vl, x0: 0, x1: 10, y0: 0.8, y1: 6, xt: [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, 'year 10']], yt: VL_TICKS, pts: pts, col: '#ff4fa3', lod: { y: log10(MODEL.LOD), label: CAP.lod }, mark: [y, plotVL(v)] });
     } else {
       for (t = 0; t < P.d; t += 0.5) pts.push([t, plotVL(MODEL.VR(t))]);
       v = MODEL.VR(P.d); pts.push([P.d, plotVL(v)]);
       $('pn-title').textContent = 'Patient chart · Day ' + Math.round(P.d) + ' off ART';
-      $('chart1').innerHTML = chartSVG({ h: 120, title: CAP.vl, x0: 0, x1: 42, y0: 0.8, y1: 6, xt: [[0, '0'], [14, '14'], [28, '28'], [42, 'day 42']], yt: VL_TICKS, pts: pts, col: '#ff4fa3', lod: { y: log10(MODEL.LOD), label: CAP.lod }, mark: [P.d, plotVL(v)] });
+      $('chart1').innerHTML = chartSVG({ el: $('chart1'), h: 120, title: CAP.vl, x0: 0, x1: 42, y0: 0.8, y1: 6, xt: [[0, '0'], [14, '14'], [28, '28'], [42, 'day 42']], yt: VL_TICKS, pts: pts, col: '#ff4fa3', lod: { y: log10(MODEL.LOD), label: CAP.lod }, mark: [P.d, plotVL(v)] });
     }
     $('lab1-v').textContent = fmtVL(v); $('lab1-u').textContent = v < MODEL.LOD ? 'copies/mL (Undetectable)' : 'copies/mL';
     $('lab2-k').textContent = T(CAP.resK); $('lab2-v').textContent = Math.round(res * 100) + '%'; $('lab2-u').textContent = 'of the starting size';
-    $('chart2').innerHTML = chartSVG({ h: 96, title: T(CAP.res), x0: 0, x1: 10, y0: 0, y1: 100, xt: [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, 'year 10']], yt: [[25, '25'], [50, '50'], [75, '75'], [100, '100']], pts: pts2, col: '#ffb300', mark: [y, res * 100] });
+    $('chart2').innerHTML = chartSVG({ el: $('chart2'), h: 96, title: T(CAP.res), x0: 0, x1: 10, y0: 0, y1: 100, xt: [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, 'year 10']], yt: [[25, '25'], [50, '50'], [75, '75'], [100, '100']], pts: pts2, col: '#ffb300', mark: [y, res * 100] });
     $('limit').hidden = !(v < MODEL.LOD);
   }
 }
