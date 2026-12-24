@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Make more bacteria and more viruses by hand. Copy a bacterium's DNA and pinch the cell in two (binary fission), pass a plasmid to a neighbor (conjugation), then run a phage through the lytic cycle and the lysogenic cycle and sort eight cases. SOL Biology (BIO.4b). Nothing is submitted.">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/four-ways-to-make-more.html">
+<meta name="author" content="J. R. Schwebach">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Four Ways to Make More: How Bacteria and Viruses Reproduce">
+<meta property="og:description" content="Binary fission, conjugation, the lytic cycle and the lysogenic cycle, one move at a time, then eight cases to sort. Nothing is submitted.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/four-ways-to-make-more.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Four Ways to Make More: How Bacteria and Viruses Reproduce | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#3F7A55;--solid-soft:#E2EDE6;
+  --next:#B8E600;--next-soft:rgba(184,230,0,.45);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:18px;--label:15px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15130F;--card:#1D1A15;--ink:#EDE9E1;--ink-soft:#A8A198;
+    --bond:#6FC0CE;--bond-soft:#172E33;--rule:#332E27;
+    --flag:#E08A7C;--flag-soft:#2E1E1A;--solid:#7FC395;--solid-soft:#18291E;
+    --next:#C8F520;--next-soft:rgba(200,245,32,.45);
+  }
+}
+@media (max-width:480px){:root{--body:17px}}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:76rem;margin:0 auto;padding:.9rem 1.1rem 3rem}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+.hidden{display:none !important}
+.sop-back{display:inline-block;margin:0 0 .3rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--bond);text-decoration:none}
+.sop-back:hover{text-decoration:underline}
+.sop-eyebrow{font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:0 0 .15rem}
+.sop-foot{margin-top:2.2rem;padding-top:.8rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:var(--label);line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+.head{margin:0 0 .7rem}
+h1{font-family:var(--sans);font-weight:700;font-size:calc(var(--body) * 1.5);line-height:1.15;letter-spacing:-0.01em;margin:0 0 .6rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tabs button{font-family:var(--sans);font-weight:600;font-size:var(--label);background:var(--card);border:1.5px solid var(--rule);border-radius:999px;color:var(--ink-soft);padding:.45rem .9rem;min-height:44px;line-height:1.2}
+.tabs button[aria-pressed="true"]{background:var(--bond);border-color:var(--bond);color:var(--paper)}
+.tabs button .tick{margin-left:.35rem}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{font-family:var(--sans);font-weight:600;font-size:var(--label);background:none;border:none;color:var(--ink-soft);padding:.5rem .85rem;min-height:44px;line-height:1.2}
+.seg button + button{border-left:1.5px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:var(--paper)}
+.ghost{font-family:var(--sans);font-weight:600;font-size:var(--label);background:var(--card);border:1.5px solid var(--rule);border-radius:6px;color:var(--ink);padding:.5rem .85rem;min-height:44px}
+.primary{font-family:var(--sans);font-weight:700;font-size:var(--body);background:var(--bond);border:1.5px solid var(--bond);border-radius:6px;color:var(--paper);padding:.6rem 1.1rem;min-height:48px}
+.primary:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.next{box-shadow:0 0 0 3px var(--next),0 0 0 7px var(--next-soft);animation:nextpulse 1.3s ease-in-out infinite;position:relative;z-index:1}
+@keyframes nextpulse{0%,100%{box-shadow:0 0 0 3px var(--next),0 0 0 6px var(--next-soft)}50%{box-shadow:0 0 0 4px var(--next),0 0 0 12px rgba(184,230,0,0)}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:1.1rem;align-items:start}
+@media (max-width:899px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stagecol{min-width:0}
+.counters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .45rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);min-height:1.9rem}
+.counters span{background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:.12rem .7rem;white-space:nowrap}
+.counters b{color:var(--ink);font-weight:700}
+.stagebox{background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;line-height:0}
+#stage{display:block;width:100%;height:auto;aspect-ratio:640/440;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage text{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:18px;fill:#3b362e}
+.gring{animation:gp 1.3s ease-in-out infinite}
+@keyframes gp{0%,100%{opacity:1}50%{opacity:.3}}
+.pop{animation:pop .45s ease-out both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.fadein{animation:fadein .6s ease-out both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.slide{animation:slide .8s ease-out both}
+@keyframes slide{from{transform:translate(var(--dx,0px),var(--dy,0px))}to{transform:translate(0,0)}}
+.pop,.slide{transform-box:fill-box;transform-origin:center}
+[data-drag]{cursor:grab}
+[data-hit]{cursor:pointer}
+.stagebtns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0 0;min-height:48px}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:1rem 1.05rem 1.05rem;min-width:0}
+.stepline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:0 0 .35rem}
+.stepline b{color:var(--ink);font-weight:700}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin:0 0 .8rem}
+.prog i{display:block;height:100%;background:var(--bond);border-radius:3px}
+.card p{margin:0 0 .75rem}
+.card .q{font-weight:600}
+.hint{font-size:var(--label);font-family:var(--sans);color:var(--ink-soft);border-left:3px solid var(--rule);padding:.1rem 0 .1rem .6rem}
+.msg{background:var(--flag-soft);border-left:4px solid var(--flag);border-radius:4px;padding:.5rem .65rem}
+.fb{background:var(--solid-soft);border-left:4px solid var(--solid);border-radius:4px;padding:.55rem .7rem}
+.de{font-family:var(--sans);font-size:var(--label);color:var(--ink-soft);border-top:1px dashed var(--rule);padding-top:.5rem}
+.opts{display:flex;flex-direction:column;gap:.45rem;margin:0 0 .75rem}
+.opts button{text-align:left;font-family:var(--serif);font-size:var(--body);background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:.55rem .75rem;min-height:48px;color:var(--ink)}
+.opts button.right{border-color:var(--solid);background:var(--solid-soft)}
+.opts button.wrong{border-color:var(--flag);background:var(--flag-soft)}
+.opts.four{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:420px){.opts.four{grid-template-columns:1fr}}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.2rem}
+.nav .sp{flex:1}
+.board{background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:.9rem}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:560px){.ways{grid-template-columns:1fr}}
+.way{border:1.5px solid var(--rule);border-radius:8px;padding:.6rem .75rem;line-height:1.4}
+.way h3{font-family:var(--sans);font-size:var(--body);margin:0 0 .3rem}
+.way dl{margin:0;font-size:var(--label);font-family:var(--sans)}
+.way dt{color:var(--ink-soft);font-weight:600;margin-top:.25rem}
+.way dd{margin:0;color:var(--ink)}
+.way.b h3{color:var(--solid)} .way.v h3{color:#7A4FA3}
+@media (prefers-color-scheme:dark){.way.v h3{color:#B79BDB}}
+.sortcard{border:1.5px solid var(--bond);background:var(--bond-soft);border-radius:8px;padding:.7rem .8rem;margin:0 0 .75rem}
+@media (max-width:560px){.grid.cmp .card{order:-1}}
+.teacher{margin-top:1.4rem;border:1.5px dashed var(--rule);border-radius:10px;padding:.9rem 1rem;font-family:var(--sans);font-size:var(--label);line-height:1.5}
+.teacher h2{font-size:var(--body);margin:.2rem 0 .5rem}
+.teacher h3{font-size:var(--label);margin:.9rem 0 .2rem;color:var(--ink-soft)}
+.teacher ol,.teacher ul{margin:.2rem 0 .2rem 1.2rem;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="sop-back" href="../classroom-tools.html">&larr; Biology Classroom Tools</a>
+<p class="sop-eyebrow">Bio Tool #57 &middot; Biology I Unit 9 &middot; SOL BIO.4b &middot; how bacteria and viruses reproduce</p>
+
+<div class="head">
+  <h1>Four Ways to Make More</h1>
+  <div class="tabs" id="tabs" role="group" aria-label="Section"></div>
+</div>
+
+<main class="grid" id="grid">
+  <section class="stagecol">
+    <div class="counters" id="counters" aria-live="polite"></div>
+    <div class="stagebox" id="stagebox">
+      <svg id="stage" viewBox="0 0 640 440" role="img" aria-label="The cells">
+        <g id="layer"></g>
+        <g id="ringlayer" class="hidden" pointer-events="none"><circle class="gring" id="gring" cx="0" cy="0" r="40" fill="none" stroke="#9FCB00" stroke-width="6"/></g>
+      </svg>
+    </div>
+    <div class="board hidden" id="board"></div>
+    <div class="stagebtns" id="stagebtns"></div>
+  </section>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<div class="teacher hidden" id="teacher"></div>
+
+<footer class="sop-foot">Unit 9, Bacteria and Viruses &middot; Biology I &middot; SOL BIO.4b &middot; nothing submitted. Companions: <a href="infection-bench.html">The Infection Bench</a> and the <a href="retrovirus-experience.html">Retrovirus Interactive Experience</a>. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- settings from the link ---------- */
+var qs=new URLSearchParams(location.search);
+var LEVELS=["general","advanced","de"];
+var level=LEVELS.indexOf(qs.get("level"))>=0?qs.get("level"):"advanced";
+var teacher=qs.get("teacher")==="1";
+function L(o){ if(o==null) return ""; if(typeof o==="string") return o; if(level==="general") return o.gen||o.adv; return o.adv; }
+
+/* ---------- drawing ---------- */
+var C={wall:"#3F7A55",cyto:"#E3EFE6",dna:"#1F7A8C",pl:"#D9822B",gene:"#B85042",v:"#7A4FA3",vfill:"#EFE7F7",ink:"#3b362e"};
+function wavy(cx,cy,rx,ry,n,amp,seed){
+  var p=[],i,a,r;for(i=0;i<n;i++){a=i/n*6.2832;r=1+amp*Math.sin(i*2.4+seed);p.push([cx+rx*r*Math.cos(a),cy+ry*r*Math.sin(a)]);}
+  return p;
+}
+function smooth(p,closed){
+  var n=p.length,d="",i,a,b,m;
+  if(closed){a=p[n-1];b=p[0];d="M"+f((a[0]+b[0])/2)+" "+f((a[1]+b[1])/2);
+    for(i=0;i<n;i++){a=p[i];b=p[(i+1)%n];d+="Q"+f(a[0])+" "+f(a[1])+" "+f((a[0]+b[0])/2)+" "+f((a[1]+b[1])/2);}
+    return d+"Z";}
+  d="M"+f(p[0][0])+" "+f(p[0][1]);
+  for(i=1;i<n-1;i++){a=p[i];b=p[i+1];d+="Q"+f(a[0])+" "+f(a[1])+" "+f((a[0]+b[0])/2)+" "+f((a[1]+b[1])/2);}
+  m=p[n-1];return d+"L"+f(m[0])+" "+f(m[1]);
+}
+function f(x){return Math.round(x*10)/10;}
+/* a bacterial chromosome: one closed loop. o.pro = viral DNA written into it; o.broken = cut apart */
+function loop(cx,cy,rx,ry,o){
+  o=o||{};var p=wavy(cx,cy,rx,ry,14,.16,o.seed||1),sw=o.sw||Math.max(2.5,Math.min(5,ry/7)),s="";
+  if(o.broken){
+    for(var i=0;i<14;i+=3){s+='<path d="'+smooth([p[i],p[(i+1)%14],p[(i+2)%14]],false)+'" fill="none" stroke="'+C.dna+'" stroke-width="'+sw+'" stroke-linecap="round" opacity=".35"/>';}
+    return s;
+  }
+  s='<path d="'+smooth(p,true)+'" fill="none" stroke="'+C.dna+'" stroke-width="'+sw+'" stroke-linejoin="round"/>';
+  if(o.pro){s+='<path class="'+(o.proCls||"")+'" d="'+smooth([p[12],p[13],p[0],p[1],p[2]],false)+'" fill="none" stroke="'+C.v+'" stroke-width="'+(sw+2.5)+'" stroke-linecap="round"/>';}
+  return s;
+}
+function plasmid(x,y,r,cls){
+  r=r||12;var sw=Math.max(2,r/3);
+  return '<g class="'+(cls||"")+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+C.pl+'" stroke-width="'+sw+'"/>'+
+   '<path d="M'+f(x-r)+' '+y+' A'+r+' '+r+' 0 0 1 '+f(x)+' '+f(y-r)+'" fill="none" stroke="'+C.gene+'" stroke-width="'+(sw+1.5)+'" stroke-linecap="round"/></g>';
+}
+/* a rod-shaped bacterium centred on x,y */
+function bact(x,y,w,h,o){
+  o=o||{};var sw=o.sw||Math.max(2.5,Math.min(5,h/26)),s="";
+  s+='<rect x="'+f(x-w/2)+'" y="'+f(y-h/2)+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+f(h/2)+'" fill="'+(o.dead?"#F1EEE7":C.cyto)+'" stroke="'+(o.dead?"#9b958a":C.wall)+'" stroke-width="'+sw+'"'+(o.dead?' stroke-dasharray="'+f(h/6)+' '+f(h/7)+'"':"")+'/>';
+  if(!o.dead&&!o.noribo){ var n=Math.max(4,Math.round(w/34)),i,rx,ry;
+    for(i=0;i<n;i++){rx=x-w/2+h*.35+((i*97)%100)/100*(w-h*.7);ry=y+(((i*53)%100)/100-.5)*h*.62;s+='<circle cx="'+f(rx)+'" cy="'+f(ry)+'" r="'+f(Math.max(1.5,h/46))+'" fill="#8FB39B"/>';}
+  }
+  return s;
+}
+/* a bacteriophage, drawn standing on its legs with the feet at y. s = scale, full = DNA still in the head */
+function phage(x,y,s,rot,full,cls){
+  s=s||1;var t='translate('+f(x)+' '+f(y)+')'+(rot?' rotate('+rot+')':'')+' scale('+s+')';
+  var g='<g class="'+(cls||"")+'"><g transform="'+t+'">';
+  g+='<path d="M-6 -12 L-17 -22 L-23 0 M6 -12 L17 -22 L23 0 M-5 -12 L-11 -16 L-13 -2 M5 -12 L11 -16 L13 -2" fill="none" stroke="'+C.v+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  g+='<rect x="-4" y="-40" width="8" height="29" fill="#fff" stroke="'+C.v+'" stroke-width="2.4"/>';
+  g+='<line x1="-9" y1="-11" x2="9" y2="-11" stroke="'+C.v+'" stroke-width="3" stroke-linecap="round"/>';
+  g+='<polygon points="0,-78 15,-69 15,-50 0,-41 -15,-50 -15,-69" fill="'+(full?C.vfill:"#fff")+'" stroke="'+C.v+'" stroke-width="2.6" stroke-linejoin="round"/>';
+  if(full){g+='<path d="M-8 -66 q4 -6 8 0 t8 0 M-8 -58 q4 -6 8 0 t8 0 M-8 -50 q4 -6 8 0 t8 0" fill="none" stroke="'+C.v+'" stroke-width="2.2" stroke-linecap="round"/>';}
+  return g+'</g></g>';
+}
+function vdna(x,y,len,cls,extra){ /* a free strand of viral DNA */
+  var n=Math.max(2,Math.round(len/12)),d="M"+f(x-len/2)+" "+y,i;
+  for(i=0;i<n;i++){d+=" q"+f(len/n/2)+" "+(i%2?10:-10)+" "+f(len/n)+" 0";}
+  return '<path class="'+(cls||"")+'" '+(extra||"")+' d="'+d+'" fill="none" stroke="'+C.v+'" stroke-width="4.5" stroke-linecap="round"/>';
+}
+function phead(x,y,s){return '<polygon transform="translate('+x+' '+y+') scale('+(s||1)+')" points="0,-18 15,-9 15,9 0,18 -15,9 -15,-9" fill="'+C.vfill+'" stroke="'+C.v+'" stroke-width="2.6"/>';}
+function ptail(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><rect x="-4" y="-15" width="8" height="29" fill="#fff" stroke="'+C.v+'" stroke-width="2.4"/><path d="M-6 14 L-17 4 L-23 26 M6 14 L17 4 L23 26" fill="none" stroke="'+C.v+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';}
+function hit(name,inner,x,y,r){ /* a tap target with a generous invisible pad */
+  return '<g data-hit="'+name+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#000" fill-opacity="0"/>'+inner+'</g>';
+}
+function drag(name,inner,x,y,r){
+  return '<g data-drag="'+name+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#000" fill-opacity="0"/>'+inner+'</g>';
+}
+function zone(x,y,r){return '<circle data-zone="1" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#B8E600" fill-opacity=".10" stroke="#7d9c00" stroke-width="2.5" stroke-dasharray="8 7"/>';}
+function label(x,y,t,anchor){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||"middle")+'">'+t+'</text>';}
+/* n cells in a grid. o.pl plasmid, o.pro viral DNA in the loop, o.dead burst, o.phages viruses outside */
+function cellGrid(n,o){
+  o=o||{};var cols=n<=2?n:n<=4?2:n<=16?4:8,rows=Math.ceil(n/cols);
+  var aw=560,ah=o.top?330:370,x0=40,y0=o.top?85:35;
+  var cw=aw/cols,chh=ah/rows,w=Math.min(250,cw*.86),h=Math.min(w*.5,chh*.72),s="",i,cx,cy;
+  for(i=0;i<n;i++){
+    cx=x0+cw*(i%cols+.5);cy=y0+chh*(Math.floor(i/cols)+.5);
+    s+='<g class="'+(o.cls||"")+'">'+bact(cx,cy,w,h,{dead:o.dead});
+    if(!o.dead){s+=loop(cx-(o.pl?w*.08:0),cy,w*.26,h*.26,{pro:o.pro,seed:i+1});}
+    if(o.pl&&!o.dead){s+=plasmid(cx+w*.32,cy-h*.12,Math.max(4,h*.1));}
+    if(o.dead){ for(var k=0;k<(o.per||3);k++){ s+=phage(cx+(k-((o.per||3)-1)/2)*w*.3,cy+h*.1+((k%2)?-h*.35:h*.3),Math.max(.26,h/190),(k*47)%60-30,true,"pop"); } }
+    s+='</g>';
+  }
+  return s;
+}
+
+/* ---------- the four ways, step by step ---------- */
+var MODES=[
+{id:"fission",name:"Binary fission",who:"b",
+ counters:function(i,sub,done){var n=i<2?1:i===2?(done?2:1):i===3?2:Math.pow(2,sub+1);return [["Cells",n],["Minutes",i===4?sub*20:0]];},
+ steps:[
+ {text:{adv:"One bacterium. Its DNA is a single loop, with no nucleus around it. <b>Tap the DNA</b> to copy it.",gen:"This is one bacterium. Its DNA is one loop. <b>Tap the DNA</b> to copy it."},
+  task:{type:"tap",target:"dna",at:[320,220,62]},hint:"The DNA is the blue loop in the middle of the cell.",
+  fb:{adv:"Two identical loops. A bacterium copies its DNA before it divides.",gen:"Now there are two loops. They are the same."},
+  draw:function(sub,done){var s=bact(320,220,300,140);
+    if(!done) return s+hit("dna",loop(320,220,74,36),320,220,62);
+    return s+'<g class="fadein">'+loop(288,220,50,32,{seed:1})+loop(352,220,50,32,{seed:1})+'</g>';}},
+ {text:"<b>Drag one copy</b> of the DNA to the far end of the cell.",
+  task:{type:"drag",item:"copy",at:[352,220,50],zone:[440,220,46]},hint:"Press on the right-hand loop and slide it to the right. Or tap the loop, then tap the dashed circle.",
+  fb:"The cell grows longer, and the two copies end up at opposite ends.",
+  draw:function(sub,done){
+    if(done) return '<g class="fadein">'+bact(320,220,420,140)+loop(205,220,50,32,{seed:1})+loop(435,220,50,32,{seed:1})+'</g>';
+    return bact(335,220,330,140)+loop(288,220,50,32,{seed:1})+drag("copy",loop(352,220,50,32,{seed:1}),352,220,50);}},
+ {text:"<b>Pinch the cell.</b> Drag the grip at the top down to the middle.",
+  task:{type:"drag",item:"grip",at:[320,138,30],zone:[320,220,42]},hint:"Press on the round grip above the cell and pull it straight down. Or tap the grip, then tap the dashed circle.",
+  fb:{adv:"Binary fission. A new wall and membrane grew across the middle, and one cell became two.",gen:"This is binary fission. One cell became two cells."},
+  draw:function(sub,done){
+    if(done) return '<g class="fadein">'+bact(212,220,200,140)+loop(212,220,50,32,{seed:1})+bact(428,220,200,140)+loop(428,220,50,32,{seed:1})+'</g>';
+    var grip='<circle cx="320" cy="138" r="17" fill="#fff" stroke="'+C.wall+'" stroke-width="3"/><path d="M320 129 v15 m-6 -6 l6 7 l6 -7" fill="none" stroke="'+C.wall+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    return bact(320,220,420,140)+loop(205,220,50,32,{seed:1})+loop(435,220,50,32,{seed:1})+drag("grip",grip,320,138,30);}},
+ {text:"Compare the two new cells with the cell you started with.",
+  task:{type:"none"},
+  check:{q:"The two new cells are…",opts:{adv:["identical to the parent cell","each holding half as much DNA as the parent","different from each other"],gen:["the same as the parent cell","different from the parent cell"]},ans:0,
+   fb:{adv:"One parent, identical offspring: that is asexual reproduction. A bacterium has no nucleus and builds no spindle, so binary fission is not mitosis.",gen:"One parent made two cells with the same DNA. That is asexual reproduction."}},
+  draw:function(){return bact(212,220,200,140)+loop(212,220,50,32,{seed:1})+bact(428,220,200,140)+loop(428,220,50,32,{seed:1});}},
+ {text:{adv:"With food and warmth, <i>E. coli</i> can divide about every 20 minutes. <b>Tap + 20 minutes</b> four times.",gen:"<i>E. coli</i> can divide every 20 minutes. <b>Tap + 20 minutes</b> four times."},
+  task:{type:"button",label:"+ 20 minutes",count:4},
+  fb:"Each division doubles the number of cells.",
+  check:{q:{adv:"Start with 1 cell. How many cells after 10 divisions, about 3 hours and 20 minutes?",gen:"Each division makes the number of cells…"},opts:{adv:["20","100","1,024"],gen:["double","go up by one"]},ans:{adv:2,gen:0},
+   fb:{adv:"Doubling ten times gives 1,024. Fast doubling is why a small infection can become a large one overnight.",gen:"Double: 1, 2, 4, 8, 16, 32."}},
+  draw:function(sub){return cellGrid(Math.pow(2,sub+1),{cls:sub?"fadein":""});}}
+ ],
+ de:"College words: binary fission is asexual; the time for one doubling is the generation time; the new wall across the middle is the septum."},
+
+{id:"conjugation",name:"Conjugation",who:"b",
+ counters:function(i,sub,done){var cells=(i===4&&done)?4:2,g=i<2?1:(i===2&&!done)?1:cells;return [["Cells",cells],["Cells with the resistance gene",g]];},
+ steps:[
+ {text:{adv:"Two bacteria. The left one holds a plasmid: a small extra ring of DNA with a gene that resists an antibiotic. <b>Tap the plasmid.</b>",gen:"The left bacterium has a plasmid. A plasmid is a small ring of DNA. <b>Tap the plasmid.</b>"},
+  task:{type:"tap",target:"plasmid",at:[238,190,30]},hint:"The plasmid is the small orange ring in the left cell.",
+  fb:{adv:"The plasmid is separate from the main loop of DNA, and the cell can copy it on its own.",gen:"The plasmid is not part of the big loop."},
+  draw:function(sub,done){var s=bact(170,220,220,130)+loop(150,228,52,30)+bact(470,220,220,130)+loop(470,222,52,30,{seed:3});
+    s+=done?plasmid(238,190,13):hit("plasmid",plasmid(238,190,13),238,190,30);
+    if(done) s+='<g class="fadein"><line x1="238" y1="172" x2="238" y2="120" stroke="'+C.ink+'" stroke-width="2"/>'+label(238,108,"plasmid")+label(150,320,"main DNA loop")+'</g>';
+    return s;}},
+ {text:"<b>Drag from the left cell to the right cell</b> to build a bridge between them.",
+  task:{type:"drag",item:"tip",at:[282,220,30],zone:[358,220,34]},hint:"Press on the small knob on the left cell's right edge and slide it to the other cell. Or tap the knob, then tap the dashed circle.",
+  fb:"The thin tube is called a pilus. It joins the two cells for a short time.",
+  draw:function(sub,done){var s="";
+    if(done) s+='<line class="fadein" x1="278" y1="220" x2="362" y2="220" stroke="'+C.wall+'" stroke-width="9" stroke-linecap="round"/><line class="fadein" x1="278" y1="220" x2="362" y2="220" stroke="'+C.cyto+'" stroke-width="3.5" stroke-linecap="round"/>';
+    s+=bact(170,220,220,130)+loop(150,228,52,30)+plasmid(238,190,13)+bact(470,220,220,130)+loop(470,222,52,30,{seed:3});
+    if(!done) s+=drag("tip",'<circle cx="282" cy="220" r="11" fill="#fff" stroke="'+C.wall+'" stroke-width="4"/>',282,220,30);
+    return s;}},
+ {text:"<b>Tap the plasmid</b> to copy it and send the copy across the bridge.",
+  task:{type:"tap",target:"plasmid",at:[238,190,30]},hint:"Tap the orange ring in the left cell.",
+  fb:{adv:"The left cell kept its plasmid and the right cell gained one. Now both carry the resistance gene.",gen:"Both cells have the plasmid now."},
+  draw:function(sub,done){var s='<line x1="278" y1="220" x2="362" y2="220" stroke="'+C.wall+'" stroke-width="9" stroke-linecap="round"/><line x1="278" y1="220" x2="362" y2="220" stroke="'+C.cyto+'" stroke-width="3.5" stroke-linecap="round"/>';
+    s+=bact(170,220,220,130)+loop(150,228,52,30)+bact(470,220,220,130)+loop(470,222,52,30,{seed:3});
+    s+=done?plasmid(238,190,13):hit("plasmid",plasmid(238,190,13),238,190,30);
+    if(done) s+='<g class="slide" style="--dx:-164px;--dy:0px">'+plasmid(402,190,13)+'</g>';
+    return s;}},
+ {text:"Count the cells.",task:{type:"none"},
+  check:{q:"Did conjugation make a new cell?",opts:{adv:["Yes. There are three cells now.","No. There are still two cells, and one has a new gene."],gen:["Yes. There are three cells now.","No. There are still two cells."]},ans:1,
+   fb:{adv:"No new cell. Some school materials call conjugation a kind of reproduction, and scientists call it gene transfer. What it adds is genetic variation.",gen:"No. There are still two cells. One cell got a new gene."}},
+  draw:function(){return bact(170,220,220,130)+loop(150,228,52,30)+plasmid(238,190,13)+bact(470,220,220,130)+loop(470,222,52,30,{seed:3})+plasmid(402,190,13);}},
+ {text:"Both cells now divide by binary fission. <b>Tap Divide.</b>",
+  task:{type:"button",label:"Divide",count:1},
+  fb:"Four cells, and every one inherited a copy of the plasmid.",
+  check:{q:"An antibiotic reaches these four cells. Which ones survive?",opts:{adv:["Only the cell that had the plasmid first","All four, because each carries the resistance gene","None of them"],gen:["None of them","All four"]},ans:1,
+   fb:{adv:"All four. Conjugation passed the gene sideways to a neighbor, and binary fission passed it down to the offspring. That is one way antibiotic resistance spreads.",gen:"All four cells have the gene, so all four live."}},
+  draw:function(sub,done){ if(!sub) return bact(170,220,220,130)+loop(150,228,52,30)+plasmid(238,190,13)+bact(470,220,220,130)+loop(470,222,52,30,{seed:3})+plasmid(402,190,13);
+    return cellGrid(4,{pl:true,cls:"fadein"});}}
+ ],
+ de:"College words: the F plasmid and the sex pilus; conjugation is horizontal gene transfer, and binary fission is vertical gene transfer."},
+
+{id:"lytic",name:"Lytic cycle",who:"v",
+ counters:function(i,sub,done){var burst=(i===4&&done)||i===5,built=(i===3&&done)||(i===4&&!done);return [["Host cells alive",burst?0:1],["New viruses",burst?"about 100":built?"6 shown":0]];},
+ steps:[
+ {text:{adv:"A bacteriophage is a virus that infects bacteria. Outside a cell it can do nothing. <b>Drag the phage</b> onto the cell.",gen:"This virus infects bacteria. It is called a phage. <b>Drag the phage</b> onto the cell."},
+  task:{type:"drag",item:"phage",at:[112,112,48],zone:[330,150,52]},hint:"Press on the purple phage and slide it to the top of the cell. Or tap the phage, then tap the dashed circle.",
+  fb:{adv:"Attachment. The tail fibers fit molecules on this cell's surface, so the phage sticks.",gen:"Attachment: the phage sticks to the cell."},
+  draw:function(sub,done){var s=bact(350,270,330,170)+loop(360,275,84,42);
+    return s+(done?phage(330,186,1,0,true,"pop"):drag("phage",phage(112,150,1,-18,true),112,112,48));}},
+ {text:"<b>Tap the phage</b> to send its DNA into the cell.",
+  task:{type:"tap",target:"phage",at:[330,140,46]},hint:"The phage is standing on top of the cell.",
+  fb:{adv:"Entry. Only the DNA goes in. The empty protein coat stays outside.",gen:"Entry: the DNA goes in. The coat stays outside."},
+  draw:function(sub,done){var s=bact(350,270,330,170)+loop(360,275,84,42);
+    if(!done) return s+hit("phage",phage(330,186,1,0,true),330,140,46);
+    return s+phage(330,186,1,0,false)+vdna(300,222,56,"slide",'style="--dx:30px;--dy:-60px"');}},
+ {text:{adv:"The cell's ribosomes and enzymes read the viral DNA as if it were their own. <b>Tap the cell</b> to see what they build.",gen:"The cell reads the virus's DNA. <b>Tap the cell</b> to see what it makes."},
+  task:{type:"tap",target:"cell",at:[360,290,70]},hint:"Tap anywhere inside the green cell.",
+  fb:{adv:"Replication. The host's machinery made viral DNA and viral proteins, and the cell's own DNA was cut apart. The virus supplied only the instructions.",gen:"Replication: the cell made virus parts. The virus cannot make them alone."},
+  draw:function(sub,done){
+    if(!done) return hit("cell",bact(350,270,330,170)+loop(360,275,84,42)+vdna(300,222,56),360,290,70)+phage(330,186,1,0,false);
+    var s=bact(350,270,330,170)+loop(360,275,84,42,{broken:true})+phage(330,186,1,0,false)+'<g class="pop">';
+    var H=[[250,250],[330,300],[420,245],[470,300],[290,310]],T=[[230,300],[380,255],[440,300],[300,245],[395,320]],D=[[262,285],[352,232],[455,270],[330,330],[420,220]],i;
+    for(i=0;i<5;i++){s+=phead(H[i][0],H[i][1],.62)+ptail(T[i][0],T[i][1],.62)+vdna(D[i][0],D[i][1],30);}
+    return s+'</g>';}},
+ {text:"<b>Drag a head onto a tail</b> to put the new phages together.",
+  task:{type:"drag",item:"head",at:[250,250,30],zone:[230,300,30]},hint:"Press on the six-sided head at the left and slide it down onto the tail below it. Or tap the head, then tap the dashed circle.",
+  fb:"Assembly. Heads, tails and DNA join into complete phages.",
+  draw:function(sub,done){var s=bact(350,270,330,170)+phage(330,186,1,0,false),i;
+    if(done){var P=[[240,320],[300,290],[360,325],[420,290],[470,320],[390,250]];s+='<g class="pop">';for(i=0;i<6;i++)s+=phage(P[i][0],P[i][1],.6,(i%2?12:-12),true);return s+'</g>';}
+    var H=[[330,300],[420,245],[470,300],[290,310]],T=[[230,300],[380,255],[440,300],[300,245],[395,320]],D=[[262,285],[352,232],[455,270],[330,330],[420,220]];
+    for(i=0;i<5;i++){s+=ptail(T[i][0],T[i][1],.62)+vdna(D[i][0],D[i][1],30);}
+    for(i=0;i<4;i++){s+=phead(H[i][0],H[i][1],.62);}
+    return s+drag("head",phead(250,250,.62),250,250,30);}},
+ {text:"<b>Tap the cell</b> to let them out.",
+  task:{type:"tap",target:"cell",at:[350,280,70]},hint:"Tap anywhere inside the green cell.",
+  fb:{adv:"Lysis. The cell bursts and dies. About 100 new phages leave this one cell, and each can infect another bacterium.",gen:"Lysis: the cell bursts and dies. About 100 new phages come out."},
+  draw:function(sub,done){var i,s="";
+    if(!done){var P=[[240,320],[300,290],[360,325],[420,290],[470,320],[390,250]];s=bact(350,270,330,170);for(i=0;i<6;i++)s+=phage(P[i][0],P[i][1],.6,(i%2?12:-12),true);return hit("cell",s,350,280,70)+phage(330,186,1,0,false);}
+    s=bact(350,270,330,170,{dead:true});
+    var Q=[[70,90],[150,60],[250,80],[430,70],[540,90],[590,180],[580,300],[520,400],[400,415],[270,410],[140,400],[60,300],[70,200],[350,250],[250,290],[450,300]];
+    s+='<g class="pop">';for(i=0;i<Q.length;i++)s+=phage(Q[i][0],Q[i][1]+24,.55,(i*53)%70-35,true);return s+'</g>';}},
+ {text:{adv:"Put the five steps of the lytic cycle in order. Tap them first to last.",gen:"Think about the cell you just watched."},
+  task:{type:"none"},
+  order:{items:["Attachment","Entry","Replication","Assembly","Lysis"],show:[3,0,4,2,1],fb:"Attachment, entry, replication, assembly, lysis. For a phage like this one the whole cycle takes less than an hour."},
+  check:{q:"What happened to the host cell in the lytic cycle?",opts:["It burst and died.","It split into two healthy cells."],ans:0,fb:"It burst and died. The new viruses went on to other cells."},
+  draw:function(){var i,s=bact(350,270,330,170,{dead:true});
+    var Q=[[70,90],[150,60],[250,80],[430,70],[540,90],[590,180],[580,300],[520,400],[400,415],[270,410],[140,400],[60,300],[70,200],[350,250],[250,290],[450,300]];
+    for(i=0;i<Q.length;i++)s+=phage(Q[i][0],Q[i][1]+24,.55,(i*53)%70-35,true);return s;}}
+ ],
+ de:"College words: a virulent phage such as T4; adsorption, penetration, biosynthesis, maturation and lysis; the number released per cell is the burst size."},
+
+{id:"lysogenic",name:"Lysogenic cycle",who:"v",
+ counters:function(i,sub,done){var cells=i<2?1:i===2?Math.pow(2,sub):8,burst=(i===4&&done)||i===5;return [["Cells alive",burst?0:cells],["Cells carrying viral DNA",burst?0:((i===0&&!done)?0:cells)],["New viruses",burst?"about 800":0]];},
+ steps:[
+ {text:{adv:"A different phage has attached to this cell. It starts the same way. <b>Tap the phage</b> to send in its DNA.",gen:"A different phage is on this cell. <b>Tap the phage</b> to send in its DNA."},
+  task:{type:"tap",target:"phage",at:[330,140,46]},hint:"The phage is standing on top of the cell.",
+  fb:"Attachment and entry, the same as before.",
+  draw:function(sub,done){var s=bact(350,270,330,170)+loop(385,275,80,40);
+    if(!done) return s+hit("phage",phage(330,186,1,0,true),330,140,46);
+    return s+phage(330,186,1,0,false)+vdna(255,275,54,"slide",'style="--dx:70px;--dy:-110px"');}},
+ {text:{adv:"This time the viral DNA does not take over. <b>Drag the viral DNA</b> onto the cell's DNA loop.",gen:"This time the virus does not take over. <b>Drag the purple DNA</b> onto the blue loop."},
+  task:{type:"drag",item:"vdna",at:[255,275,34],zone:[385,275,56]},hint:"Press on the purple strand and slide it onto the blue loop. Or tap the strand, then tap the dashed circle.",
+  fb:{adv:"The viral DNA is now part of the bacterial chromosome. The cell stays alive, and no viruses are being made.",gen:"The virus's DNA joined the cell's DNA. The cell is alive. No viruses are made."},
+  draw:function(sub,done){var s=bact(350,270,330,170)+phage(330,186,1,0,false);
+    if(done) return s+loop(385,275,80,40,{pro:true,proCls:"fadein"});
+    return s+loop(385,275,80,40)+drag("vdna",vdna(255,275,54),255,275,34);}},
+ {text:"The cell keeps living and dividing. <b>Tap Divide</b> three times.",
+  task:{type:"button",label:"Divide",count:3},
+  fb:{adv:"Eight cells. Each time a cell copied its DNA, it copied the hidden viral DNA too.",gen:"Eight cells. Each one has a copy of the virus's DNA."},
+  draw:function(sub){ if(!sub) return bact(350,270,330,170)+phage(330,186,1,0,false)+loop(385,275,80,40,{pro:true});
+    return cellGrid(Math.pow(2,sub),{pro:true,cls:"fadein"});}},
+ {text:"Look at the eight cells.",task:{type:"none"},
+  check:{q:"How many new viruses have been made so far?",opts:{adv:["None","8","About 800"],gen:["None","8"]},ans:0,
+   fb:{adv:"None. In the lysogenic cycle the virus is only DNA, waiting inside the host's chromosome and copied along with it.",gen:"None. The virus is hiding as DNA inside the cell's DNA."}},
+  draw:function(){return cellGrid(8,{pro:true});}},
+ {text:{adv:"Stress on the cell, such as ultraviolet light, can end the waiting. <b>Tap Turn on the UV light.</b>",gen:"Stress can wake the virus. <b>Tap Turn on the UV light.</b>"},
+  task:{type:"button",label:"Turn on the UV light",count:1},
+  fb:{adv:"The viral DNA cut itself out of each chromosome, and every cell entered the lytic cycle. One infection became eight bursting cells.",gen:"The virus's DNA came out and made new viruses. All eight cells burst."},
+  draw:function(sub){return sub?cellGrid(8,{dead:true,per:3}):cellGrid(8,{pro:true});}},
+ {text:"Two cycles, one virus.",task:{type:"none"},
+  check:{q:"Which cycle destroys the host cell soon after infection?",opts:["The lytic cycle","The lysogenic cycle"],ans:0,
+   fb:{adv:"The lytic cycle. In the lysogenic cycle the host lives and divides, and the viral DNA can stay hidden for many generations before it switches to the lytic cycle.",gen:"The lytic cycle. In the lysogenic cycle the cell lives and the virus hides."}},
+  draw:function(){return cellGrid(8,{dead:true,per:3});}}
+ ],
+ de:"College words: a temperate phage such as lambda; the hidden viral DNA is a prophage, the cell carrying it is a lysogen, and the switch back is induction."},
+
+{id:"compare",name:"Side by side",who:"",steps:[]}
+];
+
+var WAYS=[
+ {c:"b",h:"Binary fission",who:"one bacterium, alone",made:"2 identical cells",cell:"becomes two cells"},
+ {c:"b",h:"Conjugation",who:"two bacteria, joined by a bridge",made:"no new cell; a gene is shared",cell:"both stay alive"},
+ {c:"v",h:"Lytic cycle",who:"a virus inside a host cell",made:"many new viruses",cell:"bursts and dies"},
+ {c:"v",h:"Lysogenic cycle",who:"a virus inside a host cell",made:"none yet; viral DNA is copied with the cell's DNA",cell:"lives and divides, carrying viral DNA"}
+];
+var SORT=[
+ {t:"One <i>E. coli</i> becomes two in twenty minutes. No other cell and no virus is involved.",a:0,why:"One cell divides into two identical cells.",g:1},
+ {t:"A bacterium passes a copy of a plasmid to its neighbor through a thin tube.",a:1,why:"A gene moves between two living cells, and no new cell is made.",g:1},
+ {t:"An infected cell bursts and releases about a hundred new viruses.",a:2,why:"New viruses leave by bursting the host.",g:1},
+ {t:"A phage's DNA joins the bacterium's chromosome and is copied every time the cell divides.",a:3,why:"The viral DNA hides in the host's DNA and the host lives.",g:1},
+ {t:"A gene for antibiotic resistance appears in a cell that lacked it an hour ago. The number of cells has not changed.",a:1,why:"A new gene with no new cell means the gene was passed across.",g:1},
+ {t:"After ten rounds, one cell has become more than a thousand identical cells.",a:0,why:"Doubling ten times gives 1,024 identical cells.",g:1},
+ {t:"The virus takes over the cell's ribosomes at once, and the cell is dead within the hour.",a:2,why:"Taking over at once and killing the host is the lytic cycle."},
+ {t:"Viral DNA sat silent through many generations of bacteria. Then sunlight damaged the cells and viruses poured out. Which cycle was the virus in during the silent generations?",a:3,why:"Silent and copied along with the host: lysogenic. The sunlight switched it to the lytic cycle."}
+];
+function sortDeck(){return SORT.filter(function(c){return level!=="general"||c.g;});}
+
+/* ---------- state ---------- */
+var st={m:0,i:0,sub:0,done:false,misses:0,sel:false,picked:null,ordered:[],orderDone:false,sortI:0,sortMiss:0,sortFirst:0,sortDone:false,sortAns:null,finished:{}};
+var $=function(id){return document.getElementById(id);};
+var stage=$("stage"),layer=$("layer"),ringlayer=$("ringlayer"),gring=$("gring"),card=$("card"),board=$("board"),stagebtns=$("stagebtns"),counters=$("counters"),stagebox=$("stagebox");
+function save(){try{localStorage.setItem("sop-fourways",JSON.stringify({m:st.m,i:st.i,f:st.finished,l:level}));}catch(e){}}
+function restore(){try{var o=JSON.parse(localStorage.getItem("sop-fourways")||"null");if(o&&o.l===level){st.finished=o.f||{};if(!qs.get("mode")){st.m=Math.min(o.m||0,MODES.length-1);st.i=Math.min(o.i||0,Math.max(0,MODES[st.m].steps.length-1));}}}catch(e){}}
+function cur(){return MODES[st.m].steps[st.i];}
+function resetStep(){st.sub=0;st.done=false;st.misses=0;st.sel=false;st.picked=null;st.ordered=[];st.orderDone=false;}
+function go(m,i){st.m=m;st.i=i||0;resetStep();if(MODES[m].id==="compare"){st.sortI=0;st.sortMiss=0;st.sortFirst=0;st.sortDone=false;st.sortAns=null;}save();render();}
+function ansOf(ck){return (typeof ck.ans==="object")?(level==="general"?ck.ans.gen:ck.ans.adv):ck.ans;}
+function optsOf(ck){return Array.isArray(ck.opts)?ck.opts:(level==="general"?ck.opts.gen:ck.opts.adv);}
+function hasOrder(s){return s.order&&level!=="general";}
+function hasCheck(s){return s.check&&!(s.order&&level!=="general");}
+function actionDone(){var s=cur(),t=s.task;return t.type==="none"||st.done;}
+function stepComplete(){var s=cur();if(!actionDone())return false;if(hasOrder(s)&&!st.orderDone)return false;if(hasCheck(s)&&st.picked!==ansOf(s.check))return false;return true;}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  var h="";MODES.forEach(function(m,k){h+='<button type="button" data-tab="'+k+'" aria-pressed="'+(k===st.m)+'">'+(k+1)+'. '+m.name+(st.finished[m.id]?'<span class="tick" aria-label="finished">&#10003;</span>':'')+'</button>';});
+  $("tabs").innerHTML=h;
+}
+function ring(x,y,r){ringlayer.classList.remove("hidden");gring.setAttribute("cx",x);gring.setAttribute("cy",y);gring.setAttribute("r",r);}
+function render(){
+  renderTabs();
+  var mode=MODES[st.m];
+  $("grid").classList.toggle("cmp",mode.id==="compare");
+  if(mode.id==="compare"){renderCompare();return;}
+  stagebox.classList.remove("hidden");board.classList.add("hidden");
+  var s=cur(),t=s.task;
+  layer.innerHTML=s.draw(st.sub,st.done)+((t.type==="drag"&&!st.done)?zone(t.zone[0],t.zone[1],t.zone[2]):"");
+  /* keep the dashed drop circle under the thing being dragged */
+  var z=layer.querySelector("[data-zone]"),d=layer.querySelector("[data-drag]");if(z&&d)layer.insertBefore(z,d);
+  ringlayer.classList.add("hidden");
+  if(!st.done){
+    if(t.type==="tap")ring(t.at[0],t.at[1],t.at[2]);
+    if(t.type==="drag"){if(st.sel)ring(t.zone[0],t.zone[1],t.zone[2]);else ring(t.at[0],t.at[1],t.at[2]);}
+  }
+  var c=mode.counters(st.i,st.sub,st.done),h="";c.forEach(function(p){h+='<span>'+p[0]+': <b>'+p[1]+'</b></span>';});counters.innerHTML=h;
+  stagebtns.innerHTML=(t.type==="button")?'<button type="button" class="primary'+(st.done?'':' next')+'" id="sbtn"'+(st.done?' disabled':'')+'>'+t.label+(t.count>1?' <span aria-hidden="true">('+st.sub+' of '+t.count+')</span>':'')+'</button>':"";
+  renderCard();
+}
+function renderCard(){
+  var mode=MODES[st.m],s=cur(),t=s.task,n=mode.steps.length,h="";
+  h+='<div class="stepline"><b>'+mode.name+'</b><span>Step '+(st.i+1)+' of '+n+'</span></div><div class="prog"><i style="width:'+Math.round((st.i+(stepComplete()?1:0))/n*100)+'%"></i></div>';
+  h+='<p id="say">'+L(s.text)+'</p>';
+  if(!actionDone()){
+    if(st.sel)h+='<p class="hint">Now tap the dashed circle.</p>';
+    if(st.misses>=1&&s.hint)h+='<p class="hint">'+s.hint+'</p>';
+    if(st.misses>=2)h+='<p><button type="button" class="ghost" id="showme">Show me</button></p>';
+  } else {
+    var answered=(hasCheck(s)&&st.picked===ansOf(s.check))||(hasOrder(s)&&st.orderDone);
+    if(t.type!=="none"&&s.fb&&!answered)h+='<p class="fb" id="say2">'+L(s.fb)+'</p>';
+    if(hasOrder(s))h+=orderHTML(s);
+    if(hasCheck(s))h+=checkHTML(s.check);
+  }
+  if(stepComplete()&&level==="de"&&st.i===n-1&&mode.de)h+='<p class="de">'+mode.de+'</p>';
+  var last=st.i===n-1,nextLabel=last?('Next: '+MODES[st.m+1].name):'Next';
+  h+='<div class="nav"><button type="button" class="ghost" id="back"'+((st.m===0&&st.i===0)?' disabled':'')+'>Back</button>';
+  if(window.speechSynthesis)h+='<button type="button" class="ghost" id="aloud">Read aloud</button>';
+  h+='<span class="sp"></span><button type="button" class="primary'+(stepComplete()?' next':'')+'" id="next"'+(stepComplete()?'':' disabled')+'>'+nextLabel+'</button></div>';
+  card.innerHTML=h;
+}
+function checkHTML(ck){
+  var o=optsOf(ck),a=ansOf(ck),h='<p class="q">'+L(ck.q)+'</p><div class="opts">';
+  o.forEach(function(x,k){var cls=(st.picked===k)?(k===a?"right":"wrong"):"";h+='<button type="button" data-opt="'+k+'" class="'+cls+'"'+(st.picked===a?' disabled':'')+'>'+x+'</button>';});
+  h+='</div>';
+  if(st.picked===a)h+='<p class="fb">'+L(ck.fb)+'</p>';
+  else if(st.picked!==null)h+='<p class="msg">Not that one. Look at the cells again and choose another.</p>';
+  return h;
+}
+function orderHTML(s){
+  var o=s.order,h="";
+  if(st.ordered.length){h+='<ol style="margin:0 0 .6rem 1.3rem;padding:0">';st.ordered.forEach(function(k){h+='<li>'+o.items[k]+'</li>';});h+='</ol>';}
+  if(!st.orderDone){h+='<div class="opts">';o.show.forEach(function(k){if(st.ordered.indexOf(k)<0)h+='<button type="button" data-ord="'+k+'">'+o.items[k]+'</button>';});h+='</div>';
+    if(st.misses>0)h+='<p class="msg">'+(st.ordered.length?'Not yet. What has to happen right after '+o.items[st.ordered[st.ordered.length-1]].toLowerCase()+'?':'Not that one. The cycle starts when the phage first touches the cell.')+'</p>';}
+  else h+='<p class="fb">'+o.fb+'</p>';
+  return h;
+}
+function renderCompare(){
+  stagebox.classList.add("hidden");board.classList.remove("hidden");ringlayer.classList.add("hidden");stagebtns.innerHTML="";counters.innerHTML="";
+  var h='<div class="ways">';
+  WAYS.forEach(function(w){h+='<div class="way '+w.c+'"><h3>'+w.h+'</h3><dl><dt>Who does it</dt><dd>'+w.who+'</dd><dt>What is made</dt><dd>'+w.made+'</dd><dt>The cell afterward</dt><dd>'+w.cell+'</dd></dl></div>';});
+  board.innerHTML=h+'</div>';
+  var deck=sortDeck(),n=deck.length,c="";
+  c+='<div class="stepline"><b>Which way?</b><span>'+(st.sortDone?n:st.sortI+1)+' of '+n+'</span></div><div class="prog"><i style="width:'+Math.round((st.sortDone?n:st.sortI+(st.sortAns===deck[st.sortI].a?1:0))/n*100)+'%"></i></div>';
+  if(st.sortDone){
+    c+='<p class="fb">You sorted '+st.sortFirst+' of '+n+' on the first try.</p>';
+    c+='<p>Bacteria make more cells by binary fission and share genes by conjugation. A virus makes more viruses only inside a host cell, at once (lytic) or after hiding in the host\'s DNA (lysogenic).</p>';
+    c+='<p class="hint">A retrovirus also writes a DNA copy of itself into its host\'s chromosome. See the <a href="retrovirus-experience.html">Retrovirus Interactive Experience</a>.</p>';
+    c+='<div class="nav"><button type="button" class="ghost" id="back">Back</button><span class="sp"></span><button type="button" class="primary" id="again">Start over</button></div>';
+  } else {
+    var k=deck[st.sortI],right=st.sortAns===k.a;
+    c+='<div class="sortcard" id="say">'+k.t+'</div><div class="opts four">';
+    WAYS.forEach(function(w,j){var cls=(st.sortAns===j)?(j===k.a?"right":"wrong"):((st.sortMiss>=2&&j===k.a)?"right":"");c+='<button type="button" data-sort="'+j+'" class="'+cls+'"'+(right?' disabled':'')+'>'+w.h+'</button>';});
+    c+='</div>';
+    if(right)c+='<p class="fb">'+WAYS[k.a].h+'. '+k.why+'</p>';
+    else if(st.sortMiss===1)c+='<p class="msg">Not that one. Is a new cell made, a gene shared, or a virus involved?</p>';
+    else if(st.sortMiss>=2)c+='<p class="msg">The answer is marked. Tap it, then read why.</p>';
+    c+='<div class="nav"><button type="button" class="ghost" id="back">Back</button>';
+    if(window.speechSynthesis)c+='<button type="button" class="ghost" id="aloud">Read aloud</button>';
+    c+='<span class="sp"></span><button type="button" class="primary'+(right?' next':'')+'" id="snext"'+(right?'':' disabled')+'>'+(st.sortI===n-1?'Finish':'Next')+'</button></div>';
+  }
+  card.innerHTML=c;
+}
+
+/* ---------- actions ---------- */
+function complete(){st.done=true;st.sel=false;render();}
+function miss(){st.misses++;renderCard();}
+function nextStep(){
+  var mode=MODES[st.m];
+  if(st.i<mode.steps.length-1){go(st.m,st.i+1);}
+  else{st.finished[mode.id]=true;go(st.m+1,0);}
+  showStage();
+}
+/* after a step change, bring the picture back on screen if the last tap left it scrolled away */
+function showStage(){
+  try{var el=(MODES[st.m].id==="compare")?board:counters,r=el.getBoundingClientRect(),b=stagebox.getBoundingClientRect();
+    if(r.top<0||(MODES[st.m].id!=="compare"&&b.bottom>window.innerHeight)){window.scrollTo(0,Math.max(0,window.pageYOffset+r.top-8));}}catch(e){}
+}
+function backStep(){
+  if(MODES[st.m].id==="compare"){ if(st.sortI>0&&!st.sortDone){st.sortI--;st.sortMiss=0;st.sortAns=null;render();} else go(st.m-1,MODES[st.m-1].steps.length-1); return; }
+  if(st.i>0)go(st.m,st.i-1);else if(st.m>0)go(st.m-1,MODES[st.m-1].steps.length-1);
+}
+card.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.id==="next"){nextStep();return;}
+  if(b.id==="back"){backStep();return;}
+  if(b.id==="showme"){var t=cur().task;if(t.type==="button"){st.sub=t.count;}complete();return;}
+  if(b.id==="aloud"){speak();return;}
+  if(b.id==="again"){st.finished={};go(0,0);window.scrollTo(0,0);return;}
+  if(b.id==="snext"){var deck=sortDeck();if(st.sortI<deck.length-1){st.sortI++;st.sortMiss=0;st.sortAns=null;}else{st.sortDone=true;st.finished.compare=true;save();}render();return;}
+  if(b.hasAttribute("data-opt")){st.picked=+b.getAttribute("data-opt");renderCard();if(stepComplete())renderTabs();return;}
+  if(b.hasAttribute("data-ord")){var k=+b.getAttribute("data-ord");if(k===st.ordered.length){st.ordered.push(k);st.misses=0;if(st.ordered.length===cur().order.items.length)st.orderDone=true;}else{st.misses++;}renderCard();return;}
+  if(b.hasAttribute("data-sort")){var j=+b.getAttribute("data-sort"),d=sortDeck()[st.sortI];if(j===d.a){if(st.sortMiss===0)st.sortFirst++;st.sortAns=j;}else{st.sortAns=j;st.sortMiss++;}render();return;}
+});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){go(+b.getAttribute("data-tab"),0);}});
+stagebtns.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||st.done)return;var t=cur().task;
+  st.sub++;if(st.sub>=t.count){st.done=true;}render();
+});
+function speak(){
+  try{var el=$("say"),el2=$("say2"),txt=(el?el.textContent:"")+" "+(el2?el2.textContent:"");
+    var q=card.querySelector(".q");if(q)txt+=" "+q.textContent;
+    speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.rate=.95;speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ---------- pointer: drag, and tap-then-tap ---------- */
+function svgPt(e){var r=stage.getBoundingClientRect();return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*440];}
+var dragging=null;
+stage.addEventListener("pointerdown",function(e){
+  if(MODES[st.m].id==="compare"||st.done)return;
+  var t=cur().task,p=svgPt(e);
+  if(t.type==="tap"){
+    var h=e.target.closest("[data-hit]");
+    if(h&&h.getAttribute("data-hit")===t.target){complete();}
+    else if(Math.hypot(p[0]-t.at[0],p[1]-t.at[1])<=t.at[2]+6){complete();}
+    else miss();
+    return;
+  }
+  if(t.type==="drag"){
+    var d=e.target.closest("[data-drag]"),onItem=d||Math.hypot(p[0]-t.at[0],p[1]-t.at[1])<=t.at[2];
+    var inZone=Math.hypot(p[0]-t.zone[0],p[1]-t.zone[1])<=t.zone[2]+8;
+    if(onItem){
+      var g=layer.querySelector("[data-drag]");
+      dragging={g:g,start:p,moved:false};
+      try{stage.setPointerCapture(e.pointerId);}catch(err){}
+      e.preventDefault();
+    } else if(st.sel&&inZone){complete();}
+    else if(st.sel){miss();}
+    else {miss();}
+  }
+});
+stage.addEventListener("pointermove",function(e){
+  if(!dragging)return;var p=svgPt(e),dx=p[0]-dragging.start[0],dy=p[1]-dragging.start[1];
+  if(Math.hypot(dx,dy)>6)dragging.moved=true;
+  if(dragging.moved&&dragging.g)dragging.g.setAttribute("transform","translate("+f(dx)+" "+f(dy)+")");
+});
+function endDrag(e){
+  if(!dragging)return;var d=dragging;dragging=null;
+  var t=cur().task,p=svgPt(e),dx=p[0]-d.start[0],dy=p[1]-d.start[1];
+  if(!d.moved){st.sel=true;render();return;}            /* a tap selects it; next tap the circle */
+  var cx=t.at[0]+dx,cy=t.at[1]+dy;
+  if(Math.hypot(cx-t.zone[0],cy-t.zone[1])<=t.zone[2]+14||Math.hypot(p[0]-t.zone[0],p[1]-t.zone[1])<=t.zone[2]+14){complete();}
+  else{if(d.g)d.g.removeAttribute("transform");st.sel=false;st.misses++;render();}
+}
+stage.addEventListener("pointerup",endDrag);
+stage.addEventListener("pointercancel",function(){if(dragging){if(dragging.g)dragging.g.removeAttribute("transform");dragging=null;}});
+
+/* ---------- teacher view ---------- */
+function renderTeacher(){
+  if(!teacher)return;var t=$("teacher"),h="";t.classList.remove("hidden");
+  h+='<h2>For teachers</h2><p>Students see no level switch. Set the level with the link, or here: </p><div class="seg" role="group" aria-label="Level">';
+  LEVELS.forEach(function(l){h+='<button type="button" data-level="'+l+'" aria-pressed="'+(l===level)+'">'+({general:"General",advanced:"Advanced",de:"DE Bio"})[l]+'</button>';});
+  h+='</div><p>Links: <code>?level=general</code> · <code>?level=advanced</code> (default) · <code>?level=de</code> · open one section with <code>&amp;mode=fission</code>, <code>conjugation</code>, <code>lytic</code>, <code>lysogenic</code> or <code>compare</code>. About 25 minutes straight through, or one section in 5 to 7 minutes. Every drag can also be done as two taps. Nothing is saved except the place a student stopped, on that iPad.</p>';
+  h+='<h3>Answers to the checks at this level</h3><ol>';
+  MODES.forEach(function(m){m.steps.forEach(function(s){if(hasOrder(s))h+='<li><b>'+m.name+':</b> '+s.order.items.join(", ")+'.</li>';if(hasCheck(s))h+='<li><b>'+m.name+':</b> '+L(s.check.q)+' <i>'+optsOf(s.check)[ansOf(s.check)]+'</i></li>';});});
+  h+='</ol><h3>Which way? (Side by side)</h3><ol>';
+  sortDeck().forEach(function(c){h+='<li>'+c.t+' <i>'+WAYS[c.a].h+'.</i></li>';});
+  h+='</ol><h3>Wording</h3><ul><li>Virginia\'s standard BIO.4b compares modes of reproduction and replication. Conjugation is taught here as gene sharing between two living bacteria: no new cell is made, and scientists call it gene transfer.</li><li>Binary fission is not mitosis. A bacterium has no nucleus and builds no spindle.</li><li>The lysogenic steps use a temperate phage; the lytic steps use a virulent one. Both are drawn alike so students compare the cycles, not the viruses.</li><li>Retroviruses and animal viruses are left to Bio Tool #55.</li></ul>';
+  h+='<h3>Sources (checked 12/24/2026)</h3><ul><li>OpenStax <i>Microbiology</i>, 9.1 How Microbes Grow (binary fission, generation time, doubling).</li><li>OpenStax <i>Microbiology</i>, 6.2 The Viral Life Cycle (five stages of the lytic cycle; the lysogenic cycle; induction).</li><li>OpenStax <i>Biology 2e</i>, 21.2 Virus Infections and Hosts (T4 as a lytic phage of <i>E. coli</i>; temperate phages).</li><li>Liu and others, <i>Introduction to Microbiology</i> (LibreTexts), 13.4 Conjugation (F plasmid, pilus, the donor keeps a copy).</li><li>W. W. Norton online microbiology text, 12.3 Bacteriophage Replication and Culture (T4 digests host DNA; phage lambda).</li></ul><p>Two numbers are the usual textbook figures and are worded as approximate on the student screens: <i>E. coli</i> dividing about every 20 minutes in good conditions, and about 100 phages released per cell.</p>';
+  t.innerHTML=h;
+  t.querySelector(".seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;level=b.getAttribute("data-level");resetStep();render();renderTeacher();});
+}
+
+/* ---------- start ---------- */
+restore();
+var qm=qs.get("mode");if(qm){MODES.forEach(function(m,k){if(m.id===qm){st.m=k;st.i=0;}});}
+if(MODES[st.m].id==="compare"){st.sortI=0;}
+render();renderTeacher();
+window.__fw={st:st,MODES:MODES,go:go,sortDeck:sortDeck};
+})();
+</script>
+</body>
+</html>
