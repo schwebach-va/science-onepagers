@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Run the experiments behind the germ theory of disease. Watch boiled broth go cloudy, build Pasteur's swan-neck flask, then break it on purpose. Put Koch's four steps in order and run them on anthrax, find where the steps bend, and sort evidence from the ideas germ theory replaced. SOL Biology (BIO.4e). Nothing is submitted.">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/proof-of-germs.html">
+<meta name="author" content="J. R. Schwebach">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Proof of Germs: Pasteur's Flask and Koch's Four Steps">
+<meta property="og:description" content="Build Pasteur's swan-neck flask, break it on purpose, then run Koch's four steps on anthrax. Predict first, then run. Nothing is submitted.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/proof-of-germs.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Proof of Germs: Pasteur's Flask and Koch's Four Steps | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#3F7A55;--solid-soft:#E2EDE6;
+  --next:#B8E600;--next-soft:rgba(184,230,0,.45);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:18px;--label:15px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15130F;--card:#1D1A15;--ink:#EDE9E1;--ink-soft:#A8A198;
+    --bond:#6FC0CE;--bond-soft:#172E33;--rule:#332E27;
+    --flag:#E08A7C;--flag-soft:#2E1E1A;--solid:#7FC395;--solid-soft:#18291E;
+    --next:#C8F520;--next-soft:rgba(200,245,32,.45);
+  }
+}
+@media (max-width:480px){:root{--body:17px}}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:76rem;margin:0 auto;padding:.9rem 1.1rem 3rem}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+a{color:var(--bond)}
+.hidden{display:none !important}
+.sop-back{display:inline-block;margin:0 0 .3rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--bond);text-decoration:none}
+.sop-back:hover{text-decoration:underline}
+.sop-eyebrow{font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:0 0 .15rem}
+.sop-foot{margin-top:2.2rem;padding-top:.8rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:var(--label);line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .7rem}
+h1{font-family:var(--sans);font-weight:700;font-size:calc(var(--body) * 1.5);line-height:1.15;letter-spacing:-0.01em;margin:0}
+h2{font-family:var(--sans);font-weight:700;font-size:calc(var(--body) * 1.2);line-height:1.2;margin:0 0 .55rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{font-family:var(--sans);font-weight:600;font-size:var(--label);background:none;border:none;color:var(--ink-soft);padding:.5rem .85rem;min-height:44px;line-height:1.2}
+.seg button + button{border-left:1.5px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:var(--paper)}
+.ghost{font-family:var(--sans);font-weight:600;font-size:var(--label);background:var(--card);border:1.5px solid var(--rule);border-radius:6px;color:var(--ink);padding:.5rem .85rem;min-height:44px}
+.primary{font-family:var(--sans);font-weight:700;font-size:var(--body);background:var(--bond);border:1.5px solid var(--bond);border-radius:6px;color:var(--paper);padding:.6rem 1.1rem;min-height:48px}
+.primary:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.next{box-shadow:0 0 0 3px var(--next),0 0 0 7px var(--next-soft);animation:nextpulse 1.3s ease-in-out infinite;position:relative;z-index:1}
+@keyframes nextpulse{0%,100%{box-shadow:0 0 0 3px var(--next),0 0 0 6px var(--next-soft)}50%{box-shadow:0 0 0 4px var(--next),0 0 0 12px rgba(184,230,0,0)}}
+@media (prefers-reduced-motion:reduce){.next,.gring{animation:none}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:1.1rem;align-items:start}
+@media (max-width:899px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid.wide{grid-template-columns:minmax(0,1fr)}
+.grid.wide .card{max-width:42rem}
+.stagecol{min-width:0}
+.counters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .45rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);min-height:1.9rem}
+.counters span{background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:.12rem .7rem;white-space:nowrap}
+.counters b{color:var(--ink);font-weight:700}
+.stagebox{position:relative;background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;line-height:0}
+#stage{display:block;width:100%;height:auto;aspect-ratio:640/400;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage [data-drag]{cursor:grab}
+#stage [data-target]{cursor:pointer}
+.gring{animation:gp 1.3s ease-in-out infinite;pointer-events:none}
+@keyframes gp{0%,100%{opacity:1}50%{opacity:.3}}
+#labs{position:absolute;inset:0;pointer-events:none;line-height:1.15}
+.lab{position:absolute;transform:translate(-50%,-50%);font-family:var(--sans);font-size:var(--label);font-weight:600;color:#1D1A15;text-align:center;white-space:nowrap;background:rgba(251,250,246,.82);padding:0 .3em;border-radius:3px}
+.lab.two{white-space:normal;width:7.2em}
+
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:1rem 1.05rem 1.05rem;min-width:0}
+.stepline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem .8rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:0 0 .35rem}
+.stepline b{color:var(--ink);font-weight:700}
+.read{font-family:var(--sans);font-weight:600;font-size:var(--label);background:none;border:1.5px solid var(--rule);border-radius:999px;color:var(--bond);padding:.2rem .75rem;min-height:36px}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin:0 0 .8rem}
+.prog i{display:block;height:100%;background:var(--bond);border-radius:3px}
+.card p{margin:0 0 .75rem}
+.card .q{font-weight:600}
+.hint{font-size:var(--label);font-family:var(--sans);color:var(--ink-soft);border-left:3px solid var(--rule);padding:.1rem 0 .1rem .6rem}
+.msg{background:var(--flag-soft);border-left:4px solid var(--flag);border-radius:4px;padding:.5rem .65rem}
+.fb{background:var(--solid-soft);border-left:4px solid var(--solid);border-radius:4px;padding:.55rem .7rem}
+.de{font-family:var(--sans);font-size:var(--label);border:1.5px dashed var(--rule);border-radius:6px;padding:.5rem .65rem;color:var(--ink)}
+.de b{color:var(--bond)}
+.more{font-family:var(--sans);font-size:var(--label);font-weight:600}
+.choices{display:grid;gap:.5rem;margin:0 0 .75rem}
+.choices button{font-family:var(--sans);font-weight:600;font-size:var(--body);text-align:left;background:var(--card);border:1.5px solid var(--ink-soft);border-radius:6px;padding:.55rem .75rem;min-height:48px;line-height:1.25}
+.choices button.wrong{border-color:var(--flag);color:var(--flag);background:var(--flag-soft);text-decoration:line-through}
+.choices button.right{border-color:var(--solid);background:var(--solid-soft)}
+.choices button.picked{border-color:var(--bond);background:var(--bond-soft)}
+.choices button:disabled{cursor:default}
+.navrow{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin-top:.9rem}
+.navrow .sp{flex:1}
+
+.board{background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;padding:.8rem;color:#1D1A15}
+.olist{display:grid;gap:.55rem;counter-reset:o}
+.ocard{position:relative;display:flex;align-items:center;background:#fff;border:2px solid #5A544A;border-radius:8px;padding:.6rem .7rem .6rem 2.6rem;font-family:var(--sans);font-weight:600;font-size:var(--body);line-height:1.25;min-height:56px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;text-align:left;width:100%;color:#1D1A15}
+.ocard::before{counter-increment:o;content:counter(o);position:absolute;left:.6rem;top:50%;transform:translateY(-50%);width:1.5rem;height:1.5rem;border-radius:50%;background:#1D1A15;color:#fff;font-size:var(--label);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ocard.fixed{cursor:default;border-style:solid;border-color:#B9B2A4;background:#F4F1EA}
+.ocard.drag{z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:grabbing}
+.ocard.sel{border-color:#1F7A8C;box-shadow:0 0 0 3px #B8E600}
+.ocard.tgt{border-style:dashed;border-color:#1F7A8C;background:#DEEBEE}
+.ocard.ok{border-color:#3F7A55;background:#E2EDE6}
+.ocard.no{border-color:#B85042;background:#F7E9E6}
+.olist.locked .ocard{cursor:default}
+.olist.pick .ocard{cursor:pointer;touch-action:manipulation}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+.tl.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:699px){.tl,.tl.five{grid-template-columns:minmax(0,1fr)}}
+.tl button{background:#fff;border:2px solid #5A544A;border-radius:8px;padding:.55rem .6rem;font-family:var(--sans);font-weight:600;font-size:var(--label);line-height:1.25;text-align:left;min-height:56px;color:#1D1A15}
+.tl button b{display:block;font-size:var(--body);font-weight:700}
+.tl button.no{border-color:#B85042;background:#F7E9E6}
+.tl button.ok{border-color:#3F7A55;background:#E2EDE6}
+.tl button.info{cursor:default;border-color:#B9B2A4;background:#F4F1EA}
+.sortwrap{display:grid;gap:.7rem}
+.scard{background:#fff;border:2px solid #1F7A8C;border-radius:8px;padding:.7rem .8rem;font-family:var(--sans);font-weight:600;font-size:var(--body);line-height:1.3;min-height:64px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;z-index:2;display:flex;align-items:center}
+.scard.sel{box-shadow:0 0 0 3px #B8E600}
+.scard.drag{box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:grabbing}
+.scard.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.bin{background:#fff;border:2px dashed #5A544A;border-radius:8px;padding:.6rem .6rem .7rem;min-height:132px;font-family:var(--sans);font-size:var(--label);line-height:1.25;text-align:left;display:block;width:100%;color:#1D1A15}
+.bin b{display:block;font-size:var(--body);font-weight:700;margin:0 0 .35rem}
+.bin.hot{border-color:#1F7A8C;background:#DEEBEE}
+.bin .chip{display:block;margin:.25rem 0 0;padding:.15rem .45rem;border-radius:5px;background:#E2EDE6;border:1px solid #3F7A55;font-weight:600}
+.bin[data-bin="old"] .chip{background:#F1EDE4;border-color:#5A544A}
+.sumlist{margin:0 0 .75rem;padding-left:1.2rem}
+.sumlist li{margin:0 0 .35rem}
+
+.tpanel{margin-top:1.2rem;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:1rem 1.05rem;font-family:var(--sans);font-size:var(--label);line-height:1.45}
+.tpanel h2{margin-top:.2rem}
+.tpanel h3{font-size:var(--body);margin:1rem 0 .4rem}
+.tpanel table{border-collapse:collapse;width:100%}
+.tpanel th,.tpanel td{border:1px solid var(--rule);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.tpanel .tw{overflow-x:auto}
+.tpanel ol{padding-left:1.3rem;margin:.3rem 0}
+.tpanel li{margin:0 0 .3rem;overflow-wrap:anywhere}
+.tbar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:0 0 .7rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="sop-back" href="../classroom-tools.html">&larr; Biology Classroom Tools</a>
+<p class="sop-eyebrow">Bio Tool #59 &middot; Biology I Unit 9 &middot; SOL BIO.4e</p>
+
+<div class="head">
+  <h1>Proof of Germs: Pasteur&rsquo;s Flask and Koch&rsquo;s Four Steps</h1>
+</div>
+<div class="tbar hidden" id="tbar"></div>
+
+<main class="grid" id="grid">
+  <section class="stagecol">
+    <div class="counters" id="counters" aria-live="polite"></div>
+    <div class="stagebox" id="stagebox">
+      <svg id="stage" viewBox="0 0 640 400" role="img" aria-label="The experiment"><g id="layer"></g></svg>
+      <div id="labs" aria-hidden="true"></div>
+    </div>
+    <div class="board hidden" id="board"></div>
+  </section>
+  <section class="card" id="card" aria-live="polite"><noscript>This tool needs JavaScript turned on.</noscript></section>
+</main>
+
+<div id="teacher" class="hidden"></div>
+
+<footer class="sop-foot">Unit 9, Bacteria &amp; Viruses &middot; Biology I &middot; SOL BIO.4e &middot; nothing submitted; progress stays on this device. <a href="?teacher=1">For teachers</a> &middot; &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a> &middot; <a href="../classroom-tools.html">Biology Classroom Tools</a></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="sop-proof-of-germs-v1";
+var INK="#1D1A15",SOFT="#5A544A",TEAL="#1F7A8C",GLASS="#EDF3F3",LIME="#9FCB00";
+var CXF=220,CYF=230;
+var KU=1; /* stage units per screen pixel; handles grow on small screens so a finger can hold them */
+function knobR(b){return Math.max(b,13*KU);}
+function hitR(b){return Math.max(b,23*KU);}
+
+function lerp(a,b,t){return a+(b-a)*t;}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;}
+function f(n){return (Math.round(n*10)/10).toString();}
+function $(s){return document.querySelector(s);}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function mix(a,b,t){return "rgb("+Math.round(lerp(a[0],b[0],t))+","+Math.round(lerp(a[1],b[1],t))+","+Math.round(lerp(a[2],b[2],t))+")";}
+function plain(h){var d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim();}
+
+/* ---------- link settings ---------- */
+var qs=location.search,m;
+var LEVEL="advanced";
+m=/[?&]level=(general|advanced|adv|sol|de)\b/i.exec(qs);
+if(m){var lv=m[1].toLowerCase();LEVEL=lv==="general"?"general":(lv==="de"?"de":"advanced");}
+var TEACHER=/[?&]teacher=1\b/.test(qs);
+var FAST=/[?&]fast=1\b/.test(qs);
+var RM=false;try{RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function G(){return LEVEL==="general";}
+function DE(){return LEVEL==="de";}
+function T(g,a){return G()?g:a;}
+
+/* ---------- saved progress ---------- */
+var st={general:null,advanced:null,de:null};
+try{var raw=localStorage.getItem(KEY);if(raw){var s0=JSON.parse(raw);if(s0&&typeof s0==="object"){["general","advanced","de"].forEach(function(k){var c=s0[k];if(c&&typeof c==="object"){st[k]={step:c.step|0,max:c.max|0,p:(c.p&&typeof c.p==="object")?c.p:{}};}});}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var cur=null;
+
+/* ---------- read aloud: the device's own voice, started only by a tap ---------- */
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+function hush(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+
+/* ---------- animation ---------- */
+var busy=false;
+function anim(ms,fn,done){
+  if(FAST||RM){fn(1);if(done)done();return;}
+  var t0=null;
+  function tick(t){if(t0==null)t0=t;var u=clamp((t-t0)/ms,0,1);fn(u);if(u<1)requestAnimationFrame(tick);else if(done)done();}
+  requestAnimationFrame(tick);
+}
+
+/* =====================================================================
+   DRAWING: the flask
+   ===================================================================== */
+var NS=[0,-76,0,-108,0,-120,0,-130,0,-140,0,-150,0,-160,0,-172];
+var NW=[0,-76,0,-128,0,-176,64,-176,70,-128,75,-92,112,-80,150,-112];
+function neckPts(b){return NS.map(function(v,i){return lerp(v,NW[i],b);});}
+function neckD(b){var p=neckPts(b).map(f);return "M"+p[0]+" "+p[1]+"L"+p[2]+" "+p[3]+"C"+p[4]+" "+p[5]+" "+p[6]+" "+p[7]+" "+p[8]+" "+p[9]+"C"+p[10]+" "+p[11]+" "+p[12]+" "+p[13]+" "+p[14]+" "+p[15];}
+var STUB="M0 -76L0 -112",PIECE="M0 -109L0 -128C0 -176 64 -176 70 -128C75 -92 112 -80 150 -112";
+function tube(d){return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="24"/><path d="'+d+'" fill="none" stroke="'+GLASS+'" stroke-width="18.8"/>';}
+var BEND_DUST=[[94,-88],[100,-86],[106,-86.5],[112,-88],[97,-90.5],[104,-90],[109,-90.5]];
+var SPECKS=(function(){var r=rng(77),a=[];for(var i=0;i<90;i++){var x=(r()*2-1)*74,y=(r()*2-1)*74;if(x*x+y*y<72*72)a.push([x,y,1.5+r()*1.2]);}return a;})();
+function flaskBase(o){var F={bend:0,stub:false,fill:.55,cloud:0,tilt:0,tongue:0,bendDust:0,airDust:1,fall:0,boil:0,t:0,dustIn:0,pdx:0,pdy:0,tipH:false,pieceH:false,sel:null};for(var k in o)F[k]=o[k];return F;}
+function dustDot(x,y,r){return '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(r||2.3)+'" fill="#7A6A4F"/>';}
+function pieceSVG(F,hit){
+  var s=tube(PIECE);
+  if(F.bendDust>0){var n=Math.round(BEND_DUST.length*F.bendDust);for(var i=0;i<n;i++)s+=dustDot(BEND_DUST[i][0],BEND_DUST[i][1]);}
+  if(hit)s+='<path d="'+PIECE+'" fill="none" stroke="rgba(0,0,0,0)" stroke-width="46" stroke-linecap="round"/>';
+  return s;
+}
+function flaskSVG(F,o){
+  o=o||{};var x=o.x==null?CXF:o.x,y=o.y==null?CYF:o.y,sc=o.s||1,id="fc"+(o.id||0),g="",i;
+  var split=F.stub||F.pieceH;
+  var ys=78-F.fill*138-(F.tilt/72)*30;
+  var col=mix([232,182,76],[178,170,140],F.cloud),op=lerp(.82,.97,F.cloud);
+  g+='<clipPath id="'+id+'"><circle r="80"/></clipPath>';
+  g+='<circle r="82.6" fill="'+INK+'"/>';
+  if(split){g+='<path d="'+STUB+'" fill="none" stroke="'+INK+'" stroke-width="24"/>';}
+  else{g+='<path d="'+neckD(F.bend)+'" fill="none" stroke="'+INK+'" stroke-width="24"/>';}
+  g+='<circle r="80" fill="'+GLASS+'"/>';
+  g+='<path d="'+(split?STUB:neckD(F.bend))+'" fill="none" stroke="'+GLASS+'" stroke-width="18.8"/>';
+  if(split&&!F.stub){g+='<g'+(F.pieceH?' data-drag="piece"':'')+' transform="translate('+f(F.pdx)+','+f(F.pdy)+')">'+pieceSVG(F,F.pieceH)+'</g>';}
+  else if(!split&&F.bend>.95&&F.bendDust>0){var n=Math.round(BEND_DUST.length*F.bendDust);for(i=0;i<n;i++)g+=dustDot(BEND_DUST[i][0],BEND_DUST[i][1]);}
+  if(F.tongue>0&&!F.stub){g+='<path d="'+neckD(1)+'" pathLength="100" fill="none" stroke="'+col+'" stroke-opacity="'+f(op)+'" stroke-width="13" stroke-dasharray="'+f(F.tongue*84)+' 300"/>';}
+  if(F.fill>0.01){
+    var inner='<rect x="-90" y="'+f(ys)+'" width="180" height="190" fill="'+col+'" fill-opacity="'+f(op)+'"/>';
+    var ns=Math.round(F.cloud*60),c=0;
+    for(i=0;i<SPECKS.length&&c<ns;i++){var sp=SPECKS[i];if(sp[1]>ys+6){inner+='<circle cx="'+f(sp[0])+'" cy="'+f(sp[1])+'" r="'+f(sp[2])+'" fill="#4E5A2E" fill-opacity=".8"/>';c++;}}
+    if(F.dustIn>0){[[-30,40],[12,52],[36,30],[-8,22]].forEach(function(d){if(d[1]>ys+4)inner+=dustDot(d[0],d[1],2.4);});}
+    if(F.boil>0){for(i=0;i<9;i++){var bx=-56+i*14,span=76-ys,by=78-((F.t*60+i*23)%Math.max(20,span));inner+='<circle cx="'+bx+'" cy="'+f(by)+'" r="'+(3+i%3)+'" fill="none" stroke="#fff" stroke-width="1.6" opacity="'+f(F.boil)+'"/>';}}
+    g+='<g clip-path="url(#'+id+')"><g transform="rotate('+f(-F.tilt)+')">'+inner+'</g></g>';
+  }
+  if(F.fall>0&&(F.stub||F.bend<.5)){
+    var top=F.stub?-112:-172;
+    for(i=0;i<5;i++){var u=clamp(F.fall*1.5-i*.1,0,1);if(u>0&&u<1)g+=dustDot([-4,3,-1,5,-5][i],lerp(top-18,ys+8,u));}
+  }
+  if(F.boil>0&&!F.stub){var tp=neckPts(F.bend),tx=tp[14],ty=tp[15];
+    for(i=0;i<3;i++){var sx=tx+8+i*9,sy=ty-10-((F.t*40+i*9)%22);g+='<path d="M'+f(sx)+' '+f(sy)+'q6 -9 0 -18t0 -18" fill="none" stroke="#9AA7A9" stroke-width="2.4" stroke-linecap="round" opacity="'+f(F.boil*.8)+'"/>';}}
+  g+='<path d="M-60 -22A66 66 0 0 0 -50 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>';
+  if(F.tipH){g+='<g data-drag="tip" transform="translate(-102,0)"><circle r="'+f(hitR(26))+'" fill="rgba(0,0,0,0)"/><circle r="'+f(knobR(19))+'" fill="#fff" stroke="'+TEAL+'" stroke-width="3"/><path d="M0 9V-8M-6 -2l6 -6 6 6" fill="none" stroke="'+TEAL+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate('+f(-F.tilt)+')"/></g>';}
+  return '<g transform="translate('+f(x)+','+f(y)+') scale('+sc+') rotate('+f(F.tilt)+')">'+g+'</g>';
+}
+function airDust(F,stub){
+  var s="",base=F.stub?[[-14,-140],[10,-150],[22,-132],[-4,-162]]:(F.bend>.5?[[170,-140],[186,-122],[160,-160],[196,-148]]:[[-14,-198],[10,-206],[24,-190],[-6,-216]]);
+  base.forEach(function(d,i){s+=dustDot(CXF+d[0]+Math.sin(F.t*2+i)*2,Math.max(8,CYF+d[1]+Math.cos(F.t*2+i*2)*2),2.4);});
+  return s;
+}
+function standSVG(){return '<g stroke="'+SOFT+'" stroke-width="4" stroke-linecap="round"><line x1="'+(CXF-58)+'" y1="'+(CYF+60)+'" x2="'+(CXF-86)+'" y2="386"/><line x1="'+(CXF+58)+'" y1="'+(CYF+60)+'" x2="'+(CXF+86)+'" y2="386"/></g>';}
+function tableSVG(){return '<line x1="20" y1="388" x2="620" y2="388" stroke="'+SOFT+'" stroke-width="3" stroke-linecap="round"/>';}
+function jugSVG(x,y,rot,drag){return '<g'+(drag?' data-drag="jug"':'')+' transform="translate('+f(x)+','+f(y)+') rotate('+f(rot||0)+')"><circle r="46" fill="rgba(0,0,0,0)"/><path d="M-26 -30H22l8 -6v6l-4 4V30a6 6 0 0 1 -6 6H-20a6 6 0 0 1 -6 -6Z" fill="'+GLASS+'" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/><path d="M-23.6 -8H23.6V29a4.6 4.6 0 0 1 -4.6 4.6H-19a4.6 4.6 0 0 1 -4.6 -4.6Z" fill="rgb(232,182,76)" fill-opacity=".85"/><path d="M-26 -16h-10a8 8 0 0 0 -8 8v14a8 8 0 0 0 8 8h10" fill="none" stroke="'+INK+'" stroke-width="2.4"/></g>';}
+function burnerSVG(x,y,lit,drag){return '<g'+(drag?' data-drag="burner"':'')+' transform="translate('+f(x)+','+f(y)+')"><circle r="44" fill="rgba(0,0,0,0)"/><path d="M0 -42C-12 -28 -9 -20 0 -16C9 -20 12 -28 0 -42Z" fill="'+(lit?"#E8862E":"#F0B36B")+'" stroke="#B4551F" stroke-width="1.6"/>'+(lit?'<path d="M0 -32C-5 -25 -4 -21 0 -19C4 -21 5 -25 0 -32Z" fill="#FBE08A"/>':'')+'<rect x="-7" y="-16" width="14" height="38" rx="2" fill="#8C8577" stroke="'+INK+'" stroke-width="2"/><rect x="-24" y="22" width="48" height="12" rx="4" fill="#6B655A" stroke="'+INK+'" stroke-width="2"/></g>';}
+function loosePiece(x,y,rot){return '<g transform="translate('+f(x-70)+','+f(y+140)+') rotate('+f(rot)+' 70 -140)">'+tube(PIECE)+'</g>';}
+function targetSVG(t,id){return '<circle data-target="'+id+'" cx="'+f(t.x)+'" cy="'+f(t.y)+'" r="'+f(t.r)+'" fill="rgba(31,122,140,.07)" stroke="'+TEAL+'" stroke-width="2.4" stroke-dasharray="7 6"/>';}
+function ringSVG(x,y,r){return '<circle class="gring" cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="none" stroke="'+LIME+'" stroke-width="6"/>';}
+function tipHandleAbs(F){var a=(180+F.tilt)*Math.PI/180;return{x:CXF+102*Math.cos(a),y:CYF+102*Math.sin(a)};}
+function neckTipAbs(F){var p=neckPts(F.bend);return{x:CXF+p[14],y:CYF+p[15]};}
+
+/* =====================================================================
+   DRAWING: Koch's bench
+   ===================================================================== */
+var KP={sick:[80,95],well:[80,300],sSamp:[185,95],wSamp:[185,300],sView:[288,95],wView:[288,300],dish:[455,95],mouse:[425,300],mSamp:[512,300],mView:[584,300],lens:[185,198]};
+function cloudShape(pts,fill){var a="",b="";pts.forEach(function(p){a+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(p[2]+2.2)+'" fill="'+INK+'"/>';b+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="'+fill+'"/>';});return a+b;}
+function sheepSVG(x,y,sick){
+  var s='<g transform="translate('+x+','+y+')">';
+  if(!sick){
+    s+='<g stroke="'+INK+'" stroke-width="5" stroke-linecap="round"><line x1="-20" y1="14" x2="-20" y2="42"/><line x1="-8" y1="16" x2="-8" y2="42"/><line x1="12" y1="16" x2="12" y2="42"/><line x1="24" y1="14" x2="24" y2="42"/></g>';
+    s+=cloudShape([[-24,-6,15],[-6,-12,17],[14,-10,16],[26,0,14],[-28,8,13],[0,8,19],[20,10,14]],"#F6F3EA");
+    s+='<ellipse cx="42" cy="-12" rx="12" ry="10" fill="#3A352D"/><ellipse cx="33" cy="-21" rx="6" ry="3.2" fill="#3A352D" transform="rotate(-25 33 -21)"/><circle cx="46" cy="-14" r="1.8" fill="#fff"/>';
+  }else{
+    s+=cloudShape([[-26,18,14],[-8,12,16],[12,14,15],[26,22,13],[-2,26,16],[18,28,12],[-24,30,11]],"#EAE6DA");
+    s+='<ellipse cx="46" cy="30" rx="12" ry="9.5" fill="#3A352D"/><ellipse cx="37" cy="22" rx="6" ry="3.2" fill="#3A352D" transform="rotate(20 37 22)"/><path d="M47 28l6 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>';
+    s+='<line x1="-46" y1="44" x2="62" y2="44" stroke="'+SOFT+'" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  return s+'</g>';
+}
+function mouseSVG(x,y,sick){
+  var s='<g transform="translate('+x+','+y+')">',by=sick?8:0;
+  s+='<path d="M-26 '+(by+4)+'C-44 '+(by+12)+' -48 '+(by-8)+' -60 '+(by)+'" fill="none" stroke="#B98A8A" stroke-width="3.2" stroke-linecap="round"/>';
+  s+='<ellipse cx="0" cy="'+by+'" rx="29" ry="'+(sick?12:16)+'" fill="'+(sick?"#BDB6A8":"#CFC8BA")+'" stroke="'+INK+'" stroke-width="2.2"/>';
+  s+='<circle cx="22" cy="'+(by-13)+'" r="7.5" fill="#E7B9B4" stroke="'+INK+'" stroke-width="2"/>';
+  s+='<path d="M14 '+(by-10)+'Q34 '+(by-14)+' 44 '+(by+2)+'Q34 '+(by+12)+' 14 '+(by+10)+'Z" fill="'+(sick?"#BDB6A8":"#CFC8BA")+'" stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  s+=sick?'<path d="M29 '+(by-3)+'l6 2" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/>':'<circle cx="32" cy="'+(by-3)+'" r="2" fill="'+INK+'"/>';
+  s+='<circle cx="44" cy="'+(by+2)+'" r="2.4" fill="#C77"/>';
+  if(sick)s+='<line x1="-40" y1="'+(by+14)+'" x2="50" y2="'+(by+14)+'" stroke="'+SOFT+'" stroke-width="2.4" stroke-linecap="round"/>';
+  return s+'</g>';
+}
+function sampSVG(p,on){return '<g transform="translate('+p[0]+','+p[1]+')"><rect x="-24" y="-8" width="48" height="16" rx="2.5" fill="#E8F0F2" stroke="'+SOFT+'" stroke-width="2"/>'+(on?'<circle r="6.5" fill="#B8443C" stroke="#7E2B25" stroke-width="1.2"/>':'')+'</g>';}
+function rodsSVG(seed,n,r){var q=rng(seed),s="";for(var i=0;i<n;i++){var a=q()*Math.PI*2,d=Math.sqrt(q())*(r-14),x=Math.cos(a)*d,y=Math.sin(a)*d,rot=q()*180,k=q()<.45?2:1;
+  s+='<g transform="translate('+f(x)+','+f(y)+') rotate('+f(rot)+')">';for(var j=0;j<k;j++)s+='<rect x="'+(j*17-8)+'" y="-2.4" width="15" height="4.8" rx="2.4" fill="#2F4A7A"/>';s+='</g>';}return s;}
+function rbcSVG(seed,n,r){var q=rng(seed),s="";for(var i=0;i<n;i++){var a=q()*Math.PI*2,d=Math.sqrt(q())*(r-9),x=Math.cos(a)*d,y=Math.sin(a)*d;s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="6.6" fill="#EBA9A2"/><circle cx="'+f(x)+'" cy="'+f(y)+'" r="2.8" fill="#F4C9C4"/>';}return s;}
+function viewSVG(p,r,kind,id){
+  var inner=kind==="dishrods"?rodsSVG(31,26,r):(rbcSVG(id*7+3,13,r)+(kind==="rods"?rodsSVG(id*11+5,9,r):""));
+  return '<g transform="translate('+p[0]+','+p[1]+')"><clipPath id="vc'+id+'"><circle r="'+r+'"/></clipPath><circle r="'+r+'" fill="'+(kind==="dishrods"||kind==="dish"?"#F1E7CB":"#FFF6F2")+'" stroke="'+INK+'" stroke-width="2.4"/><g clip-path="url(#vc'+id+')">'+(kind==="dish"?"":inner)+'</g>'+(kind==="dish"||kind==="dishrods"?'<circle r="'+(r+5)+'" fill="none" stroke="'+SOFT+'" stroke-width="2"/>':'')+'</g>';
+}
+function lensSVG(x,y){return '<g data-drag="lens" transform="translate('+f(x)+','+f(y)+')"><circle r="'+f(hitR(32))+'" fill="rgba(0,0,0,0)"/><line x1="15" y1="15" x2="34" y2="34" stroke="'+INK+'" stroke-width="7" stroke-linecap="round"/><circle r="20" fill="rgba(255,255,255,.6)" stroke="'+TEAL+'" stroke-width="5"/></g>';}
+function dropSVG(x,y,col){return '<g data-drag="drop" transform="translate('+f(x)+','+f(y)+') scale('+f(Math.max(1,KU*.72))+')"><circle r="28" fill="rgba(0,0,0,0)"/><path d="M0 -16C-10 -3 -10 4 -8 8A9 9 0 0 0 8 8C10 4 10 -3 0 -16Z" fill="'+col+'" stroke="'+INK+'" stroke-width="2"/></g>';}
+function link(a,b){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+SOFT+'" stroke-width="1.6" stroke-dasharray="4 5"/>';}
+function kochBase(o){var K={vs:false,vw:false,dish:false,mouse:false,vm:false,lens:false,drop:null};for(var k in o)K[k]=o[k];return K;}
+
+/* =====================================================================
+   THE STEPS
+   ===================================================================== */
+var TITLES={1:"Cloudy broth",2:"Pasteur\u2019s flask",3:"Break the test",4:"Broth to bodies",5:"Koch\u2019s four steps",6:"Where the steps bend",7:"Evidence and old ideas",8:"Summary"};
+var KCARD={
+  A:["Find the microbe in sick animals, not in healthy ones.","Find the microbe in every sick animal, and not in healthy ones."],
+  B:["Grow it alone in a dish.","Grow the microbe alone, in a pure culture."],
+  C:["Give it to a healthy animal. The animal gets sick.","Give the pure culture to a healthy animal. It gets the disease."],
+  D:["Find the same microbe in that animal.","Find the same microbe again in that animal."]
+};
+function kc(k){return KCARD[k][G()?0:1];}
+var SORT=[
+  {k:"ev",tag:"Swan-neck flask",t:"Boiled broth stayed clear in a swan-neck flask until dust touched it.",src:"Memorial University, Pasteur swan-neck experiment; Institut Pasteur"},
+  {k:"old",tag:"Bad air",t:"Bad-smelling air from rotting things is what makes people sick.",src:"Snowden, Yale HIST 234 Lecture 14 (miasma)"},
+  {k:"ev",tag:"Handwashing counts",t:"Fewer mothers died after doctors washed their hands in chlorine.",src:"Loudon 2013 (PMC3807776)"},
+  {k:"old",tag:"Life from broth",t:"Microbes form by themselves out of broth and air.",src:"Snowden, Yale HIST 234 Lecture 14; Britannica, Pasteur (spontaneous generation)"},
+  {k:"ev",tag:"Pure culture test",t:"Bacteria grown alone in a dish gave healthy mice anthrax.",src:"Pearce 2022; Memorial University, Robert Koch"},
+  {k:"old",tag:"Body fluids",t:"Sickness comes from four body fluids being out of balance.",src:"Snowden, Yale HIST 234 Lecture 14 (humoral medicine)"}
+];
+var SITE="../";
+function lvq(){return "?level="+LEVEL;}
+var L_CER='<a class="more" href="'+SITE+'cer-u9-semmelweis-chlorine.html">Biology #27: Chlorine on the Hands</a>';
+function L_PAW(){return '<a class="more" href="chip-scientists.html">Bio Tool #16: Which Paw?</a>';}
+function L_BENCH(){return '<a class="more" href="infection-bench.html'+lvq()+'&amp;case=7">the Infection Bench, case 7</a>';}
+
+function flaskLabels(F,extra){
+  var a=[];
+  if(!F.stub&&F.bend>.95){a.push({x:CXF+180,y:CYF-190,t:"dust in the air"});a.push({x:CXF+104,y:CYF-58,t:"bend"});}
+  else if(F.fill>0){a.push({x:CXF+128,y:F.stub?CYF-150:CYF-204,t:"dust in the air"});}
+  if(extra)a=a.concat(extra);
+  return a;
+}
+function dayChips(L){var a=["Day <b>"+(L.day||0)+"</b>"];if(L.F&&L.F.fill>0)a.push("Broth: <b>"+(L.F.cloud>.5?"cloudy":"clear")+"</b>");return a;}
+function first(){return cur.p.first==="snap"?"snap":"tip";}
+
+function buildSteps(){
+  var S=[];
+  /* ---------- 1 ---------- */
+  S.push({scr:1,kind:"run",h:"Boiled broth still goes cloudy",
+    text:T("This broth was boiled. Nothing is alive in it. The flask is open. Run the days.","Boiling killed everything in this broth. The flask is open to the air. Run the days and watch the broth."),
+    init:function(L){L.F=flaskBase({});L.day=0;},
+    run:function(L,u){L.F.t=u*3;L.F.fall=u;L.F.dustIn=u>.45?1:0;L.F.cloud=clamp((u-.35)/.65,0,1);L.day=Math.round(u*4);},
+    fb:function(){return T("The broth is cloudy. The cloud is tiny living things called microbes.","The broth is cloudy. Under a microscope, the cloud is living microbes, too many to count.");},
+    chips:dayChips,labels:function(L){return flaskLabels(L.F);}});
+  S.push({scr:1,kind:"pick",key:"bet",h:"Two ideas about where the microbes came from",
+    text:T("Where did the microbes come from? Pick the idea you would bet on.","In the 1850s scientists argued about this. Which idea would you bet on?"),
+    opts:T(["They formed from the broth by themselves","They rode in on dust"],["Life arose from the broth and air (spontaneous generation)","Microbes rode in on dust from the air"]),
+    init:function(L){L.F=flaskBase({cloud:1,dustIn:1});L.day=4;},
+    fb:function(){return T("Your bet is saved. A good test can show which idea is right.","Your bet is saved. Both ideas had supporters. A fair test must make the two ideas predict different results.");},
+    de:"<b>Spontaneous generation</b> is the claim that living things arise from nonliving matter. F&eacute;lix Pouchet defended it against Pasteur.",
+    chips:dayChips,labels:function(L){return flaskLabels(L.F);}});
+  /* ---------- 2 ---------- */
+  var H2="Pasteur\u2019s flask lets air in and keeps dust out";
+  S.push({scr:2,kind:"act",h:H2,
+    text:T("Louis Pasteur built a test. Start it: pour broth into the flask.","Louis Pasteur built this test in Paris around 1860. Start it: pour broth into the flask."),
+    hint:"Drag the jug of broth to the top of the flask. Or tap the jug, then tap the dashed ring.",
+    init:function(L){L.F=flaskBase({fill:0,airDust:0});L.tools={jug:{x:530,y:150},burner:{x:530,y:330}};},
+    act:{want:"jug",targets:{jug:{x:CXF,y:CYF-172,r:44}},wrong:{burner:"Broth goes in first. An empty flask has nothing to test."},
+      perform:{jug:function(L,done){L.pos.jug={x:CXF+74,y:CYF-176};L.jugRot=-62;anim(900,function(u){L.F.fill=.55*ease(u);drawStage();},function(){delete L.pos.jug;L.jugRot=0;done();});}}},
+    fb:function(){return "The flask holds broth. Right now it has a straight, open neck.";},
+    chips:function(L){return ["Neck: <b>straight</b>","Broth: <b>"+(L.F.fill>.3?"in":"none yet")+"</b>"];}});
+  S.push({scr:2,kind:"act",h:H2,
+    text:T("Pull the glass neck down into an S shape.","Soften the glass neck in a flame and pull it down into an S shape."),
+    hint:"Drag the top of the neck to the dashed ring. Or tap it, then tap the ring.",
+    init:function(L){L.F=flaskBase({airDust:0});L.tools={neck:1,burner:{x:530,y:330}};},
+    act:{want:"neck",targets:{neck:{x:CXF+150,y:CYF-112,r:38}},wrong:{burner:"Shape the neck first. Boiling is the last step."},
+      live:{neck:function(p,L){var tx=150,ty=60,u=((p.x-CXF)*tx+(p.y-(CYF-172))*ty)/(tx*tx+ty*ty);L.F.bend=clamp(u,0,1);}},
+      release:{neck:function(p,L){return L.F.bend>.8;}},
+      reset:{neck:function(L){L.F.bend=0;}},
+      perform:{neck:function(L,done){var b0=L.F.bend;anim(700,function(u){L.F.bend=lerp(b0,1,ease(u));drawStage();},done);}}},
+    fb:function(){return T("The neck now dips down and back up. The end is still open.","The neck now dips down and back up, like a swan\u2019s neck. The end is still open to the air.");},
+    chips:function(L){return ["Neck: <b>"+(L.F.bend>.9?"swan neck":"straight")+"</b>","Broth: <b>in</b>"];}});
+  S.push({scr:2,kind:"act",h:H2,
+    text:T("Boil the broth. Heat kills any microbes already inside.","Boil the broth. Heat kills any microbes already in it, and steam pushes out through the neck."),
+    hint:"Drag the burner under the flask. Or tap the burner, then tap the dashed ring.",
+    off:"Set the burner right under the flask.",
+    init:function(L){L.F=flaskBase({bend:1,airDust:0});L.tools={burner:{x:530,y:330}};},
+    act:{want:"burner",targets:{burner:{x:CXF,y:CYF+124,r:40}},wrong:{},
+      perform:{burner:function(L,done){L.tools.burner={x:CXF,y:CYF+124};delete L.pos.burner;L.lit=true;L.burnerSet=true;anim(2200,function(u){L.F.boil=u<.85?1:(1-u)/.15;L.F.t=u*2.2;drawStage();},function(){L.lit=false;L.F.boil=0;L.F.airDust=1;done();});}}},
+    fb:function(){return T("Boiled. Nothing alive is left in the broth.","Boiled. Nothing alive is left in the broth, and the neck is still open.");},
+    de:"Boiling here is <b>sterilization</b>: it removes living microbes from the broth and the inside of the glass before the test starts.",
+    chips:function(L){return ["Neck: <b>swan neck</b>","Broth: <b>"+(L.done?"boiled":"not boiled yet")+"</b>"];},
+    labels:function(L){return L.done?flaskLabels(L.F):[];}});
+  S.push({scr:2,kind:"predrun",key:"p2",h:H2,
+    text:T("Air can still reach the broth. Dust gets stuck in the bend. After many days the broth will be\u2026","The end of the neck is open, so air reaches the broth. Dust settles in the low bend. Many days later, the broth will be\u2026"),
+    opts:["Still clear","Cloudy"],days:30,
+    init:function(L){L.F=flaskBase({bend:1});L.day=0;},
+    run:function(L,u){L.F.t=u*4;L.F.bendDust=u;L.day=Math.round(u*30);},
+    fb:function(L,p){return p===0?T("Clear, as you predicted. Air got in. The dust did not.","Clear, as you predicted. Air reached the broth the whole time. The dust never did."):T("The broth stayed clear. Air got in. The dust did not.","The broth stayed clear. Air reached it the whole time, but the dust stayed in the bend.");},
+    de:"Pasteur reported the swan-neck experiments in 1861. The flask separates two things that usually arrive together: air, and the particles carried in air.",
+    chips:dayChips,labels:function(L){return flaskLabels(L.F);}});
+  /* ---------- 3 ---------- */
+  var H3="Let the dust in and the broth clouds";
+  function s3base(move,done){var F=flaskBase({bend:1,bendDust:1});if(done){if(move==="tip"){F.bendDust=0;F.dustIn=1;}else{F.stub=true;}}return F;}
+  var actTip={
+    live:{tip:function(p,L){var a=Math.atan2(p.y-CYF,p.x-CXF)*180/Math.PI,d=((a-180)%360+540)%360-180;L.F.tilt=clamp(d,0,72);L.F.tongue=clamp((L.F.tilt-40)/32,0,1);}},
+    release:{tip:function(p,L){return L.F.tilt>=54;},piece:function(p,L){var c=L.pos.piece;return !!c&&Math.hypot(c.x-520,c.y-296)<70;}},
+    reset:{tip:function(L){L.F.tilt=0;L.F.tongue=0;},piece:function(L){L.F.pdx=0;L.F.pdy=0;}},
+    perform:{
+      tip:function(L,done){var t0=L.F.tilt,g0=L.F.tongue;anim(700,function(u){L.F.tilt=lerp(t0,72,ease(u));L.F.tongue=lerp(g0,1,ease(u));drawStage();},function(){L.F.bendDust=0;L.F.dustIn=1;
+        anim(800,function(u){L.F.tilt=lerp(72,0,ease(u));L.F.tongue=1-ease(u);drawStage();},function(){L.F.tipH=false;L.F.pieceH=false;done();});});},
+      piece:function(L,done){var c=L.pos.piece||{x:CXF+70,y:CYF-140};L.F.stub=true;L.F.pieceH=false;L.F.tipH=false;L.loose={x:c.x,y:c.y,r:0};delete L.pos.piece;
+        anim(500,function(u){L.loose={x:lerp(c.x,520,ease(u)),y:lerp(c.y,296,ease(u)),r:90*ease(u)};drawStage();},done);}
+    }
+  };
+  function s3act(n){return {scr:3,kind:"act",h:H3,
+    text:function(L){
+      if(n===1)return T("Now let dust in. Tip the flask so broth touches the bend, or snap off the neck.","Now break the test on purpose. Tip the flask until broth touches the dust in the bend, or snap off the neck.");
+      var other=first()==="tip"?"piece":"tip";
+      return other==="piece"?T("Here is a fresh, clear flask. This time, snap off the neck.","Start again with a fresh flask that stayed clear. This time, snap off the neck."):T("Here is a fresh, clear flask. This time, tip it so broth touches the bend.","Start again with a fresh flask that stayed clear. This time, tip it until broth touches the bend.");},
+    hint:function(L){var o=n===1?null:(first()==="tip"?"piece":"tip");
+      var a="Drag the round handle up along the flask to tip it, or tap the handle and then the dashed ring.",b="Drag the bent neck down to the table, or tap the neck and then the dashed ring.";
+      return o==="tip"?a:(o==="piece"?b:a+" To snap the neck: drag it to the table.");},
+    off:"Not far enough. Go all the way to the dashed ring.",
+    init:function(L){L.F=s3base(null,false);var o=n===1?null:(first()==="tip"?"piece":"tip");L.F.tipH=o!=="piece";L.F.pieceH=o!=="tip";L.only=o;L.day=30;},
+    act:{want:function(L){return L.only||"tip";},ok:function(id,L){return !L.only||id===L.only;},
+      targets:{tip:{x:CXF+102*Math.cos(252*Math.PI/180),y:CYF+102*Math.sin(252*Math.PI/180),r:30},piece:{x:520,y:296,r:48}},wrong:{},
+      live:actTip.live,release:actTip.release,reset:actTip.reset,perform:actTip.perform,
+      after:function(id,L){if(n===1){cur.p.first=id==="tip"?"tip":"snap";save();}}},
+    fb:function(L){var mv=n===1?first():(first()==="tip"?"snap":"tip");
+      return mv==="tip"?T("Broth washed over the dust and ran back into the flask.","Broth washed over the dust in the bend and ran back. The flask is upright again."):T("The neck is gone. Dust can now fall straight into the broth.","With the neck gone, nothing stops dust from falling straight down into the broth.");},
+    chips:function(L){return ["Flask <b>"+n+"</b> of 2","Broth: <b>clear</b>"];},
+    labels:function(L){return L.F.stub?flaskLabels(L.F):(L.F.tilt>2?[]:flaskLabels(L.F));}};}
+  function s3run(n){return {scr:3,kind:"predrun",key:n===1?"p3a":"p3b",h:H3,
+    text:function(){var mv=n===1?first():(first()==="tip"?"snap":"tip");
+      return mv==="tip"?T("Broth touched the dust in the bend. In a few days the broth will be\u2026","The broth touched the dust in the bend and ran back. A few days from now the broth will be\u2026"):T("Dust can fall straight into the broth now. In a few days the broth will be\u2026","Dust can now fall straight down the short neck. A few days from now the broth will be\u2026");},
+    opts:["Still clear","Cloudy"],days:4,
+    init:function(L){var mv=n===1?first():(first()==="tip"?"snap":"tip");L.mv=mv||"tip";L.F=s3base(L.mv,true);if(L.mv==="snap")L.loose={x:520,y:296,r:90};L.day=0;},
+    run:function(L,u){L.F.t=u*3;if(L.mv==="snap"){L.F.fall=u;L.F.dustIn=u>.45?1:0;}L.F.cloud=clamp((u-.3)/.7,0,1);L.day=Math.round(u*4);},
+    fb:function(L,p){return p===1?T("Cloudy, as you predicted. The only new thing in the broth was dust.","Cloudy, as you predicted. The only new thing that reached the broth was dust."):T("The broth turned cloudy. The only new thing in it was dust.","The broth turned cloudy. The only new thing that reached the broth was dust.");},
+    chips:function(L){return ["Flask <b>"+n+"</b> of 2"].concat(dayChips(L));},
+    labels:function(L){return flaskLabels(L.F);}};}
+  S.push(s3act(1));S.push(s3run(1));S.push(s3act(2));S.push(s3run(2));
+  S.push({scr:3,kind:"choice",h:"One change separates clear from cloudy",scene:"minis",
+    text:T("The untouched flask stayed clear. What changed in the two cloudy flasks?","The untouched flask is the control. What is the one thing that changed in the two cloudy flasks?"),
+    opts:T(["Dust reached the broth","Air reached the broth"],["Dust reached the broth","Air reached the broth","The broth was boiled longer"]),ans:0,
+    wrong:{1:"Air reached the broth in all three flasks, even the clear one.",2:"All three flasks were boiled the same way."},
+    hint:"Compare what could get into each flask.",
+    fb:function(){var b=cur.p.bet;return T("Dust carried the microbes in. Broth and air alone grew nothing.","Dust carried the microbes in. Broth and air alone grew nothing, so microbes come from other microbes.")+(b==null?"":" <span class=\"more\">Your first bet: "+(b===1?"dust. The flasks agree.":"life from broth. The flasks say dust.")+"</span>");},
+    de:"<b>Independent variable:</b> whether dust reaches the broth. <b>Dependent variable:</b> growth. <b>Held constant:</b> the broth, the boiling, the open path for air.",
+    akey:"Dust reached the broth",src:"Memorial University of Newfoundland, Pasteur swan-neck flask experiment (three lines: intact, neck broken, tipped); Institut Pasteur",
+    chips:function(){return ["Control: <b>clear</b>","Tipped: <b>cloudy</b>","Snapped: <b>cloudy</b>"];}});
+  /* ---------- 4 ---------- */
+  if(!G()){
+    S.push({scr:4,kind:"time",h:"Handwashing saved lives before anyone knew why",
+      text:"Four events lead from broth to bodies. Tap the one that cut deaths before germs were shown to cause disease.",
+      ev:[["1847","Semmelweis has doctors wash their hands in chlorine"],["1859\u20131861","Pasteur runs the flask experiments"],["1865","Lister cleans wounds with carbolic acid"],["1876","Koch ties anthrax to one bacterium"]],ans:0,
+      wrong:{1:"The flasks showed where microbes come from. One event came earlier.",2:"Lister read Pasteur first, then acted. Look earlier.",3:"Koch came last of the four. Look earlier."},
+      hint:"Check the years.",
+      fb:function(){return "Semmelweis counted fewer deaths in 1847 and could not say why. Pasteur supplied the why. Lister used it in surgery. <span class=\"more\">The counts: "+L_CER+"</span>";},
+      de:"Semmelweis blamed \u201ccadaverous particles\u201d; bacteria as a cause came later. Lister first tried <b>carbolic acid</b> (phenol), an <b>antiseptic</b>, in March 1865 and published in <i>The Lancet</i> in 1867, citing Pasteur.",
+      akey:"1847, Semmelweis",src:"Loudon, J R Soc Med 2013 (PMC3807776): May 1847, bacteria discovered later, Lister influenced by Pasteur; Lister biographical sketch, Clin Orthop Relat Res 2010 (PMC2895836): March 1865, Lancet 1867; Britannica and Memorial University for 1859 and 1861; ASU Embryo Project for 1876"});
+  }
+  /* ---------- 5 ---------- */
+  S.push({scr:5,kind:"order",h:"Four steps tie one microbe to one disease",
+    text:T("Robert Koch used four steps to prove a microbe causes a disease. Move the bottom card to where it belongs.","Robert Koch\u2019s test for \u201cthis microbe causes this disease\u201d has four steps. Put them in order."),
+    start:T(["A","C","D","B"],["C","A","D","B"]),fixed:T({A:1,C:1,D:1},{}),
+    hint:"The microbe has to be found before it can be grown, and grown before it can be tested.",
+    fb:function(){return "Find it. Grow it alone. Cause the disease with it. Find it again.";},
+    de:"Textbooks call these <b>Koch\u2019s postulates</b>. Koch announced the tuberculosis bacterium on 24 March 1882 and wrote the steps out in his 1884 paper on TB.",
+    akey:"A, B, C, D as printed below",src:"ASU Embryo Project Encyclopedia, Robert Koch (1843\u20131910); Fredricks and Ramakrishnan, PLoS Pathog 2006, Box 1; CDC MMWR 1982;31(10):121 for 1882 and 1884"});
+  S.push({scr:5,kind:"act",h:"Step 1: find it in the sick, not in the healthy",
+    text:function(L){return L.n>=1?T("Rod-shaped bacteria fill the sick blood. Now check the healthy sheep\u2019s blood.","Rod-shaped bacteria crowd the sick blood. Now move the lens to the healthy sheep\u2019s blood."):T("Koch studied anthrax, a disease of sheep. Move the lens to the sick sheep\u2019s blood.","Koch studied anthrax, a disease of farm animals, in 1876. Move the lens to the sick sheep\u2019s blood.");},
+    hint:"Drag the lens onto the blood sample in the dashed ring. Or tap the lens, then tap the ring.",
+    off:"Set the lens on the blood sample in the dashed ring.",
+    init:function(L){L.K=kochBase({lens:true});},
+    act:{want:"lens",count:2,targets:function(L){var p=L.n>=1?KP.wSamp:KP.sSamp;return{lens:{x:p[0],y:p[1],r:34}};},wrong:{},
+      perform:{lens:function(L,done){delete L.pos.lens;if(L.n>=1)L.K.vw=true;else L.K.vs=true;done();}}},
+    fb:function(){return T("Rods in the sick blood. None in the healthy blood.","Rods in the sick blood. None in the healthy blood. The rods and the disease travel together.");},
+    chips:function(L){return ["Sick blood: <b>"+(L.K.vs?"rods":"?")+"</b>","Healthy blood: <b>"+(L.K.vw?"no rods":"?")+"</b>"];}});
+  S.push({scr:5,kind:"act",h:"Step 2: grow it alone",
+    text:T("Move a drop of sick blood to the clean dish. The rods will grow there alone.","Blood holds many things. Move a drop of the sick blood to the clean dish so the rods grow with nothing else."),
+    hint:"Drag the red drop to the dish. Or tap the drop, then tap the dish.",
+    off:"Carry the drop all the way to the dish.",
+    init:function(L){L.K=kochBase({vs:true,vw:true,drop:{at:"sSamp",col:"#B8443C"}});},
+    act:{want:"drop",targets:{drop:{x:KP.dish[0],y:KP.dish[1],r:56}},wrong:{},
+      perform:{drop:function(L,done){delete L.pos.drop;L.K.drop=null;L.K.dish=true;done();}}},
+    fb:function(){return T("Only rods grow in the dish. Nothing else from the sheep is there.","Only rods grow in the dish: a pure culture. Nothing else from the sheep can be blamed now.");},
+    de:"A <b>pure culture</b> holds one kind of microbe. Koch\u2019s lab went on to develop plating on solid media, the Petri dish and staining methods.",
+    chips:function(L){return ["Dish: <b>"+(L.K.dish?"pure culture":"clean")+"</b>"];}});
+  S.push({scr:5,kind:"predact",key:"p5",h:"Step 3: cause the disease with it",
+    text:T("A healthy mouse gets a drop of the pure culture. Predict first.","A healthy mouse gets a drop of the pure culture. Predict what happens, then move the drop."),
+    text2:"Now move a drop from the dish to the mouse.",
+    opts:["The mouse gets anthrax","The mouse stays well"],
+    hint:"Drag the drop from the dish to the mouse. Or tap the drop, then tap the mouse.",
+    off:"Carry the drop all the way to the mouse.",
+    init:function(L){L.K=kochBase({vs:true,vw:true,dish:true});},
+    act:{want:"drop",targets:{drop:{x:KP.mouse[0],y:KP.mouse[1],r:52}},wrong:{},
+      perform:{drop:function(L,done){delete L.pos.drop;L.K.drop=null;L.K.mouse=true;done();}}},
+    fb:function(L,p){return (p===0?"The mouse got anthrax, as you predicted. ":"The mouse got anthrax. ")+T("Rods grown alone were enough.","Rods grown alone were enough to cause it.");},
+    chips:function(L){return ["Dish: <b>pure culture</b>","Mouse: <b>"+(L.K.mouse?"sick":"healthy")+"</b>"];}});
+  S.push({scr:5,kind:"act",h:"Step 4: find the same microbe again",
+    text:T("One check is left. Move the lens to the sick mouse\u2019s blood.","One check is left. Move the lens to the sick mouse\u2019s blood."),
+    hint:"Drag the lens onto the mouse\u2019s blood sample. Or tap the lens, then tap the dashed ring.",
+    off:"Set the lens on the blood sample in the dashed ring.",
+    init:function(L){L.K=kochBase({vs:true,vw:true,dish:true,mouse:true,lens:true});},
+    act:{want:"lens",targets:{lens:{x:KP.mSamp[0],y:KP.mSamp[1],r:34}},wrong:{},
+      perform:{lens:function(L,done){delete L.pos.lens;L.K.vm=true;done();}}},
+    fb:function(){return T("The same rods. One microbe followed the disease from sheep to dish to mouse.","The same rods. From sheep to dish to mouse, one microbe followed the disease the whole way.");},
+    chips:function(L){return ["Mouse: <b>sick</b>","Mouse blood: <b>"+(L.K.vm?"same rods":"?")+"</b>"];}});
+  S.push({scr:5,kind:"choice",h:"One step is the proof of cause",
+    text:T("Rods in sick sheep only show they go together. Which step shows the rods cause anthrax?","Finding rods in sick sheep shows only that they travel together. Which step shows the rods cause anthrax?"),
+    opts:T(["Step 3: the pure culture makes a healthy animal sick","Step 1: find it in sick animals"],["Step 1: find it in every sick animal","Step 2: grow it alone","Step 3: the pure culture makes a healthy animal sick"]),ans:T(0,2),
+    wrong:T({1:"Step 1 shows they appear together. Something else in the blood could still be the cause."},{0:"Step 1 shows they appear together. Something else in the blood could still be the cause.",1:"Growing it alone clears everything else away. The test of cause is what the pure culture does next."}),
+    hint:"Look for the step where only the microbe is added to a healthy animal.",
+    init:function(L){L.K=kochBase({vs:true,vw:true,dish:true,mouse:true,vm:true});},
+    fb:function(){return "Step 3 is the experiment. Only the microbe went into the healthy animal, and the disease followed. <span class=\"more\">A clinic lab uses the same logic: "+L_BENCH()+".</span>";},
+    akey:"Step 3",src:"ASU Embryo Project Encyclopedia, Robert Koch; Memorial University, Robert Koch (culture outside the host caused disease in experimental animals); Pearce, Hektoen International 2022 (sheep to mice)",
+    chips:function(){return ["Sheep: <b>rods</b>","Dish: <b>rods</b>","Mouse: <b>rods</b>"];}});
+  /* ---------- 6 ---------- */
+  if(!G()){
+    var H6="Some pathogens cannot pass all four steps";
+    S.push({scr:6,kind:"case",h:H6,
+      text:"A virus multiplies only inside living host cells. On a dish of food alone it never grows. Tap the step that fails.",ans:"B",
+      hint:"Which step needs the microbe to grow with nothing else around?",
+      fb:function(){return "Step 2. Viruses still cause disease. Scientists grow them inside living cells instead of alone.";},
+      de:"Viruses are <b>obligate intracellular parasites</b>, so they are grown in <b>cell culture</b>. Rivers rewrote the steps for viruses in 1937.",
+      akey:"Step 2 (grow it alone)",src:"Fredricks and Ramakrishnan, PLoS Pathog 2006 (pathogens that cannot grow on cell-free media include all viruses); Pearce, Hektoen International 2022 (Rivers 1937)"});
+    S.push({scr:6,kind:"case",h:H6,
+      text:"Some people carry cholera bacteria in the gut and never feel sick. Tap the step that fails.",ans:"A",
+      hint:"Which step says the microbe is not found in healthy bodies?",
+      fb:function(){return "Step 1. A healthy carrier has the microbe without the disease. Koch met such carriers and loosened this step.";},
+      de:"These people are <b>asymptomatic carriers</b>. Koch dropped \u201cnever in healthy hosts\u201d as a universal requirement after finding healthy carriers of cholera.",
+      akey:"Step 1 (not in healthy ones)",src:"Antiviral Research 2016;137:1\u20135, Table 1 footnote (PMC5182102); Fredricks and Ramakrishnan 2006 (carriers of Vibrio cholerae); Pearce 2022"});
+    S.push({scr:6,kind:"case",h:H6,
+      text:"A disease infects only people. No animal catches it. Tap the step that cannot be done fairly.",ans:"C",
+      hint:"Which step needs a healthy body to be made sick?",
+      fb:function(){return "Step 3. Making a healthy person sick on purpose is wrong, so scientists gather other evidence. <span class=\"more\">One doctor tested it on himself in 1984: "+L_PAW()+".</span>";},
+      de:"<b>Molecular Koch\u2019s postulates</b> (Falkow, 1988) ask the same of a gene: it is found in disease-causing strains, knocking it out weakens the disease, and restoring it brings the disease back.",
+      akey:"Step 3 (give it to a healthy host)",src:"Pearce, Hektoen International 2022 (a pathogen restricted to humans cannot be passed to another host); Falkow, Rev Infect Dis 1988;10(Suppl 2):S274\u2013S276"});
+  }
+  /* ---------- 7 ---------- */
+  S.push({scr:7,kind:"sort",h:"A theory in science is an explanation the evidence supports",
+    text:T("Sort each card: evidence for germ theory, or an old idea it replaced.","Six statements. Put each one where it belongs: evidence that supports germ theory, or an idea germ theory replaced."),
+    hintEv:"Someone ran a test or counted results here.",hintOld:"No test showed this. The tests pointed the other way.",
+    fb:function(){return "A theory in science is an explanation that many tests support. Germ theory gave us handwashing, sterile tools, pasteurized milk, vaccines and antibiotics.";},
+    de:"In everyday speech \u201ctheory\u201d can mean a guess. In science it names a well-tested explanation, like cell theory. Pasteur patented heating wine to stop spoilage in 1865; the method now bears his name.",
+    akey:"Evidence: flask, handwashing counts, pure culture test. Replaced: bad air, life from broth, body fluids.",src:"See each card\u2019s source in the table"});
+  S.push({scr:8,kind:"end",h:"Germ theory rests on tests anyone can repeat"});
+  return S;
+}
+var STEPS=[];
+
+/* =====================================================================
+   STATE AND RENDERING
+   ===================================================================== */
+var stage=$("#stage"),layer=$("#layer"),labs=$("#labs"),board=$("#board"),card=$("#card"),counters=$("#counters"),stagebox=$("#stagebox"),grid=$("#grid");
+var S=null,L=null;
+function freshL(){return{miss:0,done:false,sel:null,ph:0,n:0,pos:{},msg:"",pick:null,ran:false,day:0,i:0,placed:[],order:null,tried:{}};}
+function setLevel(lv){
+  LEVEL=lv;STEPS=buildSteps();
+  if(!st[LEVEL])st[LEVEL]={step:0,max:0,p:{}};cur=st[LEVEL];
+  cur.step=clamp(cur.step,0,STEPS.length-1);cur.max=clamp(cur.max,cur.step,STEPS.length-1);
+}
+function go(i,keep){
+  hush();busy=false;cur.step=clamp(i,0,STEPS.length-1);cur.max=Math.max(cur.max,cur.step);save();
+  S=STEPS[cur.step];L=freshL();
+  if(S.init)S.init(L);
+  if(S.kind==="order"){L.order=S.start.slice();}
+  if((S.kind==="act"||S.kind==="predact")&&S.act.count==null)S.act.count=1;
+  render();
+  if(!keep)bringIntoView();
+}
+function bringIntoView(){try{var t=stagebox.classList.contains("hidden")?(board.classList.contains("hidden")?card:board):stagebox,tr=t.getBoundingClientRect(),cr=card.getBoundingClientRect(),vh=window.innerHeight;
+  if(tr.top<0||cr.bottom>vh)window.scrollTo(0,Math.max(0,window.pageYOffset+tr.top-8));}catch(e){}}
+function keepNextInView(){try{var b=card.querySelector(".next");if(!b)return;var r=b.getBoundingClientRect(),vh=window.innerHeight;if(r.bottom>vh-6)window.scrollBy(0,r.bottom-vh+14);}catch(e){}}
+function txt(v){return typeof v==="function"?v(L):v;}
+function finish(){L.done=true;L.sel=null;L.msg="";cur.max=Math.max(cur.max,Math.min(cur.step+1,STEPS.length-1));save();render();keepNextInView();}
+function miss(msg){L.miss++;L.msg=msg||"";L.sel=null;render();}
+function actWant(){var w=S.act.want;return typeof w==="function"?w(L):w;}
+function actTargets(){var t=S.act.targets;return typeof t==="function"?t(L):t;}
+function targetFor(id){var t=actTargets();return t[id]||t[actWant()];}
+function actOpen(){return (S.kind==="act"||(S.kind==="predact"&&L.ph>=1))&&!L.done&&!busy;}
+
+function itemHome(id){
+  if(id==="jug"||id==="burner")return L.tools[id];
+  if(id==="neck")return neckTipAbs(L.F);
+  if(id==="tip")return tipHandleAbs(L.F);
+  if(id==="piece")return{x:CXF+70,y:CYF-140};
+  if(id==="lens")return{x:KP.lens[0],y:KP.lens[1]};
+  if(id==="drop"){var d=L.K.drop,p=KP[d.at];return{x:p[0],y:p[1]-(d.at==="dish"?0:4)};}
+  return{x:0,y:0};
+}
+function itemPos(id){return L.pos[id]||itemHome(id);}
+
+function drawStage(){
+  var sc=S.scene||(L.K?"koch":(L.F?"flask":"board")),s="",lab=[];
+  var isBoard=sc==="board"||S.kind==="order"||S.kind==="case"||S.kind==="sort"||S.kind==="time"||S.kind==="end";
+  stagebox.classList.toggle("hidden",isBoard);
+  board.classList.toggle("hidden",!isBoard||S.kind==="end");
+  grid.classList.toggle("wide",S.kind==="end");
+  counters.classList.toggle("hidden",S.kind==="end");
+  var ch=S.chips?S.chips(L):[];counters.innerHTML=ch.map(function(c){return "<span>"+c+"</span>";}).join("");
+  if(isBoard){drawBoard();return;}
+  try{KU=640/Math.max(240,stage.getBoundingClientRect().width||640);}catch(e){KU=1;}
+  var open=actOpen(),want=open?actWant():null,active=L.dragging||L.sel;
+  if(sc==="minis"){
+    var A=flaskBase({bend:1,bendDust:1}),B=flaskBase({bend:1,cloud:1,dustIn:1}),C=flaskBase({stub:true,cloud:1,dustIn:1});
+    s+='<line x1="20" y1="296" x2="620" y2="296" stroke="'+SOFT+'" stroke-width="3" stroke-linecap="round"/>';
+    [[A,82],[B,292],[C,532]].forEach(function(o,i){s+=flaskSVG(o[0],{x:o[1],y:232,s:.74,id:i+1});});
+    lab=[{x:112,y:348,t:"untouched<br>clear",c:"two"},{x:322,y:348,t:"tipped<br>cloudy",c:"two"},{x:532,y:348,t:"neck snapped<br>cloudy",c:"two"}];
+  }else if(sc==="flask"){
+    var F=L.F;
+    s+=tableSVG()+standSVG();
+    if(open&&want){var tg=targetFor(active||want);if(tg)s+=targetSVG(tg,active||want);}
+    if(F.pieceH&&L.pos.piece){F.pdx=L.pos.piece.x-(CXF+70);F.pdy=L.pos.piece.y-(CYF-140);}
+    s+=flaskSVG(F,{id:0});
+    if(F.airDust&&F.tilt<2)s+=airDust(F);
+    if(L.loose)s+=loosePiece(L.loose.x,L.loose.y,L.loose.r);
+    if(L.tools){
+      if(L.tools.jug){var jp=itemPos("jug");s+=jugSVG(jp.x,jp.y,L.jugRot||0,open);}
+      if(L.tools.burner){var bp=itemPos("burner");s+=burnerSVG(bp.x,bp.y,!!L.lit,open&&!L.burnerSet);}
+      if(L.tools.neck&&open){var np=neckTipAbs(F);s+='<g data-drag="neck" transform="translate('+f(np.x)+','+f(np.y)+')"><circle r="'+f(hitR(28))+'" fill="rgba(0,0,0,0)"/><circle r="'+f(knobR(15))+'" fill="#fff" stroke="'+TEAL+'" stroke-width="3"/><circle r="5" fill="'+TEAL+'"/></g>';}
+    }
+    lab=S.labels?S.labels(L):[];
+  }else{
+    var K=L.K;
+    s+=sheepSVG(KP.sick[0],KP.sick[1],true)+sheepSVG(KP.well[0],KP.well[1],false);
+    s+=sampSVG(KP.sSamp,true)+sampSVG(KP.wSamp,true);
+    if(K.vs)s+=link(KP.sSamp,KP.sView)+viewSVG(KP.sView,46,"rods",1);
+    if(K.vw)s+=link(KP.wSamp,KP.wView)+viewSVG(KP.wView,46,"rbc",2);
+    s+=viewSVG(KP.dish,50,K.dish?"dishrods":"dish",3);
+    s+=mouseSVG(KP.mouse[0],KP.mouse[1],K.mouse);
+    if(K.mouse)s+=sampSVG(KP.mSamp,true);
+    if(K.vm)s+=link(KP.mSamp,KP.mView)+viewSVG(KP.mView,44,"rods",4);
+    if(S.kind==="predact"&&L.ph>=1&&!L.done&&!K.drop&&!K.mouse)K.drop={at:"dish",col:"#C9B46A"};
+    if(open&&want){var tk=targetFor(active||want);if(tk)s+=targetSVG(tk,active||want);}
+    if(K.drop&&open){var dp=itemPos("drop");s+=dropSVG(dp.x,dp.y,K.drop.col);}
+    if(K.lens&&open){var lp=itemPos("lens");s+=lensSVG(lp.x,lp.y);}
+    lab=[{x:KP.sick[0],y:158,t:"sick"},{x:KP.well[0],y:362,t:"healthy"},{x:KP.dish[0],y:170,t:K.dish?"pure culture":"clean dish"},{x:KP.mouse[0],y:348,t:"mouse"}];
+  }
+  /* one guide ring: on the item to pick up, or on where it goes once it is picked up */
+  if(open&&want){
+    if(active){var t2=targetFor(active);if(t2)s+=ringSVG(t2.x,t2.y,t2.r+7);}
+    else{var ip=itemPos(want);s+=ringSVG(ip.x,ip.y,want==="piece"?40:Math.max(34,knobR(19)+11));}
+    if(L.sel){var sp=itemPos(L.sel);s+='<circle cx="'+f(sp.x)+'" cy="'+f(sp.y)+'" r="'+(L.sel==="piece"?46:38)+'" fill="none" stroke="'+TEAL+'" stroke-width="3" stroke-dasharray="3 5" pointer-events="none"/>';}
+  }
+  layer.innerHTML=s;
+  labs.innerHTML=lab.map(function(a){return '<span class="lab'+(a.c?" "+a.c:"")+'" style="left:'+f(a.x/6.4)+'%;top:'+f(a.y/4)+'%">'+a.t+'</span>';}).join("");
+}
+
+/* ---------- boards: timeline, order, cases, sort ---------- */
+function drawBoard(){
+  var h="",i;
+  if(S.kind==="time"){
+    var ev=S.ev.slice();
+    h+='<div class="tl" id="tl">';
+    ev.forEach(function(e,j){var cls=L.done&&j===S.ans?"ok":(L.tried[j]?"no":"");h+='<button type="button" class="'+cls+'" data-ev="'+j+'"'+(L.done||L.tried[j]?" disabled":"")+'><b>'+e[0]+'</b>'+e[1]+'</button>';});
+    h+='</div>';
+  }else if(S.kind==="order"){
+    h+='<div class="olist'+(L.done?" locked":"")+'" id="olist">';
+    L.order.forEach(function(k,j){var cls="ocard"+(S.fixed[k]?" fixed":"")+(L.sel===k?" sel":"")+(L.done?" ok":(L.bad&&L.bad[k]?" no":""));h+='<div class="'+cls+'" data-k="'+k+'" role="button" tabindex="0">'+kc(k)+'</div>';});
+    h+='</div>';
+  }else if(S.kind==="case"){
+    h+='<div class="olist pick'+(L.done?" locked":"")+'" id="clist">';
+    ["A","B","C","D"].forEach(function(k){var cls="ocard"+(L.done&&k===S.ans?" ok":(L.tried[k]?" no":""));h+='<button type="button" class="'+cls+'" data-step="'+k+'"'+(L.done||L.tried[k]?" disabled":"")+'>'+kc(k)+'</button>';});
+    h+='</div>';
+  }else if(S.kind==="sort"){
+    h+='<div class="sortwrap">';
+    if(L.i<SORT.length)h+='<div class="scard'+(L.sel?" sel":"")+(L.shake?" shake":"")+'" id="scard" role="button" tabindex="0">'+SORT[L.i].t+'</div>';
+    h+='<div class="bins">';
+    [["ev","Evidence for germ theory"],["old","Idea it replaced"]].forEach(function(b){h+='<button type="button" class="bin" data-bin="'+b[0]+'"'+(L.i>=SORT.length?" disabled":"")+'><b>'+b[1]+'</b>';
+      L.placed.forEach(function(j){if(SORT[j].k===b[0])h+='<span class="chip">'+SORT[j].tag+'</span>';});h+='</button>';});
+    h+='</div></div>';
+  }
+  board.innerHTML=h;L.shake=false;
+}
+
+/* ---------- the card ---------- */
+function drawCard(){
+  var h="",n=cur.step,N=STEPS.length,nextOn=L.done||n<cur.max;
+  if(S.kind==="end"){drawEnd();return;}
+  h+='<div class="stepline"><span><b>'+TITLES[S.scr]+'</b></span><button type="button" class="read" id="read">Read aloud</button></div>';
+  h+='<div class="prog"><i style="width:'+f(100*(n+(L.done?1:0))/(N-1))+'%"></i></div>';
+  h+='<h2>'+S.h+'</h2>';
+  var k=S.kind,showQ=true,fb="";
+  if(L.done){fb=S.fb?S.fb(L,L.pick):"";}
+  if(k==="predact"&&L.ph>=1&&!L.done){h+='<p class="q">'+S.text2+'</p>';}
+  else if(!(L.done&&(k==="act"||k==="run"||k==="predact")))h+='<p class="q">'+txt(S.text)+'</p>';
+  if(k==="run"&&!L.done){h+='<p><button type="button" class="primary next" id="runbtn"'+(busy?" disabled":"")+'>Run the days</button></p>';}
+  if(k==="pick"||k==="predrun"||k==="predact"){
+    h+='<div class="choices">';S.opts.forEach(function(o,j){h+='<button type="button" data-pick="'+j+'" class="'+(L.pick===j?"picked":"")+'"'+(L.pick!=null?" disabled":"")+'>'+o+'</button>';});h+='</div>';
+    if(k==="predrun"&&L.pick!=null&&!L.done)h+='<p><button type="button" class="primary next" id="runbtn"'+(busy?" disabled":"")+'>Run the days</button></p>';
+  }
+  if(k==="choice"){
+    h+='<div class="choices">';S.opts.forEach(function(o,j){var c=L.done&&j===S.ans?"right":(L.tried[j]?"wrong":"");h+='<button type="button" data-opt="'+j+'" class="'+c+'"'+(L.done||L.tried[j]?" disabled":"")+'>'+o+'</button>';});h+='</div>';
+  }
+  if(k==="order"&&!L.done){h+='<p><button type="button" class="primary" id="check">Check the order</button></p>';}
+  if(k==="sort"&&!L.done){h+='<p class="hint">Card '+(Math.min(L.i+1,SORT.length))+' of '+SORT.length+'. Drag it to a box, or tap a box.</p>';}
+  if(L.msg&&!L.done)h+='<p class="msg">'+L.msg+'</p>';
+  if(!L.done&&L.miss>=1){var hn=S.kind==="sort"?(SORT[L.i].k==="ev"?S.hintEv:S.hintOld):txt(S.hint);if(hn)h+='<p class="hint">Hint: '+hn+'</p>';}
+  if(L.done&&fb)h+='<p class="fb">'+fb+'</p>';
+  if(L.done&&DE()&&S.de)h+='<p class="de">'+S.de+'</p>';
+  h+='<div class="navrow"><button type="button" class="ghost" id="back"'+(n===0?" disabled":"")+'>Back</button><span class="sp"></span>';
+  if(!L.done&&L.miss>=2&&(k==="act"||k==="predact"||k==="choice"||k==="order"||k==="time"||k==="case"||k==="sort"))h+='<button type="button" class="ghost" id="showme">Show me</button>';
+  h+='<button type="button" class="primary'+(L.done?" next":"")+'" id="nextbtn"'+(nextOn?"":" disabled")+'>Next</button></div>';
+  card.innerHTML=h;
+}
+function drawEnd(){
+  var b=cur.p.bet,h="";
+  h+='<div class="stepline"><span>Summary</span><button type="button" class="read" id="read">Read aloud</button></div><div class="prog"><i style="width:100%"></i></div>';
+  h+='<h2>'+S.h+'</h2>';
+  h+='<ul class="sumlist"><li>'+T("Boiled broth stays clear until dust reaches it.","Boiled broth stays clear, even in open air, until dust reaches it. Microbes come from other microbes.")+'</li>';
+  h+='<li>'+T("Koch\u2019s four steps: find it, grow it alone, cause the disease, find it again.","Koch\u2019s four steps tie one microbe to one disease: find it, grow it alone, cause the disease with it, find it again.")+'</li>';
+  h+='<li>'+T("Germ theory is a theory because many tests support it.","Germ theory is called a theory because many independent tests support it.")+'</li></ul>';
+  if(b!=null)h+='<p class="fb">Your first bet was '+(b===1?"dust, and every flask agreed.":"life from broth. The flasks pointed to dust instead, which is how a fair test changes a mind.")+'</p>';
+  h+='<p class="more">Keep going: '+L_CER+' &middot; '+L_PAW()+' &middot; <a class="more" href="infection-bench.html'+lvq()+'#bench">Bio Tool #49: The Infection Bench, Station 2</a></p>';
+  h+='<div class="navrow"><button type="button" class="ghost" id="back">Back</button><span class="sp"></span><button type="button" class="ghost" id="restart">Start over</button></div>';
+  card.innerHTML=h;
+}
+function render(){drawStage();drawCard();}
+
+/* =====================================================================
+   INPUT
+   ===================================================================== */
+function runDays(){
+  if(busy||L.done)return;busy=true;L.msg="";drawCard();
+  anim(S.days===30?3200:2600,function(u){S.run(L,u);drawStage();},function(){busy=false;finish();});
+}
+function doPick(j){
+  if(L.pick!=null)return;L.pick=j;cur.p[S.key]=j;save();
+  if(S.kind==="pick"){finish();}
+  else if(S.kind==="predact"){L.ph=1;render();}
+  else render();
+}
+function doOpt(j){
+  if(L.done||L.tried[j])return;
+  if(j===S.ans){finish();}else{L.tried[j]=1;miss(S.wrong&&S.wrong[j]||"Not that one.");}
+}
+function performAct(id){
+  busy=true;L.sel=null;L.msg="";drawCard();
+  S.act.perform[id](L,function(){busy=false;if(S.act.after)S.act.after(id,L);L.n++;if(L.n>=(S.act.count||1))finish();else{L.miss=0;render();}});
+}
+function attempt(id){
+  var ok=S.act.ok?S.act.ok(id,L):(id===actWant());
+  if(ok)performAct(id);
+  else{resetItem(id);miss(S.act.wrong&&S.act.wrong[id]||"That one comes later.");}
+}
+function resetItem(id){delete L.pos[id];if(S.act.reset&&S.act.reset[id])S.act.reset[id](L);}
+function showMe(){
+  var k=S.kind;L.msg="";
+  if(k==="act"||k==="predact"){resetItem(actWant());performAct(actWant());}
+  else if(k==="choice"||k==="time"||k==="case"){finish();}
+  else if(k==="order"){L.order=["A","B","C","D"];L.bad=null;finish();}
+  else if(k==="sort"){placeSort(SORT[L.i].k,true);}
+}
+function checkOrder(){
+  var good=L.order.join("")==="ABCD";
+  if(good){L.bad=null;finish();return;}
+  L.bad={};L.order.forEach(function(k,i){if("ABCD".charAt(i)!==k)L.bad[k]=1;});
+  miss(S.fixed&&Object.keys(S.fixed).length?"The loose card is not in its place yet.":"Some cards are out of place. The red ones need to move.");
+}
+function moveCard(k,toIndex){var a=L.order.slice(),i=a.indexOf(k);if(i<0)return;a.splice(i,1);a.splice(clamp(toIndex,0,a.length),0,k);L.order=a;L.bad=null;}
+function placeSort(bin,shown){
+  if(L.i>=SORT.length)return;
+  if(bin===SORT[L.i].k){L.placed.push(L.i);L.i++;L.miss=0;L.msg="";L.sel=null;if(L.i>=SORT.length)finish();else render();}
+  else{L.shake=true;miss(bin==="ev"?"Was this tested or counted? Look again.":"Someone tested this and counted results.");}
+}
+
+function pt(e){var r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*400/r.height};}
+var drag=null;
+stage.addEventListener("pointerdown",function(e){
+  if(!S||!S.act||!actOpen())return;
+  var g=e.target.closest?e.target.closest("[data-drag]"):null,p=pt(e);
+  if(g){e.preventDefault();var id=g.getAttribute("data-drag"),hp=itemPos(id);
+    drag={id:id,sx:p.x,sy:p.y,ox:hp.x,oy:hp.y,moved:false};try{stage.setPointerCapture(e.pointerId);}catch(x){}return;}
+  /* tap-then-tap: anything inside the dashed ring counts, whatever is drawn on top of it */
+  if(L.sel){var t=targetFor(L.sel);if(t&&Math.hypot(p.x-t.x,p.y-t.y)<t.r+8){e.preventDefault();var s=L.sel;L.sel=null;attempt(s);}}
+});
+stage.addEventListener("pointermove",function(e){
+  if(!drag)return;var p=pt(e);
+  if(!drag.moved&&Math.hypot(p.x-drag.sx,p.y-drag.sy)<7)return;
+  drag.moved=true;L.sel=null;L.dragging=drag.id;
+  var lv=S.act.live&&S.act.live[drag.id];
+  if(lv)lv(p,L);else L.pos[drag.id]={x:clamp(drag.ox+p.x-drag.sx,10,630),y:clamp(drag.oy+p.y-drag.sy,10,390)};
+  drawStage();
+});
+function endDrag(e){
+  if(!drag)return;var d=drag,p=pt(e);drag=null;L.dragging=null;
+  if(!d.moved){L.sel=L.sel===d.id?null:d.id;L.msg="";render();return;}
+  var rel=S.act.release&&S.act.release[d.id],hit;
+  if(rel)hit=rel(p,L);else{var c=L.pos[d.id]||p,t=targetFor(d.id);hit=!!t&&Math.hypot(c.x-t.x,c.y-t.y)<t.r+16;}
+  if(hit){attempt(d.id);}
+  else{var far=Math.hypot(p.x-d.sx,p.y-d.sy)>40;var w=S.act.wrong&&S.act.wrong[d.id];resetItem(d.id);if(far)miss(w||S.off||"Drop it inside the dashed ring.");else render();}
+}
+stage.addEventListener("pointerup",endDrag);
+stage.addEventListener("pointercancel",function(){if(!drag)return;var d=drag;drag=null;L.dragging=null;resetItem(d.id);render();});
+
+/* order list: drag to a slot, or tap a card and then tap the slot it should take */
+var od=null;
+board.addEventListener("pointerdown",function(e){
+  if(!S||L.done)return;
+  var c=e.target.closest?e.target.closest(".ocard,.scard"):null;if(!c)return;
+  if(S.kind==="order"){
+    var k=c.getAttribute("data-k");
+    od={k:k,el:c,y:e.clientY,x:e.clientX,moved:false,fixed:!!S.fixed[k],mids:[].map.call(board.querySelectorAll(".ocard"),function(el){var r=el.getBoundingClientRect();return (r.top+r.bottom)/2;})};
+    if(!od.fixed){try{c.setPointerCapture(e.pointerId);}catch(x){}}
+  }else if(S.kind==="sort"&&c.id==="scard"){
+    od={sort:true,el:c,y:e.clientY,x:e.clientX,moved:false};try{c.setPointerCapture(e.pointerId);}catch(x){}
+  }
+});
+board.addEventListener("pointermove",function(e){
+  if(!od)return;var dx=e.clientX-od.x,dy=e.clientY-od.y;
+  if(!od.moved&&Math.hypot(dx,dy)<7)return;
+  if(od.fixed)return;
+  od.moved=true;od.el.classList.add("drag");
+  if(od.sort){od.el.style.transform="translate("+dx+"px,"+dy+"px)";
+    [].forEach.call(board.querySelectorAll(".bin"),function(b){var r=b.getBoundingClientRect();b.classList.toggle("hot",e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);});}
+  else{od.el.style.transform="translateY("+dy+"px)";var ti=slotAt(od,e.clientY);[].forEach.call(board.querySelectorAll(".ocard"),function(el,i){el.classList.toggle("tgt",i===ti&&el!==od.el);});}
+});
+function slotAt(d,y){var best=0,bd=1e9;d.mids.forEach(function(mid,i){var q=Math.abs(mid-y);if(q<bd){bd=q;best=i;}});return best;}
+board.addEventListener("pointerup",function(e){
+  if(!od)return;var d=od;od=null;
+  if(d.sort){
+    if(d.moved){var bin=null;[].forEach.call(board.querySelectorAll(".bin"),function(b){var r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)bin=b.getAttribute("data-bin");});
+      if(bin)placeSort(bin);else render();}
+    else{L.sel=!L.sel;render();}
+    return;
+  }
+  if(d.moved){var ti=slotAt(d,e.clientY);moveCard(d.k,ti);L.sel=null;L.msg="";render();return;}
+  /* a tap */
+  if(L.sel&&L.sel!==d.k){moveCard(L.sel,L.order.indexOf(d.k));L.sel=null;L.msg="";render();}
+  else if(!d.fixed){L.sel=L.sel===d.k?null:d.k;render();}
+});
+board.addEventListener("pointercancel",function(){if(od){od=null;render();}});
+board.addEventListener("click",function(e){
+  if(!S)return;var t=e.target.closest?e.target.closest("[data-ev],[data-step],[data-bin]"):null;if(!t||t.disabled)return;
+  if(t.hasAttribute("data-ev")&&S.kind==="time"){var j=+t.getAttribute("data-ev");if(j===S.ans)finish();else{L.tried[j]=1;miss(S.wrong[j]);}}
+  else if(t.hasAttribute("data-step")&&S.kind==="case"){var k=t.getAttribute("data-step");if(k===S.ans)finish();else{L.tried[k]=1;miss("That step can still be done here. Try another.");}}
+  else if(t.hasAttribute("data-bin")&&S.kind==="sort"){placeSort(t.getAttribute("data-bin"));}
+});
+board.addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;var c=e.target.closest?e.target.closest(".ocard[data-k]"):null;if(!c||!S||S.kind!=="order"||L.done)return;e.preventDefault();
+  var k=c.getAttribute("data-k");if(L.sel&&L.sel!==k){moveCard(L.sel,L.order.indexOf(k));L.sel=null;render();}else if(!S.fixed[k]){L.sel=L.sel===k?null:k;render();}
+});
+
+card.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;if(!t||t.disabled)return;
+  if(t.id==="read"){var parts=[];[].forEach.call(card.querySelectorAll("h2,.q,.msg,.fb,.de,.sumlist li"),function(n){parts.push(n.textContent);});
+    if(S.kind==="sort"&&L.i<SORT.length)parts.push("Card: "+SORT[L.i].t);
+    if(S.kind==="order"||S.kind==="case")L.order?L.order.forEach(function(k,i){parts.push((i+1)+". "+plain(kc(k)));}):["A","B","C","D"].forEach(function(k,i){parts.push("Step "+(i+1)+". "+plain(kc(k)));});
+    if(S.kind==="time")S.ev.forEach(function(v){parts.push(v[0].replace("\u2013"," to ")+". "+v[1]);});
+    [].forEach.call(card.querySelectorAll(".choices button"),function(n){parts.push(n.textContent);});
+    say(parts.join(". "));return;}
+  hush();
+  if(t.id==="runbtn")runDays();
+  else if(t.id==="nextbtn"){if(cur.step<STEPS.length-1)go(cur.step+1);}
+  else if(t.id==="back"){if(cur.step>0)go(cur.step-1);}
+  else if(t.id==="showme")showMe();
+  else if(t.id==="check")checkOrder();
+  else if(t.id==="restart"){cur.p={};cur.max=0;go(0);}
+  else if(t.hasAttribute("data-pick"))doPick(+t.getAttribute("data-pick"));
+  else if(t.hasAttribute("data-opt"))doOpt(+t.getAttribute("data-opt"));
+});
+
+/* =====================================================================
+   TEACHER VIEW: ?teacher=1
+   ===================================================================== */
+var SOURCES=[
+  ["Institut Pasteur, \u201cLouis Pasteur: a universal legacy\u201d: broth in a swan-neck flask stayed sterile while protected from dust in the outside air; the 1865 patent for heating wine; vaccines of 1881 and 1885.","https://www.pasteur.fr/en/node/19656"],
+  ["Institut Pasteur, \u201cThe middle years 1862\u20131877\u201d: while the flask cooled, the air entering it left dust and germs on the first bend; the liquid stayed unaltered though in contact with outside air; F\u00e9lix Pouchet as the defender of spontaneous generation.","https://www.pasteur.fr/en/institut-pasteur/history/middle-years-1862-1877"],
+  ["Memorial University of Newfoundland (S. Carr), \u201cPasteur Swan-Neck flask experiment (1861)\u201d: intact flask did not putrefy; neck broken above the bend, it did; tipped so the broth touched the bend, it did.","https://www.mun.ca/biology/scarr/4270_Pasteur_experiment.html"],
+  ["Encyclopaedia Britannica, \u201cLouis Pasteur: Spontaneous generation\u201d: Pasteur took up the question in 1859; boiled broth in a swan-neck flask.","https://www.eb.com/biography/Louis-Pasteur/Spontaneous-generation"],
+  ["Loudon I. \u201cIgnaz Phillip Semmelweis\u2019 studies of death in childbirth.\u201d J R Soc Med 2013: handwashing in chloride of lime from May 1847; the role of bacteria was found many years later; Lister was influenced by Pasteur.","https://pmc.ncbi.nlm.nih.gov/articles/PMC3807776"],
+  ["Biographical sketch of Joseph Lister, Clin Orthop Relat Res 2010: first tried carbolic acid in March 1865; \u201cOn a New Method of Treating Compound Fracture, Abscess, Etc.\u201d, The Lancet 1867, describes Pasteur\u2019s research.","https://pmc.ncbi.nlm.nih.gov/articles/PMC2895836"],
+  ["Arizona State University, Embryo Project Encyclopedia, \u201cRobert Koch (1843\u20131910)\u201d: anthrax work at Wollstein, 1876; the four steps in order; TB 1882.","https://embryo.asu.edu/pages/robert-koch-1843-1910"],
+  ["Memorial University of Newfoundland (S. Carr), \u201cRobert Koch\u201d: he cultured the anthrax bacterium outside the animal and showed the culture caused the disease in experimental animals; 1876.","https://www.mun.ca/biology/scarr/4270_Koch.html"],
+  ["Pearce JMS. \u201cKoch\u2019s postulates revisited.\u201d Hektoen International, 2022: sheep to mice in the anthrax work; Koch\u2019s 1890 wording; healthy carriers of cholera and typhoid; viruses and Rivers 1937; pathogens restricted to humans.","https://hekint.org/2022/09/22/kochs-postulates-revisited/"],
+  ["CDC, \u201cHistorical Perspectives Centennial: Koch\u2019s Discovery of the Tubercle Bacillus.\u201d MMWR 1982;31(10):121: announced 24 March 1882; the steps first set out in the 1884 paper.","https://www.cdc.gov/mmwr/preview/mmwrhtml/00000222.htm"],
+  ["Fredricks D, Ramakrishnan L. PLoS Pathogens 2006;2(4):e36, Box 1 and text: wording of the steps; pathogens that cannot grow on cell-free media, including all viruses; people who carry a microbe without disease.","https://pmc.ncbi.nlm.nih.gov/articles/PMC1447671"],
+  ["Antiviral Research 2016;137:1\u20135, Table 1 (doi:10.1016/j.antiviral.2016.11.002): the four steps; Koch dropped the universal requirement of the first after asymptomatic carriers of cholera were found.","https://pmc.ncbi.nlm.nih.gov/articles/PMC5182102/table/tbl1"],
+  ["Falkow S. \u201cMolecular Koch\u2019s Postulates Applied to Microbial Pathogenicity.\u201d Rev Infect Dis 1988;10(Suppl 2):S274\u2013S276 (DE line; wording checked against a secondary summary).","https://doi.org/10.1093/cid/10.supplement_2.s274"],
+  ["Snowden F. Yale Open Courses, HIST 234 Lecture 14, \u201cThe Germ Theory of Disease\u201d: the ideas germ theory replaced (humoral medicine, miasma, spontaneous generation) and what followed (antisepsis, asepsis, vaccines, pasteurization, public health).","https://oyc.yale.edu/node/1327"]
+];
+function teacherBar(){
+  var tb=$("#tbar"),h='<span>Teacher view &middot; Level</span><div class="seg" role="group" aria-label="Level">';
+  [["general","General"],["advanced","Advanced"],["de","DE Bio"]].forEach(function(l){h+='<button type="button" data-level="'+l[0]+'" aria-pressed="'+(LEVEL===l[0])+'">'+l[1]+'</button>';});
+  h+='</div><span>Jump to part</span><div class="seg" role="group" aria-label="Part">';
+  var seen={};STEPS.forEach(function(s,i){if(!seen[s.scr]&&s.scr<8){seen[s.scr]=1;h+='<button type="button" data-jump="'+i+'" aria-pressed="'+(S&&S.scr===s.scr)+'">'+s.scr+'</button>';}});
+  h+='</div>';tb.innerHTML=h;tb.classList.remove("hidden");
+}
+function teacherKey(){
+  var t=$("#teacher"),h='<div class="tpanel"><h2>For teachers: key, levels and sources</h2>';
+  h+='<p>Links: <code>?level=general</code>, <code>?level=advanced</code> (the default) or <code>?level=de</code>. Students see no level switch; it shows only with <code>?teacher=1</code>. <code>?part=5</code> opens at Koch\u2019s four steps. About 15 minutes at Advanced, 10 at General. Progress is kept on the device only; nothing is sent anywhere.</p>';
+  h+='<h3>Levels</h3><div class="tw"><table><tr><th>Level</th><th>Parts</th><th>What changes</th></tr>'+
+    '<tr><td>General</td><td>1, 2, 3, 5, 7</td><td>Shorter sentences, two-choice checks, three of Koch\u2019s steps already placed</td></tr>'+
+    '<tr><td>Advanced</td><td>1 to 7</td><td>Adds Semmelweis and Lister (part 4) and the three cases where the steps bend (part 6)</td></tr>'+
+    '<tr><td>DE Bio</td><td>1 to 7</td><td>Advanced, plus a note after each step: spontaneous generation, sterilization, variables, antiseptic, Koch\u2019s postulates, tuberculosis 1882 and 1884, pure culture, obligate intracellular parasite, cell culture, asymptomatic carrier, molecular Koch\u2019s postulates</td></tr></table></div>';
+  h+='<h3>Key for this level ('+(G()?"General":(DE()?"DE Bio":"Advanced"))+')</h3><div class="tw"><table><tr><th>Part</th><th>What the student does</th><th>Answer</th><th>Source for the check</th></tr>';
+  STEPS.forEach(function(s){
+    if(s.kind==="end")return;
+    var what=plain(txt2(s)),ans=s.akey||(s.kind==="pick"||s.kind==="predrun"||s.kind==="predact"?"A prediction; either choice moves on. The run shows the result.":(s.kind==="run"?"Runs the days":"Hands-on move")),src=s.src||"";
+    h+='<tr><td>'+s.scr+'</td><td>'+what+'</td><td>'+ans+'</td><td>'+src+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<h3>Koch\u2019s four steps as printed</h3><ol>'+["A","B","C","D"].map(function(k){return "<li>"+kc(k)+"</li>";}).join("")+'</ol>';
+  h+='<h3>The six sort cards</h3><div class="tw"><table><tr><th>Card</th><th>Goes in</th><th>Source</th></tr>'+SORT.map(function(c){return "<tr><td>"+c.t+"</td><td>"+(c.k==="ev"?"Evidence for germ theory":"Idea it replaced")+"</td><td>"+c.src+"</td></tr>";}).join("")+'</table></div>';
+  h+='<h3>Notes on the history</h3><ul><li>The four-step list is the textbook form. Koch\u2019s anthrax paper is from 1876; he wrote the steps out for tuberculosis in 1884 and restated them in 1890. Part 5 runs the logic of the steps on anthrax; it is a model of the reasoning, not a copy of his notebook.</li><li>The day counts in the flask runs are a simulation. No claim is made about how many days Pasteur\u2019s own flasks were watched.</li><li>The tipped flask is drawn as a schematic: a little broth runs to the bend and back.</li><li>Words for the test: germ theory, evidence, control, pure culture, pathogen. \u201cSpontaneous generation\u201d appears at Advanced and DE.</li></ul>';
+  h+='<h3>Sources, checked 24 December 2026</h3><ol>'+SOURCES.map(function(s){return '<li>'+s[0]+' <a href="'+s[1]+'">'+s[1]+'</a></li>';}).join("")+'</ol>';
+  h+='<p>The checks were written fresh from these sources for this tool. They are not items from any test or item bank.</p></div>';
+  t.innerHTML=h;t.classList.remove("hidden");
+}
+function txt2(s){try{return typeof s.text==="function"?s.text(freshL()):s.text;}catch(e){return s.h;}}
+$("#tbar").addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;if(!t)return;
+  if(t.hasAttribute("data-level")){setLevel(t.getAttribute("data-level"));go(cur.step,true);teacherBar();teacherKey();}
+  else if(t.hasAttribute("data-jump")){go(+t.getAttribute("data-jump"),true);teacherBar();}
+});
+
+window.addEventListener("resize",function(){if(S&&!busy&&!drag)drawStage();});
+
+/* ---------- start ---------- */
+setLevel(LEVEL);
+m=/[?&]part=([1-8])\b/.exec(qs);
+if(m){var want=+m[1],idx=-1;STEPS.forEach(function(s,i){if(idx<0&&s.scr===want)idx=i;});if(idx>=0){cur.step=idx;cur.max=Math.max(cur.max,idx);if(cur.p.first==null)cur.p.first="tip";}}
+m=/[?&]step=(\d+)\b/.exec(qs);
+if(m){var si=clamp((+m[1])-1,0,STEPS.length-1);cur.step=si;cur.max=Math.max(cur.max,si);if(cur.p.first==null)cur.p.first="tip";}
+go(cur.step,true);
+if(TEACHER){teacherBar();teacherKey();}
+if(FAST||/[?&]test=1\b/.test(qs)){window.__pog={get S(){return S;},get L(){return L;},get cur(){return cur;},get n(){return STEPS.length;},get busy(){return busy;},sort:SORT,want:function(){return S.act?actWant():null;}};}
+})();
+</script>
+</body>
+</html>
