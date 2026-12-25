@@ -147,6 +147,78 @@ dialog .more a>span:last-child{grid-column:1/-1;color:var(--muted)}
 #dlgWatch .then{margin:14px 0 0;color:var(--ink)}
 #dlgWatch .lead{margin:0;color:var(--muted);font-size:14px}
 @media (max-width:620px){ .watchbtn .long{display:none} }
+/* ---- Unit 9 layer: the Microbe Case File's microbes (tree-of-life.html?layer=microbes, 2026-12-24) ----
+   Every rule below needs body.mic or sits on .mic-* elements, and only that link creates either one. */
+body.mic main{--micW:0px;--micH:0px}
+body.mic #stage{left:var(--micW);bottom:var(--micH)}
+body.mic .legend{left:calc(var(--micW) + 14px)}
+body.mic .zoom{left:calc(var(--micW) + 14px);bottom:calc(var(--micH) + 14px)}
+body.mic .hud{left:calc(50% + var(--micW) / 2);bottom:calc(var(--micH) + 14px);max-width:calc(100% - var(--micW) - 330px)}
+body.mic #mini{bottom:calc(var(--micH) + 14px)}
+body.mic .toast{left:calc(50% + var(--micW) / 2);bottom:calc(var(--micH) + 64px)}
+body.mic aside{bottom:var(--micH)}
+body.mic:not(.mic-off) .legend,body.mic:not(.mic-off) #mini{display:none}
+.mic-dock{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--panel);color:var(--ink);border-top:1px solid var(--line2);font-size:17px;line-height:1.4;padding:10px 14px 12px;display:grid;gap:10px;align-content:start;max-height:70%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mic-dock button{font-size:15px;min-height:40px;padding:8px 14px;-webkit-tap-highlight-color:transparent}
+.mic-head{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.mic-head h2{font-family:var(--fd);font-weight:500;font-size:22px;line-height:1.15;margin:0;text-wrap:balance}
+.mic-head div{display:flex;gap:6px;flex:none}
+.mic-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mic-tabs button{border-radius:10px;padding:8px 6px}
+.mic-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mic-sec{display:grid;gap:10px}
+.mic-sec[hidden]{display:none}
+.mic-lab{font-size:15px;color:var(--muted);font-weight:600;margin:0}
+.mic-count{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mic-count div{background:var(--chip);border-radius:10px;padding:7px 8px;font-size:15px;display:flex;gap:6px;align-items:center;min-width:0}
+.mic-count b{font-size:17px;font-variant-numeric:tabular-nums}
+.mic-count .sw{width:10px;height:10px;border-radius:50%;flex:none}
+.mic-step{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.mic-step span{text-align:center;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mic-detail{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:var(--bg)}
+.mic-top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.mic-dock .mic-say{flex:none;padding:6px 12px}
+.mic-detail h3{font-family:var(--fd);font-weight:500;font-size:22px;margin:0;line-height:1.15}
+.mic-detail p{margin:0;font-size:17px}
+.mic-detail p.sm{font-size:15px;color:var(--muted)}
+.mic-row{display:flex;gap:8px;flex-wrap:wrap}
+.mic-shelf{display:flex;flex-wrap:wrap;gap:6px;padding:8px 8px 10px;border:1px solid var(--line2);border-bottom:6px solid var(--line2);border-radius:10px 10px 4px 4px;background:var(--bg)}
+.mic-dock .mic-shelf button{border-radius:999px;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;min-height:36px}
+.mic-shelf button svg{flex:none}
+.mic-shelf button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mic-shelf button.seen{border-style:dashed}
+.mic-q{font-family:var(--fd);font-size:20px;line-height:1.3;margin:0;text-wrap:pretty}
+.mic-ans{margin:0;font-size:17px;border-left:4px solid var(--accent);padding:2px 0 2px 12px}
+.mic-ans[hidden]{display:none}
+.mic-foot{font-size:15px;color:var(--muted);line-height:1.35;margin:0}
+.mic-foot a{color:inherit}
+.mic-ring{box-shadow:0 0 0 3px var(--accent)}
+@media (prefers-reduced-motion:no-preference){ .mic-ring{animation:micRing 1.8s ease-in-out infinite} }
+@keyframes micRing{ 0%,100%{box-shadow:0 0 0 2px var(--accent)} 50%{box-shadow:0 0 0 5px var(--accent)} }
+body.mic.mic-off .mic-dock>:not(.mic-head){display:none}
+#micKeyDlg{max-width:860px;font-size:15px}
+#micKeyDlg .scroll{max-height:66vh;overflow:auto;display:grid;gap:10px}
+#micKeyDlg table{border-collapse:collapse;width:100%;font-size:15px}
+#micKeyDlg th,#micKeyDlg td{border:1px solid var(--line2);padding:5px 7px;text-align:left;vertical-align:top}
+#micKeyDlg h3{font-size:17px;margin:6px 0 0}
+#micKeyDlg p,#micKeyDlg li{font-size:15px;margin:0}
+#micKeyDlg ol{margin:0;padding-left:22px;display:grid;gap:4px}
+#micKeyDlg a{color:var(--accent)}
+@media (min-width:1000px) and (orientation:landscape){
+  body.mic main{--micW:372px}
+  .mic-dock{right:auto;top:0;width:372px;max-height:none;border-top:0;border-right:1px solid var(--line2);padding:14px 16px}
+}
+@media (max-width:760px){
+  body.mic aside{bottom:0}
+  body.mic .hud{max-width:calc(100% - 80px)}
+  .mic-dock{padding:8px 10px 10px;gap:8px}
+  .mic-head h2{font-size:19px}
+  .mic-dock{max-height:74%}
+  .mic-dock .mic-say{padding:6px 10px;min-width:44px}
+  .mic-say span{display:none}
+  .mic-shelf{gap:5px}
+  .mic-shelf button svg{display:none}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Science One-Pagers">
@@ -1508,6 +1580,56 @@ document.documentElement.setAttribute('data-mode',ST.theme);
 
 const S=2600, R=1000, CX=S/2, CY=S/2, TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// ---- Unit 9 layer: the Microbe Case File's microbes (2026-12-24) --------------------------------
+// Opens only from tree-of-life.html?layer=microbes. Without that setting MIC is null and none of the
+// layer's code runs, so the tree, its branch ids and every ?go= link stay exactly as they were.
+// Three tips exist only inside the layer. Each is added at the end of its parent's list, so no
+// existing branch id shifts and saved notes and flags still point at the same branches.
+// Placement checked 12/24/2026 against NCBI Taxonomy lineages (and LPSN for C. difficile); see the key at ?teacher=1.
+const MIC=(function(){
+  let P; try{ P=new URLSearchParams(location.search); }catch(e){ return null; }
+  if(P.get('layer')!=='microbes') return null;
+  const lv=P.get('level'), level=(lv==='general'||lv==='de')?lv:'advanced';
+  const ADD=[
+   ['Bacillota',{n:"Clostridioides difficile", c:"C. diff", a:0, g:"bac", w:1, d:"A spore-forming gut bacterium that can take over after antibiotics thin out its neighbours. It was named Clostridium difficile until 2016."}],
+   ['Alphaproteobacteria',{n:"Ehrlichia", c:"a tick-borne bacterium", a:0, g:"bac", w:1, d:"Bacteria that grow only inside an animal's cells. In the United States the lone star tick carries the one that most often makes people sick."}],
+   ['Alphaproteobacteria',{n:"Wolbachia", c:"lives inside insect cells", a:0, g:"bac", w:1, d:"A common bacterium of insects that lives inside their cells and cannot make people sick. Mosquitoes carrying it are released for mosquito control."}]
+  ];
+  const find=(n,name)=>{ if(n.n===name) return n; for(const c of (n.k||[])){ const r=find(c,name); if(r) return r; } return null; };
+  ADD.forEach(([p,t])=>{ const par=find(TREE,p); if(par&&par.k&&par.k.length&&!par.k.some(c=>c.n===t.n)) par.k.push(t); });
+  // n = the name on the claim list (Canvas Original #99); tip = the tip of this tree it sits on; job = the claim list's own words;
+  // tax = NCBI Taxonomy id; lin = phylum, class, order, family as NCBI lists them (read 12/24/2026).
+  const CELLS=[
+   {n:"Streptococcus pyogenes", tip:"Streptococcus", job:"Strep throat", tax:1314, lin:["Bacillota","Bacilli","Lactobacillales","Streptococcaceae"]},
+   {n:"Borrelia burgdorferi", tip:"Spirochaetota", job:"Lyme disease", tax:139, lin:["Spirochaetota","Spirochaetia","Spirochaetales","Borreliaceae"], note:"NCBI files this species as Borreliella burgdorferi; the phylum is the same under either name."},
+   {n:"Staphylococcus aureus", tip:"Staphylococcus aureus (MRSA)", job:"Staph, and the resistant kind called MRSA", tax:1280, lin:["Bacillota","Bacilli","Caryophanales","Staphylococcaceae"]},
+   {n:"Clostridioides difficile", tip:"Clostridioides difficile", job:"A gut infection after antibiotics", tax:1496, lin:["Bacillota","Clostridia","Peptostreptococcales","Peptostreptococcaceae"], added:true, note:"Its own tip: since 2016 it is not in the genus Clostridium (a different family and order), so the Clostridium tip would be the wrong place."},
+   {n:"Vibrio cholerae", tip:"Vibrio", job:"Cholera", tax:666, lin:["Pseudomonadota","Gammaproteobacteria","Vibrionales","Vibrionaceae"]},
+   {n:"Salmonella", tip:"Salmonella", job:"Food poisoning", tax:590, lin:["Pseudomonadota","Gammaproteobacteria","Enterobacterales","Enterobacteriaceae"]},
+   {n:"Helicobacter pylori", tip:"Campylobacterota", job:"Stomach ulcers", tax:210, lin:["Campylobacterota","Epsilonproteobacteria","Campylobacterales","Helicobacteraceae"], note:"This tree draws Campylobacterota inside Pseudomonadota, the older arrangement; NCBI lists it as a phylum of its own."},
+   {n:"Ehrlichia", tip:"Ehrlichia", job:"Carried by the lone star tick", tax:943, lin:["Pseudomonadota","Alphaproteobacteria","Rickettsiales","Anaplasmataceae"], added:true, note:"Its own tip beside Rickettsia: same order, different family."},
+   {n:"Escherichia coli", tip:"Escherichia coli", job:"Gut helper, UTI cause, insulin maker", tax:562, lin:["Pseudomonadota","Gammaproteobacteria","Enterobacterales","Enterobacteriaceae"]},
+   {n:"Rhizobium", tip:"Rhizobium", job:"Nitrogen in bean and clover roots", tax:379, lin:["Pseudomonadota","Alphaproteobacteria","Hyphomicrobiales","Rhizobiaceae"]},
+   {n:"Lactobacillus", tip:"Lactobacillus", job:"Yogurt and the gut", tax:1578, lin:["Bacillota","Bacilli","Lactobacillales","Lactobacillaceae"]},
+   {n:"Prochlorococcus", tip:"Prochlorococcus", job:"Oxygen from the ocean", tax:1218, lin:["Cyanobacteriota","Cyanophyceae","Synechococcales","Prochlorococcaceae"]},
+   {n:"Streptomyces", tip:"Streptomyces", job:"Antibiotics from soil", tax:1883, lin:["Actinomycetota","Actinomycetes","Kitasatosporales","Streptomycetaceae"]},
+   {n:"Thermus aquaticus", tip:"Thermus aquaticus", job:"The PCR enzyme", tax:271, lin:["Deinococcota","Deinococci","Thermales","Thermaceae"]},
+   {n:"Bacteroides", tip:"Bacteroidota", job:"Digestion in the gut", tax:816, lin:["Bacteroidota","Bacteroidia","Bacteroidales","Bacteroidaceae"]},
+   {n:"Wolbachia", tip:"Wolbachia", job:"Mosquito control", tax:953, lin:["Pseudomonadota","Alphaproteobacteria","Rickettsiales","Anaplasmataceae"], added:true, note:"Its own tip beside Rickettsia and Ehrlichia: same order."},
+   {n:"Nitrosomonas", tip:"Betaproteobacteria", job:"The nitrogen cycle", tax:914, lin:["Pseudomonadota","Betaproteobacteria","Nitrosomonadales","Nitrosomonadaceae"]},
+   {n:"Bacillus thuringiensis", tip:"Bacillus", job:"Protects crops from insects", tax:1428, lin:["Bacillota","Bacilli","Caryophanales","Bacillaceae"]},
+   {n:"Methanobrevibacter", tip:"Methanogens", job:"A methanogen: cow stomachs and methane", tax:2172, lin:["Methanobacteriota","Methanobacteria","Methanobacteriales","Methanobacteriaceae"], note:"The claim list says \u201ca methanogen\u201d. Methanobrevibacter is the genus placed here: its clades made up most of the rumen methanogens of sheep and cattle in Seedorf and others 2015."},
+   {n:"Mycobacterium tuberculosis", tip:"Mycobacterium", job:"Tuberculosis. The model project", tax:1773, lin:["Actinomycetota","Actinomycetes","Mycobacteriales","Mycobacteriaceae"], model:true}
+  ];
+  // s = the short name on the shelf; n = the full name on the claim list
+  const VIRUSES=[
+   {n:"influenza virus", s:"influenza", job:"Flu"}, {n:"SARS-CoV-2", s:"SARS-CoV-2", job:"COVID-19"}, {n:"rhinovirus", s:"rhinovirus", job:"The common cold"}, {n:"norovirus", s:"norovirus", job:"Stomach bug"},
+   {n:"measles virus", s:"measles", job:"Measles"}, {n:"human papillomavirus", s:"HPV", job:"Called HPV for short"}, {n:"hepatitis B virus", s:"hepatitis B", job:"Hepatitis B"}, {n:"rabies virus", s:"rabies", job:"Rabies. Pasteur made a vaccine for it"},
+   {n:"tobacco mosaic virus", s:"tobacco mosaic", job:"The first virus found"}, {n:"T4 phage", s:"T4 phage", job:"Infects E. coli"}, {n:"varicella-zoster virus", s:"varicella-zoster", job:"Chickenpox and shingles"},
+   {n:"West Nile virus", s:"West Nile", job:"Carried by Virginia mosquitoes"}, {n:"Powassan virus", s:"Powassan", job:"Carried by Virginia ticks"}
+  ];
+  return {level, teacher:P.get('teacher')==='1', show:true, CELLS, VIRUSES, byNode:new Map(), ids:new Set(), order:[], i:-1, sel:null, vsel:null, tab:'on', seen:{}, counts:{Bacteria:0,Archaea:0,Eukarya:0}, dock:null, missing:[]};
+})();
 const LAY=TOL.layout(TREE,TIME_SCALE,{slotWeight:SLOT_WEIGHT});
 const sc=a=>TOL.scaleAge(a,TIME_SCALE);
 const byId={}, list=[];
@@ -1562,7 +1684,7 @@ function flyCam(x,y,k,dur){
   fly={x0:cam.x,y0:cam.y,k0:cam.k,x1:x,y1:y,k1:k,t0:0,dur:dur||clamp(420+dz*230+dp*0.25,420,1500)};
   requestDraw();
 }
-function panelPad(){ if(!panel.classList.contains('open')) return {x:0,y:0}; return innerWidth>760 ? {x:Math.min(380,W*0.5)/2,y:0} : {x:0,y:H*0.62/2}; }
+function panelPad(){ if(!panel.classList.contains('open')) return {x:0,y:0}; return innerWidth>760 ? {x:Math.min(380,W*0.5)/2,y:0} : {x:0,y:(MIC?Math.max(0,(H+micDockH())*0.62-micDockH()):H*0.62)/2}; }
 function fit(now){ if(now){ stopAnim(); cam.x=CX; cam.y=CY; cam.k=kFit; requestDraw(); } else flyCam(CX,CY,kFit); }
 function flyTo(n){
   let k, x, y;
@@ -1621,6 +1743,7 @@ let KRUNS=null;
 function kingdomRuns(){ if(KRUNS) return KRUNS; const leaves=list.filter(n=>n._leaf).sort((a,b)=>a._t0-b._t0); const runs=[];
   leaves.forEach(n=>{ const half=n._da/2; const r=runs[runs.length-1]; if(r&&r.k===n._k) r.b1=n._t0+half; else runs.push({k:n._k,b0:n._t0-half,b1:n._t0+half}); }); return KRUNS=runs; }
 function litSet(){ if(TK.on&&TK.phase==='shown'){ const top=mrca(TK.m1,TK.m2), ids=new Set(); for(const s of TK.set){ let x=s; while(x){ ids.add(x._id); if(x===top) break; x=x._p; } } return ids; }
+  if(MIC&&MIC.show&&!TK.on) return MIC.ids;
   const n=TK.on?null:(ST.hover||ST.sel); if(!n) return null; const ids=new Set(); let x=n; while(x){ ids.add(x._id); x=x._p; } (function sub(m){ ids.add(m._id); (m.k||[]).forEach(sub); })(n); return ids; }
 function arcText(str, ox, oy, rad, mid, fs, color, weight){
   ctx.font=`${weight||700} ${fs}px ${FB}`; ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -1700,6 +1823,7 @@ function draw(dt){
       const pr=p._r*Rk; if(pr>1&&Math.abs(c._t+da-p._t)>1e-4){ ctx.beginPath(); ctx.arc(ox,oy,pr,Math.min(c._t+da,p._t),Math.max(c._t+da,p._t)); ctx.stroke(); } c=p; } ctx.globalAlpha=1; }
   if(TK.on){ if(TK.phase==='shown'&&TK.m1!==TK.m2){ const near=TK.m1.a<TK.m2.a, mc=near?TK.m1:TK.m2; thread(TK.f,mc); thread(near?TK.a:TK.b,mc); } }
   else if(ST.sel) thread(ST.sel,null);
+  else if(MIC&&MIC.show&&MIC.sel) thread(MIC.sel,null);
   // ---- nodes, pictures, and the labels that fit ----
   const cand=[]; const M=160; const koff=ST.kingdoms?32:0;
   const zs=1+0.2*clamp(z,0,5);
@@ -1724,7 +1848,9 @@ function draw(dt){
       if(n.x){ ctx.beginPath(); ctx.arc(x,y,rad+1,0,TAU); ctx.fillStyle=T.bg; ctx.fill(); ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.stroke(); const rr=rad+3.5; ctx.beginPath(); ctx.moveTo(x+sa*rr,y-ca*rr); ctx.lineTo(x-sa*rr,y+ca*rr); ctx.stroke(); }
       else { ctx.beginPath(); ctx.arc(x,y,rad,0,TAU); ctx.fillStyle=col; ctx.fill(); if(n.e){ ctx.beginPath(); ctx.arc(x,y,rad+4.5,0,TAU); ctx.setLineDash([3,3]); ctx.strokeStyle=col; ctx.lineWidth=1.3; ctx.stroke(); ctx.setLineDash([]); } }
       const inT=TK.on&&TK.set.has(n); const need=inT?99:(n.w>=2?-9:0.95);
-      if(z>=need){ const fs=n.x?clamp((n.w>=3?11.5:10.5)+0.8*z,10,15.5):clamp((n.w>=3?12:(n.w===2?11:10.5))+0.85*z,10,16.5), wt=n.w>=2?600:400;
+      const mc=MIC&&MIC.show&&!TK.on?MIC.byNode.get(n):null;
+      if(mc) micTip(n,mc,x,y,rad,ca,sa,off,rot,flip,z,cand);
+      else if(z>=need){ const fs=n.x?clamp((n.w>=3?11.5:10.5)+0.8*z,10,15.5):clamp((n.w>=3?12:(n.w===2?11:10.5))+0.85*z,10,16.5), wt=n.w>=2?600:400;
         const tw=textW(n._label,wt,fs); const two=slot>=46&&n.c, three=slot>=118&&n.d;
         cand.push({n,x:x+ca*off,y:y+sa*off,rot,flip,x0:flip?-tw:0,x1:flip?0:tw,fs,wt,text:n._label,col,halo:!!n.x,al,two,three,
           pr:n.w*10+(n._lv?4:0)+(n===ST.sel?100:0)+(n===ST.hover?50:0)+(n.e?1:0)-(n.x?0.5:0)+(inT?300:0)}); }
@@ -1851,7 +1977,7 @@ function endPointer(e){
   if(gg.multi){ if(gg.twoMove<14&&now-gg.twoT0<380){ zoomAbout(1/2.1,p.x,p.y,true); } return; }      // two-finger tap steps back out
   if(gg.moved){ const t=gg.trail; if(t.length>1&&now-t[t.length-1][0]<60){ const a=t[0], b=t[t.length-1], dt=b[0]-a[0]; if(dt>12){ let vx=(b[1]-a[1])/dt, vy=(b[2]-a[2])/dt; const sp=Math.hypot(vx,vy), cap=3.2; if(sp>cap){ vx*=cap/sp; vy*=cap/sp; } if(sp>0.12){ vel={x:vx,y:vy}; requestDraw(); } } } return; }
   const coarse=gg.type!=='mouse'; const h=hitTest(p.x,p.y,coarse);
-  if(h){ lastTap=null; if(TK.on){ if(!h._ev) taskTap(h); return; } if(h._ev){ selectEvent(h._ev); return; } select(h,true); return; }
+  if(h){ lastTap=null; if(TK.on){ if(!h._ev) taskTap(h); return; } if(h._ev){ selectEvent(h._ev); return; } if(MIC&&MIC.show&&MIC.byNode.has(h)){ micPick(MIC.byNode.get(h)); return; } select(h,true); return; }
   if(lastTap&&now-lastTap.t<330&&Math.hypot(p.x-lastTap.x,p.y-lastTap.y)<34){ lastTap=null; zoomAbout(2.2,p.x,p.y,true); } else lastTap={t:now,x:p.x,y:p.y};
 }
 stage.addEventListener('pointerup',endPointer); stage.addEventListener('pointercancel',endPointer);
@@ -2019,7 +2145,7 @@ function buildLegend(){
   $('#legend').querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>select(byId[el.dataset.go],true));
   $('#legend').querySelectorAll('[data-watch]').forEach(el=>el.onclick=e=>{ e.preventDefault(); openWatch(); });
 }
-function render(){ setTheme(); buildLegend(); requestDraw(); }
+function render(){ setTheme(); buildLegend(); if(MIC) micCount(); requestDraw(); }
 
 // ---- search ---------------------------------------------------------------------------------
 const q=$('#q'), res=$('#results'); let hi=-1;
@@ -2068,9 +2194,133 @@ $('#copyNotes').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#
 $('#loadNotes').onclick=()=>{ try{ const o=JSON.parse($('#notesText').value); ST.notes=o.notes||{}; ST.flags=o.flags||{}; save(); drawFlags(); if(ST.sel) select(ST.sel,false); toast('Loaded'); $('#dlgNotes').close(); }catch(e){ toast('That is not a notes backup'); } };
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
 
+// ---- Unit 9 layer: dock, shelf and question (runs only when MIC is set; see the note above LAY) ----
+function micWide(){ return matchMedia('(min-width:1000px) and (orientation:landscape)').matches; }
+function micDockH(){ return MIC&&MIC.dock&&!micWide()?MIC.dock.offsetHeight:0; }
+// the domain is read off the tree itself: walk from the tip back to LUCA
+function micDomain(n){ const names=[]; let x=n; while(x){ names.push(x.n); x=x._p; } return names.includes('Eukarya')?'Eukarya':(names.includes('Archaea')?'Archaea':'Bacteria'); }
+function micTip(n,mc,x,y,rad,ca,sa,off,rot,flip,z,cand){
+  const sel=n===MIC.sel; ctx.globalAlpha=1; ctx.strokeStyle=T.fg; ctx.lineWidth=sel?2.6:1.6;
+  ctx.beginPath(); ctx.arc(x,y,rad+4.5,0,TAU); ctx.stroke();
+  if(sel){ ctx.beginPath(); ctx.arc(x,y,rad+9.5,0,TAU); ctx.stroke(); }
+  const fs=clamp(13+0.85*z,13,17), wt='italic 700', tw=textW(mc.n,wt,fs), o=off+7;
+  cand.push({n,x:x+ca*o,y:y+sa*o,rot,flip,x0:flip?-tw:0,x1:flip?0:tw,fs,wt,text:mc.n,col:T.fg,halo:true,al:1,two:false,three:false,pr:400+(sel?200:0)+(n._lv?4:0)});
+}
+function micSay(t){ try{ const s=window.speechSynthesis; if(!s||!window.SpeechSynthesisUtterance){ toast('Read aloud is not available in this browser'); return; } s.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=0.95; s.speak(u); }catch(e){} }
+function micSave(){ try{ localStorage.setItem('tol.microbes.seen',JSON.stringify(MIC.seen)); }catch(e){} }
+function micSetH(){ const m=$('main'); m.style.setProperty('--micH',micDockH()+'px'); }
+// frame the lit tips and the centre, leaving room for the names that run outward from each tip
+function micFrame(now){
+  const tips=MIC.order.map(c=>c.node); if(!tips.length||!W) return; let k=kFit, x0,x1,y0,y1;
+  const pL=74, pR=16, pT=14, pB=62, aw=Math.max(120,W-pL-pR), ah=Math.max(120,H-pT-pB);   // the zoom buttons sit on the left, the time read-out along the bottom
+  for(let pass=0;pass<4;pass++){ const o=185/k; x0=x1=CX; y0=y1=CY;
+    tips.forEach(n=>{ const ca=Math.cos(n._t), sa=Math.sin(n._t); for(const d of [0,o]){ const px=n._x+ca*d, py=n._y+sa*d; x0=Math.min(x0,px); x1=Math.max(x1,px); y0=Math.min(y0,py); y1=Math.max(y1,py); } });
+    k=clamp(Math.min(aw/(x1-x0),ah/(y1-y0)),kMin,1.2); }
+  const cx=(x0+x1)/2-(pL-pR)/2/k, cy=(y0+y1)/2+(pB-pT)/2/k;
+  MIC.k0=k; if(now){ stopAnim(); cam.x=cx; cam.y=cy; cam.k=k; clampCam(); requestDraw(); } else flyCam(cx,cy,k);
+}
+function micFly(n){
+  const ca=Math.cos(n._t), sa=Math.sin(n._t), need=Math.min(kMax,22/Math.max(2,R*n._da)), sx=SX(n._x), sy=SY(n._y), ex=sx+ca*160, ey=sy+sa*160;
+  const inView=sx>78&&sx<W*0.94&&sy>H*0.06&&sy<H-66&&ex>4&&ex<W-4&&ey>4&&ey<H-4;
+  if(cam.k>=need*0.72&&cam.k<=need*2.6&&inView){ requestDraw(); return; }
+  // otherwise bring the tip in: far enough from the middle to show its lineage, near enough that its name fits
+  const k=Math.max(need,MIC.k0||kFit), d=Math.max(0,Math.min(W,H)/2-190)/k; flyCam(n._x-ca*d, n._y-sa*d, k);
+}
+function micCount(){ if(!MIC||!MIC.dock) return; const c=MIC.counts, col=k=>T.col(ST.kingdoms?({bac:'eub',arc:'arb',pro:'pro'})[k]:k);
+  $('#micCount').innerHTML=[['Bacteria','bac'],['Archaea','arc'],['Eukarya','pro']].map(([d,g])=>`<div><span class="sw" style="background:${col(g)}"></span><b>${c[d]}</b> ${d}</div>`).join(''); }
+function micTab(t){ MIC.tab=t; MIC.dock.querySelectorAll('.mic-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false'));
+  MIC.dock.querySelectorAll('.mic-sec').forEach(s=>{ s.hidden=s.dataset.sec!==t; }); micSetH(); micGuide(); }
+function micGuide(){ if(!MIC.dock) return; MIC.dock.querySelectorAll('.mic-ring').forEach(e=>e.classList.remove('mic-ring'));
+  const tipsLeft=MIC.order.some(c=>!MIC.seen['c:'+c.n]), v=MIC.VIRUSES.find(v=>!MIC.seen['v:'+v.n]); let want, el;
+  if(tipsLeft){ want='on'; el=$('#micNext'); } else if(v){ want='off'; el=MIC.dock.querySelector(`.mic-shelf button[data-v="${MIC.VIRUSES.indexOf(v)}"]`); } else if(!MIC.seen.q){ want='q'; el=$('#micShow')||MIC.dock.querySelector('.mic-choice'); }
+  if(!want) return; if(MIC.tab!==want) el=MIC.dock.querySelector(`.mic-tabs button[data-tab="${want}"]`); if(el) el.classList.add('mic-ring'); }
+function micCellHTML(c){ const L=MIC.level, n=c.node, same=n.n.indexOf(c.n)===0;
+  return `<div class="mic-top"><h3><i>${esc(c.n)}</i></h3><button class="mic-say" data-say aria-label="Read aloud" title="Read aloud">\ud83d\udd0a<span> Read aloud</span></button></div><p>${esc(c.job)}. Domain: ${esc(c.dom)}.</p>`
+    +(same?'':`<p class="sm">Its tip on this tree: ${esc(n.n)}.</p>`)
+    +(L==='de'?`<p class="sm">Phylum ${esc(c.lin[0])}, class ${esc(c.lin[1])}.</p>`:'')
+    +`<div class="mic-row"><button data-card>Open its branch card</button></div>`; }
+function micCellSay(c){ return `${c.n}. ${c.job}. Domain: ${c.dom}.`+(MIC.level==='de'?` Phylum ${c.lin[0]}, class ${c.lin[1]}.`:''); }
+function micVirusLine(){ return MIC.level==='general'?'No cell. No ribosomes of its own. So no branch.':'No cell and no ribosomes of its own, so no branch.'; }
+function micVirusHTML(v){ return `<div class="mic-top"><h3>${esc(v.n)}</h3><button class="mic-say" data-say aria-label="Read aloud" title="Read aloud">\ud83d\udd0a<span> Read aloud</span></button></div><p>${esc(v.job)}. ${micVirusLine()}</p>`
+    +(MIC.level==='de'?`<p class="sm">An obligate intracellular parasite: it copies itself only inside a host cell.</p>`:''); }
+function micVirusSay(v){ return `${v.n}. ${v.job}. ${micVirusLine()}`+(MIC.level==='de'?' An obligate intracellular parasite: it copies itself only inside a host cell.':''); }
+function micPick(c,quiet){ MIC.sel=c.node; MIC.i=MIC.order.indexOf(c); MIC.seen['c:'+c.n]=1; micSave(); touched=true;
+  const d=$('#micDetail'); d.innerHTML=micCellHTML(c); d.querySelector('[data-say]').onclick=()=>micSay(micCellSay(c)); d.querySelector('[data-card]').onclick=()=>select(c.node,false);
+  $('#micPos').textContent=(MIC.i+1)+' of '+MIC.order.length; if(MIC.tab!=='on') micTab('on'); else { micSetH(); micGuide(); }
+  if(!quiet){ resize(); micFly(c.node); } requestDraw(); }
+function micStep(d){ const n=MIC.order.length; if(!n) return; const i=MIC.i<0?(d>0?0:n-1):(MIC.i+d+n)%n; micPick(MIC.order[i]); }
+function micVirus(i){ const v=MIC.VIRUSES[i]; MIC.vsel=v; MIC.seen['v:'+v.n]=1; micSave();
+  MIC.dock.querySelectorAll('.mic-shelf button').forEach((b,j)=>{ b.classList.toggle('on',j===i); b.classList.toggle('seen',!!MIC.seen['v:'+MIC.VIRUSES[j].n]); b.setAttribute('aria-pressed',j===i?'true':'false'); });
+  const d=$('#micVDetail'); d.innerHTML=micVirusHTML(v); d.querySelector('[data-say]').onclick=()=>micSay(micVirusSay(v)); micSetH(); micGuide(); }
+function micToggle(){ MIC.show=!MIC.show; document.body.classList.toggle('mic-off',!MIC.show); const b=$('#micHide'); b.textContent=MIC.show?'Hide layer':'Show layer'; b.setAttribute('aria-pressed',MIC.show?'false':'true'); micSetH(); resize(); requestDraw(); }
+function micKeyOpen(){
+  let dlg=$('#micKeyDlg'); if(!dlg){ dlg=document.createElement('dialog'); dlg.id='micKeyDlg'; document.body.appendChild(dlg); }
+  const base='tree-of-life.html?layer=microbes', tx=id=>`<a href="https://www.uniprot.org/taxonomy/${id}" target="_blank" rel="noopener">${id}</a>`;
+  const rows=MIC.CELLS.map((c,i)=>`<tr><td>${i+1}</td><td><i>${esc(c.n)}</i>${c.model?' (model project)':''}</td><td>${c.node?esc(c.node.n)+(c.added?' <b>(tip added for this layer)</b>':''):'<b>not found on the tree</b>'}</td><td>${c.node?esc(c.dom):''}</td><td>${c.lin.map(esc).join(' \u203a ')}</td><td>${tx(c.tax)}</td><td>${c.note?esc(c.note):''}</td></tr>`).join('');
+  const A='The viruses on the shelf. A virus has no ribosomes of its own, so it borrows a host cell\u2019s ribosomes, and the cell\u2019s energy and building blocks, to make its proteins.';
+  dlg.innerHTML=`<h2>Teacher key \u00b7 the Microbe Case File on the tree</h2><div class="scroll">
+  <p>Open at: <a href="${base}&level=general&teacher=1">General</a> \u00b7 <a href="${base}&level=advanced&teacher=1">Advanced</a> \u00b7 <a href="${base}&level=de&teacher=1">DE Bio</a> \u00b7 student link: <a href="${base}">${base}</a>. This view is ${({general:'General',advanced:'Advanced',de:'DE Bio'})[MIC.level]}. Students see no level switch.</p>
+  <p>Counts are read off the tree: Bacteria ${MIC.counts.Bacteria} (the 18 on the claim list plus the model project\u2019s <i>M. tuberculosis</i>), Archaea ${MIC.counts.Archaea}, Eukarya ${MIC.counts.Eukarya}. The shelf holds the ${MIC.VIRUSES.length} viruses.</p>
+  <h3>Where each cell is lit</h3>
+  <table><tr><th>#</th><th>Claim list</th><th>Lit tip</th><th>Domain</th><th>Phylum \u203a class \u203a order \u203a family (NCBI)</th><th>Taxon id</th><th>Note</th></tr>${rows}</table>
+  <h3>The question</h3>
+  <p><b>Advanced and DE:</b> \u201cEvery microbe that makes its own proteins is on a branch. Which ones are on the shelf, and what do they borrow?\u201d One answer: ${A} <i>src: sources 4 and 5.</i></p>
+  <p><b>General:</b> \u201cWhich microbes have no branch on the tree?\u201d The viruses. <i>src: source 4; written from the layer itself.</i></p>
+  <p><b>The shelf line</b> (\u201cno cell and no ribosomes of its own, so no branch\u201d): viruses are acellular and are left off the tree of life (source 4); they carry no ribosomes and depend on a host cell\u2019s (source 5); the tree of cells is built from ribosome genes every cell has (source 6). DE adds \u201cobligate intracellular parasite\u201d (source 4).</p>
+  <h3>Sources, each opened 12/24/2026</h3>
+  <ol>
+   <li>NCBI Taxonomy lineages for the twenty taxon ids in the table, read through UniProt\u2019s taxonomy records (the same ids): each id above links to its record.</li>
+   <li>LPSN, <i>Clostridioides difficile</i> (Hall and O\u2019Toole 1935) Lawson et al. 2016, correct name; <i>Clostridium difficile</i> is a synonym. <a href="https://lpsn.dsmz.de/species/clostridioides-difficile" target="_blank" rel="noopener">lpsn.dsmz.de/species/clostridioides-difficile</a></li>
+   <li>Seedorf H, Kittelmann S, Janssen PH. 2015. Few highly abundant operational taxonomic units dominate within rumen methanogenic archaeal species in New Zealand sheep and cattle. Appl Environ Microbiol 81:986\u2013995. <a href="https://doi.org/10.1128/AEM.03018-14" target="_blank" rel="noopener">doi:10.1128/AEM.03018-14</a></li>
+   <li>OpenStax Microbiology, 6.1 Viruses. <a href="https://openstax.org/books/microbiology/pages/6-1-viruses" target="_blank" rel="noopener">openstax.org/books/microbiology/pages/6-1-viruses</a></li>
+   <li>Stern-Ginossar N, Thompson SR, Mathews MB, Mohr I. 2019. Translational control in virus-infected cells. Cold Spring Harb Perspect Biol 11:a033001. <a href="https://doi.org/10.1101/cshperspect.a033001" target="_blank" rel="noopener">doi:10.1101/cshperspect.a033001</a></li>
+   <li>Hug LA and others. 2016. A new view of the tree of life. Nat Microbiol 1:16048. <a href="https://doi.org/10.1038/nmicrobiol.2016.48" target="_blank" rel="noopener">doi:10.1038/nmicrobiol.2016.48</a></li>
+   <li>CDC, Ehrlichiosis: causes and how it spreads; CDC, Mosquitoes with <i>Wolbachia</i> (the two added tips\u2019 branch cards). <a href="https://www.cdc.gov/ehrlichiosis/causes/" target="_blank" rel="noopener">cdc.gov/ehrlichiosis/causes</a> \u00b7 <a href="https://www.cdc.gov/mosquitoes/mosquito-control/mosquitoes-with-wolbachia.html" target="_blank" rel="noopener">cdc.gov/mosquitoes</a></li>
+  </ol>
+  <p>The one-line jobs are the claim list\u2019s own words (Canvas Original #99).</p></div>
+  <div class="tagrow" style="margin-top:10px"><span class="spacer"></span><button id="micKeyClose" autofocus>Close</button></div>`;
+  dlg.querySelector('#micKeyClose').onclick=()=>dlg.close(); if(!dlg.open) dlg.showModal();
+}
+function micStart(){
+  document.body.classList.add('mic');
+  MIC.CELLS.forEach(c=>{ const n=list.find(m=>m.n===c.tip&&m._leaf); if(!n){ MIC.missing.push(c.n); return; } c.node=n; c.dom=micDomain(n); MIC.byNode.set(n,c); MIC.counts[c.dom]++; let x=n; while(x){ MIC.ids.add(x._id); x=x._p; } });
+  MIC.order=MIC.CELLS.filter(c=>c.node).sort((a,b)=>a.node._t0-b.node._t0);
+  try{ MIC.seen=JSON.parse(localStorage.getItem('tol.microbes.seen')||'{}')||{}; }catch(e){ MIC.seen={}; }
+  const G=MIC.level==='general', DE=MIC.level==='de', hex='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l5.2 3v6L7 13 1.8 10V4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const dock=document.createElement('section'); dock.id='micDock'; dock.className='mic-dock'; dock.setAttribute('aria-label','The Microbe Case File on the tree of life');
+  const q=G?`<p class="mic-q">Which microbes have no branch on the tree?</p><div class="mic-row"><button class="mic-choice" data-ok="1">The viruses</button><button class="mic-choice" data-ok="0">The bacteria</button></div><p class="mic-ans" id="micAns" hidden></p>`
+    :`<p class="mic-q">Every microbe that makes its own proteins is on a branch. Which ones are on the shelf, and what do they borrow?</p><div class="mic-row"><button id="micShow" aria-expanded="false">Show one answer</button><button id="micQSay" class="mic-say" aria-label="Read aloud">\ud83d\udd0a<span> Read aloud</span></button></div><p class="mic-ans" id="micAns" hidden>The viruses. A virus has no ribosomes of its own, so it borrows a host cell\u2019s ribosomes, energy and building blocks to make its proteins.${DE?' That dependence is what \u201cobligate intracellular parasite\u201d means.':''}</p>`;
+  dock.innerHTML=`<div class="mic-head"><h2>Cells get a branch. Viruses get a shelf.</h2><div>${MIC.teacher?'<button id="micKey">Key</button>':''}<button id="micHide" aria-pressed="false">Hide layer</button></div></div>
+  <div class="mic-tabs" role="tablist"><button role="tab" data-tab="on">On the tree</button><button role="tab" data-tab="off">Off the tree</button><button role="tab" data-tab="q">Question</button></div>
+  <div class="mic-sec" data-sec="on"><p class="mic-lab">The case file\u2019s ${MIC.order.length} cells, by domain</p><div class="mic-count" id="micCount"></div>
+   <div class="mic-step"><button id="micPrev">\u2039 Back</button><span id="micPos">${MIC.order.length} lit tips</span><button id="micNext">Next \u203a</button></div>
+   <div class="mic-detail" id="micDetail" aria-live="polite"><p>Tap a lit tip on the tree, or press Next.</p></div></div>
+  <div class="mic-sec" data-sec="off" hidden><p class="mic-lab">No cells: off the tree</p><div class="mic-shelf" role="group" aria-label="No cells: off the tree">${MIC.VIRUSES.map((v,i)=>`<button data-v="${i}" aria-pressed="false"${MIC.seen['v:'+v.n]?' class="seen"':''}>${hex}${esc(v.s||v.n)}</button>`).join('')}</div>
+   <div class="mic-detail" id="micVDetail" aria-live="polite"><p>Tap a virus on the shelf.</p></div></div>
+  <div class="mic-sec" data-sec="q" hidden>${q}
+   <p class="mic-foot">Unit 9, Bacteria &amp; Viruses \u00b7 Microbe Case File \u00b7 SOL BIO.4c \u00b7 nothing submitted. \u00a9 J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. <a href="classroom-tools.html#unit-9">Back to Biology Classroom Tools</a></p></div>`;
+  $('main').appendChild(dock); MIC.dock=dock;
+  dock.querySelectorAll('.mic-tabs button').forEach(b=>b.onclick=()=>{ micTab(b.dataset.tab); resize(); });
+  $('#micPrev').onclick=()=>micStep(-1); $('#micNext').onclick=()=>micStep(1); $('#micHide').onclick=micToggle;
+  if(MIC.teacher) $('#micKey').onclick=micKeyOpen;
+  dock.querySelectorAll('.mic-shelf button').forEach(b=>b.onclick=()=>micVirus(+b.dataset.v));
+  const ans=$('#micAns');
+  if(G){ const read=()=>{ MIC.seen.q=1; micSave(); micGuide(); };
+    dock.querySelectorAll('.mic-choice').forEach(b=>b.onclick=()=>{ ans.hidden=false;
+      if(b.dataset.ok==='1'){ ans.textContent='Yes. A virus has no cell and no ribosomes of its own, so it borrows a host cell\u2019s.'; dock.querySelectorAll('.mic-choice').forEach(x=>{ x.disabled=x!==b; }); b.classList.add('on'); read(); }
+      else { ans.textContent='Look again. All of the bacteria are lit on branches. Open the shelf under Off the tree.'; b.disabled=true; }
+      micSetH(); resize(); }); }
+  else { $('#micShow').onclick=()=>{ const open=ans.hidden; ans.hidden=!open; $('#micShow').textContent=open?'Hide the answer':'Show one answer'; $('#micShow').setAttribute('aria-expanded',open?'true':'false'); MIC.seen.q=1; micSave(); micSetH(); resize(); micGuide(); };
+    $('#micQSay').onclick=()=>micSay(dock.querySelector('.mic-q').textContent+(ans.hidden?'':' '+ans.textContent)); }
+  micCount(); micTab('on'); resize(); micFrame(true);
+  if(window.ResizeObserver) new ResizeObserver(()=>{ micSetH(); }).observe(dock);
+  addEventListener('resize',()=>{ micSetH(); });
+}
+
 // ---- start ----------------------------------------------------------------------------------
 if(ST.theme==='light'){$('#bLight').classList.add('on');$('#bDark').classList.remove('on');}
 setTheme(); resize(); buildLegend(); drawFlags();
+if(MIC) micStart();
 window.addEventListener('resize',resize);
 if(window.ResizeObserver) new ResizeObserver(resize).observe(stage);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ for(const key in twCache) delete twCache[key]; requestDraw(); });
@@ -2079,7 +2329,7 @@ try{ const go=new URLSearchParams(location.search).get('go'); if(go){ const v=go
   const tk=new URLSearchParams(location.search).get('task'); if(tk==='closer'){ const r=parseInt(new URLSearchParams(location.search).get('round'),10); setTimeout(()=>{ TK.right=0; TK.done=0; taskRound(r>=1&&r<=ROUNDS.length?r-1:0); },350); } }catch(e){}
 if(location.hash==='#watch') setTimeout(openWatch,300);
 window.addEventListener('hashchange',()=>{ if(location.hash==='#watch') openWatch(); });
-window.__TOL={cam,list,select,fit,flyTo,zoomAbout,selectEvent,EVENTS,get rot(){return ROT;},TK,taskStart,taskRound,taskAnswer,taskCustom,taskTap,get kFit(){return kFit;},state:ST};
+window.__TOL={mic:MIC,cam,list,select,fit,flyTo,zoomAbout,selectEvent,EVENTS,get rot(){return ROT;},TK,taskStart,taskRound,taskAnswer,taskCustom,taskTap,get kFit(){return kFit;},state:ST};
 })();
 </script>
 
