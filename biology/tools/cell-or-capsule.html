@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A bacterium, a virus and one of your own cells, compared side by side. Zoom from a cheek cell down to a flu virus on one scale, build a bacterium and a virus part by part, sort twelve features, see where an antibiotic lands, and weigh eight signs of life. SOL Biology (BIO.4c, BIO.4a). Nothing is submitted.">
+<link rel="canonical" href="https://scienceonepagers.org/biology/tools/cell-or-capsule.html">
+<meta name="author" content="J. R. Schwebach">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Science One-Pagers">
+<meta property="og:title" content="Cell or Capsule? A Bacterium, a Virus and Your Cell, Side by Side">
+<meta property="og:description" content="Zoom from a cheek cell to a flu virus on one scale, build a bacterium and a virus, sort their features, and see why an antibiotic stops one and not the other. Nothing is submitted.">
+<meta property="og:url" content="https://scienceonepagers.org/biology/tools/cell-or-capsule.html">
+<meta property="og:image" content="https://scienceonepagers.org/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cell or Capsule? | Science One-Pagers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE;--card:#FFFFFF;--ink:#1D1A15;--ink-soft:#5A544A;
+  --bond:#1F7A8C;--bond-soft:#DEEBEE;--rule:#DDD8CE;
+  --flag:#B85042;--flag-soft:#F7E9E6;--solid:#3F7A55;--solid-soft:#E2EDE6;
+  --next:#B8E600;--next-soft:rgba(184,230,0,.45);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:18px;--label:15px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15130F;--card:#1D1A15;--ink:#EDE9E1;--ink-soft:#A8A198;
+    --bond:#6FC0CE;--bond-soft:#172E33;--rule:#332E27;
+    --flag:#E08A7C;--flag-soft:#2E1E1A;--solid:#7FC395;--solid-soft:#18291E;
+    --next:#C8F520;--next-soft:rgba(200,245,32,.45);
+  }
+}
+@media (max-width:480px){:root{--body:17px}}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.wrap{max-width:76rem;margin:0 auto;padding:.9rem 1.1rem 3rem}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+.hidden{display:none !important}
+.sop-back{display:inline-block;margin:0 0 .3rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--bond);text-decoration:none}
+.sop-back:hover{text-decoration:underline}
+.sop-eyebrow{font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:0 0 .15rem}
+.sop-foot{margin-top:2.2rem;padding-top:.8rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:var(--label);line-height:1.5;color:var(--ink-soft)}
+.sop-foot a{color:inherit}
+
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;margin:0 0 .6rem}
+h1{font-family:var(--sans);font-weight:700;font-size:calc(var(--body) * 1.5);line-height:1.15;letter-spacing:-0.01em;margin:0}
+.sub{font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:.1rem 0 0}
+.headtools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{font-family:var(--sans);font-weight:600;font-size:var(--label);background:none;border:none;color:var(--ink-soft);padding:.5rem .85rem;min-height:44px;line-height:1.2}
+.seg button + button{border-left:1.5px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--bond);color:var(--paper)}
+.ghost{font-family:var(--sans);font-weight:600;font-size:var(--label);background:var(--card);border:1.5px solid var(--rule);border-radius:6px;color:var(--ink);padding:.5rem .85rem;min-height:44px}
+.primary{font-family:var(--sans);font-weight:700;font-size:var(--body);background:var(--bond);border:1.5px solid var(--bond);border-radius:6px;color:var(--paper);padding:.6rem 1.1rem;min-height:48px}
+.primary:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.next{box-shadow:0 0 0 3px var(--next),0 0 0 7px var(--next-soft);animation:nextpulse 1.3s ease-in-out infinite;position:relative;z-index:1}
+@keyframes nextpulse{0%,100%{box-shadow:0 0 0 3px var(--next),0 0 0 6px var(--next-soft)}50%{box-shadow:0 0 0 4px var(--next),0 0 0 12px rgba(184,230,0,0)}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:1.1rem;align-items:start}
+@media (max-width:899px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stagecol{min-width:0}
+.counters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .45rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft)}
+.counters span{background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:.12rem .7rem}
+.counters b{color:var(--ink);font-weight:700}
+.stagebox{background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;line-height:0;margin:0 auto;max-width:max(300px,calc((100vh - 290px) * 1.4545))}
+#stage{display:block;width:100%;height:auto;aspect-ratio:640/440;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage text{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:600;fill:#1D1A15}
+.gring{animation:gp 1.3s ease-in-out infinite}
+@keyframes gp{0%,100%{opacity:1}50%{opacity:.3}}
+.fadein{animation:fadein .45s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.pulse{animation:pulse .9s ease-in-out 2}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.next,.gring,.fadein,.pulse,.shake{animation:none}}
+.stagecap{margin:.45rem 0 0;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);line-height:1.35}
+.under{margin:.55rem 0 0}
+
+/* zoom control */
+.zoomrow{display:flex;align-items:center;gap:.6rem;padding:.3rem .5rem;border-radius:10px}
+.zoomrow .zl{font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft)}
+.zbtn{font-family:var(--sans);font-weight:700;font-size:var(--body);background:var(--card);border:1.5px solid var(--ink-soft);border-radius:6px;min-width:48px;min-height:48px;line-height:1;padding:0}
+#zoom{flex:1;min-width:0;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;touch-action:none}
+#zoom::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--rule)}
+#zoom::-moz-range-track{height:8px;border-radius:4px;background:var(--rule)}
+#zoom::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;border-radius:50%;background:var(--bond);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--bond);margin-top:-14px}
+#zoom::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--bond);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--bond)}
+
+/* part chips */
+.tray{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--sans);font-weight:600;font-size:var(--label);background:var(--card);border:1.5px solid var(--ink-soft);border-radius:999px;padding:.4rem .85rem .4rem .6rem;min-height:48px;line-height:1.2;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chip .sw{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-soft)}
+.chip.sel{border-color:var(--bond);background:var(--bond-soft);box-shadow:0 0 0 2px var(--bond)}
+.chip.placed{border-color:var(--solid);background:var(--solid-soft)}
+.chip.placed::after{content:"\2713";font-weight:700;color:var(--solid);margin-left:.1rem}
+.chip.struck{border-color:var(--flag);background:var(--flag-soft);color:var(--flag);text-decoration:line-through}
+.chip.lifting{opacity:.35}
+.chip.plain{touch-action:manipulation}
+.chip.wrong{border-color:var(--flag);background:var(--flag-soft);color:var(--flag);text-decoration:line-through}
+.chip.right{border-color:var(--solid);background:var(--solid-soft)}
+.chip.nothing{border-style:dashed}
+.dragclone{position:fixed;z-index:60;pointer-events:none;margin:0;box-shadow:0 8px 22px rgba(0,0,0,.3);opacity:.96}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* boards that replace the picture */
+.board{background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;padding:.8rem;color:#1D1A15}
+.deal{display:flex;justify-content:center;margin:0 0 .8rem;min-height:72px}
+.dcard{font-family:var(--sans);font-weight:700;font-size:var(--body);line-height:1.25;background:#fff;color:#1D1A15;border:2px solid #5A544A;border-radius:10px;padding:.7rem 1.1rem;min-height:64px;max-width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.dcard.ok{border-color:#3F7A55;background:#E2EDE6;cursor:default}
+.dcard.lifting{opacity:.35}
+.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+@media (max-width:599px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bin{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;text-align:left;font-family:var(--sans);font-size:var(--label);font-weight:600;line-height:1.3;background:#fff;color:#1D1A15;border:2px dashed #5A544A;border-radius:10px;padding:.55rem .6rem;min-height:104px}
+.bin b{font-weight:700}
+.bin .cnt{color:#5A544A}
+.bin .got{font-weight:500;color:#1D1A15}
+.bin.over{border-color:#1F7A8C;background:#DEEBEE}
+.bin.hit{border-style:solid;border-color:#3F7A55;background:#E2EDE6}
+.bin.miss{border-color:#B85042;background:#F7E9E6}
+.ltable{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:var(--label);line-height:1.3}
+.ltable th,.ltable td{border-bottom:1px solid #DDD8CE;padding:.42rem .4rem;text-align:left;vertical-align:middle}
+.ltable thead th{font-weight:700;border-bottom:2px solid #5A544A}
+.ltable tbody th{font-weight:600}
+.ltable td{width:6.2em;font-weight:700}
+.ltable td.y{color:#2F6243}
+.ltable td.n{color:#9C3F33}
+.ltable tr.cur{background:#DEEBEE}
+.ltable tr.todo th,.ltable tr.todo td{color:#8C8577}
+
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:1rem 1.05rem 1.05rem;min-width:0}
+.stepline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem;font-family:var(--sans);font-size:var(--label);font-weight:600;color:var(--ink-soft);margin:0 0 .35rem}
+.steptitle{font-family:var(--sans);font-size:var(--body);font-weight:700;line-height:1.25;margin:0 0 .5rem}
+.prog{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin:0 0 .8rem}
+.prog i{display:block;height:100%;background:var(--bond);border-radius:3px}
+.card p{margin:0 0 .75rem}
+.card .q{font-weight:600}
+.hint{font-size:var(--label);font-family:var(--sans);color:var(--ink-soft);border-left:3px solid var(--rule);padding:.1rem 0 .1rem .6rem}
+.msg{background:var(--flag-soft);border-left:4px solid var(--flag);border-radius:4px;padding:.5rem .65rem}
+.fb{background:var(--solid-soft);border-left:4px solid var(--solid);border-radius:4px;padding:.55rem .7rem}
+.choices{display:grid;gap:.5rem;margin:0 0 .75rem}
+.choices.two{grid-template-columns:1fr 1fr}
+.choices button{font-family:var(--sans);font-weight:600;font-size:var(--body);text-align:left;background:var(--card);border:1.5px solid var(--ink-soft);border-radius:6px;padding:.55rem .75rem;min-height:48px;line-height:1.25}
+.choices button.wrong{border-color:var(--flag);color:var(--flag);background:var(--flag-soft);text-decoration:line-through}
+.choices button.right{border-color:var(--solid);background:var(--solid-soft)}
+.choices button:disabled{cursor:default}
+.navrow{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin-top:.9rem}
+.navrow .sp{flex:1}
+.links{list-style:none;margin:0 0 .75rem;padding:0;display:grid;gap:.45rem;font-family:var(--sans);font-size:var(--label);font-weight:600;line-height:1.35}
+.links a{color:var(--bond)}
+.readbtn{display:inline-flex;align-items:center;gap:.4rem}
+.readbtn svg{width:18px;height:18px;flex:none}
+
+/* teacher view */
+.tkey{margin-top:1.6rem;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:1rem 1.05rem;font-family:var(--sans);font-size:var(--label);line-height:1.45}
+.tkey h2{font-family:var(--sans);font-size:var(--body);margin:1rem 0 .3rem}
+.tkey h2:first-child{margin-top:0}
+.tkey p,.tkey li{margin:0 0 .35rem}
+.tkey ol,.tkey ul{margin:0 0 .6rem;padding-left:1.3rem}
+.tkey a{color:var(--bond);overflow-wrap:anywhere}
+.tkey code{font-size:inherit}
+.tkey .src{color:var(--ink-soft)}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="sop-back" href="../classroom-tools.html">&larr; Biology Classroom Tools</a>
+<p class="sop-eyebrow">Bio Tool #58 &middot; Biology I Unit 9 &middot; SOL BIO.4c, BIO.4a</p>
+
+<div class="head">
+  <div>
+    <h1>Cell or Capsule?</h1>
+    <p class="sub">A bacterium, a virus and your cell, side by side</p>
+  </div>
+  <div class="headtools hidden" id="teachtools">
+    <div class="seg" role="group" aria-label="Level">
+      <button type="button" data-level="g">General</button>
+      <button type="button" data-level="a">Advanced</button>
+      <button type="button" data-level="d">DE Bio</button>
+    </div>
+  </div>
+</div>
+
+<main class="grid">
+  <section class="stagecol">
+    <div class="counters hidden" id="counters" aria-live="polite"></div>
+    <div class="stagebox" id="stagebox">
+      <svg id="stage" viewBox="0 0 640 440" role="img" aria-label="The picture">
+        <g id="layer"></g>
+        <g id="ringlayer" class="hidden" pointer-events="none"><rect class="gring" id="gring" x="0" y="0" width="10" height="10" rx="10" fill="none" stroke="#9FCB00" stroke-width="6"/></g>
+      </svg>
+    </div>
+    <div class="board hidden" id="board"></div>
+    <div class="stagecap" id="stagecap"></div>
+    <div class="under" id="under"></div>
+  </section>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<section class="tkey hidden" id="tkey"></section>
+
+<footer class="sop-foot">Unit 9, Bacteria and Viruses &middot; Biology I &middot; SOL BIO.4c and BIO.4a &middot; nothing submitted. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. <a href="../classroom-tools.html">Back to Biology Classroom Tools</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="sop-cell-or-capsule-v1";
+var LINK57=true; /* Four Ways to Make More, Bio Tool #57 */
+var INK="#1D1A15",SOFT="#5A544A",TEAL="#1F7A8C",GREEN="#3F7A55",PURPLE="#6B4E8C",OCHRE="#A9792B",RED="#B85042",ORANGE="#C8691E",CYTO="#DDE9CC",GREY="#8C8577";
+
+/* ---------- words: g = General, a = Advanced, d = DE Bio ---------- */
+var SCREENS={
+  scale:{n:"One scale for your cell, a bacterium and a virus"},
+  bact:{n:"A bacterium is one whole cell"},
+  virus:{n:"A virus is genes inside a protein coat"},
+  sort:{n:"Twelve features, sorted by who has them"},
+  drug:{n:"An antibiotic needs a part to attack"},
+  life:{n:"Eight signs of life, checked one at a time"},
+  which:{n:"Telling them apart from the evidence"},
+  end:{n:"A living cell and a particle that needs one"}
+};
+
+var SCALE={
+  prompt:{g:"This is a cheek cell from your mouth. Slide to zoom in until you find the bacterium.",
+          a:"This cheek cell from your mouth is about 60 µm wide. Slide to zoom in until you find the bacterium."},
+  mid:{g:"That rod is a bacterium, <i>E. coli</i>. About 30 fit end to end across the cheek cell. Keep zooming to find the flu virus.",
+       a:"<i>E. coli</i>, about 2 µm long. About 30 fit end to end across the cheek cell. Keep zooming to find the flu virus."},
+  done:{g:"There is the flu virus. About 20 fit end to end along one bacterium.",
+        a:"A flu virus is about 0.1 µm across. About 20 fit end to end along one <i>E. coli</i>.",
+        d:"A flu virus is about 0.1 µm (100 nm) across. About 20 fit end to end along one <i>E. coli</i>."},
+  cap:"µm = micrometer. 1,000 µm = 1 millimeter. All three are drawn to one scale.",
+  src:"S1, S2, S3"
+};
+var CHECKS={
+  scale:{q:{g:"30 bacteria span the cheek cell. 20 viruses span each bacterium. How many viruses span the cheek cell?"},
+    opts:[{t:"About 50",why:"That adds. Multiply: 30 groups of 20."},{t:"About 600",ok:1},{t:"About 6,000",lv:"ad",why:"Too many. Multiply 30 by 20."}],
+    right:{g:"30 × 20 = about 600. A school microscope shows the cheek cell and the bacterium. The flu virus is too small for it."},
+    src:"S1, S2, S3; S7 for what a light microscope can show"},
+  bact:{q:{g:"Which part does <b>no</b> bacterium have?",a:"Which part do only <b>some</b> bacteria have?"},
+    opts:{g:[{t:"A nucleus",ok:1},{t:"Ribosomes",why:"Every bacterium needs ribosomes to build its proteins."}],
+          a:[{t:"Ribosomes",why:"Every bacterium needs ribosomes to build its proteins."},{t:"A flagellum",ok:1},{t:"A cell membrane",why:"Every cell has a cell membrane."}]},
+    right:{g:"No bacterium has a nucleus. Every one has a membrane, cytoplasm, ribosomes and DNA, and most have a cell wall.",
+           a:"Only some swim with a flagellum. Every bacterium has a membrane, cytoplasm, ribosomes and DNA, and most have a cell wall.",
+           d:"Only some swim with a flagellum. Every bacterium has a membrane, cytoplasm, 70S ribosomes and DNA. Most have a peptidoglycan wall; a few, such as <i>Mycoplasma</i>, have none."},
+    src:"S4, S5, S6"},
+  virus:{q:{g:"A virus has no ribosomes and no cytoplasm. Is a virus a cell?",a:"Which list holds only parts of a virus?"},
+    opts:{g:[{t:"No",ok:1},{t:"Yes",why:"A cell has cytoplasm and ribosomes of its own."}],
+          a:[{t:"Capsid, ribosomes, genes",why:"A virus has no ribosomes."},{t:"Capsid, genes, envelope",ok:1},{t:"Cytoplasm, genes, envelope",why:"A virus has no cytoplasm."}]},
+    right:{g:"Not a cell. A virus is genes inside a protein coat, sometimes wrapped in an envelope taken from its host.",
+           a:"A virus is genes in a protein coat, sometimes wrapped in host membrane. No ribosomes, no cytoplasm: it is not a cell.",
+           d:"A virus is genes in a protein coat, sometimes wrapped in host membrane. Flu’s coat is helical: protein wound around each of its eight RNA segments."},
+    src:"S7; S3 for influenza"},
+  human:{q:{g:"Penicillin bursts bacteria. Why are your own cells left whole?"},
+    opts:[{t:"Human cells are too big to burst",why:"Size is not the reason. Think about what penicillin attacks."},{t:"Human cells have no cell wall",ok:1},{t:"Human cells have a thicker cell wall",lv:"ad",why:"Your cells have no cell wall at all."}],
+    right:{a:"Your cells have no cell wall, and their ribosomes are a different size. These drugs hit bacteria and largely miss your cells.",
+           d:"Your cells make no peptidoglycan, and their ribosomes are 80S, not 70S. Drugs aimed at those differences are selectively toxic to bacteria."},
+    src:"S9, S10"}
+};
+
+var BPARTS=[
+  {id:"mem",name:"Cell membrane",col:TEAL,job:{g:"Controls what enters and leaves the cell."}},
+  {id:"ribo",name:"Ribosomes",col:PURPLE,job:{g:"Build the cell’s proteins.",d:"70S ribosomes build the proteins. Your cells’ ribosomes are 80S."}},
+  {id:"wall",name:"Cell wall",col:OCHRE,job:{g:"A stiff outer layer. It keeps the cell from bursting.",d:"A stiff layer of peptidoglycan. It keeps the cell from bursting."}},
+  {id:"nuc",name:"Nucleus",col:GREY,bad:1,why:{g:"No nucleus. A bacterium’s DNA floats loose in the cytoplasm."}},
+  {id:"dna",name:"DNA loop",col:INK,job:{g:"One loop of DNA holds the genes. No nucleus surrounds it.",d:"The nucleoid: one loop of DNA with no nuclear membrane."}},
+  {id:"cyto",name:"Cytoplasm",col:CYTO,job:{g:"The watery inside, where the cell’s chemistry happens."}},
+  {id:"flag",name:"Flagellum",col:SOFT,lv:"ad",job:{g:"A spinning tail for swimming. Only some bacteria have one."}},
+  {id:"plasmid",name:"Plasmid",col:RED,lv:"ad",job:{g:"A small extra ring of DNA. Only some bacteria carry one."}}
+];
+var VPARTS=[
+  {id:"capsid",name:"Capsid (protein coat)",col:TEAL,job:{g:"A protein coat that protects the genes.",d:"A protein coat. Capsids are helical, icosahedral or complex in shape."}},
+  {id:"vribo",name:"Ribosomes",col:PURPLE,bad:1,why:{g:"No ribosomes. A virus uses the host cell’s ribosomes to build its proteins."}},
+  {id:"genes",name:"Genetic material",col:INK,job:{g:"The genes: DNA in some viruses, RNA in others."}},
+  {id:"vcyto",name:"Cytoplasm",col:CYTO,bad:1,why:{g:"No cytoplasm. A virus is not a cell."}},
+  {id:"env",name:"Envelope",col:ORANGE,job:{g:"Membrane taken from the host cell. Only some viruses have one.",d:"Host cell membrane, wrapped on as the virus buds out of the cell."}},
+  {id:"vnuc",name:"Nucleus",col:GREY,bad:1,why:{g:"No nucleus. The genes sit inside the protein coat."}},
+  {id:"spike",name:"Surface proteins",col:RED,lv:"ad",job:{g:"Proteins that attach to a matching host cell."}}
+];
+var BUILD={
+  bact:{prompt:{g:"Build a bacterium. Drag each part into the outline, or tap a part and then tap the outline."},
+        src:"S4, S5, S6"},
+  virus:{prompt:{g:"Build a virus. Add the parts that belong. Three parts in the tray do not."},src:"S7"},
+  out:"Let go over the outline.",
+  cap:{bact:"A rod-shaped bacterium. Not to scale with the virus.",virus:"A virus with an envelope, such as flu. Not to scale with the bacterium."}
+};
+
+var BINS=[{id:"B",n:"Bacterium only"},{id:"V",n:"Virus only"},{id:"X",n:"Both"},{id:"N",n:"Neither"}];
+var SORT=[
+  {t:"Cell wall",bin:"B",hint:"Remember the stiff outer layer you built.",fb:"Bacterium only. A virus has a protein coat, not a cell wall.",src:"S4, S7"},
+  {t:"Capsid (protein coat)",bin:"V",hint:"Only one build had a protein coat.",fb:"Virus only. The capsid protects the virus’s genes.",src:"S7"},
+  {t:"Genetic material",bin:"X",hint:"Each one carries instructions for making more of itself.",fb:"Both. A bacterium’s genes are DNA. A virus’s genes are DNA or RNA.",src:"S4, S7"},
+  {t:"Nucleus",bin:"N",hint:"Did either build include a nucleus?",fb:"Neither. A bacterium’s DNA is loose in its cytoplasm. A virus’s genes sit in its capsid.",src:"S4, S5, S7"},
+  {t:"Ribosomes",bin:"B",hint:"Which one can build proteins without help?",fb:"Bacterium only. A virus has none and uses the host cell’s ribosomes.",src:"S4, S7"},
+  {t:"Needs a host cell to make more of itself",bin:"V",hint:"One divides by itself. The other cannot.",fb:"Virus only. A virus is copied inside a host cell. A bacterium divides on its own.",src:"S7; SOL BIO.4a"},
+  {t:"Made of a cell",bin:"B",hint:"Only one has cytoplasm and its own membrane.",fb:"Bacterium only. A bacterium is one living cell. A virus is not a cell.",src:"S5, S7"},
+  {t:"Envelope taken from a host",bin:"V",hint:"Which one has to leave a host cell?",fb:"Virus only. Some viruses leave wrapped in a piece of the host cell’s membrane.",src:"S3, S7"},
+  {t:"Mitochondria",bin:"N",hint:"Mitochondria belong to cells with a nucleus.",fb:"Neither. Mitochondria are found in cells with a nucleus, like yours.",src:"S4, S11"},
+  {t:"Makes its own proteins",bin:"B",hint:"Building proteins takes ribosomes.",fb:"Bacterium only. It has ribosomes. A virus’s proteins are built by its host cell.",src:"S4, S7"},
+  {t:"Stopped by an antibiotic",bin:"B",hint:"Antibiotics attack cell parts, such as a cell wall.",fb:"Bacterium only. Antibiotics attack parts of a bacterial cell. A virus lacks those parts.",src:"S9, S10"},
+  {t:"Divides by binary fission",bin:"B",hint:"Fission means one cell splitting into two.",fb:"Bacterium only. One cell copies its DNA and splits into two. Viruses do not divide.",src:"S4"}
+];
+var SORTP="Drag the card to a bin, or tap a bin.";
+
+var DRUGS={
+  pen:{n:"Penicillin",target:"wall",hint:"Penicillin stops a bacterium from building its stiff outer layer.",
+    right:{a:"Penicillin blocks wall-building. The weak wall gives way and the bacterium bursts.",
+           d:"Penicillin blocks the cross-links in peptidoglycan. The weakened wall gives way and the cell bursts."},
+    vright:"No cell wall, so penicillin has no target. The virus is unharmed.",
+    vwhy:{env:"That is borrowed membrane. Penicillin needs a cell wall.",capsid:"The capsid is a protein coat, not a cell wall.",genes:"Penicillin does not act on genes.",spike:"Those proteins attach to cells. They are not a wall."},
+    src:"S8"},
+  dox:{n:"Doxycycline",target:"ribo",hint:"Doxycycline stops a bacterium from building proteins.",
+    right:{a:"Doxycycline jams the ribosomes. The bacterium cannot build proteins, so it stops growing.",
+           d:"Doxycycline binds the 30S subunit of the 70S ribosome. Protein building stops, and so does growth."},
+    vright:"No ribosomes, so doxycycline has no target. An antibiotic cannot treat a virus.",
+    vwhy:{env:"The envelope is membrane. Doxycycline needs a ribosome.",capsid:"The capsid is a coat. No ribosomes are inside it.",genes:"Doxycycline acts on ribosomes, not on genes.",spike:"Those proteins attach to cells. They build nothing."},
+    src:"S9, S10"}
+};
+var DRUGP={pick:"Pick an antibiotic to test on the bacterium.",
+  bact:"Tap the part of the bacterium that {d} attacks.",
+  virus:"Now the virus. Tap the part {d} attacks, or tap <b>Nothing to hit</b>.",
+  miss:"{d} does not act there."};
+
+var LIFE=[
+  {n:"Made of cells",bq:"Is a bacterium made of a cell?",vq:"Is a virus made of a cell?",v:0,vh:"Did the virus you built have cytoplasm or its own membrane?",
+   fb:"A bacterium is one whole cell. A virus is a protein coat around genes: no cytoplasm, no ribosomes, not a cell.",src:"S5, S7"},
+  {n:"Reproduce",bq:"Can a bacterium reproduce on its own?",vq:"Can a virus reproduce on its own?",v:0,vh:"Could the virus you built make its own proteins?",
+   fb:"A bacterium copies its DNA and divides. A virus cannot copy itself. A host cell builds the new viruses.",src:"S4, S7; SOL BIO.4a"},
+  {n:"Grow and develop",bq:"Does a bacterium grow?",vq:"Does a virus particle grow?",v:0,vh:"A virus particle is put together from finished parts.",
+   fb:"A bacterium grows before it divides. A virus particle is put together from finished parts and never grows.",src:"S4, S7"},
+  {n:"Genetic code",bq:"Does a bacterium have a genetic code?",vq:"Does a virus have a genetic code?",v:1,vh:"What sat inside the capsid you built?",
+   fb:"Both carry genes. A bacterium’s are DNA. A virus’s are DNA or RNA.",src:"S4, S7"},
+  {n:"Obtain and use energy",bq:"Does a bacterium obtain and use energy?",vq:"Does a virus particle obtain and use energy?",v:0,vh:"A virus has no cytoplasm where food could be broken down.",
+   fb:"A bacterium takes in food and uses the energy. A virus particle uses none. The host cell’s energy builds new viruses.",src:"S7; SOL BIO.4a"},
+  {n:"Respond to the environment",bq:"Does a bacterium respond to its environment?",vq:"Does a virus particle respond to its environment?",v:0,vh:"A virus particle has no working parts to sense anything.",
+   fb:"A bacterium can sense food and swim toward it. A virus particle does not sense or react. It drifts until it meets a matching cell.",src:"S6, S7"},
+  {n:"Maintain homeostasis",bq:"Does a bacterium maintain homeostasis, a steady inside?",vq:"Does a virus particle maintain homeostasis?",v:0,vh:"Is any chemistry running inside a virus particle?",
+   fb:"A bacterium’s membrane keeps its inside steady. Nothing runs inside a virus particle, so there is nothing to keep steady.",src:"S4, S7"},
+  {n:"Evolve as populations",bq:"Do populations of bacteria evolve?",vq:"Do populations of viruses evolve?",v:1,vh:"Do new versions of a virus appear over time?",
+   fb:"Both evolve. Their genes mutate, and the versions that spread best become more common.",src:"S7"}
+];
+var LIFEB="A bacterium is a living cell. It does this by itself.";
+var VERDICT="Bacteria are living cells. A virus has genes and evolves, but has no cell, uses no energy itself, and multiplies only inside a host cell.";
+
+var WHICH=[
+  {q:{a:"A virus particle sits on a clean lunch table. What is it doing?"},
+   opts:[{t:"Dividing into more viruses",why:"Only cells divide. A virus is not a cell."},{t:"Nothing. It needs a host cell",ok:1},{t:"Feeding and growing",why:"A virus particle takes in no food."}],
+   right:{a:"Nothing. Outside a host cell a virus cannot use energy, grow or multiply. It depends on a host for all of it."},src:"S7; SOL BIO.4a"},
+  {q:{a:"A measles virus carries instructions for its coat protein. Where is the protein built?"},
+   opts:[{t:"On the host cell’s ribosomes",ok:1},{t:"On the virus’s own ribosomes",why:"A virus has no ribosomes of its own."},{t:"Inside the capsid",why:"The capsid is the product, not the factory."}],
+   right:{a:"On the host cell’s ribosomes. The virus brings the instructions. The host cell supplies the machinery and the energy."},src:"S7; SOL BIO.4a"},
+  {q:{a:"Which do a <i>Salmonella</i> cell and a rabies virus both have?"},
+   opts:[{t:"Ribosomes",why:"A virus has no ribosomes."},{t:"Cytoplasm",why:"A virus has no cytoplasm."},{t:"Genetic material",ok:1}],
+   right:{a:"Genetic material. A bacterium’s genes are DNA, and a virus’s are DNA or RNA. Only the bacterium has ribosomes and cytoplasm."},src:"S4, S7; SOL BIO.4c"},
+  {q:{a:"A specimen has a cell wall, ribosomes and a DNA loop, but no nucleus. What is it?",
+      d:"A specimen has a peptidoglycan wall, 70S ribosomes and a nucleoid, but no nuclear membrane. What is it?"},
+   opts:[{t:"A virus",why:"A virus has no ribosomes or cell wall."},{t:"A bacterium",ok:1},{t:"A human cell",why:"A human cell has a nucleus."}],
+   right:{a:"A bacterium. Ribosomes and a wall rule out a virus. A missing nucleus rules out a human cell."},src:"S4, S5, S7; SOL BIO.4c"},
+  {q:{a:"A new drug stops bacteria from building cell walls. Which illness could it treat?"},
+   opts:[{t:"Mumps, caused by a virus",why:"The mumps virus has no cell wall."},{t:"Both of them",why:"Only one is caused by a cell with a wall."},{t:"Whooping cough, caused by a bacterium",ok:1}],
+   right:{a:"Only the whooping cough. The mumps virus has no cell wall, so the drug has nothing to hit."},src:"S8, S9, S10; SOL BIO.4c"},
+  {q:{a:"A filter stops every bacterium. Filtered sap from a sick plant still infects healthy plants. What passed through?"},
+   opts:[{t:"A virus",ok:1},{t:"A bacterium",why:"The filter stops every bacterium."},{t:"A plant cell",why:"Plant cells are bigger than bacteria."}],
+   right:{a:"A virus. Most viruses are far smaller than bacteria, small enough to pass through the filter."},src:"S7; SOL BIO.4c"}
+];
+
+var SOURCES=[
+  ["S1","Donald PM, George R, Sriram G, Kavitha B, Sivapathasundharam B. Hormonal changes in exfoliated normal buccal mucosal cells. <i>Journal of Cytology</i> 2013;30(4):252–256. Mean cell diameter of cheek (buccal) cells 54–77 µm by age group, about 66 µm at ages 5–10; nucleus 9–11 µm. The tool says “about 60 µm.”","https://pmc.ncbi.nlm.nih.gov/articles/PMC3945626/"],
+  ["S2","Milo R, Phillips R. <i>Cell Biology by the Numbers</i>, “How big is an <i>E. coli</i> cell and what is its mass?” Rule of thumb: about 1 µm in diameter and about 2 µm long.","https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/"],
+  ["S3","Orthomyxoviruses, chapter 58 in: Baron S, ed. <i>Medical Microbiology</i>, 4th ed. (1996). Influenza virions are 80 to 120 nm across and enveloped; the envelope is gained as the virus buds through the host cell membrane; eight RNA segments in a helical coat; hemagglutinin attaches to host cells.","https://www.ncbi.nlm.nih.gov/books/NBK8611/"],
+  ["S4","Structure, chapter 2 in: Baron S, ed. <i>Medical Microbiology</i>, 4th ed. (1996). Every bacterium has a cytoplasmic membrane, 70S ribosomes and a nucleoid with no membrane around it; almost all have a peptidoglycan wall (mycoplasmas do not); flagella, pili and capsules only in some; no membrane-bound organelles; division by binary fission.","https://www.ncbi.nlm.nih.gov/books/NBK8477/"],
+  ["S5","OpenStax <i>Biology 2e</i>, 4.2 Prokaryotic Cells. All cells share a plasma membrane, cytoplasm, DNA and ribosomes; prokaryotes have no nucleus; prokaryotic cells 0.1 to 5 µm, eukaryotic cells 10 to 100 µm.","https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"],
+  ["S6","OpenStax <i>Microbiology</i>, 3.3 Unique Characteristics of Prokaryotic Cells. Plasmids are small extra rings of DNA that a cell does not need to have; 70S ribosomes in prokaryotes and 80S in the eukaryotic cytoplasm; some bacteria lack a wall; flagella and movement toward an attractant.","https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"],
+  ["S7","OpenStax <i>Biology 2e</i>, 21.1 Viral Evolution, Morphology, and Classification. Viruses are not cells and have no ribosomes, organelles or plasma membrane; a capsid of protein surrounds a genome of DNA or RNA; some have an envelope of membrane taken from the host cell; surface glycoproteins attach to host cells; capsids are helical, icosahedral or complex; most virions are 20 to 250 nm, too small for a light microscope; the filter experiments that first showed an infectious agent smaller than bacteria.","https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification"],
+  ["S8","Penicillin. <i>StatPearls</i>, NCBI Bookshelf NBK554560. Penicillin blocks the cross-linking of peptidoglycan in the bacterial cell wall; the cell can no longer hold against osmotic pressure and bursts.","https://www.ncbi.nlm.nih.gov/books/NBK554560/"],
+  ["S9","OpenStax <i>Microbiology</i>, 14.3 Mechanisms of Antibacterial Drugs. Human cells make no peptidoglycan; bacterial ribosomes are 70S and human cytoplasmic ribosomes 80S; tetracyclines such as doxycycline bind the 30S subunit and stop protein building (bacteriostatic); mitochondrial ribosomes resemble bacterial ones.","https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs"],
+  ["S10","Centers for Disease Control and Prevention. Healthy Habits: Antibiotic Do’s and Don’ts. Antibiotics do not work on viruses.","https://www.cdc.gov/antibiotic-use/about/index.html"],
+  ["S11","OpenStax <i>Biology 2e</i>, 4.3 Eukaryotic Cells. Animal cells have no cell wall; mitochondria are organelles of plant and animal cells.","https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"]
+];
+
+/* ---------- small helpers ---------- */
+function $(s){return document.querySelector(s);}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function f(n){return (Math.round(n*10)/10).toString();}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function smooth(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function strip(h){var d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim();}
+function btn(cls,html,fn){var b=el("button",cls,html);b.type="button";if(fn)b.addEventListener("click",fn);return b;}
+
+/* ---------- level, teacher view, saved state ---------- */
+var qs="";try{qs=location.search||"";}catch(e){}
+var LEVEL="a",TEACHER=/[?&]teacher=1\b/.test(qs),mm;
+mm=/[?&]level=([a-z]+)/i.exec(qs);
+if(mm){var lv0=mm[1].toLowerCase();LEVEL=(lv0==="general"||lv0==="g")?"g":((lv0==="de"||lv0==="d")?"d":"a");}
+function T(o){if(o==null)return"";if(typeof o==="string")return o;if(LEVEL==="d")return o.d||o.a||o.g||"";if(LEVEL==="a")return o.a||o.g||"";return o.g||o.a||"";}
+function forLevel(p){return !p.lv||p.lv.indexOf(LEVEL)>=0;}
+function optsFor(c){var o=Array.isArray(c.opts)?c.opts:(LEVEL==="g"?c.opts.g:c.opts.a);return o.filter(forLevel);}
+function screensFor(){return LEVEL==="g"?["scale","bact","virus","sort","life"]:["scale","bact","virus","sort","drug","life","which"];}
+function buildTasks(){
+  var t=[],scr=screensFor();
+  scr.forEach(function(s,si){
+    function A(o){o.screen=s;o.sn=si+1;o.sc=scr.length;t.push(o);}
+    if(s==="scale"){A({kind:"zoom",key:"scale-zoom"});A({kind:"check",chk:CHECKS.scale,key:"scale-check",scored:1});}
+    else if(s==="bact"){A({kind:"build",which:"bact",key:"bact-build"});A({kind:"check",chk:CHECKS.bact,key:"bact-check",scored:1});}
+    else if(s==="virus"){A({kind:"build",which:"virus",key:"virus-build"});A({kind:"check",chk:CHECKS.virus,key:"virus-check",scored:1});}
+    else if(s==="sort"){SORT.forEach(function(c,i){A({kind:"sort",i:i,key:"sort-"+i,scored:1,sub:"Card "+(i+1)+" of "+SORT.length});});}
+    else if(s==="drug"){[0,1].forEach(function(k){A({kind:"drugb",slot:k,key:"drug-b"+k,scored:1});A({kind:"drugv",slot:k,key:"drug-v"+k,scored:1});});A({kind:"check",chk:CHECKS.human,key:"drug-human",scored:1});}
+    else if(s==="life"){LIFE.forEach(function(r,i){A({kind:"life",i:i,key:"life-"+i,scored:1,sub:"Sign "+(i+1)+" of "+LIFE.length});});A({kind:"verdict",key:"life-verdict"});}
+    else if(s==="which"){WHICH.forEach(function(c,i){A({kind:"check",chk:c,key:"which-"+i,scored:1,sub:"Question "+(i+1)+" of "+WHICH.length});});}
+  });
+  t.push({screen:"end",kind:"end",key:"end",sn:scr.length,sc:scr.length});
+  return t;
+}
+var TASKS=buildTasks(),ALL={},st={pos:0,max:0,first:{},order:null};
+function pickState(){
+  st={pos:0,max:0,first:{},order:null};var s=ALL[LEVEL];
+  if(s&&typeof s==="object"){
+    st.pos=clamp(s.pos|0,0,TASKS.length-1);st.max=clamp(s.max|0,st.pos,TASKS.length);
+    if(s.first&&typeof s.first==="object"){for(var k in s.first){if(s.first[k]===0||s.first[k]===1)st.first[k]=s.first[k];}}
+    if(s.order==="pen"||s.order==="dox")st.order=s.order;
+  }
+}
+function save(){ALL[LEVEL]={pos:st.pos,max:st.max,first:st.first,order:st.order};try{localStorage.setItem(KEY,JSON.stringify(ALL));}catch(e){}}
+try{var raw=localStorage.getItem(KEY);if(raw){var o0=JSON.parse(raw);if(o0&&typeof o0==="object")ALL=o0;}}catch(e){ALL={};}
+pickState();
+function firstOf(n){for(var i=0;i<TASKS.length;i++){if(TASKS[i].sn===n)return i;}return 0;}
+mm=/[?&]screen=([1-8])\b/.exec(qs);
+if(mm){st.pos=+mm[1]>TASKS[TASKS.length-1].sc?TASKS.length-1:firstOf(+mm[1]);st.max=Math.max(st.max,st.pos);}
+
+/* ---------- read aloud ---------- */
+function stopSay(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+
+/* ---------- page elements and the current step ---------- */
+var svg=$("#stage"),layer=$("#layer"),ringlayer=$("#ringlayer"),gring=$("#gring"),card=$("#card"),countersEl=$("#counters"),capEl=$("#stagecap"),boardEl=$("#board"),stagebox=$("#stagebox"),underEl=$("#under");
+var cur=null,phase="do",misses=0,msg="",fbText="",tried={},sel=null,L={};
+var Z=0,F1=false,F2=false,zanim=0;
+function LS(){var w=0;try{w=svg.getBoundingClientRect().width;}catch(e){}if(!w)w=640;return clamp(15.5*640/w,11,30);}
+function wide(){var w=0;try{w=svg.getBoundingClientRect().width;}catch(e){}return w>=560;}
+
+/* ---------- drawings ---------- */
+var BX=265,BY=200,BA=185,BB=82;
+function capRect(inset,attrs){var A=BA-inset,B=BB-inset;return '<rect x="'+f(BX-A)+'" y="'+f(BY-B)+'" width="'+f(2*A)+'" height="'+f(2*B)+'" rx="'+f(B)+'" '+attrs+'/>';}
+function capDist(x,y){var dx=Math.abs(x-BX),dy=Math.abs(y-BY),s=BA-BB;return BB-(dx<=s?dy:Math.sqrt((dx-s)*(dx-s)+dy*dy));}
+var DNAPTS=(function(){var p=[];for(var i=0;i<120;i++){var t=i/120*Math.PI*2;p.push([(60+11*Math.sin(5*t))*Math.cos(t),(26+7*Math.sin(7*t+1))*Math.sin(t)]);}return p;})();
+var PLX=138,PLY=30;
+var RIBO=(function(){var r=rng(11),p=[],guard=0;
+  while(p.length<34&&guard++<6000){var x=(r()*2-1)*(BA-20),y=(r()*2-1)*(BB-20);
+    if(capDist(BX+x,BY+y)<22)continue;var ex=x/80,ey=y/41;if(ex*ex+ey*ey<1)continue;
+    if(Math.sqrt((x-PLX)*(x-PLX)+(y-PLY)*(y-PLY))<25)continue;
+    var close=false;for(var i=0;i<p.length;i++){var dx=p[i][0]-x,dy=p[i][1]-y;if(dx*dx+dy*dy<17*17){close=true;break;}}
+    if(!close)p.push([x,y]);}
+  return p;})();
+function dnaPath(cx,cy,k){var s="";for(var i=0;i<DNAPTS.length;i++){s+=(i?"L":"M")+f(cx+DNAPTS[i][0]*k)+" "+f(cy+DNAPTS[i][1]*k);}return s+"Z";}
+var DNALOW=(function(){var b=DNAPTS[0];DNAPTS.forEach(function(p){if(p[1]>b[1])b=p;});return b;})();
+var BLAB={wall:["Cell wall",140,119,96,62,"start"],mem:["Cell membrane",285,128,330,62,"start"],cyto:["Cytoplasm",118,238,36,350,"start"],dna:["DNA loop",BX+DNALOW[0],BY+DNALOW[1],214,350,"middle"],ribo:["Ribosomes",0,0,356,350,"middle"],plasmid:["Plasmid",PLX+BX,PLY+BY+14,492,340,"middle"],flag:["Flagellum",548,190,548,128,"middle"]};
+var VLAB={env:["Envelope",0,0,22,342,"start"],spike:["Surface proteins",0,0,455,52,"start"],capsid:["Capsid",0,0,22,84,"start"],genes:["Genetic material",0,0,618,372,"end"]};
+function leader(x1,y1,x2,y2,txt,anchor,ls){
+  var ty=y2<220?y2-6:y2+ls*0.9+2;
+  return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" stroke="'+INK+'" stroke-width="1.4"/><circle cx="'+f(x1)+'" cy="'+f(y1)+'" r="2.6" fill="'+INK+'"/>'+
+    '<text x="'+f(x2)+'" y="'+f(ty)+'" font-size="'+f(ls)+'" text-anchor="'+anchor+'" stroke="#FBFAF6" stroke-width="4" paint-order="stroke" stroke-linejoin="round">'+txt+'</text>';
+}
+function bactSVG(have,o){
+  o=o||{};var s="",i;
+  function g(id,inner){return '<g data-part="'+id+'"'+(o.fresh===id?' class="fadein"':(o.pulse===id?' class="pulse"':''))+'>'+inner+'</g>';}
+  if(have.flag)s+=g("flag",'<path d="M450 200q14 -24 28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="'+SOFT+'" stroke-width="4.5" stroke-linecap="round"/>');
+  s+=capRect(0,'fill="#FFFFFF"');
+  if(have.cyto)s+=g("cyto",capRect(8,'fill="'+CYTO+'"'));
+  if(o.burst){
+    [[150,100,7],[139,84,6],[163,80,5],[151,65,4],[330,300,7],[319,316,6],[343,320,5],[331,335,4],[466,168,7],[482,158,6],[478,180,5],[496,168,4]].forEach(function(q){
+      s+='<circle class="fadein" cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="'+CYTO+'" stroke="'+SOFT+'" stroke-width="1.3"/>';});
+  }
+  if(have.wall)s+=g("wall",capRect(0,'fill="none" stroke="'+OCHRE+'" stroke-width="11"'+(o.burst?' stroke-dasharray="58 26" stroke-opacity=".8"':'')));
+  else s+=capRect(0,'fill="none" stroke="'+SOFT+'" stroke-width="2.5" stroke-dasharray="9 7"');
+  if(have.mem)s+=g("mem",capRect(10,'fill="none" stroke="'+TEAL+'" stroke-width="4"'+(o.burst?' stroke-dasharray="70 14"':'')));
+  if(have.ribo){var r="";for(i=0;i<RIBO.length;i++){var rx=BX+RIBO[i][0],ry=BY+RIBO[i][1];
+      r+='<circle cx="'+f(rx)+'" cy="'+f(ry)+'" r="4.6" fill="'+(o.jam?GREY:PURPLE)+'"/>';
+      if(o.jam)r+='<path class="fadein" d="M'+f(rx-6)+' '+f(ry-6)+'l12 12m0 -12l-12 12" stroke="'+RED+'" stroke-width="2.4" stroke-linecap="round"/>';}
+    s+=g("ribo",r);}
+  if(have.dna)s+=g("dna",'<path d="'+dnaPath(BX,BY,1)+'" fill="none" stroke="'+INK+'" stroke-width="3.4" stroke-linejoin="round"/>');
+  if(have.plasmid)s+=g("plasmid",'<circle cx="'+(BX+PLX)+'" cy="'+(BY+PLY)+'" r="13" fill="none" stroke="'+RED+'" stroke-width="3.6"/>');
+  if(o.labels&&wide()){var ls=LS();for(var id in BLAB){if(!have[id])continue;var b=BLAB[id],x1=b[1],y1=b[2];
+      if(id==="ribo"){x1=BX+RIBO[3][0];y1=BY+RIBO[3][1];var best=1e9;for(i=0;i<RIBO.length;i++){var d0=Math.abs(BX+RIBO[i][0]-b[3])+Math.abs(BY+RIBO[i][1]-282)*2;if(d0<best){best=d0;x1=BX+RIBO[i][0];y1=BY+RIBO[i][1];}}}
+      s+=leader(x1,y1,b[3],b[4],b[0],b[5],ls);}}
+  return s;
+}
+var VX=320,VY=205;
+function hexPts(R,rot){var p=[];for(var k=0;k<6;k++){var a=(rot+60*k)*Math.PI/180;p.push([VX+R*Math.cos(a),VY+R*Math.sin(a)]);}return p;}
+function virusSVG(have,o){
+  o=o||{};var s="",k,a;
+  function g(id,inner){return '<g data-part="'+id+'"'+(o.fresh===id?' class="fadein"':(o.pulse===id?' class="pulse"':''))+'>'+inner+'</g>';}
+  if(have.spike){var sp="";for(k=0;k<18;k++){a=(k*20+8)*Math.PI/180;var c=Math.cos(a),n=Math.sin(a);
+      sp+='<line x1="'+f(VX+126*c)+'" y1="'+f(VY+126*n)+'" x2="'+f(VX+147*c)+'" y2="'+f(VY+147*n)+'" stroke="'+RED+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+f(VX+150*c)+'" cy="'+f(VY+150*n)+'" r="6" fill="'+RED+'"/>';}
+    s+=g("spike",sp);}
+  if(have.env)s+=g("env",'<circle cx="'+VX+'" cy="'+VY+'" r="128" fill="#F3D9B8" stroke="'+ORANGE+'" stroke-width="3"/><circle cx="'+VX+'" cy="'+VY+'" r="114" fill="#FBFAF6" stroke="'+ORANGE+'" stroke-width="3"/>');
+  else s+='<circle cx="'+VX+'" cy="'+VY+'" r="128" fill="#FFFFFF" stroke="'+SOFT+'" stroke-width="2.5" stroke-dasharray="9 7"/>';
+  if(have.capsid){var h=hexPts(86,-90),t3=hexPts(44,-90),pts=h.map(function(p){return f(p[0])+","+f(p[1]);}).join(" "),fl="";
+    [0,2,4].forEach(function(j){var q=t3[j];[j,(j+5)%6,(j+1)%6].forEach(function(m2){fl+="M"+f(q[0])+" "+f(q[1])+"L"+f(h[m2][0])+" "+f(h[m2][1]);});fl+="M"+f(q[0])+" "+f(q[1])+"L"+f(t3[(j+2)%6][0])+" "+f(t3[(j+2)%6][1]);});
+    s+=g("capsid",'<polygon points="'+pts+'" fill="#E3F0F3" stroke="'+TEAL+'" stroke-width="5" stroke-linejoin="round"/><path d="'+fl+'" fill="none" stroke="'+TEAL+'" stroke-width="1.5" stroke-opacity=".5"/>');}
+  if(have.genes){var d="";for(k=0;k<=60;k++){var u=k/60*2-1;d+=(k?"L":"M")+f(VX+44*u+9*Math.sin(u*9))+" "+f(VY+19*Math.sin(u*7.5));}
+    s+=g("genes",'<path d="'+d+'" fill="none" stroke="#FBFAF6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>');}
+  if(o.labels&&wide()){var ls=LS(),P={env:[VX-121*Math.cos(.7),VY+121*Math.sin(.7)],spike:[VX+150*Math.cos(-0.9076),VY+150*Math.sin(-0.9076)],capsid:[VX-70,VY-48],genes:[VX+38,VY+12]};
+    for(var id in VLAB){if(!have[id])continue;var b=VLAB[id];s+=leader(P[id][0],P[id][1],b[3],b[4],b[0],b[5],ls);}}
+  return s;
+}
+function blobPath(cx,cy,R,ys){var s="";for(var i=0;i<72;i++){var t=i/72*Math.PI*2,r=R*(1+0.06*Math.sin(3*t)+0.045*Math.sin(5*t));s+=(i?"L":"M")+f(cx+r*Math.cos(t))+" "+f(cy+r*Math.sin(t)*ys);}return s+"Z";}
+function cheekSVG(cx,cy,R){
+  var s='<path d="'+blobPath(cx,cy,R,.85)+'" fill="#F3E3D3" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/>',r=rng(5);
+  for(var i=0;i<26;i++){var a=r()*Math.PI*2,d=Math.sqrt(r())*R*.78;s+='<circle cx="'+f(cx+d*Math.cos(a))+'" cy="'+f(cy+d*Math.sin(a)*.85)+'" r="'+f(R*.014+1)+'" fill="#DCC5AD"/>';}
+  s+='<ellipse cx="'+f(cx-R*.17)+'" cy="'+f(cy+R*.3)+'" rx="'+f(R*.175)+'" ry="'+f(R*.155)+'" fill="#C9B8D8" stroke="'+PURPLE+'" stroke-width="2.4"/>';
+  return s;
+}
+function fullSet(parts){var h={};parts.filter(forLevel).forEach(function(p){if(!p.bad)h[p.id]=1;});return h;}
+function trioSVG(){
+  return cheekSVG(108,215,88)+
+    '<g transform="translate(307,215) scale(.5) translate(-'+BX+',-'+BY+')">'+bactSVG(fullSet(BPARTS))+'</g>'+
+    '<g transform="translate(562,215) scale(.42) translate(-'+VX+',-'+VY+')">'+virusSVG(fullSet(VPARTS))+'</g>';
+}
+
+/* one scale: micrometers to picture units */
+var W0=96,W1=0.55,LNR=Math.log(W0/W1),Z1=0.30,Z2=0.78,EC={x:9,y:0},FV={x:8.85,y:-0.57};
+var GRAN=(function(){var r=rng(23),p=[];for(var i=0;i<140;i++){var a=r()*Math.PI*2,d=Math.sqrt(r())*27;p.push([d*Math.cos(a),d*Math.sin(a)*.85,.14+r()*.18]);}return p;})();
+function view(z){var w=W0*Math.exp(-LNR*z),t1=smooth(z/Z1),t2=smooth((z-0.38)/0.4);return{k:640/w,cx:lerp(lerp(0,EC.x,t1),FV.x,t2),cy:lerp(0,FV.y-0.012,t2)};}
+function scaleSVG(z){
+  var v=view(z),k=v.k,s="",i,x,y;
+  function X(a){return 320+(a-v.cx)*k;}
+  function Y(a){return 220+(a-v.cy)*k;}
+  function seen(a,b,pad){return X(a)>-pad&&X(a)<640+pad&&Y(b)>-pad&&Y(b)<440+pad;}
+  /* cheek cell */
+  var d="";for(i=0;i<144;i++){var t=i/144*Math.PI*2,r=30*(1+0.06*Math.sin(3*t)+0.045*Math.sin(5*t));d+=(i?"L":"M")+f(X(r*Math.cos(t)))+" "+f(Y(r*Math.sin(t)*.85));}
+  s+='<path d="'+d+'Z" fill="#F3E3D3" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/>';
+  for(i=0;i<GRAN.length;i++){var gr=GRAN[i][2]*k;if(gr<0.6||gr>9||!seen(GRAN[i][0],GRAN[i][1],gr))continue;s+='<circle cx="'+f(X(GRAN[i][0]))+'" cy="'+f(Y(GRAN[i][1]))+'" r="'+f(gr)+'" fill="#DCC5AD" opacity="'+f(clamp((9-gr)/3,0,1))+'"/>';}
+  if(seen(-5,9,6*k))s+='<ellipse cx="'+f(X(-5))+'" cy="'+f(Y(9))+'" rx="'+f(5.2*k)+'" ry="'+f(4.6*k)+'" fill="#C9B8D8" stroke="'+PURPLE+'" stroke-width="2.4"/>';
+  /* 30 rod outlines across the cheek cell */
+  if(F1){for(i=0;i<30;i++){x=-29+2*i;if(i===19||!seen(x,0,k))continue;
+      s+='<rect x="'+f(X(x-1))+'" y="'+f(Y(-.5))+'" width="'+f(2*k)+'" height="'+f(k)+'" rx="'+f(k/2)+'" fill="none" stroke="'+SOFT+'" stroke-width="'+f(clamp(k*.03,1.2,2.4))+'" stroke-dasharray="'+f(clamp(k*.12,3,9))+' '+f(clamp(k*.09,2.5,7))+'"/>';}}
+  /* the E. coli */
+  var ex=X(EC.x),ey=Y(EC.y),ww=clamp(k*.06,1.6,12);
+  s+='<g data-what="ecoli"><rect x="'+f(ex-k)+'" y="'+f(ey-k/2)+'" width="'+f(2*k)+'" height="'+f(k)+'" rx="'+f(k/2)+'" fill="'+CYTO+'" stroke="'+OCHRE+'" stroke-width="'+f(ww)+'"/>';
+  if(k>=40){var kk=k/BA,mi=ww/2+clamp(k*.012,1,3);
+    s+='<rect x="'+f(ex-k+mi)+'" y="'+f(ey-k/2+mi)+'" width="'+f(2*k-2*mi)+'" height="'+f(k-2*mi)+'" rx="'+f(k/2-mi)+'" fill="none" stroke="'+TEAL+'" stroke-width="'+f(clamp(k*.02,1.2,4))+'"/>';
+    s+='<path d="'+dnaPath(ex,ey,kk)+'" fill="none" stroke="'+INK+'" stroke-width="'+f(clamp(k*.018,1.2,5))+'" stroke-linejoin="round"/>';
+    for(i=0;i<RIBO.length;i++){var px=ex+RIBO[i][0]*kk,py=ey+RIBO[i][1]*kk,pr=clamp(k*.011,1.2,13);if(px<-pr||px>640+pr||py<-pr||py>440+pr)continue;s+='<circle cx="'+f(px)+'" cy="'+f(py)+'" r="'+f(pr)+'" fill="'+PURPLE+'"/>';}}
+  s+='</g>';
+  /* 20 virus outlines along the E. coli */
+  var vr=.05*k;
+  if(F2&&vr>=2){for(i=0;i<20;i++){x=8.05+.1*i;if(i===8||!seen(x,FV.y,vr))continue;
+      s+='<circle cx="'+f(X(x))+'" cy="'+f(Y(FV.y))+'" r="'+f(vr*.9)+'" fill="none" stroke="'+SOFT+'" stroke-width="'+f(clamp(vr*.06,1.2,2.4))+'" stroke-dasharray="'+f(clamp(vr*.2,3,9))+' '+f(clamp(vr*.15,2.5,7))+'"/>';}}
+  /* the flu virus */
+  var fx=X(FV.x),fy=Y(FV.y);
+  if(vr<3){if(vr>=0.6)s+='<circle data-what="flu" cx="'+f(fx)+'" cy="'+f(fy)+'" r="'+f(Math.max(vr,1.4))+'" fill="'+RED+'"/>';}
+  else{var re=vr*.82,fs='<g data-what="flu">';
+    if(vr>=9){for(i=0;i<16;i++){var an=(i*22.5+7)*Math.PI/180,c=Math.cos(an),n=Math.sin(an);fs+='<line x1="'+f(fx+re*c)+'" y1="'+f(fy+re*n)+'" x2="'+f(fx+vr*.97*c)+'" y2="'+f(fy+vr*.97*n)+'" stroke="'+RED+'" stroke-width="'+f(clamp(vr*.05,1.2,3.6))+'" stroke-linecap="round"/><circle cx="'+f(fx+vr*c)+'" cy="'+f(fy+vr*n)+'" r="'+f(clamp(vr*.055,1.2,4.5))+'" fill="'+RED+'"/>';}}
+    fs+='<circle cx="'+f(fx)+'" cy="'+f(fy)+'" r="'+f(re)+'" fill="#F3D9B8" stroke="'+ORANGE+'" stroke-width="'+f(clamp(vr*.05,1.2,3))+'"/>';
+    if(vr>=22){fs+='<circle cx="'+f(fx)+'" cy="'+f(fy)+'" r="'+f(re*.82)+'" fill="#FBFAF6" stroke="'+ORANGE+'" stroke-width="'+f(clamp(vr*.035,1,2.4))+'"/>';
+      for(i=0;i<8;i++){var yy=fy+(i-3.5)*re*.15,dd="";for(var j=0;j<=12;j++){var u=j/12*2-1,hw=re*.5*Math.sqrt(Math.max(.15,1-Math.pow((i-3.5)/4.6,2)));dd+=(j?"L":"M")+f(fx+u*hw)+" "+f(yy+Math.sin(u*6+i)*re*.035);}
+        fs+='<path d="'+dd+'" fill="none" stroke="'+INK+'" stroke-width="'+f(clamp(vr*.035,1.2,3))+'" stroke-linecap="round"/>';}}
+    s+=fs+'</g>';}
+  /* scale bar */
+  var cands=[20,10,5,2,1,.5,.2,.1],bar=.1;for(i=0;i<cands.length;i++){if(cands[i]*k<=190){bar=cands[i];break;}}
+  var ls=LS(),lab=bar+" µm"+(LEVEL==="d"&&bar<1?" ("+Math.round(bar*1000)+" nm)":""),bw=bar*k,tw=lab.length*ls*.58+14,bh=ls+26;
+  s+='<g data-what="bar"><rect x="14" y="'+f(426-bh)+'" width="'+f(Math.max(bw,tw)+20)+'" height="'+f(bh)+'" rx="6" fill="#FBFAF6" fill-opacity=".92" stroke="#DDD8CE"/>'+
+     '<path d="M24 '+f(426-bh+8)+'v10m0 -5h'+f(bw)+'m0 -5v10" fill="none" stroke="'+INK+'" stroke-width="2.4"/>'+
+     '<text x="24" y="'+f(426-9)+'" font-size="'+f(ls)+'">'+lab+'</text></g>';
+  return s;
+}
+
+/* ---------- drag (finger, pen or mouse) with tap as the other way ---------- */
+var dragEndAt=0;
+function makeDraggable(elm,o){
+  var pid=null,sx=0,sy=0,moved=false,clone=null;
+  function place(e){var w=clone.offsetWidth,h=clone.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    clone.style.left=clamp(e.clientX-w/2,2,Math.max(2,vw-w-2))+"px";clone.style.top=clamp(e.clientY-h/2,2,Math.max(2,vh-h-2))+"px";}
+  elm.addEventListener("pointerdown",function(e){if(pid!==null||elm.disabled||(e.button!=null&&e.button>0))return;pid=e.pointerId;sx=e.clientX;sy=e.clientY;moved=false;try{elm.setPointerCapture(pid);}catch(x){}});
+  elm.addEventListener("pointermove",function(e){if(e.pointerId!==pid)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved&&dx*dx+dy*dy>64){moved=true;var r=elm.getBoundingClientRect();clone=elm.cloneNode(true);clone.removeAttribute("id");clone.classList.remove("next","sel");clone.classList.add("dragclone");clone.style.width=r.width+"px";document.body.appendChild(clone);elm.classList.add("lifting");if(o.onStart)o.onStart();}
+    if(moved){place(e);if(o.onMove)o.onMove(e.clientX,e.clientY);e.preventDefault();}});
+  function end(e,cancel){if(e.pointerId!==pid)return;pid=null;try{elm.releasePointerCapture(e.pointerId);}catch(x){}
+    if(clone){if(clone.parentNode)clone.parentNode.removeChild(clone);clone=null;}elm.classList.remove("lifting");
+    if(moved){moved=false;dragEndAt=Date.now();if(cancel){if(o.onCancel)o.onCancel();}else o.onDrop(e.clientX,e.clientY);}}
+  elm.addEventListener("pointerup",function(e){end(e,false);});
+  elm.addEventListener("pointercancel",function(e){end(e,true);});
+  elm.addEventListener("click",function(e){if(Date.now()-dragEndAt<350){e.preventDefault();return;}o.onTap(e);});
+}
+function inside(node,x,y){var r=node.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
+function svgPoint(e){var r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*640,y:(e.clientY-r.top)/r.height*440};}
+
+/* ---------- moving between steps ---------- */
+function enter(pos){
+  stopSay();if(zanim){cancelAnimationFrame(zanim);zanim=0;}
+  st.pos=clamp(pos,0,TASKS.length-1);st.max=Math.max(st.max,st.pos);save();
+  cur=TASKS[st.pos];phase="do";misses=0;msg="";fbText="";tried={};sel=null;L={};
+  var k=cur.kind;
+  if(cur.screen==="scale"){if(k==="zoom"){F1=F2=false;Z=0;}else{F1=F2=true;if(Z<Z2)Z=Z2+.04;}}
+  if(k==="build"){L.have={};L.struck={};L.text="";L.kind="";}
+  if(k==="drugb"||k==="drugv"){L.drug=drugFor(cur.slot);}
+  if(k==="life"){L.step=0;}
+  if(k==="verdict"){phase="done";fbText=VERDICT;st.max=Math.max(st.max,st.pos+1);save();}
+  if(k==="end"){phase="done";}
+  renderAll();
+  try{if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();}catch(e){}
+}
+function drugFor(slot){if(!st.order)return null;var other=st.order==="pen"?"dox":"pen";return slot===0?st.order:other;}
+function finish(text){
+  phase="done";fbText=text||"";msg="";sel=null;
+  st.max=Math.max(st.max,st.pos+1);
+  if(cur.scored&&st.first[cur.key]==null)st.first[cur.key]=misses===0?1:0;
+  save();renderAll();
+}
+function miss(text){misses++;msg=text||"";renderAll();}
+
+/* ---------- what sits under the picture ---------- */
+function whyHTML(p){var t=T(p.why),i=t.indexOf(". ");return i<0?t:"<b>"+t.slice(0,i+1)+"</b>"+t.slice(i+1);}
+function chipHTML(p){return '<span class="sw" style="background:'+p.col+'"></span>'+p.name;}
+function partsOf(which){return (which==="bact"?BPARTS:VPARTS).filter(forLevel);}
+function nextPart(){var ps=partsOf(cur.which);for(var i=0;i<ps.length;i++){if(!ps[i].bad&&!L.have[ps[i].id])return ps[i];}return null;}
+function tryPlace(p){
+  sel=null;msg="";
+  if(p.bad){L.struck[p.id]=1;L.text=whyHTML(p);L.kind="why";L.fresh=null;renderAll();return;}
+  L.have[p.id]=1;L.fresh=p.id;L.text="<b>"+p.name.replace(/ \(.*\)/,"")+".</b> "+T(p.job);L.kind="job";
+  if(!nextPart()){partsOf(cur.which).forEach(function(q){if(q.bad)L.struck[q.id]=1;});finish(L.text);}
+  else renderAll();
+}
+function renderUnder(){
+  underEl.innerHTML="";var k=cur.kind,tray,ps;
+  if(cur.screen==="scale"){
+    var row=el("div","zoomrow"+(k==="zoom"&&phase==="do"?" next":""));row.id="zoomrow";
+    row.appendChild(el("span","zl","Zoom"));
+    var minus=btn("zbtn","&minus;",function(){zoomTo(Z-.1);});minus.setAttribute("aria-label","Zoom out");minus.id="zminus";row.appendChild(minus);
+    var rg=el("input");rg.type="range";rg.id="zoom";rg.min="0";rg.max="1000";rg.step="1";rg.value=String(Math.round(Z*1000));rg.setAttribute("aria-label","Zoom");
+    rg.addEventListener("input",function(){if(zanim){cancelAnimationFrame(zanim);zanim=0;}setZoom(+rg.value/1000,true);});row.appendChild(rg);
+    var plus=btn("zbtn","+",function(){zoomTo(Z+.1);});plus.setAttribute("aria-label","Zoom in");plus.id="zplus";row.appendChild(plus);
+    underEl.appendChild(row);return;
+  }
+  if(k==="build"){
+    tray=el("div","tray");ps=partsOf(cur.which);var np=phase==="do"&&!sel?nextPart():null;
+    ps.forEach(function(p){
+      var c=el("button","chip",chipHTML(p));c.type="button";c.dataset.part=p.id;
+      if(L.have[p.id])c.classList.add("placed");else if(L.struck[p.id])c.classList.add("struck");
+      else{if(sel===p.id)c.classList.add("sel");if(np&&np.id===p.id)c.classList.add("next");}
+      if(L.have[p.id]||L.struck[p.id]||phase!=="do"){c.classList.add("plain");c.addEventListener("click",function(){
+          if(L.have[p.id]){L.pulse=p.id;L.fresh=null;L.text="<b>"+p.name.replace(/ \(.*\)/,"")+".</b> "+T(p.job);L.kind="job";}
+          else if(L.struck[p.id]){L.text=whyHTML(p);L.kind="why";}
+          msg="";renderAll();L.pulse=null;});}
+      else makeDraggable(c,{onTap:function(e){if(sel===p.id&&e&&e.detail===0){tryPlace(p);return;}sel=sel===p.id?null:p.id;L.fresh=null;renderAll();},
+        onDrop:function(x,y){if(inside(stagebox,x,y))tryPlace(p);else{L.fresh=null;miss(BUILD.out);}}});
+      tray.appendChild(c);});
+    underEl.appendChild(tray);return;
+  }
+  if(k==="check"&&(cur.screen==="bact"||cur.screen==="virus")){
+    tray=el("div","tray");partsOf(cur.screen).forEach(function(p){if(p.bad)return;var c=el("span","chip placed plain",chipHTML(p));tray.appendChild(c);});
+    underEl.appendChild(tray);return;
+  }
+  if(k==="drugb"||k==="drugv"){
+    if(!L.drug)return;
+    tray=el("div","tray");ps=partsOf(k==="drugb"?"bact":"virus").filter(function(p){return !p.bad;});
+    var target=k==="drugb"?DRUGS[L.drug].target:"none";
+    ps.forEach(function(p){var c=btn("chip plain"+(tried[p.id]?" wrong":"")+(phase==="done"&&p.id===target?" right":""),chipHTML(p),function(){pickPart(p.id);});c.dataset.part=p.id;if(tried[p.id]||phase==="done")c.disabled=true;tray.appendChild(c);});
+    if(k==="drugv"){var nb=btn("chip plain nothing"+(phase==="done"?" right":""),"Nothing to hit",function(){pickPart("none");});nb.dataset.part="none";if(phase==="done")nb.disabled=true;tray.appendChild(nb);}
+    underEl.appendChild(tray);
+  }
+}
+function setZoom(z,fromSlider){
+  Z=clamp(z,0,1);
+  if(!fromSlider){var rg=$("#zoom");if(rg)rg.value=String(Math.round(Z*1000));}
+  if(cur.kind==="zoom"&&phase==="do"){
+    if(!F1&&Z>=Z1){F1=true;renderCard();renderCounters();}
+    if(!F2&&Z>=Z2){F1=true;F2=true;draw();finishZoom();return;}
+  }
+  draw();
+}
+function finishZoom(){phase="done";fbText=T(SCALE.done);st.max=Math.max(st.max,st.pos+1);save();renderCard();renderCounters();var r=$("#zoomrow");if(r)r.classList.remove("next");}
+function zoomTo(z){
+  z=clamp(z,0,1);if(zanim)cancelAnimationFrame(zanim);var a=Z,t0=0,RM=false;try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+  if(RM){setZoom(z);return;}
+  function stepf(now){if(!t0)t0=now;var u=clamp((now-t0)/260,0,1);setZoom(lerp(a,z,smooth(u)));if(u<1&&cur.screen==="scale")zanim=requestAnimationFrame(stepf);else zanim=0;}
+  zanim=requestAnimationFrame(stepf);
+}
+
+/* ---------- boards: the sort and the signs-of-life table ---------- */
+function binCounts(upto){var c={B:[],V:[],X:[],N:[]};for(var i=0;i<upto;i++)c[SORT[i].bin].push(SORT[i].t);return c;}
+function chooseBin(id){
+  if(cur.kind!=="sort"||phase!=="do")return;var c=SORT[cur.i];
+  if(id===c.bin){finish(c.fb);return;}
+  L.missBin=id;miss("Not that bin. "+c.hint);L.missBin=null;
+}
+function renderBoard(){
+  var k=cur.kind;boardEl.innerHTML="";
+  if(k==="sort"){
+    var c=SORT[cur.i],done=phase==="done",counts=binCounts(cur.i+(done?1:0)),deal=el("div","deal");
+    var dc=el("button","dcard"+(done?" ok":(phase==="do"?" next":"")),c.t);dc.type="button";dc.id="dcard";
+    if(done)dc.disabled=true;
+    else makeDraggable(dc,{onTap:function(){},onMove:function(x,y){boardEl.querySelectorAll(".bin").forEach(function(b){b.classList.toggle("over",inside(b,x,y));});},
+      onCancel:function(){boardEl.querySelectorAll(".bin").forEach(function(b){b.classList.remove("over");});},
+      onDrop:function(x,y){var hit=null;boardEl.querySelectorAll(".bin").forEach(function(b){b.classList.remove("over");if(inside(b,x,y))hit=b.dataset.bin;});if(hit)chooseBin(hit);else miss("Let go over one of the four bins.");}});
+    deal.appendChild(dc);boardEl.appendChild(deal);
+    var bins=el("div","bins"),last=done&&cur.i===SORT.length-1;
+    BINS.forEach(function(b){
+      var n=counts[b.id].length,h="<b>"+b.n+"</b>";
+      h+=last?'<span class="got">'+counts[b.id].join(" · ")+'</span>':'<span class="cnt">'+n+(n===1?" card":" cards")+'</span>';
+      var bb=el("button","bin"+(done&&b.id===c.bin?" hit":"")+(L.missBin===b.id?" miss shake":""),h);bb.type="button";bb.dataset.bin=b.id;
+      if(done)bb.disabled=true;else bb.addEventListener("click",function(){chooseBin(b.id);});
+      bins.appendChild(bb);});
+    boardEl.appendChild(bins);return;
+  }
+  if(k==="life"||k==="verdict"){
+    var upto=k==="verdict"?LIFE.length:cur.i,h2='<table class="ltable"><thead><tr><th scope="col">Sign of life</th><th scope="col">Bacterium</th><th scope="col">Virus</th></tr></thead><tbody>';
+    LIFE.forEach(function(r,i){
+      var full=i<upto||(k==="life"&&i===cur.i&&phase==="done"),half=k==="life"&&i===cur.i&&phase==="do"&&L.step===1,curRow=k==="life"&&i===cur.i;
+      h2+='<tr class="'+(curRow?"cur":(full?"":"todo"))+'"><th scope="row">'+r.n+'</th><td class="y">'+(full||half?"✓ Yes":"")+'</td><td class="'+(r.v?"y":"n")+'">'+(full?(r.v?"✓ Yes":"✗ No"):"")+'</td></tr>';});
+    boardEl.innerHTML=h2+"</tbody></table>";
+  }
+}
+function lifeAnswer(yes){
+  if(cur.kind!=="life"||phase!=="do")return;var r=LIFE[cur.i];
+  if(L.step===0){if(yes){L.step=1;msg="";tried={};renderAll();}else{tried.No=1;miss(LIFEB);}return;}
+  var want=!!r.v;if(yes===want)finish(r.fb);else{tried[yes?"Yes":"No"]=1;miss(r.vh);}
+}
+
+/* ---------- the antibiotic taps ---------- */
+function pickPart(id){
+  if((cur.kind!=="drugb"&&cur.kind!=="drugv")||phase!=="do"||!L.drug)return;var D=DRUGS[L.drug];
+  if(cur.kind==="drugb"){
+    if(id===D.target){finish(T(D.right));return;}
+    if(id==="mem"&&D.target==="wall"){tried[id]=1;miss("Close. That is the membrane, just inside the layer penicillin attacks.");return;}
+    tried[id]=1;miss(D.hint);return;
+  }
+  if(id==="none"){finish(D.vright);return;}
+  tried[id]=1;miss(D.vwhy[id]||DRUGP.miss.replace("{d}",D.n));
+}
+function stageTap(e){
+  var p=svgPoint(e),k=cur.kind;
+  if(k==="build"&&phase==="do"){if(sel){var ps=partsOf(cur.which);for(var i=0;i<ps.length;i++){if(ps[i].id===sel){tryPlace(ps[i]);return;}}}return;}
+  if(k==="drugb"&&phase==="do"&&L.drug){
+    var d=capDist(p.x,p.y),x=p.x-BX,y=p.y-BY,j,best=1e9;
+    if(d<-16){if(LEVEL!=="g"&&p.x>446&&p.x<632&&Math.abs(p.y-200)<34)pickPart("flag");return;}
+    if(d<17){pickPart("wall");return;}
+    for(j=0;j<RIBO.length;j++){var dx=RIBO[j][0]-x,dy=RIBO[j][1]-y;best=Math.min(best,dx*dx+dy*dy);}
+    if(best<18*18){pickPart("ribo");return;}
+    if(LEVEL!=="g"&&Math.sqrt((x-PLX)*(x-PLX)+(y-PLY)*(y-PLY))<22){pickPart("plasmid");return;}
+    var ex=x/78,ey=y/40;if(ex*ex+ey*ey<1){pickPart("dna");return;}
+    pickPart("cyto");return;
+  }
+  if(k==="drugv"&&phase==="do"&&L.drug){
+    var rr=Math.sqrt((p.x-VX)*(p.x-VX)+(p.y-VY)*(p.y-VY));
+    if(rr<46)pickPart("genes");else if(rr<92)pickPart("capsid");else if(rr<134)pickPart("env");else if(rr<162)pickPart(LEVEL==="g"?"env":"spike");
+  }
+}
+svg.addEventListener("click",stageTap);
+svg.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&cur.kind==="build"&&sel){e.preventDefault();stageTap({clientX:0,clientY:0});}});
+
+/* ---------- the picture ---------- */
+function ring(x,y,w,h,rx){ringlayer.classList.remove("hidden");gring.setAttribute("x",f(x));gring.setAttribute("y",f(y));gring.setAttribute("width",f(w));gring.setAttribute("height",f(h));gring.setAttribute("rx",f(rx));}
+function draw(){
+  var k=cur.kind,s=cur.screen,html="",label="";ringlayer.classList.add("hidden");
+  if(s==="sort"||s==="life")return;
+  if(s==="scale"){html=scaleSVG(Z);label="A cheek cell, an E. coli bacterium and a flu virus drawn to one scale.";}
+  else if(k==="build"){
+    var o={labels:true,fresh:L.fresh,pulse:L.pulse};
+    html=cur.which==="bact"?bactSVG(L.have,o):virusSVG(L.have,o);label=cur.which==="bact"?"The bacterium being built.":"The virus being built.";
+    if(sel&&phase==="do"){if(cur.which==="bact")ring(BX-BA-12,BY-BB-12,2*BA+24,2*BB+24,BB+12);else ring(VX-140,VY-140,280,280,140);}
+  }
+  else if(k==="check"&&s==="bact"){html=bactSVG(fullSet(BPARTS),{labels:true});label="A bacterium with its parts labeled.";}
+  else if(k==="check"&&s==="virus"){html=virusSVG(fullSet(VPARTS),{labels:true});label="A virus with its parts labeled.";}
+  else if(k==="drugb"){html=bactSVG(fullSet(BPARTS),{burst:phase==="done"&&L.drug==="pen",jam:phase==="done"&&L.drug==="dox"});label="The bacterium.";}
+  else if(k==="drugv"){html=virusSVG(fullSet(VPARTS),{});label="The virus.";}
+  else if(k==="check"&&s==="drug"){html=cheekSVG(320,215,170);label="A human cheek cell.";}
+  else{html=trioSVG();label="A human cheek cell, a bacterium and a virus, side by side.";}
+  layer.innerHTML=html;svg.setAttribute("aria-label",label);
+}
+function renderCap(){
+  var k=cur.kind,s=cur.screen,t="";
+  if(s==="scale")t=SCALE.cap;
+  else if(k==="build"||(k==="check"&&(s==="bact"||s==="virus")))t=BUILD.cap[s];
+  else if(k==="drugb"&&L.drug)t=DRUGS[L.drug].n+" on the bacterium. Tap a part in the picture or its name below.";
+  else if(k==="drugv"&&L.drug)t=DRUGS[L.drug].n+" on the virus. Tap a part in the picture or a name below.";
+  else if(k==="check"&&s==="drug")t="A cell from your cheek: a membrane and a nucleus, with no cell wall.";
+  else if(k==="verdict")t="Bacterium: 8 of 8. Virus: 2 of 8.";
+  else if(s==="which"||k==="end")t="Your cheek cell, a bacterium and a virus. Not drawn to one scale here.";
+  capEl.innerHTML=t;capEl.classList.toggle("hidden",!t);
+}
+function renderCounters(){
+  var on=cur.screen==="scale";countersEl.classList.toggle("hidden",!on);if(!on)return;
+  var h=LEVEL==="g"?"<span>Cheek cell</span>":"<span>Cheek cell: about <b>60 µm</b> wide</span>";
+  if(F1)h+=LEVEL==="g"?"<span>About <b>30</b> bacteria fit across it</span>":"<span><i>E. coli</i>: about <b>2 µm</b> long, <b>30</b> across the cheek cell</span>";
+  if(F2)h+=LEVEL==="g"?"<span>About <b>20</b> flu viruses fit along one bacterium</span>":"<span>Flu virus: about <b>0.1 µm</b>, <b>20</b> along one <i>E. coli</i></span>";
+  if(countersEl.innerHTML!==h)countersEl.innerHTML=h;
+}
+
+/* ---------- the card ---------- */
+function choiceRow(opts,onPick,two){
+  var box=el("div","choices"+(two?" two":""));
+  opts.forEach(function(o){var b=btn(tried[o.t]?"wrong":"",o.t,function(){onPick(o);});if(tried[o.t])b.disabled=true;box.appendChild(b);});
+  return box;
+}
+function showMe(){
+  var k=cur.kind;misses=Math.max(misses,1);
+  if(k==="check"){finish(T(cur.chk.right));}
+  else if(k==="build"){var p=nextPart();if(p)tryPlace(p);}
+  else if(k==="sort"){finish(SORT[cur.i].fb);}
+  else if(k==="life"){var r=LIFE[cur.i];if(L.step===0){L.step=1;msg="";tried={};misses=2;renderAll();}else finish(r.fb);}
+  else if(k==="drugb"){finish(T(DRUGS[L.drug].right));}
+  else if(k==="drugv"){finish(DRUGS[L.drug].vright);}
+}
+function score(){var n=0,m=0;TASKS.forEach(function(t){if(t.scored){m++;if(st.first[t.key]===1)n++;}});return[n,m];}
+function linkList(){
+  var lv=LEVEL==="g"?"general":(LEVEL==="d"?"de":"advanced"),h='<ul class="links">';
+  if(LINK57)h+='<li><a href="four-ways-to-make-more.html?level='+lv+'">Four Ways to Make More</a>: how a bacterium and a virus each make more of themselves</li>';
+  h+='<li><a href="../tree-of-life.html?layer=microbes">The Tree of Life</a>: bacteria have a branch on it, and viruses, which are not cells, do not</li>';
+  h+='<li><a href="infection-bench.html?level='+lv+'#tree">The Infection Bench, Station 1</a>: sort fourteen infections by what causes them</li>';
+  h+='<li><a href="../viral-vs-bacterial-infections.html">Virus or Bacteria? How Doctors Tell the Difference</a></li></ul>';
+  return h;
+}
+function renderCard(){
+  var k=cur.kind,s=cur.screen,ringOn=null,body=el("div","cardbody");
+  card.innerHTML="";
+  var sl=el("div","stepline");
+  sl.appendChild(el("span","",k==="end"?"Finished":"Screen "+cur.sn+" of "+cur.sc));
+  if(cur.sub)sl.appendChild(el("span","",cur.sub));
+  card.appendChild(sl);
+  card.appendChild(el("h2","steptitle",SCREENS[s].n));
+  card.appendChild(el("div","prog",'<i style="width:'+Math.round((st.pos+(phase==="done"?1:0))/TASKS.length*100)+'%"></i>'));
+  if(k==="end"){
+    var sc=score();
+    body.appendChild(el("p","fb","You answered "+sc[0]+" of "+sc[1]+" on the first try. Nothing was sent anywhere."));
+    body.appendChild(el("div","",linkList()));
+  }else if(phase==="done"){
+    if(k==="build")body.appendChild(el("p",L.kind==="why"?"msg":"fb",L.text));
+    else body.appendChild(el("p","fb",fbText));
+    if(k==="check"&&s==="drug")body.appendChild(el("div","",'<ul class="links"><li><a href="../viral-vs-bacterial-infections.html">Virus or Bacteria? How Doctors Tell the Difference</a></li></ul>'));
+  }else if(k==="zoom"){
+    body.appendChild(el("p","",T(F1?SCALE.mid:SCALE.prompt)));
+  }else if(k==="check"){
+    var opts=optsFor(cur.chk);
+    body.appendChild(el("p","q",T(cur.chk.q)));
+    body.appendChild(choiceRow(opts,function(o){if(o.ok)finish(T(cur.chk.right));else{tried[o.t]=1;miss(o.why);}},opts.length===2));
+  }else if(k==="build"){
+    if(L.text&&!msg)body.appendChild(el("p",L.kind==="why"?"msg":"fb",L.text));
+    else body.appendChild(el("p","",T(BUILD[cur.which].prompt)));
+  }else if(k==="sort"){
+    body.appendChild(el("p","",SORTP));
+  }else if(k==="drugb"||k==="drugv"){
+    if(!L.drug){
+      body.appendChild(el("p","q",DRUGP.pick));
+      body.appendChild(choiceRow([{t:"Penicillin",id:"pen"},{t:"Doxycycline",id:"dox"}],function(o){st.order=o.id;save();L.drug=drugFor(cur.slot);renderAll();},true));
+    }else body.appendChild(el("p","",DRUGP[k==="drugb"?"bact":"virus"].replace("{d}",DRUGS[L.drug].n.toLowerCase())));
+  }else if(k==="life"){
+    var r=LIFE[cur.i];
+    body.appendChild(el("p","q",L.step===0?"<b>"+r.n+".</b> "+r.bq:"Bacterium: yes. "+r.vq));
+    body.appendChild(choiceRow([{t:"Yes",y:1},{t:"No",y:0}],function(o){lifeAnswer(!!o.y);},true));
+  }
+  if(phase==="do"&&msg)body.appendChild(el("p","msg",msg));
+  if(phase==="do"&&misses>=2&&k!=="zoom"){var sm=btn("ghost","Show me",showMe);sm.id="showme";body.appendChild(sm);}
+  card.appendChild(body);
+  var nav=el("div","navrow");
+  if(st.pos>0){var bk=btn("ghost","Back",function(){enter(st.pos-1);});bk.id="backbtn";nav.appendChild(bk);}
+  var rd=btn("ghost readbtn",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Read aloud',function(){
+    var parts=[SCREENS[s].n+"."];body.querySelectorAll("p").forEach(function(p){parts.push(strip(p.innerHTML));});
+    if(k==="sort"&&phase==="do")parts.push("The card says: "+SORT[cur.i].t+".");
+    say(parts.join(" ").replace(/µm/g,"micrometers"));});
+  rd.id="readbtn";nav.appendChild(rd);
+  nav.appendChild(el("span","sp"));
+  if(k==="end"){
+    var again=btn("ghost","Start over",function(){st.first={};st.max=0;st.order=null;Z=0;enter(0);});again.id="againbtn";nav.appendChild(again);
+  }else{
+    var nx=btn("primary","Next",function(){enter(st.pos+1);});nx.id="nextbtn";nx.disabled=!(phase==="done"||st.max>st.pos||TEACHER);
+    nav.appendChild(nx);if(phase==="done")ringOn=nx;
+  }
+  card.appendChild(nav);
+  if(ringOn)ringOn.classList.add("next");
+}
+function renderAll(){
+  var board=cur.screen==="sort"||cur.screen==="life";
+  stagebox.classList.toggle("hidden",board);boardEl.classList.toggle("hidden",!board);
+  if(board)renderBoard();
+  renderCounters();renderUnder();renderCap();renderCard();draw();
+}
+
+/* ---------- teacher view ---------- */
+function setLevel(l){if(l===LEVEL)return;save();LEVEL=l;TASKS=buildTasks();pickState();Z=0;
+  try{var u=new URL(location.href);u.searchParams.set("level",l==="g"?"general":(l==="d"?"de":"advanced"));history.replaceState(null,"",u.toString());}catch(e){}
+  renderTeacher();enter(st.pos);}
+function renderTeacher(){
+  if(!TEACHER)return;
+  $("#teachtools").classList.remove("hidden");
+  document.querySelectorAll("[data-level]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.level===LEVEL));});
+  var box=$("#tkey");box.classList.remove("hidden");
+  var lvname=LEVEL==="g"?"General":(LEVEL==="d"?"DE Bio":"Advanced"),h="<h2>Teacher view: "+lvname+" level</h2>";
+  h+='<p>Students see no level switch. Level links: <code>?level=general</code>, <code>?level=advanced</code> (the default), <code>?level=de</code>. This view: <code>?teacher=1</code>. Jump to a screen with <code>?screen=3</code>. Progress is kept on the device only; nothing is submitted.</p>';
+  h+='<div class="jump" id="jump"></div>';
+  h+="<h2>Key</h2><ol>";
+  screensFor().forEach(function(s){
+    h+="<li><b>"+SCREENS[s].n+".</b> ";
+    if(s==="scale")h+="Cheek cell about 60 µm, <i>E. coli</i> about 2 µm long, flu virus about 0.1 µm: 60 ÷ 2 = about 30 across the cell, 2 ÷ 0.1 = about 20 along the bacterium. <span class=\"src\">Source: "+SCALE.src+".</span> Check: "+keyFor(CHECKS.scale);
+    if(s==="bact")h+="Parts that belong: "+partsOf("bact").filter(function(p){return !p.bad;}).map(function(p){return p.name;}).join(", ")+". Does not belong: nucleus. <span class=\"src\">Source: "+BUILD.bact.src+".</span> Check: "+keyFor(CHECKS.bact);
+    if(s==="virus")h+="Parts that belong: "+partsOf("virus").filter(function(p){return !p.bad;}).map(function(p){return p.name;}).join(", ")+". Do not belong: ribosomes, cytoplasm, nucleus. The picture is a generic enveloped virus with an icosahedral capsid, the textbook drawing; flu’s own coat is helical. <span class=\"src\">Source: "+BUILD.virus.src+".</span> Check: "+keyFor(CHECKS.virus);
+    if(s==="sort"){h+="<ul>";SORT.forEach(function(c){var bn="";BINS.forEach(function(b){if(b.id===c.bin)bn=b.n;});h+="<li>"+c.t+": <b>"+bn+"</b> <span class=\"src\">("+c.src+")</span></li>";});h+="</ul>";}
+    if(s==="drug")h+="Penicillin: cell wall <span class=\"src\">("+DRUGS.pen.src+")</span>. Doxycycline: ribosomes <span class=\"src\">("+DRUGS.dox.src+")</span>. On the virus, both: nothing to hit. Check: "+keyFor(CHECKS.human);
+    if(s==="life"){h+="Bacterium: yes to all eight. Virus: ";h+=LIFE.map(function(r){return r.n+" "+(r.v?"yes":"no")+" <span class=\"src\">("+r.src+")</span>";}).join("; ")+". The eight signs use the wording of the Unit 0 deck. Conclusion on the last card follows the county learning target.";}
+    if(s==="which"){h+="<ul>";WHICH.forEach(function(c){h+="<li>"+keyFor(c)+"</li>";});h+="</ul>";}
+    h+="</li>";});
+  h+="</ol>";
+  h+="<h2>What is simplified</h2><ul><li>Cheek cells vary; the study in S1 reports group means from 54 to 77 µm. “About 60 µm” keeps the arithmetic to 30 and 20.</li><li><i>E. coli</i> uses the 1 by 2 µm rule of thumb (S2). Flu particles are 80 to 120 nm (S3); the tool uses 0.1 µm.</li><li>The <i>E. coli</i> on the scale screen shows 34 ribosomes; a real cell has thousands.</li><li>The bacterium on screens 2 and 5 is a generic rod, not <i>E. coli</i>. Gram-negative bacteria also have an outer membrane outside the wall (S6); the build leaves it out.</li><li>Whether any bacteria need a host cell is a DE topic and is not on these screens.</li><li>Mitochondria have ribosomes like a bacterium’s (S9, S11). The tool does not raise it.</li><li>These station checks were written fresh for this tool. They are not items from any assessment bank.</li></ul>";
+  h+="<h2>Sources, all opened 12/24/2026</h2><ul>";
+  SOURCES.forEach(function(r){h+="<li><b>"+r[0]+".</b> "+r[1]+' <a href="'+r[2]+'" rel="noopener">'+r[2]+"</a></li>";});
+  h+="<li><b>SOL.</b> Virginia Science Standards of Learning, BIO.4: a) viruses depend on a host for metabolic processes; c) the structures and functions of bacteria and viruses can be compared. Wording as listed on the Biology Classroom Tools page.</li></ul>";
+  box.innerHTML=h;
+  var j=$("#jump");screensFor().forEach(function(s,i){j.appendChild(btn("ghost",String(i+1)+" · "+SCREENS[s].n,function(){enter(firstOf(i+1));window.scrollTo(0,0);}));});
+}
+function keyFor(c){var ok="";optsFor(c).forEach(function(o){if(o.ok)ok=o.t;});return strip(T(c.q))+" <b>"+ok+"</b> <span class=\"src\">("+c.src+")</span>";}
+document.querySelectorAll("[data-level]").forEach(function(b){b.addEventListener("click",function(){setLevel(b.dataset.level);});});
+
+var rsz=0;window.addEventListener("resize",function(){clearTimeout(rsz);rsz=setTimeout(function(){draw();},120);});
+renderTeacher();
+enter(st.pos);
+})();
+</script>
+</body>
+</html>
