@@ -1,0 +1,1572 @@
+{
+ "meta": {
+  "bank": "OB-U05",
+  "title": "Unit 5 · Cell Growth, Division and Specialization — original SOL practice bank",
+  "version": "v1 2026-12-24",
+  "status": "first site version; written 2026-12-24 under the eight-point originality check",
+  "statement": "These practice questions were written from the Virginia 2018 Biology Standards of Learning and the Virginia Department of Education's Biology Instructional Guide. None was written from a released SOL test item: the released sets stayed closed while these were drafted, and every question records the standard it was written from. The scenarios, organisms, data, figures and answer choices are original, and many use Virginia places students know. VDOE publishes its released items so that teachers and students can see the depth and rigor of the standards, and says the items are not meant to be mirrored in classroom instruction; these questions follow that guidance by practicing the same skills on new material rather than rehearsing the test's wording. They are for practice and learning. They are not produced or endorsed by the Virginia Department of Education, and students who want to see real released items should open VDOE's released set in TestNav. Original practice questions written to the Virginia 2018 Biology SOL. © J. R. Schwebach, CC BY-NC 4.0.",
+  "unit": 5,
+  "unit_name": "Cell Growth, Division and Specialization",
+  "lts": {
+   "5.1": "The cell cycle and why each phase matters",
+   "5.2": "The stages of mitosis",
+   "5.3": "Mitosis and meiosis in growth, development and reproduction",
+   "5.4": "Specialized cells and their jobs"
+  },
+  "source_ig": "VDOE, Instructional Guide to Support the 2018 Biology Standards of Learning (doc 77084); page numbers are printed pages",
+  "footer": "Original practice questions written to the Virginia 2018 Biology SOL. Not produced or endorsed by the Virginia Department of Education.",
+  "copyright": "© J. R. Schwebach, CC BY-NC 4.0 · scienceonepagers.org",
+  "count": 45
+ },
+ "items": [
+  {
+   "id": "OB-U05-01",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "What a cell does in G1",
+   "dok": 1,
+   "stem": "A new cell has just formed in the root of a tomato plant in Hanover County. For several hours it takes in nutrients, builds proteins and nearly doubles in size. None of its DNA has been copied yet. Which phase of the cell cycle is it in?",
+   "opts": [
+    "S phase",
+    "G2",
+    "Mitosis",
+    "G1"
+   ],
+   "key": 3,
+   "miss": {
+    "0": "S phase is when the DNA is copied, and this cell has not copied any yet.",
+    "1": "G2 comes after the DNA has been copied. This cell is still growing before that step.",
+    "2": "In mitosis the nucleus divides. This cell only just formed and is growing."
+   },
+   "why": "G1 is the first growth phase: the cell gets bigger, makes proteins and does its everyday work before it copies its DNA.",
+   "src": "BIO.3c; IG p. 18 UtS 'G1, S, and G2 are known as interphase when a cell grows, replicates its DNA, and prepares for cell division'"
+  },
+  {
+   "id": "OB-U05-02",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "order",
+   "topic": "One full turn of the cell cycle",
+   "dok": 2,
+   "trouble_spot": "3c-order",
+   "label": "sr",
+   "label_why": "Putting the phases in order is harder than naming them, so it gets its own practice.",
+   "stem": "A cell in the skin of your heel goes through one full cell cycle. Put the events in order, starting with the small new cell.",
+   "opts": [
+    "The nucleus divides, so each side gets a full set of chromosomes.",
+    "The cell copies all of its DNA.",
+    "The cytoplasm splits and two separate cells form.",
+    "The cell grows and makes new proteins and organelles.",
+    "The cell grows a little more and checks the copied DNA."
+   ],
+   "key": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "miss": {
+    "copy-first": "A new cell grows before it copies its DNA. G1 comes before S.",
+    "split-first": "The nucleus divides before the cytoplasm does. If the cell split first, one new cell could end up with no nucleus."
+   },
+   "mc_twin": {
+    "stem": "A cell has just finished copying all of its DNA. What does it do next?",
+    "opts": [
+     "It splits its cytoplasm into two cells.",
+     "It grows a little more and checks the copied DNA.",
+     "It goes back to G1 and starts growing again.",
+     "It lines up its chromosomes across the middle."
+    ],
+    "key": 1,
+    "miss": {
+     "0": "Splitting the cytoplasm is the last step. The nucleus has not divided yet.",
+     "2": "The cycle runs one way. G1 comes again only after the cell has divided.",
+     "3": "That happens during mitosis. G2 comes between copying the DNA and mitosis."
+    }
+   },
+   "why": "The order is G1 (grow), S (copy the DNA), G2 (grow and check), mitosis (divide the nucleus), then cytokinesis (split the cytoplasm).",
+   "src": "BIO.3c; IG p. 18 UtS 'The cell cycle consists of four main phases: G1, S, G2, and M'; IG p. 18 UtS 'The M phase encompasses both mitosis, the division of the nuclear material ... and cytokinesis, the division of the cytoplasm and organelles'"
+  },
+  {
+   "id": "OB-U05-03",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A chromosome before and after S phase",
+   "dok": 2,
+   "stem": "Picture 1 shows one chromosome early in interphase. Picture 2 shows the same chromosome a few hours later. Both are drawn thick and coiled so they are easy to see.",
+   "figure": "ob-u05-03-chromosome-copy",
+   "stem2": "What happened between picture 1 and picture 2?",
+   "opts": [
+    "Its DNA was copied, making two sister chromatids that are still joined.",
+    "It split apart, so the cell now has two separate chromosomes.",
+    "It joined a matching chromosome that came from the other parent.",
+    "It lost half of its DNA, so that the cell can become a gamete."
+   ],
+   "key": 0,
+   "miss": {
+    "1": "The two copies are still held together at one spot, so they count as one chromosome.",
+    "2": "Nothing new came in. The second half is a copy of the first half.",
+    "3": "Picture 2 has twice as much DNA as picture 1, not half."
+   },
+   "why": "In S phase each chromosome is copied, and the two copies (sister chromatids) stay joined until mitosis, so it is still counted as one chromosome.",
+   "src": "BIO.3c; IG p. 18 UtS 'G1, S, and G2 are known as interphase when a cell grows, replicates its DNA, and prepares for cell division'; BIO.5a, IG p. 33 UtS 'The final products of replication are two identical DNA molecules'"
+  },
+  {
+   "id": "OB-U05-04",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Finding S phase on a graph",
+   "dok": 2,
+   "sol_also": "BIO.1c",
+   "trouble_spot": "3c-order",
+   "stem": "Scientists measured the amount of DNA in one hamster cell every hour, from the time it formed until it divided.",
+   "figure": "ob-u05-04-dna-graph",
+   "stem2": "During which hours was the cell in S phase?",
+   "opts": [
+    "Hours 0 to 9",
+    "Hours 9 to 16",
+    "Hours 16 to 22",
+    "Only at hour 22"
+   ],
+   "key": 1,
+   "miss": {
+    "0": "The line is flat here. The cell is growing in G1, but its amount of DNA has not changed.",
+    "2": "The line is flat again. All of the DNA has been copied, and the cell is in G2, getting ready to divide.",
+    "3": "The line drops at hour 22 because the cell divides. In S phase the amount of DNA goes up."
+   },
+   "why": "S phase is when DNA is copied, so it is the part of the graph where the amount of DNA climbs from 6 units to 12 units.",
+   "src": "BIO.3c; IG p. 18 UtS 'G1, S, and G2 are known as interphase when a cell grows, replicates its DNA, and prepares for cell division'; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'; BIO.1c (interpreting data)"
+  },
+  {
+   "id": "OB-U05-05",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Why the amount of DNA drops",
+   "dok": 3,
+   "sol_also": "BIO.1c",
+   "stem": "The graph follows the DNA in one hamster cell from the time it formed until it divided. At hour 22 the amount falls from 12 units to 6 units.",
+   "figure": "ob-u05-04-dna-graph",
+   "stem2": "What explains the drop?",
+   "opts": [
+    "The cell broke down the extra DNA to use as energy.",
+    "The DNA coiled up tightly, so there was less to measure.",
+    "The cell became two cells, and each one got 6 units.",
+    "The cell made gametes, which carry half the usual DNA."
+   ],
+   "key": 2,
+   "miss": {
+    "0": "Cells do not use their DNA as fuel. The copied DNA is needed by the two new cells.",
+    "1": "Coiling makes DNA more compact, but the amount stays the same.",
+    "3": "The cell began with 6 units and ended with 6 units per cell. A gamete would have only 3."
+   },
+   "why": "Copying doubled the DNA to 12 units, and dividing shared it equally, so each new cell starts with the same 6 units the first cell had.",
+   "src": "BIO.3c; IG p. 18 UtS 'The M phase encompasses both mitosis, the division of the nuclear material ... and cytokinesis, the division of the cytoplasm and organelles'; IG p. 18 UtS mitosis 'produces two genetically identical cells'; BIO.1c"
+  },
+  {
+   "id": "OB-U05-06",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Caffeine and root cells",
+   "dok": 2,
+   "trouble_spot": "3c-blocked",
+   "label": "sr",
+   "label_why": "Working out what a blocked step does to a cell is one of the hardest ideas in this unit.",
+   "stem": "Garlic roots are grown for a day in water that contains caffeine. Under the microscope, many of the cells now have two complete nuclei inside one cell wall. Which step of the cell cycle did the caffeine stop?",
+   "opts": [
+    "G1",
+    "Cytokinesis",
+    "S phase",
+    "Mitosis"
+   ],
+   "key": 1,
+   "miss": {
+    "0": "A cell stopped in G1 would have one nucleus. These cells got much further than that.",
+    "2": "A cell that could not copy its DNA would never get to make a second nucleus.",
+    "3": "Mitosis worked: the nucleus divided into two complete nuclei."
+   },
+   "why": "Two nuclei in one cell means the nucleus divided but the cytoplasm did not, so the blocked step is cytokinesis.",
+   "src": "BIO.3c; IG p. 18 UtS 'The M phase encompasses both mitosis, the division of the nuclear material ... and cytokinesis, the division of the cytoplasm and organelles'; IG p. 22 common student idea 'Mitosis is the same as cell division'"
+  },
+  {
+   "id": "OB-U05-07",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Where a chemical stops the cycle",
+   "dok": 3,
+   "sol_also": "BIO.1c",
+   "trouble_spot": "3c-blocked",
+   "label": "sr",
+   "label_why": "Working out what a blocked step does to a cell is one of the hardest ideas in this unit.",
+   "stem": "A lab grows two dishes of the same kind of cell. Chemical X is added to one dish. A day later, the scientists find the percent of cells in each phase.",
+   "figure": "ob-u05-07-blocked-bars",
+   "stem2": "Which step does chemical X most likely stop?",
+   "opts": [
+    "Going from G1 into S phase",
+    "Copying the DNA in S phase",
+    "Splitting the cytoplasm after mitosis",
+    "Going from G2 into mitosis"
+   ],
+   "key": 3,
+   "miss": {
+    "0": "Then cells would pile up in G1. With chemical X, G1 went down from 50% to 20%.",
+    "1": "Then cells would pile up in S phase. With chemical X, S phase went down from 30% to 12%.",
+    "2": "Then cells would get through mitosis. With chemical X, only 2% of cells are in mitosis."
+   },
+   "why": "Cells pile up in the phase just before a blocked step, like cars behind a closed gate, and here they pile up in G2 (from 12% to 66%).",
+   "src": "BIO.3c; IG p. 18 UtS 'The cell cycle consists of four main phases: G1, S, G2, and M'; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'; BIO.1c"
+  },
+  {
+   "id": "OB-U05-08",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A medicine that holds cells in G1",
+   "dok": 3,
+   "trouble_spot": "3c-blocked",
+   "label": "sr",
+   "label_why": "Working out what a blocked step does to a cell is one of the hardest ideas in this unit.",
+   "stem": "One breast cancer medicine shuts off a protein that a cell needs in order to leave G1. A new cell with 46 chromosomes is given the medicine right after it forms. Two days later, what should the cell look like?",
+   "opts": [
+    "It still has one copy of its DNA and has not divided.",
+    "It has two copies of its DNA but has not divided.",
+    "It has divided into two cells with 23 chromosomes each.",
+    "It has two nuclei because only the cytoplasm failed to split."
+   ],
+   "key": 0,
+   "miss": {
+    "1": "DNA is copied in S phase, and a cell held in G1 never gets there.",
+    "2": "It never copied its DNA, so it cannot divide. Mitosis also would not cut the number in half.",
+    "3": "Two nuclei would mean it finished mitosis. This cell is stopped long before that."
+   },
+   "why": "G1 comes before S phase, so a cell that cannot leave G1 never copies its DNA and never reaches mitosis.",
+   "src": "BIO.3c; IG p. 18 UtS 'G1, S, and G2 are known as interphase when a cell grows, replicates its DNA, and prepares for cell division'; IG p. 20 'Stability and Change ... factors that control rates of change'"
+  },
+  {
+   "id": "OB-U05-09",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "ms",
+   "topic": "What happens during interphase",
+   "dok": 2,
+   "stem": "A cell in the lining of your cheek spends most of its life in interphase. Which of these happen during interphase? Select all that apply.",
+   "opts": [
+    "The cell makes a copy of its DNA.",
+    "Sister chromatids are pulled apart.",
+    "The cell grows and builds proteins.",
+    "Chromosomes line up across the middle.",
+    "The cell checks its DNA before dividing."
+   ],
+   "key": [
+    0,
+    2,
+    4
+   ],
+   "miss": {
+    "1": "Sister chromatids separate in anaphase, a stage of mitosis.",
+    "3": "Chromosomes line up in metaphase, a stage of mitosis."
+   },
+   "why": "Interphase is G1, S and G2: the cell grows, copies its DNA, and checks the copy before mitosis begins. It is a busy time, not a rest.",
+   "src": "BIO.3c; IG p. 18 UtS 'G1, S, and G2 are known as interphase when a cell grows, replicates its DNA, and prepares for cell division'"
+  },
+  {
+   "id": "OB-U05-10",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Why there is a checkpoint before S phase",
+   "dok": 2,
+   "stem": "Strong sunlight damages the DNA in one of your skin cells while the cell is in G1. At a checkpoint, the cell stops. Why is it helpful for the cell to stop before S phase begins?",
+   "opts": [
+    "The damaged DNA is needed to make spindle fibers.",
+    "The cell can divide faster once it has rested.",
+    "The damage can be repaired before it is copied.",
+    "Sunlight cannot reach DNA after S phase begins."
+   ],
+   "key": 2,
+   "miss": {
+    "0": "Spindle fibers are made of protein and are used later, in mitosis.",
+    "1": "Stopping slows the cell down. The point is to protect the DNA.",
+    "3": "DNA can be damaged in any phase, which is why there is more than one checkpoint."
+   },
+   "why": "If damaged DNA is copied, both new cells can carry the mistake, so the best time to fix it is before S phase.",
+   "src": "BIO.3c; IG p. 18 UtS 'G1, S, and G2 are known as interphase when a cell grows, replicates its DNA, and prepares for cell division'; IG p. 20 'Stability and Change ... how cells respond to internal and external changes to maintain stability'"
+  },
+  {
+   "id": "OB-U05-11",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Two kinds of cells in a dish",
+   "dok": 3,
+   "sol_also": "BIO.1c",
+   "stem": "Healthy cells and cells from a tumor are grown in dishes with plenty of food. In both dishes, 80 thousand cells are enough to cover the bottom completely.",
+   "table": [
+    [
+     "Cells in the dish (thousands)",
+     "Day 0",
+     "Day 2",
+     "Day 4",
+     "Day 6"
+    ],
+    [
+     "Healthy cells",
+     "10",
+     "40",
+     "80",
+     "80"
+    ],
+    [
+     "Tumor cells",
+     "10",
+     "40",
+     "160",
+     "640"
+    ]
+   ],
+   "stem2": "Which explanation fits the data?",
+   "opts": [
+    "Healthy cells used up all of their food, so they stopped dividing by day 4.",
+    "Tumor cells ignore the signals that tell crowded cells to stop dividing.",
+    "Healthy cells began to die after day 4, and the tumor cells stayed alive.",
+    "Tumor cells divided faster than healthy cells from the very first day."
+   ],
+   "key": 1,
+   "miss": {
+    "0": "Both dishes had plenty of food. The healthy cells stopped when the dish was full.",
+    "2": "The healthy count held steady at 80 thousand. If cells were dying, it would fall.",
+    "3": "Both dishes went from 10 to 40 thousand by day 2, so they started at the same speed."
+   },
+   "why": "Healthy cells stop dividing when they are crowded; the tumor cells kept going past 80 thousand and piled up, which is how a tumor grows.",
+   "src": "BIO.3c; IG p. 18 UtS 'A typical cell goes through a process of growth, development, and reproduction called the cell cycle'; IG p. 20 'Stability and Change'; BIO.1c"
+  },
+  {
+   "id": "OB-U05-12",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "What cancer is",
+   "dok": 1,
+   "stem": "What goes wrong in the body when a person has cancer?",
+   "opts": [
+    "Cells stop dividing and slowly shrink away.",
+    "Germs enter cells and divide inside them.",
+    "Body cells use meiosis when they should use mitosis.",
+    "Cells keep dividing without the normal controls."
+   ],
+   "key": 3,
+   "miss": {
+    "0": "Cancer is the opposite problem: too much dividing, not too little.",
+    "1": "That describes an infection. Cancer starts in the body's own cells.",
+    "2": "Cancer cells still divide by mitosis. They just do not stop."
+   },
+   "why": "Cancer begins when mutations damage the genes that control the cell cycle, so cells go on dividing when they should stop.",
+   "src": "BIO.3c; IG p. 17 UtS 'Cell growth and division are essential for development, repair, and reproduction'; IG p. 18 UtS 'The cell cycle consists of four main phases: G1, S, G2, and M'"
+  },
+  {
+   "id": "OB-U05-13",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Liver cells that start dividing again",
+   "dok": 2,
+   "stem": "In a healthy adult, liver cells hardly ever divide. If a surgeon removes part of the liver, many of the cells that remain start dividing. They stop when the liver is back to about its full size. What does this show about the cell cycle?",
+   "opts": [
+    "Cells can leave the cycle, and signals can start it again.",
+    "Liver cells have no checkpoints, so they divide at any time.",
+    "Liver cells must turn into cancer cells before they can heal.",
+    "Adult cells cannot divide, so new ones come from an embryo."
+   ],
+   "key": 0,
+   "miss": {
+    "1": "They hardly ever divide until they are needed, and then they stop. That takes control.",
+    "2": "Cancer cells do not stop when the job is done. These cells do.",
+    "3": "The new cells came from liver cells that were already there."
+   },
+   "why": "Many cells rest outside the cycle (a state called G0) until signals tell them that new cells are needed.",
+   "src": "BIO.3c; IG p. 17 UtS 'essential for development, repair, and reproduction'; IG p. 22 common student idea 'Cells divide only to reproduce'"
+  },
+  {
+   "id": "OB-U05-14",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "From hours to a cell count",
+   "dok": 2,
+   "sol_also": "BIO.1c",
+   "stem": "One kind of human cell takes 24 hours to go through the whole cell cycle. The table shows how long each phase lasts.",
+   "table": [
+    [
+     "Phase",
+     "G1",
+     "S",
+     "G2",
+     "M"
+    ],
+    [
+     "Hours",
+     "11",
+     "8",
+     "4",
+     "1"
+    ]
+   ],
+   "stem2": "A scientist takes a photo of 240 of these cells, all at different points in the cycle. About how many cells should be in S phase?",
+   "opts": [
+    "10",
+    "40",
+    "80",
+    "110"
+   ],
+   "key": 2,
+   "miss": {
+    "0": "That is the number to expect in M phase, which lasts 1 hour out of 24.",
+    "1": "That is the number to expect in G2, which lasts 4 hours out of 24.",
+    "3": "That is the number to expect in G1, which lasts 11 hours out of 24."
+   },
+   "why": "S phase takes 8 of the 24 hours, or one third of the cycle, and one third of 240 cells is 80.",
+   "src": "BIO.3c; IG p. 18 UtS 'The cell cycle consists of four main phases: G1, S, G2, and M'; BIO.1c; IG p. 21 'Mathematics Data Cycle'"
+  },
+  {
+   "id": "OB-U05-15",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 1,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "match",
+   "topic": "Words for DNA and chromosomes",
+   "dok": 1,
+   "stem": "Which word fits each description of the DNA in a cell? Use each word once.",
+   "rows": [
+    "Long, loose threads of DNA and protein, spread through the nucleus during interphase",
+    "Two identical copies of one chromosome, still joined together",
+    "The spot where the two copies of a chromosome are held together",
+    "Thin protein strands that move the chromosomes during mitosis"
+   ],
+   "opts": [
+    "Centromere",
+    "Chromatin",
+    "Sister chromatids",
+    "Spindle fibers"
+   ],
+   "key": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "miss": {
+    "Chromatin": "Chromatin is DNA in its loose, uncoiled form. It coils up into thick chromosomes when mitosis begins.",
+    "Sister chromatids": "Sister chromatids are the two matching copies made in S phase. They separate in anaphase.",
+    "Centromere": "The centromere is the pinched spot that joins two sister chromatids.",
+    "Spindle fibers": "Spindle fibers are made of protein, not DNA. They pull; they do not carry information."
+   },
+   "mc_twin": {
+    "stem": "What is the spot that holds two sister chromatids together?",
+    "opts": [
+     "Chromatin",
+     "Nucleus",
+     "Spindle fiber",
+     "Centromere"
+    ],
+    "key": 3,
+    "miss": {
+     "0": "Chromatin is DNA in its loose, uncoiled form.",
+     "1": "The nucleus holds all of the cell's chromosomes. It does not join two chromatids.",
+     "2": "A spindle fiber pulls on the chromosome. It does not hold the two copies together."
+    }
+   },
+   "why": "DNA is loose chromatin for most of the cycle. After it is copied and coiled, each chromosome is two sister chromatids joined at a centromere, and spindle fibers pull them apart.",
+   "src": "BIO.3c; IG p. 18 UtS 'the division of the nuclear material'; IG p. 38 'Chromosomes are long, thread-like structures made of DNA and proteins'"
+  },
+  {
+   "id": "OB-U05-16",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.1",
+   "lesson": 3,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A growth signal that never turns off",
+   "dok": 2,
+   "sol_also": "BIO.5d",
+   "stem": "A certain gene makes a protein that tells a cell to begin dividing. Normally the gene is switched on only when new cells are needed. A mutation leaves it switched on all the time. What will most likely happen?",
+   "opts": [
+    "The cell will stay in G1 until the mutation is repaired.",
+    "The cell and the cells it makes will divide too often.",
+    "The cell will divide by meiosis and make four gametes.",
+    "The cell will grow larger but will never copy its DNA."
+   ],
+   "key": 1,
+   "miss": {
+    "0": "This protein says \"divide.\" With too much of it, the cell moves ahead instead of waiting.",
+    "2": "The mutation changes how often the cell divides, not the kind of division.",
+    "3": "A cell that is told to divide will copy its DNA first."
+   },
+   "why": "A \"divide\" signal that never turns off pushes the cell through the cycle again and again, and each new cell inherits the same mutation. That is one step toward cancer.",
+   "src": "BIO.3c; IG p. 18 UtS 'The cell cycle consists of four main phases: G1, S, G2, and M'; IG p. 36 SiP 'viable errors occurring during replication' (BIO.5d)"
+  },
+  {
+   "id": "OB-U05-17",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "order",
+   "topic": "Mitosis by what you can see",
+   "dok": 2,
+   "trouble_spot": "3c-order",
+   "label": "sr",
+   "label_why": "Putting the stages in order is harder than naming them, so it gets its own practice.",
+   "stem": "A camera on a microscope records one cell in a growing lily root. Put these scenes in the order they appear.",
+   "opts": [
+    "Sister chromatids separate and move toward opposite ends.",
+    "A finished wall stands between two new cells.",
+    "Thick chromosomes appear and the nuclear membrane breaks down.",
+    "A nuclear membrane forms around each of the two groups of chromosomes.",
+    "Chromosomes line up in a row across the middle of the cell."
+   ],
+   "key": [
+    2,
+    4,
+    0,
+    3,
+    1
+   ],
+   "miss": {
+    "pull-before-line": "The chromosomes line up first. Lining up is what lets each side get one copy of every chromosome.",
+    "wall-before-nuclei": "The two nuclei form first, and the wall between the cells is finished after that."
+   },
+   "mc_twin": {
+    "stem": "In which stage of mitosis does a nuclear membrane form around each of the two groups of chromosomes?",
+    "opts": [
+     "Prophase",
+     "Metaphase",
+     "Telophase",
+     "Anaphase"
+    ],
+    "key": 2,
+    "miss": {
+     "0": "In prophase the nuclear membrane breaks down.",
+     "1": "In metaphase the chromosomes are lined up across the middle, with no nuclear membrane.",
+     "3": "In anaphase the sister chromatids are still moving apart."
+    }
+   },
+   "why": "The scenes show prophase, metaphase, anaphase and telophase, and then the end of cytokinesis.",
+   "src": "BIO.3c; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'; IG p. 18 UtS 'The M phase encompasses both mitosis, the division of the nuclear material ... and cytokinesis, the division of the cytoplasm and organelles'"
+  },
+  {
+   "id": "OB-U05-18",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Four cells in a daffodil root",
+   "dok": 1,
+   "stem": "Four cells from the root of a daffodil in Gloucester, Virginia, are drawn below. Each drawing shows only 4 chromosomes to keep it simple.",
+   "figure": "ob-u05-18-four-cells",
+   "stem2": "In which cell are the sister chromatids being pulled apart?",
+   "opts": [
+    "Cell A",
+    "Cell B",
+    "Cell C",
+    "Cell D"
+   ],
+   "key": 3,
+   "miss": {
+    "0": "In cell A the chromosomes are lined up across the middle (metaphase). The chromatids are still joined.",
+    "1": "In cell B two new nuclei have already formed (telophase). The pulling is finished.",
+    "2": "In cell C the chromosomes have just become visible (prophase). They have not lined up yet."
+   },
+   "why": "Cell D is in anaphase: spindle fibers are pulling the separated sister chromatids toward opposite ends of the cell.",
+   "src": "BIO.3c; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'"
+  },
+  {
+   "id": "OB-U05-19",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Counting chromosomes in anaphase",
+   "dok": 2,
+   "stem": "A cell in the leaf of a pea plant has 14 chromosomes. It copies its DNA and begins mitosis. During anaphase, how many chromosomes move toward each end of the cell?",
+   "opts": [
+    "2",
+    "7",
+    "14",
+    "28"
+   ],
+   "key": 2,
+   "miss": {
+    "0": "Two is the number of ends, or the number of new cells, not the number of chromosomes.",
+    "1": "Seven is half the number. Half is what a gamete gets from meiosis.",
+    "3": "28 is the total moving in the whole cell. Each end gets half of those."
+   },
+   "why": "Each of the 14 chromosomes has two sister chromatids. They separate, and one copy of all 14 goes to each end.",
+   "src": "BIO.3c; IG p. 18 UtS mitosis 'produces two genetically identical cells'; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'"
+  },
+  {
+   "id": "OB-U05-20",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "How a leaf cell splits",
+   "dok": 2,
+   "stem": "A cell in your cheek and a cell in a maple leaf have both finished mitosis. Now each one splits into two cells. Which event happens only in the maple leaf cell?",
+   "opts": [
+    "A new wall is built across the middle.",
+    "The cell membrane pinches inward.",
+    "The cytoplasm and organelles are shared.",
+    "Each side keeps one of the two nuclei."
+   ],
+   "key": 0,
+   "miss": {
+    "1": "That is how an animal cell splits, so it happens in the cheek cell. A stiff wall cannot pinch.",
+    "2": "Cytokinesis shares the cytoplasm and organelles in both kinds of cells.",
+    "3": "Both kinds of cells end with one nucleus in each new cell."
+   },
+   "why": "Plant cells have a stiff cell wall, so they divide by building a new wall down the middle, starting with a cell plate.",
+   "src": "BIO.3c; IG p. 18 UtS 'The M phase encompasses both mitosis, the division of the nuclear material ... and cytokinesis, the division of the cytoplasm and organelles'; BIO.3b, IG p. 17 UtS organelle list (cell wall)"
+  },
+  {
+   "id": "OB-U05-21",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Finding the mistake in a yarn model",
+   "dok": 3,
+   "sol_also": "BIO.1e",
+   "stem": "Maya builds a model of mitosis with yarn. Her cell starts with 4 copied chromosomes, each one made of two joined sister chromatids. To show anaphase, she moves 2 whole chromosomes to the left end and 2 whole chromosomes to the right end. How should she fix her model?",
+   "opts": [
+    "Copy all 4 chromosomes again before moving them to the ends.",
+    "Separate each pair of sister chromatids and send one to each end.",
+    "Leave the 4 chromosomes in a line across the middle of the cell.",
+    "Move all 4 whole chromosomes to one end and leave the other end empty."
+   ],
+   "key": 1,
+   "miss": {
+    "0": "DNA is copied once, in S phase, before mitosis starts.",
+    "2": "That shows metaphase. In anaphase the chromatids move apart.",
+    "3": "Then one new cell would have extra DNA and the other would have none."
+   },
+   "why": "In mitosis the sister chromatids separate, so each end gets a copy of all 4 chromosomes. In Maya's model each new cell would be missing 2 of them.",
+   "src": "BIO.3c; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'; BIO.1e (developing and using models)"
+  },
+  {
+   "id": "OB-U05-22",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A fig tree from a cutting",
+   "dok": 2,
+   "sol_also": "BIO.5c",
+   "stem": "A gardener cuts a branch from a fig tree and plants it. The branch grows roots and becomes a new tree. The DNA in its new root cells matches the DNA in the old tree. Why?",
+   "opts": [
+    "The new cells took in DNA from the soil where the old tree had grown.",
+    "The new cells were made by meiosis, which makes four matching cells.",
+    "The new cells traded DNA with the leaves until all of them matched.",
+    "The new cells were made by mitosis, which passes on a full copy of the DNA."
+   ],
+   "key": 3,
+   "miss": {
+    "0": "Roots take in water and minerals, not DNA.",
+    "1": "Meiosis makes cells with half the chromosomes, and the four cells are not alike.",
+    "2": "Cells do not trade DNA to match. They get it from the cell that divided to make them."
+   },
+   "why": "Every cell in the new tree traces back to a cell in the branch through mitosis, and mitosis makes genetically identical cells.",
+   "src": "BIO.3c; IG p. 18 UtS mitosis 'produces two genetically identical cells'; BIO.5c, IG p. 34 UtS 'Asexual reproduction produces offspring which are genetically identical to the parent (mitosis)'"
+  },
+  {
+   "id": "OB-U05-23",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "What mitosis divides",
+   "dok": 1,
+   "stem": "Mitosis is one part of cell division. Which part of the cell does mitosis divide?",
+   "opts": [
+    "The nucleus and its chromosomes",
+    "The cytoplasm and its organelles",
+    "The cell membrane and its proteins",
+    "The nucleotides that build its DNA"
+   ],
+   "key": 0,
+   "miss": {
+    "1": "That is cytokinesis, which comes after mitosis.",
+    "2": "The membrane divides when the whole cell splits, during cytokinesis.",
+    "3": "Nucleotides are the building blocks of DNA. They are joined together in S phase."
+   },
+   "why": "Mitosis divides the nucleus, and cytokinesis divides the rest of the cell. Together they make two cells.",
+   "src": "BIO.3c; IG p. 18 UtS 'The M phase encompasses both mitosis, the division of the nuclear material ... and cytokinesis, the division of the cytoplasm and organelles'; IG p. 22 'Mitosis ... refers to the division of the nucleus'"
+  },
+  {
+   "id": "OB-U05-24",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.2",
+   "lesson": 2,
+   "sol": "BIO.3c",
+   "category": "Molecular and Cellular",
+   "type": "ms",
+   "topic": "An axolotl skin cell divides",
+   "dok": 2,
+   "stem": "An axolotl's skin cell has 28 chromosomes. The cell goes through mitosis and cytokinesis once. Which statements are true of the cells that result? Select all that apply.",
+   "opts": [
+    "Each cell has 14 chromosomes.",
+    "There are two cells.",
+    "Each cell has 28 chromosomes.",
+    "Each cell is ready to join with a sperm cell.",
+    "The cells have the same DNA as the first cell."
+   ],
+   "key": [
+    1,
+    2,
+    4
+   ],
+   "miss": {
+    "0": "The number is cut in half only in meiosis. Mitosis keeps all 28.",
+    "3": "Only an egg cell joins with a sperm cell, and eggs come from meiosis. These are skin cells."
+   },
+   "why": "Mitosis followed by cytokinesis makes two cells, each with the full 28 chromosomes and the same DNA as the first cell.",
+   "src": "BIO.3c; IG p. 18 UtS mitosis 'produces two genetically identical cells'; IG p. 19 SiP 'Develop and use a model to explain the processes involved in each stage of mitosis and the cell cycle'"
+  },
+  {
+   "id": "OB-U05-25",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "match",
+   "topic": "Four processes in a life cycle",
+   "dok": 1,
+   "sol_also": "BIO.3c",
+   "stem": "Four events in an animal's life cycle are described below. Name the process behind each one. Use each process once.",
+   "rows": [
+    "One cell becomes two cells with the same DNA.",
+    "One cell becomes four cells, each with half the chromosomes.",
+    "An egg cell and a sperm cell join.",
+    "A chromosome from the mother and its match from the father trade pieces."
+   ],
+   "opts": [
+    "Crossing over",
+    "Fertilization",
+    "Meiosis",
+    "Mitosis"
+   ],
+   "key": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "miss": {
+    "Mitosis": "Mitosis makes body cells for growth and repair. It keeps the chromosome number and the DNA the same.",
+    "Meiosis": "Meiosis makes gametes. It cuts the chromosome number in half.",
+    "Fertilization": "Fertilization joins two gametes, which brings the full number of chromosomes back.",
+    "Crossing over": "Crossing over is a trade between matching chromosomes. It happens during meiosis."
+   },
+   "mc_twin": {
+    "stem": "Which process brings back the full number of chromosomes by joining an egg cell and a sperm cell?",
+    "opts": [
+     "Fertilization",
+     "Crossing over",
+     "Meiosis",
+     "Mitosis"
+    ],
+    "key": 0,
+    "miss": {
+     "1": "Crossing over trades pieces between chromosomes. It does not change how many there are.",
+     "2": "Meiosis cuts the number in half when it makes gametes.",
+     "3": "Mitosis keeps the number the same. It does not join cells."
+    }
+   },
+   "why": "Mitosis copies body cells, meiosis makes gametes with half the chromosomes, crossing over mixes the DNA in those gametes, and fertilization puts two halves together.",
+   "src": "BIO.5d; IG p. 34 UtS 'Sex cells each carry half the parent's genetic material'; IG p. 36 SiP 'Compare the processes of mitosis and meiosis' (BIO.3c, 5d)"
+  },
+  {
+   "id": "OB-U05-26",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "mc",
+   "topic": "Brook trout chromosomes through a life cycle",
+   "dok": 2,
+   "stem": "A brook trout living in a Blue Ridge stream has 84 chromosomes in each body cell. Follow the number of chromosomes through these four cells: body cell → egg cell → fertilized egg → fin cell of the young trout. Which set of numbers is right?",
+   "opts": [
+    "84 → 84 → 168 → 168",
+    "84 → 42 → 42 → 84",
+    "84 → 42 → 84 → 84",
+    "84 → 42 → 84 → 42"
+   ],
+   "key": 2,
+   "miss": {
+    "0": "The egg is made by meiosis, so it has half of 84. Otherwise the number would double in every generation.",
+    "1": "The sperm adds 42 chromosomes of its own, so the fertilized egg has 84.",
+    "3": "A fin cell is a body cell made by mitosis, so it keeps all 84."
+   },
+   "why": "Meiosis halves 84 to 42, fertilization adds 42 + 42 to make 84, and mitosis keeps 84 as the young trout grows.",
+   "src": "BIO.5d; IG p. 34 UtS 'Sex cells each carry half the parent's genetic material'; IG p. 34 UtS 'maintain their number of chromosomes'"
+  },
+  {
+   "id": "OB-U05-27",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "mc",
+   "topic": "Why two sisters are different",
+   "dok": 2,
+   "stem": "Two sisters have the same mother and father, but they were born three years apart and are not identical twins. Each sister has 46 chromosomes. Why is their DNA different?",
+   "opts": [
+    "One sister got more chromosomes from their father than the other did.",
+    "Each egg and each sperm carries its own mix of the parents' DNA.",
+    "Mitosis changed each sister's DNA while her body was growing.",
+    "The older sister used up some of the genes before the younger was born."
+   ],
+   "key": 1,
+   "miss": {
+    "0": "Every child gets 23 chromosomes from each parent.",
+    "2": "Mitosis copies the DNA. It does not make a new mix.",
+    "3": "Parents pass on copies of their genes, so the genes are never used up."
+   },
+   "why": "Meiosis shuffles each parent's chromosomes in a new way for every gamete, so different eggs and sperm lead to different children.",
+   "src": "BIO.5d; IG p. 34 UtS 'each parent contributes half of the genetic information acquired by the offspring, resulting in variation between parent and offspring'"
+  },
+  {
+   "id": "OB-U05-28",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5c",
+   "category": "Interactions",
+   "type": "mc",
+   "topic": "Aphids in summer",
+   "dok": 2,
+   "sol_also": "BIO.5d",
+   "stem": "Aphids are tiny insects that feed on rose bushes. All summer, a female aphid makes daughters by herself, with no mate, and each daughter has the same DNA as her mother. What is one advantage of reproducing this way?",
+   "opts": [
+    "The daughters differ, so some can survive a new disease.",
+    "The daughters have half the DNA, so they grow faster.",
+    "The daughters each get a new mix of DNA from two parents.",
+    "One aphid can produce many offspring in a short time."
+   ],
+   "key": 3,
+   "miss": {
+    "0": "The daughters all have their mother's DNA. A disease that kills one could kill them all.",
+    "1": "The daughters have all of their mother's DNA, not half.",
+    "2": "There is only one parent here, so there is no mixing."
+   },
+   "why": "Asexual reproduction needs only one parent, so numbers grow quickly. The cost is that the offspring are alike and share the same weaknesses.",
+   "src": "BIO.5c; IG p. 34 UtS 'Asexual reproduction produces offspring which are genetically identical to the parent' and 'Genetically diverse populations are more likely to survive changing environments'"
+  },
+  {
+   "id": "OB-U05-29",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "mc",
+   "topic": "Reading a drawing of crossing over",
+   "dok": 2,
+   "stem": "The drawing shows a pair of matching chromosomes early in meiosis. The dark, striped one came from the mother and the light one came from the father.",
+   "figure": "ob-u05-29-crossing-over",
+   "stem2": "How does this event change the gametes?",
+   "opts": [
+    "A gamete can get one chromosome that has DNA from both parents.",
+    "A gamete gets twice as many chromosomes as a body cell has.",
+    "A gamete loses the DNA that came from the father's side.",
+    "A gamete gets the same DNA as every other gamete."
+   ],
+   "key": 0,
+   "miss": {
+    "1": "The number of chromosomes did not change. Only pieces of them moved.",
+    "2": "Nothing was lost. The two chromosomes traded matching pieces.",
+    "3": "The trade makes the chromosomes different from each other, so the gametes are more varied."
+   },
+   "why": "Crossing over puts pieces of the mother's and the father's DNA on the same chromosome, which adds to the variety among gametes.",
+   "src": "BIO.5d; IG p. 34 UtS 'Crossing over occurs during meiosis when chromosomes exchange genetic material creating new combinations of alleles which contributes to genetic diversity'"
+  },
+  {
+   "id": "OB-U05-30",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "mc",
+   "topic": "Which crab cell comes from meiosis",
+   "dok": 1,
+   "stem": "Which of these cells in a female blue crab from the Chesapeake Bay is made by meiosis?",
+   "opts": [
+    "A gill cell",
+    "A cell in the claw muscle",
+    "An egg cell",
+    "A nerve cell in the eye"
+   ],
+   "key": 2,
+   "miss": {
+    "0": "A gill cell is a body cell, and body cells are made by mitosis.",
+    "1": "Muscle cells are body cells. They come from mitosis.",
+    "3": "Nerve cells are body cells. They come from mitosis."
+   },
+   "why": "In animals, meiosis makes only gametes, the egg and sperm cells. All the other cells come from mitosis.",
+   "src": "BIO.5d; IG p. 34 UtS 'Sexual reproduction involves the production of sex cells (gametes) through meiosis'"
+  },
+  {
+   "id": "OB-U05-31",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "mc",
+   "topic": "Naming a process from a table",
+   "dok": 2,
+   "sol_also": "BIO.3c",
+   "stem": "The table compares two kinds of cell division in a house mouse.",
+   "table": [
+    [
+     "",
+     "Process 1",
+     "Process 2"
+    ],
+    [
+     "Times the DNA is copied",
+     "1",
+     "1"
+    ],
+    [
+     "Times the cell divides",
+     "1",
+     "2"
+    ],
+    [
+     "Cells made",
+     "2",
+     "4"
+    ],
+    [
+     "Chromosomes in each new cell",
+     "40",
+     "20"
+    ]
+   ],
+   "stem2": "Which job does process 2 do for the mouse?",
+   "opts": [
+    "Healing a torn ear",
+    "Making sperm cells",
+    "Growing longer legs",
+    "Replacing old skin cells"
+   ],
+   "key": 1,
+   "miss": {
+    "0": "Healing needs body cells with all 40 chromosomes, so it uses process 1.",
+    "2": "Growth adds body cells with all 40 chromosomes, so it uses process 1.",
+    "3": "New skin cells need all 40 chromosomes, so they come from process 1."
+   },
+   "why": "Process 2 divides twice and leaves half the chromosomes (20 of 40), so it is meiosis, which makes gametes.",
+   "src": "BIO.5d; IG p. 34 UtS 'Sex cells each carry half the parent's genetic material'; IG p. 36 SiP 'Compare the processes of mitosis and meiosis'"
+  },
+  {
+   "id": "OB-U05-32",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.3",
+   "lesson": 4,
+   "sol": "BIO.5d",
+   "category": "Interactions",
+   "type": "ms",
+   "topic": "Where variety comes from",
+   "dok": 2,
+   "stem": "A litter of puppies has the same two parents, but no two puppies look alike. Which events add to the differences among them? Select all that apply.",
+   "opts": [
+    "Pairs of matching chromosomes line up in different ways during meiosis.",
+    "Matching chromosomes trade pieces during meiosis.",
+    "Cells of the growing puppy divide by mitosis.",
+    "Any one of many sperm cells can reach any egg.",
+    "Every puppy has the same number of chromosomes."
+   ],
+   "key": [
+    0,
+    1,
+    3
+   ],
+   "miss": {
+    "2": "Mitosis copies the DNA the puppy already has, so it adds no differences.",
+    "4": "This is true, but something that is the same in every puppy cannot make them different."
+   },
+   "why": "Lining up in different ways and crossing over make every gamete different, and chance decides which egg and sperm meet.",
+   "src": "BIO.5d; IG p. 36 SiP 'Describe sources of genetic diversity'; IG p. 34 UtS 'All genes assort independent of other genes during sex cell production in meiosis'; 'Crossing over occurs during meiosis'"
+  },
+  {
+   "id": "OB-U05-33",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "What a specialized cell is",
+   "dok": 1,
+   "stem": "What does it mean to say that a cell is specialized?",
+   "opts": [
+    "It can do every job the body needs done.",
+    "It has more genes than other cells have.",
+    "It divides faster than the cells near it.",
+    "Its structure suits it for one kind of job."
+   ],
+   "key": 3,
+   "miss": {
+    "0": "That is closer to a single-celled organism. A specialized cell does one kind of job well.",
+    "1": "The body's cells carry the same genes. They use different ones.",
+    "2": "Many specialized cells, such as most nerve cells, hardly divide at all."
+   },
+   "why": "A specialized cell has a shape and contents that help it do a certain job, such as carrying signals or carrying oxygen.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'"
+  },
+  {
+   "id": "OB-U05-34",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Matching a cell's shape to a job",
+   "dok": 1,
+   "stem": "Four human cells are drawn below. They are not drawn to the same scale.",
+   "figure": "ob-u05-34-four-shapes",
+   "stem2": "Which cell has the best shape for carrying a signal from your back down to your foot?",
+   "opts": [
+    "Cell A",
+    "Cell B",
+    "Cell C",
+    "Cell D"
+   ],
+   "key": 0,
+   "miss": {
+    "1": "Cell B is a red blood cell. Its disc shape is good for carrying oxygen through narrow blood vessels.",
+    "2": "Cell C is a fat cell. It is nearly filled by one large drop of stored lipid.",
+    "3": "Cell D is a sperm cell. Its tail lets it swim to an egg."
+   },
+   "why": "Cell A is a nerve cell: its long, thin fiber can reach a far part of the body, and its branches connect with other cells.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'; IG p. 22 'a neuron looks and functions very differently from a red blood cell or a skin cell'"
+  },
+  {
+   "id": "OB-U05-35",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Tiny moving hairs in the windpipe",
+   "dok": 2,
+   "label": "sr",
+   "label_why": "Students often know the names of cells but miss what happens when a structure stops working.",
+   "stem": "Your windpipe is lined with a thin layer of sticky mucus that traps dust and germs. Cells underneath have hundreds of tiny hairs that beat back and forth and push the mucus up and out. Cigarette smoke damages these hairs. What happens in a smoker's windpipe?",
+   "opts": [
+    "The cells grow new genes that make more hairs.",
+    "The cells start carrying oxygen in the blood.",
+    "Mucus and trapped germs stay in the airway.",
+    "The mucus dries up because it is not needed."
+   ],
+   "key": 2,
+   "miss": {
+    "0": "Cells do not grow new genes to fix a problem. The damaged hairs simply stop working.",
+    "1": "Carrying oxygen is the job of red blood cells, which have a different structure.",
+    "3": "The hairs move the mucus, but they do not make it. The mucus is still there."
+   },
+   "why": "When a specialized structure is damaged, its job does not get done: without beating hairs, nothing pushes the mucus out.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'; IG p. 19 SiP 'Explain the role of cell specialization and organization, or lack thereof, in the life processes of unicellular and multicellular organisms'"
+  },
+  {
+   "id": "OB-U05-36",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Same genes, different proteins",
+   "dok": 3,
+   "sol_also": "BIO.5c",
+   "label": "sr",
+   "label_why": "That every cell carries the same genes but uses different ones is easy to say and hard to apply.",
+   "stem": "Scientists tested three kinds of cells from one person. For each cell they asked two questions about three genes: is the gene there, and is its protein being made?",
+   "table": [
+    [
+     "Gene for...",
+     "Skin cell",
+     "Pancreas cell",
+     "Muscle cell"
+    ],
+    [
+     "Keratin (tough skin protein)",
+     "gene: yes · protein: yes",
+     "gene: yes · protein: no",
+     "gene: yes · protein: no"
+    ],
+    [
+     "Insulin (blood sugar signal)",
+     "gene: yes · protein: no",
+     "gene: yes · protein: yes",
+     "gene: yes · protein: no"
+    ],
+    [
+     "Myosin (muscle protein)",
+     "gene: yes · protein: no",
+     "gene: yes · protein: no",
+     "gene: yes · protein: yes"
+    ]
+   ],
+   "stem2": "Which conclusion do the results support?",
+   "opts": [
+    "Cells keep only the genes that they need for their job.",
+    "Cells send their genes to the parts of the body that need them.",
+    "Cells with more genes are able to make more kinds of protein.",
+    "Cells carry the same genes but switch on different ones."
+   ],
+   "key": 3,
+   "miss": {
+    "0": "Every cell tested has all three genes, even the ones it is not using.",
+    "1": "Each gene is present in all three kinds of cells. None of them moved.",
+    "2": "All three cells have the same three genes, so the number of genes is not the difference."
+   },
+   "why": "Every cell has all three genes, but each one makes only the protein for its own job. Using different genes is what makes cells different.",
+   "src": "BIO.3e; BIO.5c, IG p. 34 UtS 'All cells in an organism have the same genetic content, but the genes used (expressed) by the cell may be regulated in different ways' (BIO.5c); BIO.1c"
+  },
+  {
+   "id": "OB-U05-37",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "ms",
+   "topic": "One amoeba, every job",
+   "dok": 2,
+   "stem": "An amoeba is a living thing made of just one cell. It lives in ponds. Which of these does an amoeba do? Select all that apply.",
+   "opts": [
+    "Takes in food and breaks it down",
+    "Carries oxygen in red blood cells",
+    "Gets rid of its own wastes",
+    "Makes a copy of its DNA and divides",
+    "Sends signals along nerve cells"
+   ],
+   "key": [
+    0,
+    2,
+    3
+   ],
+   "miss": {
+    "1": "Red blood cells are specialized cells in animals with many cells. An amoeba takes in oxygen straight from the water.",
+    "4": "Nerve cells are specialized cells in animals with many cells. An amoeba responds to its surroundings with its one cell."
+   },
+   "why": "A single-celled organism has no specialized cells to help it, so its one cell has to carry out every life process.",
+   "src": "BIO.3e; IG p. 18 UtS 'Unicellular organisms carry out all life processes within a single cell'; IG p. 19 SiP 'Explain the role of cell specialization and organization, or lack thereof, in the life processes of unicellular and multicellular organisms'"
+  },
+  {
+   "id": "OB-U05-38",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A yeast cell and a muscle cell alone",
+   "dok": 2,
+   "label": "sr",
+   "label_why": "Comparing one-celled life with life made of many cells is part of the standard that is easy to skip.",
+   "stem": "A single yeast cell is moved by itself to warm sugar water. It lives, and soon it divides. A single muscle cell from a mouse is moved to the same sugar water, and it dies. What best explains the difference?",
+   "opts": [
+    "The muscle cell has no DNA, so it cannot make proteins.",
+    "The muscle cell depends on other cells to meet its needs.",
+    "The yeast cell is made of many smaller specialized cells.",
+    "The yeast cell does not need food, water or oxygen to live."
+   ],
+   "key": 1,
+   "miss": {
+    "0": "Muscle cells have a nucleus and DNA.",
+    "2": "A yeast is one cell. It has organelles, but no cells inside it.",
+    "3": "All living cells need materials. The yeast lives on the sugar water."
+   },
+   "why": "A yeast cell carries out every life process alone, but a specialized muscle cell relies on blood, lungs and digestion to bring it what it needs.",
+   "src": "BIO.3e; IG p. 18 UtS 'Unicellular organisms carry out all life processes within a single cell'; IG p. 17 UtS 'A multicellular organism has groups of cells that specialize to perform specific functions'"
+  },
+  {
+   "id": "OB-U05-39",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "order",
+   "topic": "From fertilized egg to working heart",
+   "dok": 2,
+   "sol_also": "BIO.3c",
+   "stem": "Put these events in the life of a frog in order, beginning with the fertilized egg.",
+   "opts": [
+    "Heart muscle cells pull together, and the heart begins to beat.",
+    "Mitosis makes a small ball of cells that all look alike.",
+    "Some cells fill with protein strands that shorten, and become heart muscle cells.",
+    "A fertilized egg holds all of the instructions in its DNA.",
+    "Different genes switch on in different cells."
+   ],
+   "key": [
+    3,
+    1,
+    4,
+    2,
+    0
+   ],
+   "miss": {
+    "shape-before-genes": "A cell needs the right proteins to build a special shape, so the genes switch on first.",
+    "job-before-shape": "The heart can beat only after its muscle cells have formed."
+   },
+   "mc_twin": {
+    "stem": "The cells in a very young frog embryo all look alike. What has to happen before some of them can become heart muscle cells?",
+    "opts": [
+     "The extra genes have to be removed from each cell.",
+     "Different genes have to switch on in different cells.",
+     "Each cell has to go through meiosis one time.",
+     "New chromosomes have to come from the yolk of the egg."
+    ],
+    "key": 1,
+    "miss": {
+     "0": "Cells keep all of their genes when they specialize.",
+     "2": "Meiosis makes gametes. The cells of a growing frog divide by mitosis.",
+     "3": "The yolk is food. All the chromosomes were there at fertilization."
+    }
+   },
+   "why": "Mitosis makes more cells with the same DNA, then different genes switch on, and the proteins they make give each kind of cell its shape and job.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'; BIO.5c, IG p. 34 UtS 'All cells in an organism have the same genetic content, but the genes used (expressed) by the cell may be regulated in different ways' (BIO.5c); IG p. 17 UtS 'Cell growth and division are essential for development'"
+  },
+  {
+   "id": "OB-U05-40",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A flatworm that rebuilds itself",
+   "dok": 1,
+   "stem": "A planarian is a small flatworm that lives in ponds and streams. If one is cut in half, each half can grow back the missing parts. The work is done by cells that are not specialized yet. They can divide and then become nerve, muscle or skin cells. What are these cells called?",
+   "opts": [
+    "Stem cells",
+    "Gametes",
+    "Cancer cells",
+    "Red blood cells"
+   ],
+   "key": 0,
+   "miss": {
+    "1": "Gametes are egg and sperm cells. They have half the chromosomes and join in fertilization.",
+    "2": "Cancer cells divide without control. These cells stop when the worm is whole again.",
+    "3": "Red blood cells are already specialized for carrying oxygen."
+   },
+   "why": "Stem cells are cells that can keep dividing and can become more specialized kinds of cells.",
+   "src": "BIO.3e; standard text 'specialization leads to the development of different types of cells', IG p. 17; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'"
+  },
+  {
+   "id": "OB-U05-41",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Predicting a cell's home from its parts",
+   "dok": 2,
+   "sol_also": "BIO.3b",
+   "label": "sr",
+   "label_why": "Students often know the organelles but miss them when asked to predict a cell's job.",
+   "stem": "The table lists what a scientist saw in four different cells.",
+   "table": [
+    [
+     "Cell",
+     "What is easy to see inside"
+    ],
+    [
+     "Cell 1",
+     "Many chloroplasts and a stiff cell wall"
+    ],
+    [
+     "Cell 2",
+     "No nucleus; packed with hemoglobin, a protein that holds oxygen"
+    ],
+    [
+     "Cell 3",
+     "Many mitochondria and rows of protein strands that can shorten"
+    ],
+    [
+     "Cell 4",
+     "One huge drop of stored lipid"
+    ]
+   ],
+   "stem2": "Which cell most likely came from the wall of the heart?",
+   "opts": [
+    "Cell 1",
+    "Cell 2",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "key": 2,
+   "miss": {
+    "0": "Chloroplasts and a cell wall belong to a plant. This is probably a leaf cell.",
+    "1": "This is a red blood cell. It passes through the heart, but it cannot pull or squeeze.",
+    "3": "This is a fat cell. It stores energy and does not do the pumping."
+   },
+   "why": "The heart wall is muscle that squeezes all day and night, so its cells need strands that shorten and many mitochondria to supply ATP.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'; IG p. 17 UtS 'Different types of cells have different numbers and types of organelles' (BIO.3b, e)"
+  },
+  {
+   "id": "OB-U05-42",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "A sperm cell without a tail",
+   "dok": 2,
+   "label": "sr",
+   "label_why": "Students often know the names of cells but miss what happens when a structure stops working.",
+   "stem": "In one family of lab mice, some males make sperm cells that have no tails. Inside each sperm cell, the DNA is complete and normal. Why can't these males father any young?",
+   "opts": [
+    "The sperm cells carry too few chromosomes.",
+    "The sperm cells cannot swim to reach an egg.",
+    "The sperm cells turn into other kinds of body cells.",
+    "The sperm cells divide until there are too many."
+   ],
+   "key": 1,
+   "miss": {
+    "0": "The DNA is complete. What is missing is the structure that moves the cell.",
+    "2": "A sperm cell does not become another kind of cell when it loses its tail.",
+    "3": "Sperm cells do not divide. Each one is a finished, specialized cell."
+   },
+   "why": "The tail is the structure that fits a sperm cell for its job, which is carrying DNA to an egg. Without it, normal DNA never arrives.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'"
+  },
+  {
+   "id": "OB-U05-43",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Testing a claim about nerve and muscle cells",
+   "dok": 3,
+   "sol_also": "BIO.1d",
+   "stem": "Jordan says, \"Nerve cells and muscle cells look different because they have different DNA.\" Which test result would show that Jordan is wrong?",
+   "opts": [
+    "Nerve cells and muscle cells are found to be different lengths.",
+    "DNA is found in the nucleus of both kinds of cells.",
+    "Nerve cells and muscle cells are found to make different proteins.",
+    "DNA from both kinds of cells in one person is a match."
+   ],
+   "key": 3,
+   "miss": {
+    "0": "Jordan already agrees that the cells look different. This says nothing about the reason.",
+    "1": "Both cells could have DNA and still have different DNA. The DNA has to be compared.",
+    "2": "This is true, but it does not show whether the DNA is the same or different."
+   },
+   "why": "Jordan's reason is different DNA. If the DNA matches, the reason has to be something else: the cells use different genes.",
+   "src": "BIO.3e; BIO.5c, IG p. 34 UtS 'All cells in an organism have the same genetic content, but the genes used (expressed) by the cell may be regulated in different ways' (BIO.5c); BIO.1d (evaluating a claim with evidence)"
+  },
+  {
+   "id": "OB-U05-44",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "match",
+   "topic": "Four structures and four jobs",
+   "dok": 2,
+   "stem": "Which job does each structure make possible? Use each job once.",
+   "rows": [
+    "Flat cells packed tightly together in many layers, like roof tiles",
+    "A long cell filled with protein strands that slide past each other",
+    "A small, bendable disc with no nucleus",
+    "A cell packed with ribosomes and rough ER"
+   ],
+   "opts": [
+    "Carrying oxygen through narrow vessels",
+    "Making and sending out proteins",
+    "Protecting the body from germs",
+    "Pulling on a bone to move it"
+   ],
+   "key": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "miss": {
+    "Protecting the body from germs": "Tightly packed layers leave few gaps for germs to get through. This is skin.",
+    "Pulling on a bone to move it": "Strands that slide past each other make the whole cell shorter. This is muscle.",
+    "Carrying oxygen through narrow vessels": "A small disc that bends can squeeze through tight spaces, and with no nucleus it has more room for the protein that holds oxygen. This is a red blood cell.",
+    "Making and sending out proteins": "Ribosomes build proteins and the rough ER helps move them out. Some cells in the pancreas are built this way."
+   },
+   "mc_twin": {
+    "stem": "A layer of cells is flat, tightly packed and many cells deep, like roof tiles. Which job does this structure fit best?",
+    "opts": [
+     "Pulling on a bone to move it",
+     "Carrying signals to the brain",
+     "Carrying oxygen in the blood",
+     "Protecting the body from germs"
+    ],
+    "key": 3,
+    "miss": {
+     "0": "Pulling takes long cells with protein strands that slide and shorten.",
+     "1": "Carrying signals takes long, thin fibers, as in nerve cells.",
+     "2": "Carrying oxygen takes small, separate cells that can travel through vessels."
+    }
+   },
+   "why": "In every row, the structure explains the job: layers protect, sliding strands pull, small discs travel, and ribosomes build protein.",
+   "src": "BIO.3e; IG p. 18 UtS 'Each specialized cell type has a specific structure that helps it perform a specific function'; IG p. 20 'Structure and Function ... how cell specialization supports multicellular life'"
+  },
+  {
+   "id": "OB-U05-45",
+   "set": "practice",
+   "unit": 5,
+   "lt": "5.4",
+   "lesson": 5,
+   "sol": "BIO.3e",
+   "category": "Molecular and Cellular",
+   "type": "mc",
+   "topic": "Two kinds of cells in one green ball",
+   "dok": 2,
+   "stem": "Volvox is a pond organism shaped like a hollow green ball. Its outer layer has about two thousand small cells with tails that beat to move the ball. A few large cells inside do not swim. They divide to make new balls. What makes Volvox different from a clump of identical cells?",
+   "opts": [
+    "Different cells in the ball do different jobs.",
+    "All of the cells in the ball can do every job.",
+    "The ball is really just one very large cell.",
+    "The cells in the ball have no DNA of their own."
+   ],
+   "key": 0,
+   "miss": {
+    "1": "The small cells swim and the large cells reproduce. The work is divided up.",
+    "2": "Volvox is made of about two thousand separate cells.",
+    "3": "Every one of these cells has a nucleus with DNA."
+   },
+   "why": "Some Volvox cells move the ball and others reproduce, so it shows a simple form of cell specialization.",
+   "src": "BIO.3e; IG p. 19 SiP 'Explain the role of cell specialization and organization, or lack thereof, in the life processes of unicellular and multicellular organisms'; IG p. 17 UtS 'groups of cells that specialize to perform specific functions' (BIO.3b)"
+  }
+ ]
+}
