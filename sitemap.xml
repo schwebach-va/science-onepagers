@@ -356,7 +356,7 @@
   </url>
   <url>
     <loc>https://scienceonepagers.org/biology/classroom-tools.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -375,6 +375,42 @@
   <url>
     <loc>https://scienceonepagers.org/biology/tools/dna-rna-protein-synthesis-vocabulary-crosswords.html</loc>
     <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/biology/tools/cell-division-specialization-vocabulary-crosswords.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/biology/tools/genetics-heredity-vocabulary-crosswords.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/biology/tools/evolution-vocabulary-crosswords.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/biology/tools/classification-biodiversity-vocabulary-crosswords.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/biology/tools/bacteria-viruses-vocabulary-crosswords.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://scienceonepagers.org/biology/tools/ecology-vocabulary-crosswords.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
