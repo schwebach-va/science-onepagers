@@ -2,7 +2,7 @@
 
 A hormone, its receptor and the enzyme that cuts it. Three molecules (our own GLP-1, the Gila monster's exendin-4 and the drug semaglutide) run through the same beta cell, so students can see why a lizard's hormone outlasts ours. There are two levels: 9th grade and DE.
 
-- **Brief version:** Leg 1 of the Signal Patch relay. Written 2026-10-03 in the Science OnePagers project from the handoff card `2026-10-03-HANDOFF-Signal-Patch-tool.md`, which was written in BFHS Assistance that morning.
+- **Brief version:** Leg 1 of the Signal Patch relay. Written 2026-10-03 in the Science OnePagers project from the handoff card `2026-10-03-HANDOFF-Signal-Patch-tool.md`, which was written in another project that morning.
 - **Checked in Leg 1:**
   - Every number in §4 was checked against primary sources or FDA labels. DOIs are in §4.3.
   - The two sequences were matched character for character against UniProt.
@@ -63,7 +63,7 @@ Match the house tone and markup:
 - the `sop-foot` footer with the CC BY-NC 4.0 licence and the link to `../../teaching/classroom-tools-note-to-teachers.html`;
 - `<link rel="canonical">`, `og:` and `twitter:` meta, and a `meta description`, as the Energy Patch has them.
 
-**The site footer carries no PWCS disclaimer.** Do not add one.
+**The site footer carries no district disclaimer.** Do not add one.
 
 ## 2. What the tool is (Reid's design, kept as he gave it)
 
@@ -118,7 +118,7 @@ The tool grew from Reid's voice note of 10/2: *"the toxin from the Gila monster 
 - **One shared data block.** §4.1's `SIGNAL_DATA` is the single source for every number on the page. The CER pages use the same values. Do not round differently in different places: every displayed number comes from `SIGNAL_DATA`'s `text` fields.
 - **"What you found" boxes** appear after each step: one sentence, typed, saved only on the device. Nothing is sent.
 - **Teacher notes** sit in a collapsed `<details>` near the bottom of the page (§5.8), not on a separate page.
-- **Copyright.** Do not use Pearson wording or figures (Campbell decks, Checkpoints), county packet or slide text, or CLT colleagues' materials. Every item in §8–§9 is original and may be used as written.
+- **Copyright.** Do not use Pearson wording or figures (Campbell decks, Checkpoints), class packet or slide text, or other teachers' materials. Every item in §8–§9 is original and may be used as written.
 - **This is not medical advice.** A `.fine` line says so (§5.8). The tool never shows doses, never compares the drugs as treatments, and stays on the pancreas. Stomach emptying and appetite get one line in "What the model simplifies", and nothing else.
 
 ## 4. Science the build must get right
@@ -1011,4 +1011,4 @@ These are listed so the builder knows they are deliberately left out.
   - GLP-1(9-36) is "inactive", not a partial agonist.
   - The manufacture line is limited to what the label says.
   - The 53% identity is on a denominator of 30.
-- **Not read in Leg 1:** the BFHS Assistance CER plan (`2026-10-03-PLAN-Gila-monster-Ozempic-CER-two-tiers.md`). It sits in a project this session cannot open. The card's summary of it was used. When the CER is built, check its numbers against §4.1, not the other way round.
+- **Not read in Leg 1:** the CER plan (`2026-10-03-PLAN-Gila-monster-Ozempic-CER-two-tiers.md`). It sits in a project this session cannot open. The card's summary of it was used. When the CER is built, check its numbers against §4.1, not the other way round.

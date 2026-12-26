@@ -7,7 +7,7 @@ Follow insulin out of a pancreas beta cell, from the gene in the nucleus to the 
 - **Where it lives:** `_briefs/protein-route-tool.md` in `schwebach-va/science-onepagers`. Jekyll skips folders that start with `_`, so this file is never served. Do not add a `.nojekyll`.
 - **Amended 2026-10-04, after Reid's review of the build:** N1's first miss note reworded ("builds only the copy, the message") and a Unit-4-words variant added as `missU4` ("builds only mRNA"); the level switch reads "SOL Bio" / "DE Bio"; the fine note gained the screenshot, Fill-screen and pinch-zoom sentences; a next-step ring (lime green, one control at a time) marks what to press next. Tests T1–T21 re-run; T22 added for the ring.
 - **Amended 2026-10-04, second pass (Step 8, the mission):** a new Step 8, "An athlete's day" / "Regulated secretion, one day", at both levels: one 60-second day clock (breakfast, rest, a walk, a sprint, sleep), one gauge (the blood-sugar trace on the graph canvas), one control (Release a packet), one score (seconds in the band), and two what-if switches (Type 1: no packets, Inject insulin; Type 2: each packet does a third as much). Items N15, N16, D15, D16 added to §8–§9 below; every number lives in `ROUTE_DATA.mission` and is labelled illustrative. Tests T23 (the mission model: a no-tap day stays high, a thoughtful day reaches the 30-second goal, three taps in the sprint crash it, Type 1 and Type 2 behave as claimed), T24 (eight dots, eight record rows, state survives reload) and T25 (real pointer and keyboard: the N15 tap, Start the day, three Release taps, the Type 1 switch, Inject, typing in the sentence box) added; T1 and T22 extended. 48 checks pass at both device settings. The design is in the DE Bio project doc "2026-10-04 Step 8 mission design".
-- **Checked before handoff:** every key in §8–§9 against its option list; a `miss` for every wrong option; a `sam` for every DE wrong option; the 9th-grade forbidden-word list over every 9th string in §6 and §8; the insulin numbers against UniProt P01308; the four sources in §4.3 against PubMed (PMIDs given). An independent review pass then read the brief cold; 16 of its 17 findings are applied (option lengths evened so no key stands out, the proinsulin arithmetic closed with its four linking residues, the chase run at Low and High so it agrees with the glucose gate, 9th sorting matched to DE, history and wording fixes). The one not applied: it questioned "BIO.2d (protein synthesis)", but in the 2018 Virginia standards BIO.2d is protein synthesis, matching Reid's Year Analysis.
+- **Checked before handoff:** every key in §8–§9 against its option list; a `miss` for every wrong option; a `sam` for every DE wrong option; the 9th-grade forbidden-word list over every 9th string in §6 and §8; the insulin numbers against UniProt P01308; the four sources in §4.3 against PubMed (PMIDs given). An independent review pass then read the brief cold; 16 of its 17 findings are applied (option lengths evened so no key stands out, the proinsulin arithmetic closed with its four linking residues, the chase run at Low and High so it agrees with the glucose gate, 9th sorting matched to DE, history and wording fixes). The one not applied: it questioned "BIO.2d (protein synthesis)", but in the 2018 Virginia standards BIO.2d is protein synthesis, matching the standard's own wording.
 
 ---
 
@@ -42,7 +42,7 @@ Follow insulin out of a pancreas beta cell, from the gene in the nucleus to the 
 | `biology/tools/checkpoint-companion.html` (Bio Tool #9) | The `sam` prompt per wrong option. DE items carry `sam`. |
 | `biology/tools/cell-check-diagnostic.html` (Bio Tool #13) | **Read so you do not repeat it.** Its DE items already ask about a Golgi-to-membrane block and the pore traffic; the items in §8–§9 were written to avoid them. |
 
-Match the house tone and markup: the `sop-back` link to `../classroom-tools.html`; `sop-eyebrow`, `.lede`, and the `.fine` note saying nothing is submitted; the `sop-foot` footer with the CC BY-NC 4.0 licence and the link to `../../teaching/classroom-tools-note-to-teachers.html`; `<link rel="canonical">`, `og:` and `twitter:` meta and a `meta description`, as the Signal Patch has them. **No PWCS disclaimer in the footer.**
+Match the house tone and markup: the `sop-back` link to `../classroom-tools.html`; `sop-eyebrow`, `.lede`, and the `.fine` note saying nothing is submitted; the `sop-foot` footer with the CC BY-NC 4.0 licence and the link to `../../teaching/classroom-tools-note-to-teachers.html`; `<link rel="canonical">`, `og:` and `twitter:` meta and a `meta description`, as the Signal Patch has them. **No district disclaimer in the footer.**
 
 ## 2. What the tool is
 
@@ -62,7 +62,7 @@ His 9th-grade Module 2, Lesson 2 already runs on this question: *a cell in your 
 6. Because each stop hands the protein to the next, blocking one stop backs everything up behind it.
 7. A bacterium has ribosomes but no ER or Golgi. Given the human instructions, it can build insulin's chains but cannot fold, trim and pack them, so people finish them in a lab. Since 1982, insulin made this way has replaced insulin taken from animals.
 
-**Misconceptions it is built to surface.** Each comes from Reid's CLT analysis, his lesson notes or the state's released items (§12).
+**Misconceptions it is built to surface.** Each comes from Reid's lesson notes or the state's released items (§12).
 
 | # | Misconception | Step that confronts it |
 |---|---|---|
@@ -90,7 +90,7 @@ His 9th-grade Module 2, Lesson 2 already runs on this question: *a cell in your 
 - **Hand-off to the Signal Patch.** S5's card ends with a link: "What tells the packets to leave faster after a meal? Open the Signal Patch →" (`signal-patch.html`, with `?level=de` when the DE level is on).
 - **"What you found" boxes** after each step: one sentence, typed, saved only on the device.
 - **Teacher notes** in a collapsed `<details>` near the bottom (§5.8).
-- **Copyright.** No Pearson wording or figures (Campbell decks, Checkpoints), no county packet or slide text, no VDOE item text, no Learn.Genetics text, no CLT colleagues' materials. Every item in §8–§9 is original and may be used as written.
+- **Copyright.** No Pearson wording or figures (Campbell decks, Checkpoints), no class packet or slide text, no VDOE item text, no Learn.Genetics text, no other teacher's materials. Every item in §8–§9 is original and may be used as written.
 
 ## 4. Science the build must get right
 
@@ -275,7 +275,7 @@ Then the house footer text: "· seven steps, nothing submitted. © J. R. Schweba
 ### 5.8 Below the tool
 
 1. **`#record`, "Your record":** first answers per item, the student's "What you found" sentences in step order, and **Copy my sentences** (clipboard API, with a select-all textarea fallback).
-2. **"Draw it yourself" box**, always shown, with the same text at both levels except where marked: "Close the tool. On paper, draw the cell with the route from the nucleus to the outside, name every stop, and write one job beside each. Then cross out one arrow and write what piles up." (Reid's CLT analysis asks that every term be paired with a model students draw themselves.)
+2. **"Draw it yourself" box**, always shown, with the same text at both levels except where marked: "Close the tool. On paper, draw the cell with the route from the nucleus to the outside, name every stop, and write one job beside each. Then cross out one arrow and write what piles up." (Every term is paired with a model students draw themselves.)
 3. **`.do.further` "Go further":**
    - **On this site:** [The Signal Patch](signal-patch.html), for what tells the packets to leave faster after a meal; [The Membrane Patch](membrane-patch.html), for the bilayer every vesicle is made of; [Cell Check](cell-check-diagnostic.html) (`?course=bio1` at 9th, `?course=de` at DE); [Checkpoint Companion, Chapter 4](checkpoint-companion.html?ch=4) (DE only); [SOL Challenge Questions, Module 2](sol-challenge-questions.html?unit=2) (9th only).
    - **Do not link or embed videos.**
@@ -446,7 +446,7 @@ const BANK9 = [
  miss:{1:"Glucose is the monomer of carbohydrates like starch. It is also what insulin controls in your blood, but it is not what insulin is made of.",
        2:"Nucleotides are the monomers of nucleic acids like DNA. They carry the instructions, not the protein.",
        3:"Fatty acids are parts of lipids, like the phospholipids in a membrane."},
- src:"M2; CLT M1 look back (monomer pairing, 66%; General 41%)"},
+ src:"M2; monomers and polymers mixed up"},
 
 {n:"N4", step:"S2", role:"post", topic:"Why the ER is rough",
  stem:"Why did the ribosome building insulin end up on the endoplasmic reticulum?",
@@ -464,7 +464,7 @@ const BANK9 = [
  miss:{0:"It still has stops to make. Leaving now would skip the Golgi, where it gets finished and packed.",
        1:"The route runs one way, away from the nucleus. The protein never goes back.",
        2:"Lysosomes break things down. Insulin is being finished, not destroyed."},
- src:"M3; Tier 1 coverage 'trace a protein from ribosome to rough ER to Golgi to membrane'"},
+ src:"M3; 'trace a protein from ribosome to rough ER to Golgi to membrane'"},
 
 {n:"N6", step:"S3", role:"post", topic:"The ER's job for insulin",
  stem:"Which job did the ER do for the insulin chain?",
@@ -509,7 +509,7 @@ const BANK9 = [
  miss:{0:"Endo- means in. The insulin went out, so the word starts with exo-.",
        1:"Osmosis is water moving across a membrane. Insulin left inside a packet that merged with the membrane.",
        3:"Insulin is too large to drift through the membrane. A whole packet merged with it instead."},
- src:"M5; CLT word-part routine (endo-/exo-)"},
+ src:"M5; word-part routine (endo-/exo-)"},
 
 {n:"N11", step:"S6", role:"pre", topic:"Predict the pile-up",
  stem:"What if vesicles could not leave the ER? Predict where the insulin would pile up.",
@@ -545,7 +545,7 @@ const BANK9 = [
  miss:{1:"They do have ribosomes. That is how they built the chains.",
        2:"They have DNA, loose in the cytoplasm. That is where the insulin instructions were added.",
        3:"Every cell has a cell membrane, bacteria included."},
- src:"M7; BIO.5e synthetic biology (Year Analysis: 5e 'usually thin')"},
+ src:"M7; BIO.5e synthetic biology"},
 
 // Unit 4 words On only
 {n:"U1", step:"S1", role:"extra", u4:true, topic:"Where the copy is made",
@@ -574,7 +574,7 @@ const BANK9 = [
  miss:{0:"The number of amino acids is set when the chain is built. Folding changes the shape, not the count.",
        2:"Proteins are not copied. The instructions in the DNA are.",
        3:"Insulin is made to leave the cell. Its shape matters for the receptor it fits outside."},
- src:"Module 1 enzyme shape (lock and key, General 50%)"},
+ src:"Unit 1 enzyme shape (lock and key)"},
 
 {n:"A2", step:"S5", role:"extra", adv:true, topic:"Trimmed in the packet",
  stem:"Inside the packet, a middle piece is cut out of the insulin chain. What is left?",
@@ -884,6 +884,6 @@ One message with: the branch, commit hash and PR link; the T1–T21 table for bo
 
 - **Reid's Lesson 2** (Adv Biology I 425639, Module 2, "Lesson 2 — Organelle Stations"): the question on the Start Here page, Canvas Original #1 "Follow the Insulin", the board route, the human-chain role-play, and the plan page's watch-for, *"the nucleus makes the protein."* → M1, S1–S2.
 - **The scanned Module 2 packet** (`Teaching & School/Packets/schwebr_9-25-2026_15-53-31.pdf`): p. 9's chart groups nucleus as the control center and ribosomes, ER and Golgi as "Organelles That Build Proteins" (the tool's route); p. 8's exocytosis figure and LT 2.5 endocytosis/exocytosis (S5); the p. 32 SOL review items on pancreas hormones and homeostasis, ER as the cell's transport system and the organelle found in both cell types (N9, N12, N13 test the ideas, not the wording); the p. 33 Learn.Genetics summary (messages from the nucleus; the Golgi adds address tags), paraphrased only.
-- **The CLT analysis Reid takes to the Biology CLT this week** ("2026-09-26 Look Back M1 – Look Forward M2" and the Year Analysis): Module 2 Tier 1 coverage, *trace a protein from ribosome to rough ER to Golgi to membrane* (Unit Test Q8–Q10, BIO.3b) → the whole tool; the widest General-section gap is precise vocabulary, with the recommended response a word-part routine (endo-/exo- named for Module 2) and every term paired with a model students draw → N10, the word-part chips and the "Draw it yourself" box; monomers (monomer pairing 66%, General 41%) → N3; enzyme shape (lock and key, General 50%) → A1; "enter through data", since General students read graphs and models nearly as well as Advanced → the destination table and the pulse-chase graph; BIO.5e synthetic biology "usually thin" in Unit 4 → S7.
+- **Reid's teaching notes:** *trace a protein from ribosome to rough ER to Golgi to membrane* (BIO.3b) → the whole tool; precise vocabulary, with a word-part routine (endo-/exo-) and every term paired with a model students draw → N10, the word-part chips and the "Draw it yourself" box; monomers → N3; enzyme shape → A1; "enter through data" → the destination table and the pulse-chase graph; BIO.5e synthetic biology in Unit 4 → S7.
 - **Where Virginia students miss SOL items** (the 2026 released items in Bio Tool #8's Virginia ratings): naming the molecule that carries an amino acid to the ribosome, about 34% statewide → U2 and the Unit 4 switch's tRNA drawing; where transcription and translation happen (Q33's topic) → U1. No released wording is used.
 - **DE**: Checkpoint Chapter 4's clusters "the route a protein takes" and "organelles with one job"; Bio Tool #9 items 38–43 and Cell Check's DE route band were read so nothing here repeats them.

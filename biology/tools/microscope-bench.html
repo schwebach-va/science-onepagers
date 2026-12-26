@@ -666,7 +666,7 @@ html[data-dev="pc"] .dots button{min-width:36px;min-height:36px}
   <div id="bankBody"></div>
 </section>
 
-<footer class="sop-foot"><span id="footlv">Units 2 and 5 &middot; Biology I &middot; PWCS LT 2.1&ndash;2.3, 5.2 &middot; DE Bio 101 Labs 3 and 4</span> &middot; four modules and a movie, nothing submitted. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>.</footer>
+<footer class="sop-foot"><span id="footlv">Units 2 and 5 &middot; Biology I &middot; LT 2.1&ndash;2.3, 5.2 &middot; DE Bio 101 Labs 3 and 4</span> &middot; four modules and a movie, nothing submitted. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>.</footer>
 </div>
 <script>
 (function(){
@@ -820,7 +820,7 @@ function syncSwitches(){
   document.querySelectorAll("button[data-objs]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.objs===setupObjs())));
   document.querySelectorAll("button[data-mech]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.mech===setupMech())));
   $("eyebrow").innerHTML=DE()?"Bio Tool #35 &middot; DE Bio 101 &middot; Lab 3 Microscopy and Cells &middot; Lab 4 Microbiology &middot; also SOL Bio Units 2 and 5":"Bio Tool #35 &middot; Biology I Units 2 and 5 &middot; SOL BIO.1, BIO.3a, 3b, 3c &middot; DE Bio 101 Labs 3 and 4";
-  $("footlv").innerHTML=DE()?"DE Bio 101 &middot; Lab 3 Microscopy and Cells, Lab 4 Microbiology, Labs 5 and 8 &middot; also Biology I Units 2 and 5":"Units 2 and 5 &middot; Biology I &middot; PWCS LT 2.1&ndash;2.3, 5.2 &middot; DE Bio 101 Labs 3 and 4";
+  $("footlv").innerHTML=DE()?"DE Bio 101 &middot; Lab 3 Microscopy and Cells, Lab 4 Microbiology, Labs 5 and 8 &middot; also Biology I Units 2 and 5":"Units 2 and 5 &middot; Biology I &middot; LT 2.1&ndash;2.3, 5.2 &middot; DE Bio 101 Labs 3 and 4";
   $("setupnote").innerHTML=DE()
     ?"Most DE benches carry four objectives and a mechanical stage, so DE Bio opens on that scope. Change it to match the one in front of you; the procedure in Module 2 adjusts."
     :"Many classroom scopes have three objectives and only stage clips, so SOL Bio opens on that scope, the harder one to drive. Change it to match the one in front of you; the procedure in Module 2 adjusts.";

@@ -42,7 +42,7 @@
     "1": "Equal sharing would leave no partial charges. Water's sharing is uneven, which is what makes it polar."
    },
    "why": "Oxygen pulls the shared electrons harder than hydrogen does, so the oxygen end is slightly negative (δ−) and each hydrogen end is slightly positive (δ+).",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 1
   },
   {
@@ -69,7 +69,7 @@
     "3": "Two hydrogens are both slightly positive, and like charges repel."
    },
    "why": "Opposite partial charges attract: the δ+ hydrogen of one molecule is drawn to the δ− oxygen of the next. That attraction between molecules is a hydrogen bond.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 1
   },
   {
@@ -100,7 +100,7 @@
     "4": "That job belongs to the covalent bonds. Hydrogen bonds work between molecules."
    },
    "why": "Inside each molecule, shared electrons make polar covalent bonds. Between molecules, weaker hydrogen bonds pull neighbors together.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 1
   },
   {
@@ -127,7 +127,7 @@
     "0": "Heat capacity is about temperature change. Nothing here is being heated."
    },
    "why": "Cohesion is water sticking to water. Each molecule's hydrogen bonds pull on its neighbors, so the drop stays together until its weight wins.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 1
   },
   {
@@ -154,7 +154,7 @@
     "1": "The towel does not dissolve; it stays intact while the water moves through it."
    },
    "why": "Water sticks to the fibers (adhesion) and to itself (cohesion). Together they pull water up narrow spaces: capillary action.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -208,7 +208,7 @@
     }
    },
    "why": "Every property on this list traces back to hydrogen bonds. Name the property, then say what the hydrogen bonds are doing.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -235,7 +235,7 @@
     "3": "Reversed. Liquid water is the denser one, which is why ice rises to the top."
    },
    "why": "As water freezes, hydrogen bonds hold the molecules apart in an open lattice. Fewer molecules fit in the same space, so ice is less dense and floats.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -262,7 +262,7 @@
     "0": "The salt stays behind on the skin. The water does the cooling as it evaporates."
    },
    "why": "To evaporate, a water molecule has to break the hydrogen bonds holding it to its neighbors. That takes energy, and the energy comes from your skin.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -289,7 +289,7 @@
     "1": "Size is not the reason; some very large polar molecules dissolve well in water."
    },
    "why": "Like dissolves like. Water's δ− and δ+ ends attract charged and polar particles and pull them apart; nonpolar oil gives water nothing to grab.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -316,7 +316,7 @@
     "1": "Surface tension holds a water surface together. It does not slow heating."
    },
    "why": "Water can absorb or lose a lot of heat with only a small change in temperature, because its hydrogen bonds soak up energy first. A body that is mostly water changes temperature slowly.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -343,7 +343,7 @@
     "1": "Water is a compound with bonds, not a mixture of gases."
    },
    "why": "Two kinds of attraction, two places: covalent bonds inside each molecule, hydrogen bonds between molecules.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 1
   },
   {
@@ -370,7 +370,7 @@
     "1": "Heat capacity is about temperature. The climb needs water sticking to the tube walls and to itself."
    },
    "why": "Water sticks to the tube walls (adhesion) and to itself (cohesion), so it climbs: capillary action, the same pull that helps move water up through plants.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -397,7 +397,7 @@
     "2": "Water has no ionic bonds."
    },
    "why": "By convention the dashed line is the hydrogen bond: the weaker attraction between the δ+ hydrogen of one molecule and the δ− oxygen of another.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 1
   },
   {
@@ -428,7 +428,7 @@
     "4": "Size has nothing to do with hydrogen bonding."
    },
    "why": "Cohesion, surface tension, heat capacity and the low density of ice all come from hydrogen bonds pulling molecules toward each other.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things); PWCS LT 1.1",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2a (the unique properties of water and their importance to living things)",
    "lesson": 2
   },
   {
@@ -455,7 +455,7 @@
     "1": "Nitrogen shows up in proteins and nucleic acids, not in sugars."
    },
    "why": "Carbohydrates, sugars included, are built from carbon, hydrogen and oxygen only (CHO).",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 3
   },
   {
@@ -482,7 +482,7 @@
     "1": "Proteins need nitrogen, but fats do not."
    },
    "why": "Every amino acid carries nitrogen, and every nucleotide has a nitrogen base, so proteins and nucleic acids are where a plant's nitrogen goes.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 3
   },
   {
@@ -536,7 +536,7 @@
     }
    },
    "why": "Each macromolecule has its own building block: amino acids → proteins, nucleotides → nucleic acids, simple sugars → carbohydrates, glycerol and fatty acids → fats.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 3
   },
   {
@@ -563,7 +563,7 @@
     "1": "That describes a monomer, the single unit."
    },
    "why": "Poly- means many and mono- means one: a polymer is many monomers linked into a chain.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 3
   },
   {
@@ -590,7 +590,7 @@
     "1": "Denaturing is a protein losing its shape, not two sugars joining."
    },
    "why": "Dehydration (water out) synthesis (putting together): every new link between monomers releases one water molecule.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 4,
    "advanced": true
   },
@@ -618,7 +618,7 @@
     "3": "One water goes into each bond that breaks, not two."
    },
    "why": "Six units in a row are joined by five bonds. Hydrolysis adds one water to each bond it breaks, so five waters.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 4,
    "advanced": true
   },
@@ -646,7 +646,7 @@
     "1": "The shared root names what the enzyme works on. The ending tells you the group."
    },
    "why": "Word endings help: -ose marks a sugar (a carbohydrate), and -ase marks an enzyme (a protein) named for the substance it acts on.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 4
   },
   {
@@ -673,7 +673,7 @@
     "3": "Cell walls are built from cellulose, a carbohydrate. Oil is a lipid."
    },
    "why": "Oils and fats are lipids. They pack a lot of energy into a small space, so seeds and animals use them for long-term storage.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -700,7 +700,7 @@
     "3": "Nucleic acids store and carry instructions; they do not do these jobs themselves."
    },
    "why": "Proteins do most of a cell's work: defense, transport, movement, structure and speeding up reactions.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -727,7 +727,7 @@
     "3": "Lipids store energy and build membranes, not instructions."
    },
    "why": "DNA, a nucleic acid, stores the instructions for building every protein in an organism.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -754,7 +754,7 @@
     "0": "Muscle protein is used for fuel only when other sources run out."
    },
    "why": "Carbohydrates are the quick-energy group. Glucose and its stored form, glycogen, can be broken down fast.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -781,7 +781,7 @@
     "1": "Speed of release is not the same as total energy."
    },
    "why": "Fat stores about 9 Calories per gram and carbohydrate about 4, so 10 grams of fat holds roughly 90 Calories against about 40.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -808,7 +808,7 @@
     "3": "A ring of carbons is part of a sugar, but a nucleotide also carries a phosphate and a base."
    },
    "why": "Every nucleotide has three parts: a five-carbon sugar, a phosphate group and a nitrogen base.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 4
   },
   {
@@ -835,7 +835,7 @@
     "2": "Water has no carbon. It is essential to life, but it is inorganic."
    },
    "why": "Organic molecules are built on a carbon backbone, usually with hydrogen bonded to the carbon. Glucose is one.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 3
   },
   {
@@ -868,7 +868,7 @@
     "5": "DNA is a nucleic acid, a chain of nucleotides."
    },
    "why": "Lipids include fats and oils, phospholipids and steroids such as cholesterol. They mix poorly with water.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -895,7 +895,7 @@
     "2": "Carbohydrates are fuel and structure, not enzymes."
    },
    "why": "Enzymes are proteins. Their folded shape forms an active site that fits their substrate.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 6
   },
   {
@@ -922,7 +922,7 @@
     "1": "Amino acids build proteins."
    },
    "why": "All three are polysaccharides, chains of glucose. The way the glucose units are linked gives each one a different job: storage in plants, storage in animals, or structure.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 4
   },
   {
@@ -949,7 +949,7 @@
     "1": "Sugar is not a protein; it has no amino acids."
    },
    "why": "Sugars are the simplest carbohydrates, so 30 grams of sugar means at least 30 grams of carbohydrate.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules); PWCS LT 1.2",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2b (the structure and function of macromolecules)",
    "lesson": 5
   },
   {
@@ -976,7 +976,7 @@
     "1": "Maltose is on the right side of the arrow, so it is a product."
    },
    "why": "Reactants sit on the left of the arrow and are used up; products sit on the right and are made.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1003,7 +1003,7 @@
     "1": "Enzymes add no energy. They lower the amount needed to start."
    },
    "why": "Activation energy is the push a reaction needs before it can begin: the height of the hill on a reaction graph.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1030,7 +1030,7 @@
     "3": "Enzymes are not drawn as an energy level on this graph."
    },
    "why": "The climb from the reactants to the top of the hill is the activation energy.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1057,7 +1057,7 @@
     "1": "The start and end levels match, so the energy released is the same."
    },
    "why": "An enzyme lowers the activation energy, so its curve has a lower hump. The starting and ending energies do not change.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1084,7 +1084,7 @@
     "3": "The products' energy is the same with or without the enzyme."
    },
    "why": "An enzyme is a catalyst: it lowers the activation energy and is not used up.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1111,7 +1111,7 @@
     "3": "Fat does not dissolve the enzyme. The shapes simply do not fit."
    },
    "why": "Each enzyme's active site fits only certain substrates, like a key fits one lock. That is why enzymes are specific.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1165,7 +1165,7 @@
     }
    },
    "why": "Substrate enters the active site, forms an enzyme–substrate complex, and leaves as product; the enzyme is unchanged.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   },
   {
@@ -1192,7 +1192,7 @@
     "1": "It did not start again after cooling, so something permanent happened to the enzyme."
    },
    "why": "High heat breaks the bonds that hold a protein in its folded shape. The enzyme is denatured: its active site changes shape and no longer fits.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 7
   },
   {
@@ -1219,7 +1219,7 @@
     "3": "pH 11 gave the lowest activity of all."
    },
    "why": "Find the peak: 80 units at pH 7. Every enzyme has an optimum pH, and moving away from it bends the active site out of shape.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 7
   },
   {
@@ -1246,7 +1246,7 @@
     "2": "Boiling denatures the enzyme, so the boiled tube should fail."
    },
    "why": "Cold slows enzymes without changing their shape. Boiling unfolds them permanently.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 7
   },
   {
@@ -1273,7 +1273,7 @@
     "1": "The amount of enzyme is kept the same: a controlled variable."
    },
    "why": "The independent variable is the one the experimenter changes on purpose, here the temperature. Foam height is the dependent variable.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 7
   },
   {
@@ -1300,7 +1300,7 @@
     "1": "Enzymes are reused, not used up."
    },
    "why": "Each enzyme has an optimum pH. Far from it, the protein's shape changes and the active site stops fitting the substrate.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 7
   },
   {
@@ -1331,7 +1331,7 @@
     "4": "Enzymes add no energy. They lower the amount needed to start."
    },
    "why": "Enzymes are reusable protein catalysts, specific to their substrates, that lower activation energy.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 7
   },
   {
@@ -1358,7 +1358,7 @@
     "1": "Activation energy is the push one reaction needs to start."
    },
    "why": "Metabolism is the sum of every chemical reaction in an organism, nearly all of them sped up by enzymes.",
-   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes); PWCS LT 1.3",
+   "src": "VDOE 2018 Biology Instructional Guide, BIO.2c (the nature of enzymes)",
    "lesson": 6
   }
  ]

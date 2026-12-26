@@ -55,24 +55,24 @@ Match the house tone and markup:
 - the `sop-foot` footer with the CC BY-NC 4.0 licence and the link to `../../teaching/classroom-tools-note-to-teachers.html`;
 - `<link rel="canonical">`, `og:` and `twitter:` meta, a `meta description` and the `LearningResource` JSON-LD, as the Energy Patch has them.
 
-**The site footer carries no PWCS disclaimer.** Do not add one.
+**The site footer carries no district disclaimer.** Do not add one.
 
 ## 2. What the tool is (Reid's request, and the design built from it)
 
 > "Build a future tool on macromolecules to help students engage in these." (Reid, 10/3)
 
-**Why it exists.** Module 1's macromolecule target (PWCS LT 1.2) was this year's weakest. Pooled over four 9th-grade periods (108 students, aggregate only), the summative's most-chosen wrong answers were:
+**Why it exists.** Students mix up the four kinds of large molecule in predictable ways. Each step confronts one or two of these misconceptions:
 
-| Summative item | Correct | Most-chosen wrong answer | Step that confronts it |
-|---|---|---|---|
-| Carbon in biomolecules | 56% | "carbon bonds only with carbon" | S1 |
-| Fructose is a monosaccharide | 58% | glycerol | S2, S5 (word endings) |
-| Monomer paired with its polymer | 66% | DNA named as a monomer | S2 |
-| Carbohydrate vs lipid jobs (Venn) | 69% | cell walls and insulation swapped | S4 |
-| Glucose and RNA from structures | 74% | the two swapped | S5 |
-| Monomers make up polymers | 77% | "both A and B" | S2 |
-| Nucleic acids store genetic information | 88% | lipid | S4 |
-| Hydrolysis vs dehydration synthesis | (reassessment only) | not on the summative | S2, S3 |
+| Misconception | Step that confronts it |
+|---|---|
+| Carbon bonds only with carbon | S1 |
+| Glycerol is a sugar (the word endings are not being read) | S2, S5 |
+| DNA is a monomer | S2 |
+| Carbohydrate and lipid jobs swapped (cell walls, insulation) | S4 |
+| Glucose and RNA swapped when read from their structures | S5 |
+| Not sure which is built from which, monomers or polymers | S2 |
+| Lipids store genetic information | S4 |
+| Hydrolysis and dehydration synthesis confused | S2, S3 |
 
 This table is for the builder's understanding. **It is never shown on the page**, and the page never mentions a test, a class or a result.
 
@@ -98,7 +98,7 @@ This table is for the builder's understanding. **It is never shown on the page**
 - **The egg.** Canvas Original #13 opens on an egg in a skillet, so S3's "split a meal" scene uses an egg: the white is mostly protein, the yolk carries the fat, and the egg's cells carry DNA. The heat button in S3 is the skillet.
 - **The food tests follow Reid's DE Lab 02**: Benedict's (in a hot bath), iodine, Biuret and the brown-paper spot, with water as the negative control. **No Sudan III** (the card proposed it; the lab does not use it).
 - **No food brands, no Calories-per-serving tables, no diet advice.** The only energy numbers are the per-gram figures in §4.1.
-- **Copyright.** Do not copy or imitate: TPT macromolecule products; the county packet's Macromolecule Maker cut-outs or any packet text; colleagues' manipulatives; CLT assessment items; Pearson/Campbell wording or figures (decks, Checkpoints); VDOE released-item text. Building and splitting chains is standard biology; every word and drawing here must be new. Every item in §8–§9 is original and may be used as written.
+- **Copyright.** Do not copy or imitate: TPT macromolecule products; class-packet cut-outs or any packet text; other teachers' manipulatives; any assessment items; Pearson/Campbell wording or figures (decks, Checkpoints); VDOE released-item text. Building and splitting chains is standard biology; every word and drawing here must be new. Every item in §8–§9 is original and may be used as written.
 
 ## 4. Science the build must get right
 
@@ -178,7 +178,7 @@ const MACRO_DATA = {
 - **Nucleotide = phosphate + five-carbon sugar + nitrogenous base.** DNA uses deoxyribose and A, T, G, C; RNA uses ribose and A, U, G, C. At DE, ribose carries an –OH on its 2′ carbon and deoxyribose does not. The backbone joins the 3′ carbon of one sugar to the 5′ carbon of the next through a phosphate.
 - **ATP is built like a nucleotide**: adenine + ribose + three phosphates (at 9th: "adenine + five-carbon sugar + three phosphates"). It is a single unit, not a chain.
 - **Enzymes are proteins** (DE footnote: a few biological catalysts are RNA). Each digestive enzyme splits one kind of link: amylase (starch), pepsin (proteins; trypsin at DE too), lipase (fats), nucleases (nucleic acids). Most enzyme names end in **-ase**; pepsin and trypsin are older names that do not.
-- **Jobs (the Venn the summative used).**
+- **Jobs (for the Venn).**
   - Carbohydrate: quick energy, plant cell walls (cellulose), name-tag sugars on the cell surface.
   - Lipid: long-term energy storage, insulation, membranes, some hormones.
   - Protein: structure, transport, enzymes, signals.
@@ -278,7 +278,7 @@ Every control has an `aria-label`. Segmented buttons use `aria-pressed`.
 **9th:**
 
 - Eyebrow: `Bio Tool #17 · Biology I Unit 1 · SOL BIO.2b`
-- Footer lead: `Unit 1, Biochemistry · Biology I, SOL BIO.2b (macromolecules) · PWCS LT 1.2`
+- Footer lead: `Unit 1, Biochemistry · Biology I, SOL BIO.2b (macromolecules) · LT 1.2`
 
 **DE:**
 
@@ -469,7 +469,7 @@ DE may use every word above plus the forbidden list, and: linkage, monosaccharid
 
 Use this data exactly: the stems, option order, keys and the `why` and `miss` texts. Render items as the Energy Patch does. `src` is for Reid and is never rendered. Keys are spread A 4 · B 4 · C 3 · D 4.
 
-N1–N12, A1 and A2 were written in Leg 1 and distance-checked there against the CLT Module 1 summative, the CLT LT 1.2 reassessment and the Canvas Original #13 practice check (no stem within 0.60 of any of them; no shared option set). Leg 2 added N13 (S1 needed a post item), every `miss`, and two small accuracy edits (N5's cotton and wood; N8's wording), recorded in §12.
+N1–N12, A1 and A2 were written in Leg 1 and checked there for overlap with other questions on the topic, including the Canvas Original #13 practice check (no stem within 0.60 of any of them; no shared option set). Leg 2 added N13 (S1 needed a post item), every `miss`, and two small accuracy edits (N5's cotton and wood; N8's wording), recorded in §12.
 
 ```js
 // 9th-grade bank. Permanent numbers: N1–N13, A1–A2. Never renumber; retire with retired:true.
@@ -483,7 +483,7 @@ const BANK9 = [
  miss:{1:"Tap a carbon in the ring: most of its bonds go to hydrogen or oxygen. Carbon bonds to many elements, not only to itself.",
        2:"Some carbons bond to an oxygen, but each one also bonds to hydrogen or to another carbon. Count all four lines.",
        3:"The lines are bonds, shared electrons that hold atoms together. A carbon in glucose carries no charge."},
- src:"M1-11 distractor (carbon bonds only with carbon); card S1"},
+ src:"Misconception: carbon bonds only with carbon; card S1"},
 
 {n:"N13", step:"S1", role:"post", topic:"The element proteins add",
  stem:"Zoom into an amino acid. It has one element that the glucose ring does not have. Which element is it?",
@@ -564,7 +564,7 @@ const BANK9 = [
  miss:{1:"Plant cell walls are cellulose, a carbohydrate. Lipids make the membrane inside the wall.",
        2:"Carbohydrates store energy, but so do lipids. That job goes in the middle of the Venn.",
        3:"Instructions are carried by nucleic acids, DNA and RNA."},
- src:"Card N8; M1-12 distractor (walls and insulation swapped)"},
+ src:"Card N8; misconception: cell walls and insulation swapped"},
 
 {n:"A1", step:"S4", role:"post", adv:true, topic:"Energy in a gram",
  stem:"Fat holds about 9 Calories per gram; carbohydrate and protein hold about 4. A seed that has to carry a lot of energy in very little weight should store mostly –",
@@ -591,7 +591,7 @@ const BANK9 = [
  miss:{0:"Insulation is a lipid job, and lipids are drawn as long tails.",
        1:"Quick energy is a carbohydrate job; those chains are hexagons.",
        2:"Speeding up reactions is what enzymes do, and enzymes are proteins: chains of circles."},
- src:"Card N6; M1-10 (glucose and RNA from structures)"},
+ src:"Card N6; glucose and RNA told apart from their structures"},
 
 {n:"N9", step:"S6", role:"pre", topic:"Iodine on potato",
  stem:"Iodine turns a slice of raw potato blue-black. What did the test find?",
@@ -858,7 +858,7 @@ Then stop. Do not merge.
 These are listed so the builder knows they are deliberately left out.
 
 - **Review on the iPad.** GitHub Pages serves only `main`, so a PR has no live preview. Reid reviews the screenshots and the branch file, then merges. The page is live at its URL from that moment, but unlisted until the steps below.
-- **Classroom-tools hub:** list it as **Bio Tool #17** under **Unit 1 · Biochemistry** (SOL BIO.2b; PWCS LT 1.2), using the existing `<li>` pattern.
+- **Classroom-tools hub:** list it as **Bio Tool #17** under **Unit 1 · Biochemistry** (SOL BIO.2b; LT 1.2), using the existing `<li>` pattern.
 - **DE hub:** list it in **Unit 3 · Carbon and Molecular Diversity of Life**, following the hub's tools-first order.
 - **Cross-links:** the Water Patch's Go further box can point here for macromolecules; the Energy Patch can link its glucose and ATP to S5.
 - **Sitemap and search:** add the URL to `sitemap.xml` and rebuild `search-index.js` with `One Pagers/build-search-index.py` on the Mac, from the live files.
@@ -870,7 +870,7 @@ These are listed so the builder knows they are deliberately left out.
 ## 12. Leg 2 record (for Reid; the builder can skip this)
 
 - **Number: #17.** On 10/3 the repo's built tools run to #14 (The Signal Relay); the Signal Patch brief on `main` claims #15; and the CHIP scientists page (draft, not yet merged) was renumbered to #16 in another session the same afternoon. This tool is therefore **#17**. Re-read the live hubs before merging in case another tool lands first.
-- **Recommendations from the card that stand** (silence kept them): the name "The Macromolecule Patch"; the honest lipid wording, now with "glycerol and fatty acids" named in the sentence so students can still answer the county's "what are lipids built from?"; the egg in S3; no brands or diet advice.
+- **Recommendations from the card that stand** (silence kept them): the name "The Macromolecule Patch"; the honest lipid wording, now with "glycerol and fatty acids" named in the sentence so students can still answer "what are lipids built from?"; the egg in S3; no brands or diet advice.
 - **Changes from the card:**
   - **No Sudan III.** Reid's DE Lab 02 uses Benedict's (hot bath), iodine, Biuret and brown paper. The tool now matches the lab, and its colours come from the lab's own reagent table (including Biuret's pink for short peptides).
   - **S6 food table made explicit,** with honest "trace" results (potato and egg white on Benedict's; milk's faint paper spot) and two DE-only rows: table sugar (non-reducing, stays blue, the lab's own "good to know") and a glucose known positive.

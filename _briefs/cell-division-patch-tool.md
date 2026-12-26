@@ -184,7 +184,7 @@ Every control has an `aria-label`. The green ring marks the next control a stude
 
 ### 5.6 Eyebrow and footer per level
 
-- **SOL:** `Bio Tool #33 · Biology I Unit 5 · SOL BIO.3c, BIO.3e, BIO.5d`. Footer: `Unit 5, Cell Growth, Division and Specialization · Biology I · PWCS LT 5.1–5.4`.
+- **SOL:** `Bio Tool #33 · Biology I Unit 5 · SOL BIO.3c, BIO.3e, BIO.5d`. Footer: `Unit 5, Cell Growth, Division and Specialization · Biology I · LT 5.1–5.4`.
 - **DE:** Module 1 `Bio Tool #33 · DE Bio 101 Unit 9 · The Cell Cycle (Campbell Ch. 9)`; Module 2 `Bio Tool #33 · DE Bio 101 Unit 10 · Meiosis and Sexual Life Cycles (Campbell Ch. 10)`; Module 3 `Bio Tool #33 · DE Bio 101 Units 9–10`.
 
 ### 5.7 Saving

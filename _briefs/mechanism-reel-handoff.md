@@ -51,7 +51,7 @@ The address bar follows the student, so any state can be copied as a link.
 **Done on the branch.** DE Bio 101 hub, Unit 5, after Bio Tool #15, linking to `?anim=gpcr&level=de`. One `<url>` in `sitemap.xml` (lastmod 2026-10-11). One entry in `search-index.js` hand-written in the builder's format; your `build-search-index.py` (not in the repo) will regenerate it from the page next time it runs.
 
 **Open, yours to decide.**
-- **Biology I hub** (`biology/classroom-tools.html`): the reel now has a real SOL Bio level, so it could sit in Module 2 after Bio Tool #21, but the tag needs the PWCS LT and lesson line. Or keep it DE-only for now.
+- **Biology I hub** (`biology/classroom-tools.html`): the reel now has a real SOL Bio level, so it could sit in Module 2 after Bio Tool #21, but the tag needs the LT and lesson line. Or keep it DE-only for now.
 - **Canvas**: link in the Unit 5 module (DE), and in Module 2 (Biology I) if you list it there. For class on 9 and 10 November the deep links above are the ones to post.
 - **Tool videos**: `biology/tool-videos.js` has no entry for #22. Add one when you record.
 - **C2PA**: the original stills carried Claude-provenance C2PA manifests (SVG `<c2pa:manifest>`, PNG `caBX`). The re-rendered files do not, since those manifests hash the old bytes. The PNG text chunks (Author, Comment, Copyright, Creation Time, Source) are carried over. If your Cowork pipeline signs files, re-run it on `_briefs/figures/*` and `biology/figures/*`.

@@ -2,7 +2,7 @@
  "meta": {
   "bank": "OB-U03",
   "title": "Unit 3 · Energy and Matter (Cell Energetics) — original SOL practice bank",
-  "version": "v2 2026-10-25 (CLT learning-target numbering; 20 items added; about 36 ATP)",
+  "version": "v2 2026-10-25 (20 items added; about 36 ATP)",
   "status": "first site version; drafted 2026-10-17, revised and extended 2026-10-25 under the eight-point originality check",
   "statement": "These practice questions were written from the Virginia 2018 Biology Standards of Learning and the Virginia Department of Education's Biology Instructional Guide. None was written from a released SOL test item: the released sets stayed closed while these were drafted, and every question records the standard it was written from. The scenarios, organisms, data, figures and answer choices are original, and many use Virginia places students know. VDOE publishes its released items so that teachers and students can see the depth and rigor of the standards, and says the items are not meant to be mirrored in classroom instruction; these questions follow that guidance by practicing the same skills on new material rather than rehearsing the test's wording. They are for practice and learning. They are not produced or endorsed by the Virginia Department of Education, and students who want to see real released items should open VDOE's released set in TestNav. Original practice questions written to the Virginia 2018 Biology SOL. © J. R. Schwebach, CC BY-NC 4.0.",
   "unit": 3,
@@ -43,7 +43,7 @@
     "3": "Releasing heat from stored chemical energy describes what happens when food is used up, not when it is made."
    },
    "why": "Photosynthesis captures light energy and stores it as chemical energy in the bonds of sugar (glucose).",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis transforms light (radiant) energy into chemical energy stored in sugar; PWCS UoS K4-K5; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis transforms light (radiant) energy into chemical energy stored in sugar; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-02",
@@ -69,7 +69,7 @@
     "3": "A cell has only one nucleus, and it is not green. The many green bodies are chloroplasts."
    },
    "why": "Chloroplasts are green because they contain chlorophyll, the pigment that absorbs light energy. That energy is used to build sugar from carbon dioxide and water.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: chloroplasts, with the pigment chlorophyll, convert radiant energy into chemical energy in sugar; PWCS UoS K5, S3; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: chloroplasts, with the pigment chlorophyll, convert radiant energy into chemical energy in sugar; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-03",
@@ -126,7 +126,7 @@
     "2": "If the plant used up its oxygen, the bubble count would drop. It stayed at 24."
    },
    "why": "Photosynthesis needs light, carbon dioxide and water. Once light is plentiful, something else, such as carbon dioxide, runs short and sets the top speed. That is why the curve levels off.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: factors affecting the rate of photosynthesis; BIO.1d-e graphing and conclusions from data; PWCS LT 3.2 (rate vs light and CO2); IG p. 10 (BIO.2e)",
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: factors affecting the rate of photosynthesis; BIO.1d-e graphing and conclusions from data; IG p. 10 (BIO.2e)",
    "sol_also": "BIO.1"
   },
   {
@@ -180,7 +180,7 @@
     "3": "From 4 to 5 units the rate stayed at 12. The data show a limit, not endless growth."
    },
    "why": "Carbon dioxide supplies the carbon atoms for sugar, so adding it speeds up photosynthesis. Once something else, such as light, is the limiting factor, extra carbon dioxide has no effect and the rate levels off.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: carbon dioxide as a reactant of photosynthesis; BIO.1d-e interpreting data; PWCS LT 3.2; IG p. 10 (BIO.2e)",
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: carbon dioxide as a reactant of photosynthesis; BIO.1d-e interpreting data; IG p. 10 (BIO.2e)",
    "sol_also": "BIO.1"
   },
   {
@@ -207,7 +207,7 @@
     "3": "Sunlight supplies energy, not atoms. Light has no mass to add to the tree."
    },
    "why": "In photosynthesis, a plant joins carbon dioxide from the air with water to build sugar. The plant uses that sugar to build wood and other tissues, so the carbon in the wood came from the air.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis combines carbon dioxide and water into energy-rich compounds; sugars are rearranged into other compounds; PWCS UoS K4, K6; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis combines carbon dioxide and water into energy-rich compounds; sugars are rearranged into other compounds; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-06",
@@ -233,7 +233,7 @@
     "3": "Leaf cells do respire in both cups, but the disks in the dark did not float. The difference is the gas made only in the light."
    },
    "why": "In light, chloroplasts use carbon dioxide and water to make sugar and release oxygen gas. The oxygen fills the air spaces in the leaf disk and lifts it. Without light, no photosynthesis happens, so the disks stay down.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis releases oxygen into the environment and requires light; BIO.1c, e controlled experiments; PWCS LT 3.2; IG p. 10 (BIO.2e)",
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis releases oxygen into the environment and requires light; BIO.1c, e controlled experiments; IG p. 10 (BIO.2e)",
    "sol_also": "BIO.1"
   },
   {
@@ -260,7 +260,7 @@
     "2": "The cell membrane controls what enters and leaves the cell. Sugar and oxygen pass through it, but the energy is released in the mitochondrion."
    },
    "why": "Mitochondria carry out cellular respiration with oxygen, releasing the energy in sugar and storing it in ATP.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: mitochondria make energy available for life processes; PWCS UoS K3, K8; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: mitochondria make energy available for life processes; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-08",
@@ -286,7 +286,7 @@
     "3": "Glucose is the fuel being broken down, and lactic acid forms only when oxygen is short."
    },
    "why": "Cellular respiration uses glucose and oxygen and produces carbon dioxide, water and energy stored in ATP.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: oxygen reacts with sugars to provide energy as ATP and produce carbon dioxide and water; PWCS UoS K8, S7; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: oxygen reacts with sugars to provide energy as ATP and produce carbon dioxide and water; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-09",
@@ -312,7 +312,7 @@
     "3": "Warm, covered dough does not dry out enough to fill with steam. The yeast is producing a gas from sugar."
    },
    "why": "Yeast break down sugar for energy. In covered dough, oxygen runs low, and yeast ferment the sugar, releasing carbon dioxide gas (and alcohol, which bakes off). The trapped carbon dioxide makes the dough rise.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: breakdown of nutrient molecules releases energy; how oxygen affects energy available to an organism; PWCS LT 3.3 (fermentation in yeast); IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: breakdown of nutrient molecules releases energy; how oxygen affects energy available to an organism; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-10",
@@ -338,7 +338,7 @@
     "3": "Carbon dioxide is a waste product of respiration. Cells release it; they do not use it to make ATP."
    },
    "why": "During hard exercise, blood cannot deliver oxygen fast enough. Muscle cells keep breaking down sugar without oxygen, which makes only a little ATP and produces lactic acid, adding to the burning feeling.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: presence of oxygen affects the amount of energy available to an organism; PWCS UoS S6; LT 3.3 (fermentation in muscle); IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: presence of oxygen affects the amount of energy available to an organism; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-11",
@@ -364,7 +364,7 @@
     "2": "Without oxygen, the cell still gets about 2 ATP from each glucose by fermentation."
    },
    "why": "Oxygen lets the mitochondrion finish breaking down glucose, so the cell captures about 36 ATP instead of about 2. Dividing 36 by 2 gives 18 times as much energy per glucose. (Some books give 30 to 38; every version shows oxygen multiplies the yield many times over.)",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: presence of oxygen affects the amount of energy available to an organism; PWCS UoS S6, K8; Module 3 class figure about 36; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: presence of oxygen affects the amount of energy available to an organism; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-12",
@@ -418,7 +418,7 @@
     "3": "Bottle 2 had yeast and water but no sugar, and it made no gas."
    },
    "why": "Only bottles with both yeast and sugar made gas, so the living yeast break down sugar to release carbon dioxide. Bottle 1 grew more than bottle 4, showing warmth speeds the process.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: breakdown of nutrient molecules (sugar) releases energy and carbon dioxide; BIO.1c, e variables and conclusions; PWCS LT 3.3; IG p. 10 (BIO.2e)",
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: breakdown of nutrient molecules (sugar) releases energy and carbon dioxide; BIO.1c, e variables and conclusions; IG p. 10 (BIO.2e)",
    "sol_also": "BIO.1"
   },
   {
@@ -445,7 +445,7 @@
     "3": "About 36 ATP needs oxygen. Without oxygen, each gets only about 2 ATP per glucose."
    },
    "why": "Without oxygen, yeast ferment sugar into carbon dioxide and alcohol, while muscle cells produce lactic acid. Either way the cell gets only about 2 ATP per glucose.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: presence of oxygen affects the amount of energy available; PWCS LT 3.3 (fermentation in yeast/bacteria vs muscle); IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: presence of oxygen affects the amount of energy available; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-14",
@@ -471,7 +471,7 @@
     "3": "Chlorophyll is a pigment that stays in the chloroplast. It is not released or used up."
    },
    "why": "Photosynthesis releases oxygen, and cellular respiration uses oxygen to break down sugar. The products of one process are the reactants of the other.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: products of photosynthesis are the reactants of cellular respiration; PWCS UoS K10, S8; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: products of photosynthesis are the reactants of cellular respiration; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-15",
@@ -497,7 +497,7 @@
     "3": "12 is the number of carbon dioxide molecules. Each glucose uses 6 of them."
    },
    "why": "Each CO2 brings one carbon atom, so 12 CO2 supply 12 carbon atoms. Each glucose holds 6, so 12 / 6 = 2 glucose molecules. Atoms are rearranged, not created or destroyed.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis combines carbon dioxide and water into sugar; conservation of matter in energy transfer; PWCS LT 3.4 (matter conserved); IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis combines carbon dioxide and water into sugar; conservation of matter in energy transfer; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-16",
@@ -523,7 +523,7 @@
     "3": "12 is the number of hydrogen atoms in glucose. Only 6 carbon atoms are available to form CO2."
    },
    "why": "With oxygen, all 6 carbon atoms of glucose leave as carbon dioxide, one carbon per CO2, so 6 CO2 are released. The carbon atoms are conserved.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: in most organisms oxygen reacts with sugars to produce carbon dioxide and water; matter is conserved; PWCS LT 3.4; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: in most organisms oxygen reacts with sugars to produce carbon dioxide and water; matter is conserved; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-17",
@@ -549,7 +549,7 @@
     "2": "Oxygen and carbon dioxide are gases that move between the processes; they do not carry the stored energy. The energy travels in sugar."
    },
    "why": "Clover stores light energy in sugar by photosynthesis. The deer eats the clover, and its cells break down the sugar by cellular respiration to make ATP for its muscles.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: capture, storage, transformation and flow of energy through photosynthesis and respiration; PWCS UoS K10, S8; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: capture, storage, transformation and flow of energy through photosynthesis and respiration; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-18",
@@ -602,7 +602,7 @@
     "3": "If plants made oxygen faster at night, the oxygen level would rise, but it fell."
    },
    "why": "Plants and animals respire around the clock, using oxygen. In daylight, photosynthesis adds more oxygen than respiration uses, so the level rises. After dark, photosynthesis stops and respiration keeps using oxygen, so the level falls.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis and respiration exchange oxygen and carbon dioxide with the environment; BIO.1d-e data analysis; PWCS UoS U3, K10; IG p. 10 (BIO.2e)",
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis and respiration exchange oxygen and carbon dioxide with the environment; BIO.1d-e data analysis; IG p. 10 (BIO.2e)",
    "sol_also": "BIO.1"
   },
   {
@@ -629,7 +629,7 @@
     "2": "Mitochondria use oxygen and release carbon dioxide, the opposite of this choice."
    },
    "why": "Sugar stores energy, but cells run on ATP. Plant cells, like animal cells, use mitochondria to break down sugar by cellular respiration and capture its energy in ATP.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: sugars from photosynthesis can be used immediately for energy by plants; mitochondria make energy available; PWCS UoS K3, K6; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: sugars from photosynthesis can be used immediately for energy by plants; mitochondria make energy available; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-20",
@@ -670,7 +670,7 @@
     "3": "Taking in oxygen and releasing carbon dioxide is the sign of cellular respiration, so it does respire."
    },
    "why": "Taking in oxygen and giving off carbon dioxide shows cellular respiration. No chlorophyll and growth only when fed show it cannot make its own sugar, so it is a consumer (heterotroph).",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis and respiration as processes exchanging oxygen and carbon dioxide; organisms that do and do not photosynthesize; PWCS LT 3.4; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: photosynthesis and respiration as processes exchanging oxygen and carbon dioxide; organisms that do and do not photosynthesize; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-21",
@@ -696,7 +696,7 @@
     "3": "Adding a phosphate to ADP stores energy; it does not release it."
    },
    "why": "ATP has three phosphate groups. When the bond to the last phosphate breaks, energy is released for cell work, and ATP becomes ADP.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: energy is captured in the bonds of ATP; ATP bonds are broken each time energy is needed; PWCS UoS K9; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: energy is captured in the bonds of ATP; ATP bonds are broken each time energy is needed; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-22",
@@ -722,7 +722,7 @@
     "3": "Carbon dioxide is a waste product of respiration and carries no usable food energy."
    },
    "why": "Cellular respiration breaks down glucose, and the energy released is used to add a phosphate back onto ADP, making ATP again. The ATP-ADP cycle repeats as the cell spends and recharges energy.",
-   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: food-molecule bonds are broken and the energy captured in ATP; PWCS UoS K9; Module 3 ATP cycle; IG p. 10 (BIO.2e)"
+   "src": "VDOE 2018 Biology Curriculum Framework / Instructional Guide, SOL BIO.2e EK: food-molecule bonds are broken and the energy captured in ATP; IG p. 10 (BIO.2e)"
   },
   {
    "id": "OB-U03-23",
@@ -748,7 +748,7 @@
     "3": "Animal cells have no chloroplasts, so they cannot capture light energy. Their energy comes from food."
    },
    "why": "ATP is spent and remade over and over. Each time ATP releases energy it becomes ADP, and the energy from breaking down sugar is used to add a phosphate back, making ATP again. That cycle keeps working muscles supplied.",
-   "src": "BIO.2e; IG UtS: ATP bonds are broken each time energy is needed and re-formed using energy from food; PWCS UoS K9; Module 3 ATP cycle (packet p. 2)"
+   "src": "BIO.2e; IG UtS: ATP bonds are broken each time energy is needed and re-formed using energy from food"
   },
   {
    "id": "OB-U03-24",
@@ -774,7 +774,7 @@
     "3": "Plants use some glucose to build cellulose, but glucose is mainly a fuel and a storage molecule."
    },
    "why": "Glucose is like a large bill and ATP is like coins. Cells break down glucose in steps and store the energy in many ATP molecules, then spend ATP one phosphate at a time wherever energy is needed right now.",
-   "src": "BIO.2e; IG UtS: energy captured in ATP is released for cell work; PWCS UoS K9; packet p. 2 (stored vs immediate energy)"
+   "src": "BIO.2e; IG UtS: energy captured in ATP is released for cell work"
   },
   {
    "id": "OB-U03-25",
@@ -800,7 +800,7 @@
     "3": "Oxygen does not contain the energy. The energy is stored in the chemical bonds of molecules such as glucose and ATP."
    },
    "why": "Glucose (and starch or fat) is stored energy. ATP is the immediate, spendable form the cell makes from it.",
-   "src": "BIO.2e; IG UtS: energy stored in sugar is transferred to ATP; PWCS UoS K9"
+   "src": "BIO.2e; IG UtS: energy stored in sugar is transferred to ATP"
   },
   {
    "id": "OB-U03-26",
@@ -830,7 +830,7 @@
     "3": "Osmosis is the diffusion of water, so it is passive and needs no ATP."
    },
    "why": "Active transport, movement and building large molecules all take energy, and ATP supplies it. Diffusion and osmosis move materials down a concentration gradient and need no ATP.",
-   "src": "BIO.2e with BIO.3d (Unit 2 transport); IG UtS: ATP provides energy for cell processes; PWCS UoS K9; Unit 2 LT 2.5",
+   "src": "BIO.2e with BIO.3d (Unit 2 transport); IG UtS: ATP provides energy for cell processes",
    "spiral": "BIO.3d"
   },
   {
@@ -880,7 +880,7 @@
     "3": "Tube 3 glowed only when ATP was added and stopped after about a minute, so the light uses up energy from ATP."
    },
    "why": "Only the ATP tube glowed, so ATP is the direct energy source for the reaction. In a living firefly, cells break down glucose by cellular respiration to make that ATP. The glow faded when the ATP was used up.",
-   "src": "BIO.2e; BIO.1 (controls, conclusions from data); IG UtS: ATP is the energy molecule used by cells; PWCS UoS K9",
+   "src": "BIO.2e; BIO.1 (controls, conclusions from data); IG UtS: ATP is the energy molecule used by cells",
    "sol_also": "BIO.1"
   },
   {
@@ -907,7 +907,7 @@
     "3": "Prokaryotes are not plants, and they have no membrane-bound organelles, so no chloroplasts."
    },
    "why": "Photosynthesis needs chlorophyll to capture light, not the chloroplast itself. Photosynthetic prokaryotes such as cyanobacteria hold chlorophyll in membranes in their cytoplasm. Chloroplasts likely began as cells like these.",
-   "src": "BIO.2e with BIO.3b (prokaryotes lack membrane-bound organelles); IG UtS: chlorophyll captures light energy; PWCS UoS K5",
+   "src": "BIO.2e with BIO.3b (prokaryotes lack membrane-bound organelles); IG UtS: chlorophyll captures light energy",
    "spiral": "BIO.3b"
   },
   {
@@ -952,7 +952,7 @@
     "3": "Breath does not contain sugar. Plants make their own sugar from carbon dioxide and water."
    },
    "why": "Exhaled breath is rich in carbon dioxide, the gas cellular respiration releases. Carbon dioxide is a reactant of photosynthesis, so more of it let the pondweed photosynthesize faster and release more oxygen. One organism's respiration fed another's photosynthesis.",
-   "src": "BIO.2e; BIO.1 (controlled variables); IG UtS: carbon dioxide is a reactant of photosynthesis; factors affecting rate; PWCS LT 3.2",
+   "src": "BIO.2e; BIO.1 (controlled variables); IG UtS: carbon dioxide is a reactant of photosynthesis; factors affecting rate",
    "sol_also": "BIO.1"
   },
   {
@@ -979,7 +979,7 @@
     "3": "As chlorophyll breaks down in fall, the leaf photosynthesizes less, not more."
    },
    "why": "Leaves hold several pigments. Chlorophyll is the main one and its green hides the others. When chlorophyll breaks down in fall, the yellow and orange pigments that were there all along become visible.",
-   "src": "BIO.2e; IG UtS: chlorophyll and other pigments capture light energy; PWCS UoS K5; packet pp. 10-11, 13-14"
+   "src": "BIO.2e; IG UtS: chlorophyll and other pigments capture light energy"
   },
   {
    "id": "OB-U03-31",
@@ -1006,7 +1006,7 @@
     "3": "Chlorophyll captures the light but is not used up or produced."
    },
    "why": "Photosynthesis uses carbon dioxide, water and light energy to make glucose and release oxygen. The light energy ends up stored in glucose's bonds.",
-   "src": "BIO.2e; IG UtS: reactants and products of photosynthesis; PWCS UoS K4; packet p. 3"
+   "src": "BIO.2e; IG UtS: reactants and products of photosynthesis"
   },
   {
    "id": "OB-U03-32",
@@ -1051,7 +1051,7 @@
     "3": "The lamp was the same in every trial, and warm water is just as clear as cool water."
    },
    "why": "Photosynthesis is a series of reactions run by enzymes. Warmth speeds enzymes up to a point, which is why 25 °C beat 10 °C. Too much heat changes an enzyme's shape (denatures it), so the rate drops.",
-   "src": "BIO.2e with BIO.2d (enzymes, Unit 1); BIO.1 data; IG UtS: factors affecting rate of photosynthesis; PWCS LT 3.2",
+   "src": "BIO.2e with BIO.2d (enzymes, Unit 1); BIO.1 data; IG UtS: factors affecting rate of photosynthesis",
    "sol_also": "BIO.1",
    "spiral": "BIO.2d"
   },
@@ -1079,7 +1079,7 @@
     "3": "Every living cell needs ATP for jobs such as active transport and building proteins."
    },
    "why": "Leaves make sugar and send it through the plant. Root cells, like all plant cells, use cellular respiration in their mitochondria to break that sugar down and make ATP. Plants respire, day and night, in every living cell.",
-   "src": "BIO.2e; IG UtS: sugars made in photosynthesis are used by plants for energy; PWCS UoS K3, K6; Oct 21 gap: plants also respire"
+   "src": "BIO.2e; IG UtS: sugars made in photosynthesis are used by plants for energy"
   },
   {
    "id": "OB-U03-34",
@@ -1105,7 +1105,7 @@
     "3": "Stirring may help a little, but the big difference is energy: oxygen lets the yeast get far more ATP from each sugar."
    },
    "why": "Oxygen lets cells finish breaking down glucose in the mitochondria, producing about 36 ATP per glucose. Fermentation without oxygen produces about 2. More ATP means more energy for building new cells.",
-   "src": "BIO.2e; IG UtS: the presence of oxygen affects the amount of energy available to an organism; PWCS UoS S6, K8"
+   "src": "BIO.2e; IG UtS: the presence of oxygen affects the amount of energy available to an organism"
   },
   {
    "id": "OB-U03-35",
@@ -1131,7 +1131,7 @@
     "3": "True, but it is about photosynthesis and does not follow from where glycolysis happens."
    },
    "why": "Because glycolysis needs no oxygen and happens in the cytoplasm, a cell short on oxygen can keep running glycolysis and fermentation for about 2 ATP per glucose. The rest of aerobic respiration, which needs oxygen, happens in the mitochondria.",
-   "src": "BIO.2e; IG UtS: presence of oxygen affects energy available; PWCS UoS S6; Advanced slide 20 (glycolysis)"
+   "src": "BIO.2e; IG UtS: presence of oxygen affects energy available"
   },
   {
    "id": "OB-U03-36",
@@ -1157,7 +1157,7 @@
     "3": "Water (H2O) contains no carbon."
    },
    "why": "In cellular respiration your cells break down glucose (C6H12O6). Its six carbon atoms leave as six carbon dioxide molecules, which your blood carries to your lungs. The carbon you breathe out was in your food.",
-   "src": "BIO.2e; IG UtS: oxygen reacts with sugars to produce carbon dioxide and water; matter is conserved; PWCS UoS K8"
+   "src": "BIO.2e; IG UtS: oxygen reacts with sugars to produce carbon dioxide and water; matter is conserved"
   },
   {
    "id": "OB-U03-37",
@@ -1216,7 +1216,7 @@
     "3": "Plants respire all the time. In the light, photosynthesis uses carbon dioxide faster than respiration releases it, so the level falls."
    },
    "why": "Plant cells respire day and night. With the light on, photosynthesis takes in more carbon dioxide than respiration gives off, so the level drops. With the light off, only respiration is happening, so carbon dioxide builds up.",
-   "src": "BIO.2e; BIO.1 data; IG UtS: photosynthesis and respiration exchange carbon dioxide and oxygen with the environment; PWCS LT 3.4"
+   "src": "BIO.2e; BIO.1 data; IG UtS: photosynthesis and respiration exchange carbon dioxide and oxygen with the environment"
   },
   {
    "id": "OB-U03-38",
@@ -1242,7 +1242,7 @@
     "3": "The products of photosynthesis are the reactants of respiration, and the reverse, so matter moves between them constantly."
    },
    "why": "Carbon, hydrogen and oxygen atoms move back and forth between the two processes: matter cycles. Energy enters as sunlight, is stored in sugar, moves into ATP, and is finally released as heat: energy flows one way. That is why life needs the sun every day.",
-   "src": "BIO.2e; IG UtS: capture, storage, transformation and flow of energy; matter is conserved; PWCS UoS U3, K10"
+   "src": "BIO.2e; IG UtS: capture, storage, transformation and flow of energy; matter is conserved"
   },
   {
    "id": "OB-U03-39",
@@ -1272,7 +1272,7 @@
     "4": "Lettuce cells carry out cellular respiration too, so the lettuce also uses some oxygen. Under light it makes more than it uses."
    },
    "why": "Photosynthesis uses the carbon dioxide the crew exhales and produces oxygen and sugar, which the crew uses for cellular respiration. The products of each process are the reactants of the other.",
-   "src": "BIO.2e; IG UtS: products of photosynthesis are reactants of cellular respiration and the reverse; PWCS UoS K10"
+   "src": "BIO.2e; IG UtS: products of photosynthesis are reactants of cellular respiration and the reverse"
   },
   {
    "id": "OB-U03-40",
@@ -1298,7 +1298,7 @@
     "3": "Mitochondria do not absorb light; chlorophyll in chloroplasts does. Mitochondria supply most of the cell's ATP."
    },
    "why": "Chloroplasts run photosynthesis: carbon dioxide + water + light energy → glucose + oxygen. Mitochondria run cellular respiration: glucose + oxygen → carbon dioxide + water + ATP. Plant cells have both.",
-   "src": "BIO.2e; IG UtS: chloroplasts and mitochondria; PWCS UoS K3, K5; Deck B card sort"
+   "src": "BIO.2e; IG UtS: chloroplasts and mitochondria"
   },
   {
    "id": "OB-U03-41",
@@ -1324,7 +1324,7 @@
     "3": "Light cannot turn carbon into oxygen. Carbon and oxygen are different elements."
    },
    "why": "Decomposers such as fungi and bacteria feed on dead leaves. Their cellular respiration breaks down the leaves' sugars and releases the carbon as carbon dioxide, which trees can take in again by photosynthesis. This is part of the carbon cycle.",
-   "src": "BIO.2e with BIO.8 (decomposers, cycles); IG UtS: matter is conserved; PWCS LT 3.4 (carbon cycle, packet p. 5)",
+   "src": "BIO.2e with BIO.8 (decomposers, cycles); IG UtS: matter is conserved",
    "spiral": "BIO.8"
   },
   {
@@ -1351,7 +1351,7 @@
     "3": "Burning rearranges atoms; it does not create new ones."
    },
    "why": "Photosynthesis pulled carbon dioxide from the ancient air and built it into sugar and plant tissue. Buried and pressed for millions of years, that tissue became coal. Burning coal releases the same carbon back to the air.",
-   "src": "BIO.2e with BIO.8 (carbon cycle); IG UtS: photosynthesis combines carbon dioxide and water into energy-rich compounds; PWCS LT 3.4",
+   "src": "BIO.2e with BIO.8 (carbon cycle); IG UtS: photosynthesis combines carbon dioxide and water into energy-rich compounds",
    "spiral": "BIO.8"
   }
  ]

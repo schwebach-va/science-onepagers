@@ -43,8 +43,8 @@ var V=[
   canvas:{bio:'Module 4 → Lesson 5 · Reading the Code → Codon Bingo: how-to-play video (5½ min)'}}
 ];
 window.SOP_VIDEOS=V;
-var WARN='<b>At Battlefield, or on any Prince William County iPad or network,</b> watch it in Mr. Schwebach’s Canvas, where it plays from Canvas Studio.';
-var HOME='<b>At home only,</b> on your own device and off the county network:';
+var WARN='<b>For my students, on a school iPad or the school network:</b> watch it in Mr. Schwebach’s Canvas, where it plays from Canvas Studio.';
+var HOME='<b>At home only,</b> on your own device and off the school network:';
 var css='.sop-vid{margin:.4rem 0 1.2rem;border:1px solid var(--rule,#DDD8CE);border-left:5px solid var(--bond,#1F7A8C);border-radius:8px;background:var(--card,#fff);padding:.75rem 1rem;max-width:46rem;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:.92rem;line-height:1.45;color:var(--ink,#1D1A15)}'+
 '.sop-vid h4,.sop-vid .h{margin:0 0 .35rem;font-size:1rem;font-weight:600}.sop-vid .h span{font-weight:500;color:var(--ink-soft,#5A544A);font-size:.88rem}'+
 '.sop-vid p{margin:.3rem 0}.sop-vid ul{margin:.25rem 0 .35rem;padding-left:1.15rem}.sop-vid li{margin:.15rem 0}'+

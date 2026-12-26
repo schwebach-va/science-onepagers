@@ -907,7 +907,7 @@ function renderTeacher(){
     if(s==="virus")h+="Parts that belong: "+partsOf("virus").filter(function(p){return !p.bad;}).map(function(p){return p.name;}).join(", ")+". Do not belong: ribosomes, cytoplasm, nucleus. The picture is a generic enveloped virus with an icosahedral capsid, the textbook drawing; flu’s own coat is helical. <span class=\"src\">Source: "+BUILD.virus.src+".</span> Check: "+keyFor(CHECKS.virus);
     if(s==="sort"){h+="<ul>";SORT.forEach(function(c){var bn="";BINS.forEach(function(b){if(b.id===c.bin)bn=b.n;});h+="<li>"+c.t+": <b>"+bn+"</b> <span class=\"src\">("+c.src+")</span></li>";});h+="</ul>";}
     if(s==="drug")h+="Penicillin: cell wall <span class=\"src\">("+DRUGS.pen.src+")</span>. Doxycycline: ribosomes <span class=\"src\">("+DRUGS.dox.src+")</span>. On the virus, both: nothing to hit. Check: "+keyFor(CHECKS.human);
-    if(s==="life"){h+="Bacterium: yes to all eight. Virus: ";h+=LIFE.map(function(r){return r.n+" "+(r.v?"yes":"no")+" <span class=\"src\">("+r.src+")</span>";}).join("; ")+". The eight signs use the wording of the Unit 0 deck. Conclusion on the last card follows the county learning target.";}
+    if(s==="life"){h+="Bacterium: yes to all eight. Virus: ";h+=LIFE.map(function(r){return r.n+" "+(r.v?"yes":"no")+" <span class=\"src\">("+r.src+")</span>";}).join("; ")+". The eight signs use the wording of the Unit 0 deck. Conclusion on the last card follows the unit's learning target.";}
     if(s==="which"){h+="<ul>";WHICH.forEach(function(c){h+="<li>"+keyFor(c)+"</li>";});h+="</ul>";}
     h+="</li>";});
   h+="</ol>";

@@ -72,8 +72,8 @@
   </section>
 
   <div class="where-box">
-    <p><b>At Battlefield, or on any Prince William County iPad or network,</b> YouTube does not play. Watch the copy in Mr. Schwebach&rsquo;s Canvas; each video below says where it is.</p>
-    <p><b>At home,</b> on your own device and off the county network, use the YouTube link.</p>
+    <p><b>For my students, on a school iPad or the school network:</b> YouTube does not play. Watch the copy in Mr. Schwebach&rsquo;s Canvas; each video below says where it is.</p>
+    <p><b>At home,</b> on your own device and off the school network, use the YouTube link.</p>
   </div>
 
   <p class="jump" aria-label="Jump to a list"><a href="#sol">SOL Biology</a> <a href="#de">DE Biology 101</a> <a href="#advisory">Advisory</a></p>
@@ -121,7 +121,7 @@
     return h+'</section>';
   }
   var adv=V.filter(function(v){return v.u&&v.u.advisory;});
-  var out=section('sol','SOL Biology','Biology I and Advanced Biology I, by the PWCS units. A video used in two units is in both.',SOL,'bio','classroom-tools.html#unit-')
+  var out=section('sol','SOL Biology','Biology I and Advanced Biology I, by unit. A video used in two units is in both.',SOL,'bio','classroom-tools.html#unit-')
     +section('de','DE Biology 101','NVCC BIO 101, by the eighteen units of the syllabus. More DE copies go up as each unit opens.',DE,'de','de-biology-101-resources.html#unit-')
     +'<section id="advisory"><h2>Advisory</h2><p class="blurb">School-wide, grades 9&ndash;12.</p>'+adv.map(function(v){return card(v,'bio');}).join('')+'</section>';
   document.getElementById('vlist').innerHTML=out;

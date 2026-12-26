@@ -42,7 +42,7 @@
     "3": "Glass in the regular trash cuts whoever empties the bag. Broken glass has its own labeled box."
    },
    "why": "Tell the teacher right away and keep people back. Broken glass is swept with a brush and dustpan and goes only into the broken-glass container.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 1,
    "role": "opener"
   },
@@ -70,7 +70,7 @@
     "3": "Goggles protect your eyes, not your grade. The rule holds whether anyone is watching or not."
    },
    "why": "Goggles stay on as long as anyone in the room is working with chemicals, heat or glass, because a splash can come from any bench.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 1,
    "role": "opener"
   },
@@ -98,7 +98,7 @@
     "3": "\"Every kind of living thing\" is too broad to test in one experiment, and it is not about the bean seeds at all."
    },
    "why": "A testable hypothesis names what you will change (soil temperature), what you will measure (seeds sprouted in five days) and the result you predict.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 1,
    "role": "opener"
   },
@@ -126,7 +126,7 @@
     "2": "Every pot gets the same water. That is a controlled variable too."
    },
    "why": "The independent variable is the one thing the investigator changes on purpose. Here that is soil temperature.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 1,
    "role": "opener"
   },
@@ -154,7 +154,7 @@
     "3": "The table is not the reason. Controlled variables protect the conclusion, not the paperwork."
    },
    "why": "Holding everything else the same means only one thing differs between the groups, so a difference in the results can be traced to that one thing.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 1,
    "role": "opener"
   },
@@ -182,7 +182,7 @@
     "2": "No number of repeats proves a hypothesis. Repeats make the data more reliable; the data can still go against the hypothesis."
    },
    "why": "Repeated trials check that a result is reliable, and averaging them keeps one odd reading from deciding the conclusion.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 1,
    "role": "opener"
   },
@@ -210,7 +210,7 @@
     "3": "The pipette is equipment, kept the same for each liquid so every drop is about the same size."
    },
    "why": "The dependent variable is what you measured: the number of drops that fit on the penny.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 2,
    "role": "opener"
   },
@@ -238,7 +238,7 @@
     "3": "A hypothesis is a prediction, not a variable."
    },
    "why": "A controlled variable is kept the same in every trial. A clean, dry penny of the same kind each time means the penny cannot explain the differences.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 2,
    "role": "opener"
   },
@@ -266,7 +266,7 @@
     "3": "The data compare four liquids on a penny, nothing more. A conclusion stays inside the evidence."
    },
    "why": "The averages fall steadily as alcohol strength rises, so the supported conclusion is the trend itself: stronger alcohol, fewer drops.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 2,
    "role": "opener"
   },
@@ -294,7 +294,7 @@
     "3": "The lab sheet asks for a graph because a graph shows the trend at a glance."
    },
    "why": "Separate categories (four liquids) with one measured value each make a bar graph: liquids on the x-axis, average drops on the y-axis, with a title and labeled axes.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 2,
    "role": "opener"
   },
@@ -322,7 +322,7 @@
     "2": "Sold in stores does not mean safe in the eyes. Alcohol in the eye burns and needs the eyewash."
    },
    "why": "Flammable liquids stay away from flames and heat, and goggles stay on as long as liquids are in use.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 2,
    "role": "opener"
   },
@@ -350,7 +350,7 @@
     "3": "\"Must have been\" is a guess about a cause, an inference, and nothing in the data shows it."
    },
    "why": "An observation is what you saw, measured or counted. An inference explains it. The dome above the penny's edge is something you watched happen.",
-   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety); PWCS Module 0 LT 0.1 as proposed 2026-10-27. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.1 (scientific and engineering practices: questions and hypotheses, planning a controlled investigation, analyzing data, lab safety)",
    "lesson": 2,
    "role": "opener"
   },
@@ -378,7 +378,7 @@
     "2": "Plenty of living things, like trees, do not move from place to place. Movement is not one of the eight."
    },
    "why": "Something that came from a living thing can still be nonliving now. The pencil has stopped all life processes.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 3,
    "role": "opener"
   },
@@ -406,7 +406,7 @@
     "3": "Life does not switch off and on with the season. The acorn is alive all year; it grows when conditions allow."
    },
    "why": "A dormant seed is alive. Its cells are using energy very slowly, and given water and warmth it will grow and develop into a tree.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 3,
    "role": "opener"
   },
@@ -434,7 +434,7 @@
     "3": "Dissolving is a physical change, not a response by a living thing."
    },
    "why": "To be alive a thing needs all eight characteristics. Salt crystals grow, but they are not made of cells and have no genetic code.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 3,
    "role": "opener"
   },
@@ -462,7 +462,7 @@
     "3": "Where it is found does not show that it is alive. Crumbs are on food too."
    },
    "why": "The spreading mold shows several characteristics at once: cells that grow and reproduce, and energy taken from the bread.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 3,
    "role": "opener"
   },
@@ -490,7 +490,7 @@
     "3": "Trees have all eight characteristics, so the student is wrong."
    },
    "why": "Movement is not one of the eight characteristics. Trees respond (leaves turn toward light), grow, reproduce and use energy.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 3,
    "role": "opener"
   },
@@ -518,7 +518,7 @@
     "3": "All three are living or came from a living thing. They are biotic."
    },
    "why": "Sunlight, water and rock were never alive, so they are abiotic. Anything living or once part of a living thing is biotic.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 3,
    "role": "opener"
   },
@@ -546,7 +546,7 @@
     "3": "Evolution is a change in a population over many generations, not one night of doubling."
    },
    "why": "Each yeast cell divides to make new yeast cells. That is reproduction, and because one parent cell makes the offspring, it is asexual.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 4,
    "role": "opener"
   },
@@ -574,7 +574,7 @@
     "2": "No new organism is made here. One tadpole is becoming one frog."
    },
    "why": "Development is maturing and changing form over time. Growth is an increase in size; the tadpole does both, but the change in form is development.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 4,
    "role": "opener"
   },
@@ -602,7 +602,7 @@
     "2": "DNA carries the instructions, but the event here is your body keeping its temperature steady."
    },
    "why": "Sending more blood to the skin releases heat and keeps your internal temperature near its normal value. Keeping inside conditions stable is homeostasis.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 4,
    "role": "opener"
   },
@@ -630,7 +630,7 @@
     "3": "Organs are made of many cells. A single cell has organelles, not organs."
    },
    "why": "A unicellular organism must get energy, respond and keep homeostasis all in one cell. A multicellular organism's cells specialize and depend on each other.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 4,
    "role": "opener"
   },
@@ -658,7 +658,7 @@
     "3": "Wanting has nothing to do with it. Traits that help survival become more common because those individuals reproduce more."
    },
    "why": "Evolution is a change in a population over generations. Individuals with helpful traits survive and reproduce more, so those traits become more common.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 4,
    "role": "opener"
   },
@@ -686,7 +686,7 @@
     "3": "An adaptation is an inherited trait that helps survival."
    },
    "why": "Metabolism is the sum of an organism's chemical reactions, building up and breaking down materials. It is how living things obtain and use energy.",
-   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a as named in the Module 0 title; Module 0 class slides 3-24; PWCS Characteristics of Life targets. Instructional Guide page refs to add on the originality check.",
+   "src": "Virginia 2018 Biology SOL BIO.3 and BIO.4a (characteristics of life)",
    "lesson": 4,
    "role": "opener"
   }

@@ -233,7 +233,7 @@ ol.pj-rows li{list-style:decimal}
 
 <div id="challenge-intro">
 
-<p>Every question on this page is original, written by me and my colleagues for this page. They come from two kinds of experience. The first is ours: the concepts our students miss most often on our unit tests, in the wording that trips them up. The second is Virginia's: each year the Department of Education releases test items along with the share of students statewide who answered each one correctly, and some concepts come in under 40 percent across the whole state. Both go into this bank, and it grows as the year goes on.</p>
+<p>Every question on this page is original, written by me and my colleagues for this page. They come from two kinds of experience. The first is ours: the concepts students often miss, in the wording that trips them up. The second is Virginia's: each year the Department of Education releases test items along with the share of students statewide who answered each one correctly, and some concepts come in under 40 percent across the whole state. Both go into this bank, and it grows as the year goes on.</p>
 
 <p class="intro-extra">Each question carries two ratings. A <b>Schwebach challenge</b> is a concept I want my own students to practice because I have watched them struggle with it, or because I know it will come back later in the year. A <b>Virginia challenge</b> is a concept students across the state found hard on a recent released item, with the statewide result quoted. Many questions are both.</p>
 
@@ -292,12 +292,12 @@ ol.pj-rows li{list-style:decimal}
 
 <div class="forteachers">
   <h2>For teachers</h2>
-  <p>Use any of these freely with a class. To assign a set, link to this page with the question numbers in the address, for example <code>sol-challenge-questions.html?q=6,10,23</code>, and students see only those. Print this set prints the questions showing, without answers. Every question names its SOL standard and the concept to study, so it works with any Virginia course, not only ours; the Canvas links are for Mr. Schwebach's own students and need a PWCS login.</p>
+  <p>Use any of these freely with a class. To assign a set, link to this page with the question numbers in the address, for example <code>sol-challenge-questions.html?q=6,10,23</code>, and students see only those. Print this set prints the questions showing, without answers. Every question names its SOL standard and the concept to study, so it works with any Virginia course, not only ours; the Canvas links are for Mr. Schwebach's own students and need a school login.</p>
   <p><b>Practice</b> addresses work the same way. <code>?set=practice&amp;unit=2</code> opens a unit, <code>?set=practice&amp;lt=2.4</code> one learning target, and <code>?set=practice&amp;q=OB-U02-03,OB-U02-11</code> chosen questions. For a warm-up, <code>?set=practice&amp;lt=2.4&amp;n=3&amp;projector=1&amp;seed=1006</code> shows three questions one at a time at projector size, with the answer hidden until you tap; the same seed draws the same three for every period that day. Practice question ids (OB-U02-07) are permanent, like the Challenge numbers.</p>
   <p>New questions are added at the end with the next number. A question is never renumbered or reused; if one is retired, its number stays retired. Corrections and suggested questions: use the address on the <a href="../../index.html">home page</a>.</p>
 </div>
 
-<footer class="sop-foot">Virginia Biology SOL, 2018 standards &middot; written for Biology I and Advanced Biology I at Battlefield High School, Prince William County, and for any Virginia biology student &middot; nothing submitted. Statewide results quoted are from the Virginia Department of Education's released test items. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>. Practice questions: original practice questions written to the Virginia 2018 Biology SOL, not produced or endorsed by the Virginia Department of Education.</footer>
+<footer class="sop-foot">Virginia Biology SOL, 2018 standards &middot; written for my own classes and for any Virginia biology student &middot; nothing submitted. Statewide results quoted are from the Virginia Department of Education's released test items. &copy; J.&nbsp;R. Schwebach, <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. Teachers: see <a href="../../teaching/classroom-tools-note-to-teachers.html">the note on using these with Canvas</a>. Practice questions: original practice questions written to the Virginia 2018 Biology SOL, not produced or endorsed by the Virginia Department of Education.</footer>
 </div>
 
 <script>
@@ -305,7 +305,7 @@ ol.pj-rows li{list-style:decimal}
 // Numbers are permanent. Never renumber; retire a question with retired:true and keep its number.
 // key = index (0-3) of the correct option, in the order shown. miss = note for each wrong option.
 // sch / va = why it is a Schwebach / Virginia challenge (null if not). canvas = [label,url] for Mr. Schwebach's classes.
-// site = [label, relative path] on scienceonepagers.org. maps = Module 1 summative items (M1-xx) this question practices.
+// site = [label, relative path] on scienceonepagers.org.
 const PUNITS_EXTRA = {"0":"Characteristics of Life"};
 const UNITS = {"1":"Biochemistry","2":"Cell Structure & Function","3":"Cell Energetics","4":"Nucleic Acids & Protein Synthesis","5":"Cell Growth, Division & Specialization","6":"Genetics & Heredity","7":"Evolution","8":"Classification & Biodiversity","9":"Bacteria & Viruses","10":"Ecology"};
 const PUNITS = Object.assign({}, PUNITS_EXTRA, UNITS);
@@ -327,8 +327,7 @@ const BANK = [
  va:null,
  study:"Polar covalent bonds in water: oxygen holds the shared electrons longer, so the oxygen end is partly negative and the hydrogen ends partly positive.",
  canvas:[["Module 1 › Lesson 2 › LT 1.1 Properties of Water Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626363"],["Module 1 › Lesson 2 › Water Properties Interactive Video","https://pwcs.instructure.com/courses/425639/modules/items/65547985"]],
- site:[["Biochemistry Vocabulary Crosswords, the water puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"],["Chemistry Check self-quiz on bonding","../../chemistry/tools/chemistry-check-diagnostic.html"]],
- maps:["M1-01","M1-02"]},
+ site:[["Biochemistry Vocabulary Crosswords, the water puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"],["Chemistry Check self-quiz on bonding","../../chemistry/tools/chemistry-check-diagnostic.html"]]},
 
 {n:2, unit:1, sol:"BIO.2a", topic:"Covalent bonds inside a molecule, hydrogen bonds between molecules",
  stem:"A raindrop holds together as it slides down a window. Two kinds of attraction are at work: the bonds that hold each H₂O molecule together, and the attractions that hold one water molecule to the next. Which row names them correctly?",
@@ -345,8 +344,7 @@ const BANK = [
  va:null,
  study:"Covalent bonds hold the atoms of one water molecule together; hydrogen bonds attract neighboring water molecules to each other and explain cohesion, adhesion and surface tension.",
  canvas:[["Module 1 › Lesson 2 › LT 1.1 Properties of Water Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626363"],["Module 1 › Lesson 3 › Water Properties Exploration Stations","https://pwcs.instructure.com/courses/425639/modules/items/66626322"]],
- site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]],
- maps:["M1-03"]},
+ site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]]},
 
 {n:3, unit:1, sol:"BIO.2a", topic:"Cohesion and adhesion move water up a plant",
  stem:"Water travels from the roots of an oak tree to leaves thirty meters up, through tubes thinner than a hair, with no pump anywhere in the tree. Which pair of properties makes this possible?",
@@ -363,8 +361,7 @@ const BANK = [
  va:null,
  study:"Cohesion is water sticking to water; adhesion is water sticking to other surfaces. Capillary action is the two working together in a narrow tube.",
  canvas:[["Module 1 › Lesson 3 › Water Properties Exploration Stations","https://pwcs.instructure.com/courses/425639/modules/items/66626322"],["Module 1 › Lesson 3 › Properties of Water Interactive","https://pwcs.instructure.com/courses/425639/modules/items/65547989"]],
- site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]],
- maps:["M1-06","M1-07"]},
+ site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]]},
 
 {n:4, unit:1, sol:"BIO.2a", topic:"Surface tension comes from cohesion",
  stem:"A steel paper clip laid flat and gently on still water floats, even though steel is much denser than water. What holds it up?",
@@ -381,8 +378,7 @@ const BANK = [
  va:null,
  study:"Surface tension is cohesion at the surface: hydrogen bonds between water molecules make a film that resists being broken.",
  canvas:[["Module 1 › Lesson 3 › Water Properties Exploration Stations","https://pwcs.instructure.com/courses/425639/modules/items/66626322"],["Module 1 › Lesson 3 › Water Properties Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65547988"]],
- site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]],
- maps:["M1-07","M1-04"]},
+ site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]]},
 
 {n:5, unit:1, sol:"BIO.2a", topic:"High heat capacity",
  stem:"On a July afternoon at Virginia Beach, the dry sand is too hot to walk on while the water a few steps away feels cool. Both received the same sunlight all day. Which property of water explains the difference?",
@@ -399,8 +395,7 @@ const BANK = [
  va:null,
  study:"High heat capacity: water absorbs a lot of heat before its temperature rises, which stabilizes temperatures in organisms and environments.",
  canvas:[["Module 1 › Lesson 3 › Water Properties Exploration Stations","https://pwcs.instructure.com/courses/425639/modules/items/66626322"],["Module 1 › Lesson 3 › Properties of Water Interactive","https://pwcs.instructure.com/courses/425639/modules/items/65547989"]],
- site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]],
- maps:["M1-05","M1-04"]},
+ site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]]},
 
 {n:6, unit:1, sol:"BIO.2a", topic:"Osmosis: water moves toward the saltier side",
  stem:"A pond plant that lives in fresh water is moved into a tank of salty water. Within an hour its cells have shrunk and its leaves droop. Which statement explains what happened?",
@@ -417,8 +412,7 @@ const BANK = [
  va:"An osmosis scenario was the water-chemistry item on Virginia's 2026 released set, and about 32% of students statewide answered it correctly, one of the lowest results of any item.",
  study:"Osmosis: water moves through a membrane from where water is more concentrated (less dissolved material) to where it is less concentrated (more dissolved material). Practice with a cell in salt water, fresh water and sugar water.",
  canvas:[["Module 2 › Lesson 6 › Presentation: Passive Transport (SOL3.d-e)","https://pwcs.instructure.com/courses/425639/modules/items/65547938"],["Module 2 › Lesson 6 › BIO Mod 2 Tonicity Lab (LT2.5)","https://pwcs.instructure.com/courses/425639/modules/items/65547941"]],
- site:[["Four Classes, One Membrane, the tonicity beaker","../../biology/tools/membrane-macromolecules.html"],["The Membrane Patch","../../biology/tools/membrane-patch.html"]],
- maps:["M1-04"]},
+ site:[["Four Classes, One Membrane, the tonicity beaker","../../biology/tools/membrane-macromolecules.html"],["The Membrane Patch","../../biology/tools/membrane-patch.html"]]},
 
 {n:7, unit:1, sol:"BIO.2b", topic:"Word parts: -ose marks a sugar",
  stem:"Lactose, maltose and sucrose all belong to the same class of molecule. What in their names tells you so, and which class is it?",
@@ -435,8 +429,7 @@ const BANK = [
  va:null,
  study:"Monosaccharides (one sugar), disaccharides (two) and polysaccharides (many) are carbohydrates. The ending -ose signals a sugar.",
  canvas:[["Module 1 › Lesson 4 › LT 1.2 Macromolecule Notes","https://pwcs.instructure.com/courses/425639/modules/items/65547995"],["Module 1 › Lesson 5 › Macromolecule Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65547997"]],
- site:[["Biochemistry Vocabulary Crosswords, the macromolecules puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"],["The Bear That Makes Its Own Water (LT 1.2 reading and CER)","../../biology/cer-u1-lt1-2-bear-macromolecules.html"]],
- maps:["M1-14","M1-10"]},
+ site:[["Biochemistry Vocabulary Crosswords, the macromolecules puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"],["The Bear That Makes Its Own Water (LT 1.2 reading and CER)","../../biology/cer-u1-lt1-2-bear-macromolecules.html"]]},
 
 {n:8, unit:1, sol:"BIO.2b", topic:"Carbon forms four bonds",
  stem:"Every macromolecule in a living cell is built on a backbone of carbon atoms. Which property of carbon makes this possible?",
@@ -449,12 +442,11 @@ const BANK = [
  miss:{1:"Carbon atoms are neutral. They bond by sharing electrons, not by carrying a charge.",
        2:"If carbon bonded only to carbon there would be no sugars, fats, proteins or DNA, all of which hold hydrogen, oxygen and more. Carbon bonds to many elements.",
        3:"The most abundant element in the ocean is oxygen, in the water itself. Abundance is not what makes carbon the backbone of life."},
- sch:"“Carbon bonds only to carbon” is the most common wrong idea on this concept in my classes. A carbon chain is a backbone precisely because other atoms hang off it.",
+ sch:"“Carbon bonds only to carbon” is a common wrong idea about this concept. A carbon chain is a backbone precisely because other atoms hang off it.",
  va:null,
  study:"Carbon's four covalent bonds let it form chains, branches and rings, the skeletons of all four macromolecule classes.",
  canvas:[["Module 1 › Lesson 4 › LT 1.2 Macromolecule Notes","https://pwcs.instructure.com/courses/425639/modules/items/65547995"],["Module 1 › Lesson 5 › Macromolecule Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65547997"]],
- site:[["Bond Budget, build molecules by spending each atom's bonds","../../chemistry/tools/bond-budget-molecule-builder.html"]],
- maps:["M1-11"]},
+ site:[["Bond Budget, build molecules by spending each atom's bonds","../../chemistry/tools/bond-budget-molecule-builder.html"]]},
 
 {n:9, unit:1, sol:"BIO.2b", topic:"Monomer and the polymer it builds",
  stem:"A cell links many small identical units into one long chain. Which row shows a building block correctly paired with the large molecule it builds?",
@@ -471,8 +463,7 @@ const BANK = [
  va:null,
  study:"Monomers are the units; polymers are the chains. Glucose → starch or cellulose; amino acid → protein; nucleotide → DNA or RNA; fatty acids and glycerol → fats.",
  canvas:[["Module 1 › Lesson 4 › LT 1.2 Macromolecule Notes","https://pwcs.instructure.com/courses/425639/modules/items/65547995"],["Module 1 › Lesson 5 › Presentation: Macromolecules Review","https://pwcs.instructure.com/courses/425639/modules/items/65547996"]],
- site:[["Biochemistry Vocabulary Crosswords, the macromolecules puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]],
- maps:["M1-08","M1-09"]},
+ site:[["Biochemistry Vocabulary Crosswords, the macromolecules puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]]},
 
 {n:10, unit:1, sol:"BIO.2b", topic:"Each macromolecule and its main job",
  stem:"Which macromolecule is correctly matched with its main role in a cell?",
@@ -485,12 +476,11 @@ const BANK = [
  miss:{0:"Insulation is a job of fat, a lipid. Nucleic acids store and carry genetic information.",
        2:"Sugars are carbohydrates. Proteins build structures and act as enzymes; they are not the quick-energy fuel.",
        3:"Genetic instructions are stored in DNA, a nucleic acid. Carbohydrates supply energy and structure."},
- sch:"Macromolecules were the weakest part of Unit 1 for my students, and matching each class to its job is the heart of it. If you can only practice one Unit 1 idea, practice this one.",
+ sch:"Students often find macromolecules the hardest part of Unit 1, and matching each class to its job is the heart of it. If you can only practice one Unit 1 idea, practice this one.",
  va:"On Virginia's 2026 released items, the question pairing a macromolecule with its primary function was answered correctly by about 42% of students statewide.",
  study:"The four classes and their jobs: carbohydrates (quick energy, structure), lipids (long-term energy, membranes, insulation), proteins (structure, enzymes, transport), nucleic acids (genetic information).",
  canvas:[["Module 1 › Lesson 5 › Presentation: Macromolecules Review","https://pwcs.instructure.com/courses/425639/modules/items/65547996"],["Module 1 › Lesson 7 › Biomolecules Video (Amoeba Sisters)","https://pwcs.instructure.com/courses/425639/modules/items/66626305"],["Module 1 › Lesson 5 › Practice Check: Hydrogen Bonds and Macromolecules","https://pwcs.instructure.com/courses/425639/modules/items/66598890"]],
- site:[["The Bear That Makes Its Own Water (LT 1.2 reading and CER)","../../biology/cer-u1-lt1-2-bear-macromolecules.html"],["The Membrane, Built From All Four","../../biology/tools/membrane-built-from-all-four.html"]],
- maps:["M1-12","M1-13"]},
+ site:[["The Bear That Makes Its Own Water (LT 1.2 reading and CER)","../../biology/cer-u1-lt1-2-bear-macromolecules.html"],["The Membrane, Built From All Four","../../biology/tools/membrane-built-from-all-four.html"]]},
 
 {n:11, unit:1, sol:"BIO.2b", topic:"Identify a macromolecule from its description",
  stem:"A molecule is a chain of 300 units. The units come in 20 different kinds, and the order of the units decides the shape the chain folds into. What is the molecule?",
@@ -507,8 +497,7 @@ const BANK = [
  va:null,
  study:"Each class has a fingerprint: proteins use 20 amino acids and fold; nucleic acids use 4 nucleotides with a phosphate; carbohydrates are sugar units; lipids are mostly carbon and hydrogen with few oxygens.",
  canvas:[["Module 1 › Lesson 5 › Presentation: Macromolecules Review","https://pwcs.instructure.com/courses/425639/modules/items/65547996"],["Module 1 › Lesson 7 › Biomolecules Video (Amoeba Sisters)","https://pwcs.instructure.com/courses/425639/modules/items/66626305"]],
- site:[["Carbon Check, the seven ideas behind the molecules of life","../../biology/tools/carbon-check-diagnostic.html"]],
- maps:["M1-10","M1-13"]},
+ site:[["Carbon Check, the seven ideas behind the molecules of life","../../biology/tools/carbon-check-diagnostic.html"]]},
 
 {n:12, unit:1, sol:"BIO.2c", topic:"Bonds break and form in a reaction",
  stem:"Hydrogen peroxide (H₂O₂) breaks down into water (H₂O) and oxygen gas (O₂). What happens to the atoms during this reaction?",
@@ -525,8 +514,7 @@ const BANK = [
  va:null,
  study:"In a chemical reaction, bonds in the reactants break and new bonds form in the products; atoms are conserved.",
  canvas:[["Module 1 › Lesson 8 › LT 1.3 Enzymes Notes","https://pwcs.instructure.com/courses/425639/modules/items/65548007"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:["M1-15"]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:13, unit:1, sol:"BIO.2c", topic:"The active site fits one substrate",
  stem:"The enzyme lactase breaks down lactose, the sugar in milk, but does nothing to sucrose, the sugar in a sugar bowl, even though both are sugars. What explains this?",
@@ -543,8 +531,7 @@ const BANK = [
  va:null,
  study:"Enzyme specificity: the active site's shape matches one substrate. Lock and key.",
  canvas:[["Module 1 › Lesson 8 › LT 1.3 Enzymes Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626348"],["Module 1 › Lesson 9 › 1.3d Interactives: Enzymes","https://pwcs.instructure.com/courses/425639/modules/items/65548018"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"],["Biochemistry Vocabulary Crosswords, the enzymes puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]],
- maps:["M1-16","M1-24"]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"],["Biochemistry Vocabulary Crosswords, the enzymes puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]]},
 
 {n:14, unit:1, sol:"BIO.2c", topic:"Enzymes lower activation energy",
  stem:"On a shelf, hydrogen peroxide breaks down into water and oxygen so slowly that a bottle lasts for months. Drop in a slice of raw potato and it foams within seconds. The potato's enzyme speeds the reaction because it —",
@@ -561,8 +548,7 @@ const BANK = [
  va:null,
  study:"Activation energy is the energy needed to start a reaction. Enzymes are catalysts: they lower it, so the reaction goes faster, and they are not changed by the reaction.",
  canvas:[["Module 1 › Lesson 8 › LT 1.3 Enzymes Notes","https://pwcs.instructure.com/courses/425639/modules/items/65548007"],["Module 1 › Lesson 8 › Introduction to Enzymes Interactive Video","https://pwcs.instructure.com/courses/425639/modules/items/65548005"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:["M1-17","M1-18"]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:15, unit:1, sol:"BIO.2c", topic:"Enzymes are reused",
  stem:"A single molecule of the enzyme catalase can break down millions of hydrogen peroxide molecules in one minute. What does this tell you about the enzyme?",
@@ -579,8 +565,7 @@ const BANK = [
  va:null,
  study:"Enzymes are reusable: substrate binds, product forms and leaves, and the enzyme is unchanged and ready again.",
  canvas:[["Module 1 › Lesson 8 › LT 1.3 Enzymes Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626348"],["Module 1 › Lesson 9 › 1.3d Interactives: Enzymes","https://pwcs.instructure.com/courses/425639/modules/items/65548018"]],
- site:[["Biochemistry Vocabulary Crosswords, the enzymes puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]],
- maps:["M1-19","M1-20"]},
+ site:[["Biochemistry Vocabulary Crosswords, the enzymes puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]]},
 
 {n:16, unit:1, sol:"BIO.2c", topic:"Temperature and enzyme activity",
  stem:"A student measures how fast an enzyme works at six temperatures and records how much product forms in one minute. What explains the result at 60 °C?",
@@ -594,12 +579,11 @@ const BANK = [
  miss:{0:"The same amount of substrate was present at every temperature, and at 60 °C almost none of it reacted. The substrate was still there; the enzyme could not act on it.",
        1:"Heat speeds reactions up, which is what the table shows from 10 to 40 °C. The drop comes from the enzyme, not from the reaction.",
        3:"Enzymes are not used up. Heat did not consume the enzyme; it changed its shape."},
- sch:"Temperature is one of the enzyme factors Virginia names that my own unit test never asked about, so it needs practice somewhere. Read the table first, find the peak, then explain the fall.",
+ sch:"Temperature is one of the enzyme factors Virginia names, and it gets less practice than it needs. Read the table first, find the peak, then explain the fall.",
  va:null,
  study:"Enzyme activity rises with temperature up to an optimum, then falls sharply as the enzyme denatures. Read the graph or table: find the peak, then explain both sides.",
  canvas:[["Module 1 › Lesson 9 › Enzyme Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65548010"],["Module 1 › Lesson 8 › LT 1.3 Enzymes Notes","https://pwcs.instructure.com/courses/425639/modules/items/65548007"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:["M1-21","M1-22","M1-23"]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:17, unit:1, sol:"BIO.2c", topic:"Competitive inhibitors block the active site",
  stem:"A molecule shaped almost like an enzyme's normal substrate slips into the active site, but the enzyme cannot change it into anything. While that molecule sits there, what happens?",
@@ -616,8 +600,7 @@ const BANK = [
  va:"A competitive-inhibitor diagram was one of the 2026 released items, and about 41% of Virginia students answered it correctly.",
  study:"A competitive inhibitor resembles the substrate and occupies the active site, blocking the real substrate and slowing the reaction.",
  canvas:[["Module 1 › Lesson 9 › 1.3d Interactives: Enzymes","https://pwcs.instructure.com/courses/425639/modules/items/65548018"],["Module 1 › Lesson 8 › LT 1.3 Enzymes Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626348"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:["M1-24","M1-16"]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:18, unit:1, sol:"BIO.2c · BIO.1a", topic:"Designing an enzyme investigation",
  stem:"A lab group tests how substrate concentration affects an enzyme. They run the enzyme in 1%, 2%, 4% and 8% hydrogen peroxide, all at the same temperature, for the same two minutes, with the same amount of enzyme, and measure the oxygen produced. What is the independent variable?",
@@ -634,8 +617,7 @@ const BANK = [
  va:null,
  study:"Independent variable: what you change. Dependent variable: what you measure. Controlled variables: what you keep the same. Substrate concentration raises enzyme activity until the enzymes are saturated.",
  canvas:[["Module 1 › Lesson 9 › Enzyme Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65548010"],["Module 1 › Lesson 10 › Practice Assessment: Water Properties and Macromolecules","https://pwcs.instructure.com/courses/425639/modules/items/66626386"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:["M1-21"]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 
 {n:58, unit:1, sol:"BIO.2a", topic:"Water dissolves what cells need",
@@ -653,8 +635,7 @@ const BANK = [
  va:null,
  study:"Water dissolves ions and polar molecules because its partial charges surround them. Nonpolar substances such as oils do not dissolve in water.",
  canvas:[["Module 1 › Lesson 2 › LT 1.1 Properties of Water Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626363"],["Module 1 › Lesson 2 › Water Properties Interactive Video","https://pwcs.instructure.com/courses/425639/modules/items/65547985"]],
- site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]],
- maps:[]},
+ site:[["Twelve Feet Down in the Chesapeake (LT 1.1 reading and CER)","../../biology/cer-u1-lt1-1-chesapeake-stratification.html"]]},
 
 {n:59, unit:1, sol:"BIO.2c · BIO.1c", topic:"Reading an enzyme's best pH",
  stem:"Some laundry detergents contain an enzyme taken from bacteria that live in alkaline soda lakes. A lab measured how much of a stain the enzyme broke down in ten minutes at different pH values. Detergent makes wash water about pH 10. What do the data predict?",
@@ -672,8 +653,7 @@ const BANK = [
  va:"A graph of enzyme activity against pH or temperature is the most likely kind of enzyme question on the Biology SOL. On the 2026 released items, a pH graph comparing two digestive enzymes was answered correctly by about 63% of Virginia students.",
  study:"Each enzyme has an optimum pH and temperature. Away from the optimum the active site changes shape and the rate falls.",
  canvas:[["Module 1 › Lesson 9 › Enzyme Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65548010"],["Module 1 › Lesson 8 › LT 1.3 Enzymes Notes","https://pwcs.instructure.com/courses/425639/modules/items/65548007"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:[]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:60, unit:1, sol:"BIO.2c · BIO.1c", topic:"More substrate helps only until every enzyme is busy",
  stem:"A student keeps the amount of enzyme the same and adds more and more substrate, measuring the reaction rate each time. Why does the rate stop rising after 8%?",
@@ -691,8 +671,7 @@ const BANK = [
  va:null,
  study:"Reaction rate rises with substrate until all active sites are occupied, then levels off. Only more enzyme raises it further.",
  canvas:[["Module 1 › Lesson 9 › Enzyme Self Check","https://pwcs.instructure.com/courses/425639/modules/items/65548010"],["Module 1 › Lesson 8 › LT 1.3 Enzymes Notes","https://pwcs.instructure.com/courses/425639/modules/items/65548007"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:[]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:61, unit:1, sol:"BIO.2c · BIO.1c", topic:"A competitive inhibitor loses when substrate is plentiful",
  stem:"A researcher measures an enzyme's reaction rate with and without a molecule shaped like its substrate. What do the data show about how the look-alike molecule works?",
@@ -710,8 +689,7 @@ const BANK = [
  va:"About 41% of Virginia students answered the 2026 released competitive-inhibitor item correctly.",
  study:"A competitive inhibitor and the substrate compete for the same active site. Adding substrate overcomes the inhibitor.",
  canvas:[["Module 1 › Lesson 9 › 1.3d Interactives: Enzymes","https://pwcs.instructure.com/courses/425639/modules/items/65548018"],["Module 1 › Lesson 8 › LT 1.3 Enzymes Class Slides","https://pwcs.instructure.com/courses/425639/modules/items/66626348"]],
- site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]],
- maps:[]},
+ site:[["Thirty Minutes: heat and enzymes (LT 1.3 reading and CER)","../../biology/cer-u1-lt1-3-heat-enzymes-practice.html"]]},
 
 {n:62, unit:1, sol:"BIO.2b", topic:"Breaking a polymer uses water",
  stem:"When you chew a cracker, an enzyme in your saliva begins breaking its starch into much smaller sugar pieces. For each bond broken between two glucose units, what happens to a water molecule?",
@@ -728,8 +706,7 @@ const BANK = [
  va:null,
  study:"Monomers join into polymers by releasing water. Polymers break into monomers by using water.",
  canvas:[["Module 1 › Lesson 4 › LT 1.2 Macromolecule Notes","https://pwcs.instructure.com/courses/425639/modules/items/65547995"],["Module 1 › Lesson 5 › Presentation: Macromolecules Review","https://pwcs.instructure.com/courses/425639/modules/items/65547996"]],
- site:[["Biochemistry Vocabulary Crosswords, the macromolecules puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]],
- maps:[]},
+ site:[["Biochemistry Vocabulary Crosswords, the macromolecules puzzle","../../biology/tools/biochemistry-vocabulary-crosswords.html"]]},
 
 {n:63, unit:1, sol:"BIO.2b", topic:"Reading a food label for macromolecules",
  stem:"A runner drinks a sports drink halfway through a long race. Which macromolecule on the label is she counting on, and why?",
@@ -747,8 +724,7 @@ const BANK = [
  va:"Matching a macromolecule to its main job was answered correctly by only about 42% of Virginia students on the 2026 released items.",
  study:"Carbohydrates: quick energy. Lipids: long-term energy storage, insulation and membranes. Proteins: structure and enzymes. Nucleic acids: genetic information.",
  canvas:[["Module 1 › Lesson 5 › Presentation: Macromolecules Review","https://pwcs.instructure.com/courses/425639/modules/items/65547996"],["Module 1 › Lesson 7 › Biomolecules Video (Amoeba Sisters)","https://pwcs.instructure.com/courses/425639/modules/items/66626305"],["Module 1 › Lesson 5 › Practice Check: Hydrogen Bonds and Macromolecules","https://pwcs.instructure.com/courses/425639/modules/items/66598890"]],
- site:[["The Bear That Makes Its Own Water (LT 1.2 reading and CER)","../../biology/cer-u1-lt1-2-bear-macromolecules.html"],["The Membrane, Built From All Four","../../biology/tools/membrane-built-from-all-four.html"]],
- maps:[]},
+ site:[["The Bear That Makes Its Own Water (LT 1.2 reading and CER)","../../biology/cer-u1-lt1-2-bear-macromolecules.html"],["The Membrane, Built From All Four","../../biology/tools/membrane-built-from-all-four.html"]]},
 
 // ───── Unit 2 · Cell Structure & Function ─────
 {n:19, unit:2, sol:"BIO.3a", topic:"Evidence for a statement of the cell theory",
@@ -766,8 +742,7 @@ const BANK = [
  va:"On the 2026 released items, the paper-form question on historical evidence for the cell theory was answered correctly by about 38% of Virginia students, while the recall version of the same theory scored far higher. Practice matching evidence to the statement it supports.",
  study:"The three statements of the cell theory, and the kind of observation that supports each one.",
  canvas:[["Module 2 › Lesson 1 › Presentation: Cell Theory (SOL3.a)","https://pwcs.instructure.com/courses/425639/modules/items/65547918"],["Module 2 › Lesson 1 › Cell Theory Self Check (SOL 3.a)","https://pwcs.instructure.com/courses/425639/modules/items/65547919"]],
- site:[["Is It Alive? The CWD prion (Characteristics of Life CER)","../../biology/cer-u1-alive-cwd-prion.html"]],
- maps:[]},
+ site:[["Is It Alive? The CWD prion (Characteristics of Life CER)","../../biology/cer-u1-alive-cwd-prion.html"]]},
 
 {n:20, unit:2, sol:"BIO.3b", topic:"Name the organelle from its job",
  stem:"A cell in the pancreas releases large amounts of insulin, a protein, into the blood. Which structure would you expect to find in especially large numbers in this cell?",
@@ -784,8 +759,7 @@ const BANK = [
  va:null,
  study:"Organelle functions: ribosome (protein), rough ER and Golgi (protein processing and packaging), mitochondrion (energy release), chloroplast (photosynthesis), nucleus (DNA), lysosome (breakdown), vacuole (storage), cell wall and membrane.",
  canvas:[["Module 2 › Lesson 2 › Cell Organelles Chart and Notes (LT 2.2)","https://pwcs.instructure.com/courses/425639/modules/items/65547924"],["Module 2 › Lesson 2 › Self-Check: Cell Composition (SOL BIO.3b)","https://pwcs.instructure.com/courses/425639/modules/items/65547930"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:21, unit:2, sol:"BIO.3b", topic:"Homeostasis in a whole organism",
  stem:"On a cold morning a runner waiting at the start line begins to shiver. What is shivering doing for the body?",
@@ -802,8 +776,7 @@ const BANK = [
  va:null,
  study:"Homeostasis: organisms sense internal change and respond to keep conditions steady. Examples: shivering and sweating, heart and breathing rate, blood sugar, stomata opening and closing.",
  canvas:[["Module 2 › Lesson 4 › Levels of Organization and Homeostasis","https://pwcs.instructure.com/courses/425639/modules/items/65547932"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:22, unit:2, sol:"BIO.3d", topic:"Why the membrane forms a double layer",
  stem:"Phospholipids in a cell membrane arrange themselves in two layers, with their heads facing outward toward the watery inside and outside of the cell and their tails pointing toward each other in the middle. Why do they line up this way?",
@@ -820,8 +793,7 @@ const BANK = [
  va:null,
  study:"The membrane is a phospholipid bilayer: polar heads face the water inside and outside, nonpolar tails face each other. Proteins sit in and on it.",
  canvas:[["Module 2 › Lesson 5 › Presentation: Cell Membrane (SOL3.d)","https://pwcs.instructure.com/courses/425639/modules/items/65547934"],["Module 2 › Lesson 5 › Cell Membrane Notes LT 2.4","https://pwcs.instructure.com/courses/425639/modules/items/65547935"]],
- site:[["The Membrane Patch","../../biology/tools/membrane-patch.html"],["The Membrane, Built From All Four","../../biology/tools/membrane-built-from-all-four.html"]],
- maps:["M1-02"]},
+ site:[["The Membrane Patch","../../biology/tools/membrane-patch.html"],["The Membrane, Built From All Four","../../biology/tools/membrane-built-from-all-four.html"]]},
 
 {n:23, unit:2, sol:"BIO.3d", topic:"Hypertonic, hypotonic, isotonic",
  stem:"A red blood cell is placed in a solution with a higher salt concentration than the cell's own contents. Which word describes the solution, and what happens to the cell?",
@@ -838,8 +810,7 @@ const BANK = [
  va:"Virginia's lowest-scoring 2026 water item was an osmosis scenario (about 32% correct statewide). Tonicity vocabulary is how those scenarios are worded.",
  study:"Hypertonic: more solute outside, water leaves the cell. Hypotonic: less solute outside, water enters. Isotonic: equal, no net change.",
  canvas:[["Module 2 › Lesson 6 › Presentation: Passive Transport (SOL3.d-e)","https://pwcs.instructure.com/courses/425639/modules/items/65547938"],["Module 2 › Lesson 6 › BIO Mod 2 Tonicity Lab (LT2.5)","https://pwcs.instructure.com/courses/425639/modules/items/65547941"]],
- site:[["Four Classes, One Membrane, the tonicity beaker","../../biology/tools/membrane-macromolecules.html"]],
- maps:[]},
+ site:[["Four Classes, One Membrane, the tonicity beaker","../../biology/tools/membrane-macromolecules.html"]]},
 
 {n:24, unit:2, sol:"BIO.3d", topic:"Active transport moves against the gradient",
  stem:"Sodium ions are moved out of a nerve cell even though sodium is already more concentrated outside the cell than inside. What does this movement require, and what is it called?",
@@ -856,8 +827,7 @@ const BANK = [
  va:null,
  study:"Passive transport (diffusion, osmosis, facilitated diffusion) moves down the concentration gradient with no energy cost. Active transport moves up the gradient using energy from the cell.",
  canvas:[["Module 2 › Lesson 6 › Active Transport Slides","https://pwcs.instructure.com/courses/425639/modules/items/65547944"],["Module 2 › Lesson 6 › Cell Transport Self Check (SOL 3.d-e)","https://pwcs.instructure.com/courses/425639/modules/items/65547939"]],
- site:[["The Membrane Patch, run the Na⁺/K⁺ pump","../../biology/tools/membrane-patch.html"],["Four Classes, One Membrane","../../biology/tools/membrane-macromolecules.html"]],
- maps:[]},
+ site:[["The Membrane Patch, run the Na⁺/K⁺ pump","../../biology/tools/membrane-patch.html"],["Four Classes, One Membrane","../../biology/tools/membrane-macromolecules.html"]]},
 
 {n:25, unit:2, sol:"BIO.3d", topic:"Endocytosis and exocytosis",
  stem:"A white blood cell wraps part of its membrane around a bacterium and pulls it inside, enclosed in a bubble of membrane. What is this process called?",
@@ -874,8 +844,7 @@ const BANK = [
  va:null,
  study:"Endocytosis: the membrane engulfs material and brings it in. Exocytosis: a vesicle fuses with the membrane and releases material out. Both are active.",
  canvas:[["Module 2 › Lesson 6 › Active Transport Slides","https://pwcs.instructure.com/courses/425639/modules/items/65547944"],["Module 2 › Lesson 6 › Active Transport Reading and Notes","https://pwcs.instructure.com/courses/425639/modules/items/65547945"]],
- site:[["Four Classes, One Membrane","../../biology/tools/membrane-macromolecules.html"]],
- maps:[]},
+ site:[["Four Classes, One Membrane","../../biology/tools/membrane-macromolecules.html"]]},
 
 {n:26, unit:2, sol:"BIO.3d · BIO.1c", topic:"Reading a diffusion experiment",
  stem:"A student drops one drop of dye into three beakers of still water at different temperatures and times how long the dye takes to spread three centimeters. What does the data show?",
@@ -889,12 +858,11 @@ const BANK = [
  miss:{0:"Read the numbers: the time gets shorter as the water gets warmer, and a shorter time means faster spreading.",
        1:"The dye spread in all three beakers. It was simply slower in the cold one.",
        3:"The times differ by more than a factor of four across the temperatures. That is a strong effect."},
- sch:"Diffusion rate, trials and means are the practice skills Unit 2 asks for and our unit test never did. Read the table, say what the pattern is, and say why three trials matter.",
+ sch:"Diffusion rate, trials and means are skills Unit 2 asks for that get less practice than they need. Read the table, say what the pattern is, and say why three trials matter.",
  va:null,
  study:"Rate of diffusion increases with temperature and with concentration difference. In any data table, find the pattern, then check whether repeated trials agree.",
  canvas:[["Module 2 › Lesson 6 › Presentation: Passive Transport (SOL3.d-e)","https://pwcs.instructure.com/courses/425639/modules/items/65547938"],["Module 2 › Lesson 6 › Optional Interactivity: Osmosis","https://pwcs.instructure.com/courses/425639/modules/items/65547942"]],
- site:[],
- maps:[]},
+ site:[]},
 
 
 {n:64, unit:2, sol:"BIO.3b", topic:"Prokaryote or eukaryote: look for the nucleus",
@@ -912,8 +880,7 @@ const BANK = [
  va:null,
  study:"Prokaryotes: no nucleus, DNA in the cytoplasm, no membrane-bound organelles. Eukaryotes: DNA inside a nucleus, membrane-bound organelles.",
  canvas:[["Module 2 › Lesson 2 › Cell Organelles Chart and Notes (LT 2.2)","https://pwcs.instructure.com/courses/425639/modules/items/65547924"],["Module 2 › Lesson 2 › Self-Check: Cell Composition (SOL BIO.3b)","https://pwcs.instructure.com/courses/425639/modules/items/65547930"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:65, unit:2, sol:"BIO.3b", topic:"Plant cell or animal cell",
  stem:"Under a microscope, a student sees cells shaped like bricks, each with a rigid outer wall, a large central vacuole and many small green structures. Where did the sample most likely come from?",
@@ -930,8 +897,7 @@ const BANK = [
  va:null,
  study:"Plant cells have a cell wall, a large central vacuole and chloroplasts. Animal cells have none of the three.",
  canvas:[["Module 2 › Lesson 2 › Cell Organelles Chart and Notes (LT 2.2)","https://pwcs.instructure.com/courses/425639/modules/items/65547924"],["Module 2 › Lesson 2 › Self-Check: Cell Composition (SOL BIO.3b)","https://pwcs.instructure.com/courses/425639/modules/items/65547930"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:66, unit:2, sol:"BIO.3b", topic:"Organelles as a system: the path of a protein",
  stem:"A cell in a spider's silk gland makes silk protein and sends it out of the cell. Which order follows the protein from where it is made to where it leaves?",
@@ -948,8 +914,7 @@ const BANK = [
  va:null,
  study:"A protein made for export travels ribosome (on rough ER) → endoplasmic reticulum → Golgi apparatus → vesicle → cell membrane.",
  canvas:[["Module 2 › Lesson 2 › Cell Organelles Chart and Notes (LT 2.2)","https://pwcs.instructure.com/courses/425639/modules/items/65547924"],["Module 2 › Lesson 2 › Self-Check: Cell Composition (SOL BIO.3b)","https://pwcs.instructure.com/courses/425639/modules/items/65547930"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:67, unit:2, sol:"BIO.3a", topic:"The modern cell theory has six statements",
  stem:"The cell theory began in the 1830s with three statements, and later evidence added more. Which statement belongs to the modern cell theory but not to the original three?",
@@ -966,8 +931,7 @@ const BANK = [
  va:null,
  study:"The six statements: all living things are made of cells; the cell is the basic unit of life; cells come from existing cells; metabolism happens in cells; DNA passes from cell to cell; all cells share the same basic chemistry.",
  canvas:[["Module 2 › Lesson 1 › Presentation: Cell Theory (SOL3.a)","https://pwcs.instructure.com/courses/425639/modules/items/65547918"],["Module 2 › Lesson 1 › Cell Theory Self Check (SOL 3.a)","https://pwcs.instructure.com/courses/425639/modules/items/65547919"]],
- site:[["Is It Alive? The CWD prion (Characteristics of Life CER)","../../biology/cer-u1-alive-cwd-prion.html"]],
- maps:[]},
+ site:[["Is It Alive? The CWD prion (Characteristics of Life CER)","../../biology/cer-u1-alive-cwd-prion.html"]]},
 
 {n:68, unit:2, sol:"BIO.3b", topic:"One cell does everything; many cells divide the work",
  stem:"A paramecium is a single cell that finds food, digests it, removes wastes and reproduces. A frog does all the same things. What is the main difference in how the frog does them?",
@@ -984,8 +948,7 @@ const BANK = [
  va:null,
  study:"Unicellular: one cell carries out every life process. Multicellular: specialized cells form tissues, organs and organ systems that divide the work.",
  canvas:[["Module 2 › Lesson 4 › Levels of Organization and Homeostasis","https://pwcs.instructure.com/courses/425639/modules/items/65547932"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:69, unit:2, sol:"BIO.3b", topic:"Plants keep their balance too: stomata",
  stem:"On a hot, dry afternoon, the tiny pores on the underside of a bean plant's leaves close partway, even though closing them slows photosynthesis. What does this response do for the plant?",
@@ -1002,8 +965,7 @@ const BANK = [
  va:null,
  study:"Guard cells close stomata to cut water loss in hot, dry conditions. That response is homeostasis in plants.",
  canvas:[["Module 2 › Lesson 4 › Levels of Organization and Homeostasis","https://pwcs.instructure.com/courses/425639/modules/items/65547932"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:70, unit:2, sol:"BIO.3d · BIO.1c", topic:"A steeper gradient speeds diffusion",
  stem:"Cubes of clear gelatin are soaked in red dye at four different concentrations, rinsed, and dropped into beakers of plain water. A sensor measures how much dye has moved out of each cube into the water after ten minutes. What do the data show?",
@@ -1021,8 +983,7 @@ const BANK = [
  va:null,
  study:"Rate of diffusion increases with temperature and with the concentration difference across the membrane.",
  canvas:[["Module 2 › Lesson 6 › Presentation: Passive Transport (SOL3.d-e)","https://pwcs.instructure.com/courses/425639/modules/items/65547938"],["Module 2 › Lesson 6 › Optional Interactivity: Osmosis","https://pwcs.instructure.com/courses/425639/modules/items/65547942"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:71, unit:2, sol:"BIO.3d", topic:"A protein doorway does not make transport active",
  stem:"Glucose is too large and too polar to slip through the lipid part of a red blood cell's membrane. It enters through a carrier protein, moving from the blood, where there is more glucose, into the cell, where there is less. Which describes this movement?",
@@ -1039,8 +1000,7 @@ const BANK = [
  va:null,
  study:"Passive transport, which uses no energy, moves substances from high to low concentration: diffusion, osmosis and diffusion through proteins. Active transport moves them from low to high and needs energy.",
  canvas:[["Module 2 › Lesson 6 › Active Transport Slides","https://pwcs.instructure.com/courses/425639/modules/items/65547944"],["Module 2 › Lesson 6 › Cell Transport Self Check (SOL 3.d-e)","https://pwcs.instructure.com/courses/425639/modules/items/65547939"]],
- site:[["The Membrane Patch, run the Na⁺/K⁺ pump","../../biology/tools/membrane-patch.html"],["Four Classes, One Membrane","../../biology/tools/membrane-macromolecules.html"]],
- maps:[]},
+ site:[["The Membrane Patch, run the Na⁺/K⁺ pump","../../biology/tools/membrane-patch.html"],["Four Classes, One Membrane","../../biology/tools/membrane-macromolecules.html"]]},
 
 {n:72, unit:2, sol:"BIO.3a · BIO.1d", topic:"A law describes; a theory explains",
  stem:"Statement 1: In every chemical reaction, the total mass of the reactants equals the total mass of the products. Statement 2: All living things are made of cells, the cell is the basic unit of life, and cells come from other cells, an explanation supported by nearly two centuries of evidence. Which describes the two statements correctly?",
@@ -1053,12 +1013,11 @@ const BANK = [
  miss:{1:"The amount of evidence does not decide the label. A law describes; a theory explains.",
        2:"A hypothesis is a testable prediction. Both statements here have been tested countless times.",
        3:"Theories and laws are different kinds of statements. A theory never turns into a law, however strong the evidence becomes."},
- sch:"The county unit guide puts it plainly: theories and laws are equal in scientific validity. Students who think a theory is a guess miss this question and several evolution questions in Unit 7.",
+ sch:"Theories and laws are equal in scientific validity. Students who think a theory is a guess miss this question and several evolution questions in Unit 7.",
  va:null,
  study:"Hypothesis: a testable prediction. Law: a description of a pattern. Theory: a well-tested explanation. Neither law nor theory outranks the other.",
  canvas:[["Module 2 › Lesson 1 › Presentation: Cell Theory (SOL3.a)","https://pwcs.instructure.com/courses/425639/modules/items/65547918"],["Module 2 › Lesson 1 › Cell Theory Self Check (SOL 3.a)","https://pwcs.instructure.com/courses/425639/modules/items/65547919"]],
- site:[["Is It Alive? The CWD prion (Characteristics of Life CER)","../../biology/cer-u1-alive-cwd-prion.html"]],
- maps:[]},
+ site:[["Is It Alive? The CWD prion (Characteristics of Life CER)","../../biology/cer-u1-alive-cwd-prion.html"]]},
 
 // ───── Unit 3 · Cell Energetics ─────
 {n:27, unit:3, sol:"BIO.2e", topic:"Photosynthesis and respiration as one cycle",
@@ -1076,8 +1035,7 @@ const BANK = [
  va:null,
  study:"Photosynthesis: carbon dioxide + water + light → glucose + oxygen. Cellular respiration: glucose + oxygen → carbon dioxide + water + energy. Each process's products feed the other.",
  canvas:[["Module 3 Energy and Matter","https://pwcs.instructure.com/courses/425639/modules#module_3662076"]],
- site:[["The Energy Patch, Module 3: run both organelles side by side and watch what travels between them","../../biology/tools/organelles-energy.html"]],
- maps:[]},
+ site:[["The Energy Patch, Module 3: run both organelles side by side and watch what travels between them","../../biology/tools/organelles-energy.html"]]},
 
 {n:28, unit:3, sol:"BIO.2e", topic:"Fermentation: energy without oxygen",
  stem:"Bread dough rises because the yeast mixed into it breaks down sugar without using oxygen and gives off a gas that makes bubbles in the dough. Which process is this, and which gas?",
@@ -1094,8 +1052,7 @@ const BANK = [
  va:"On the 2026 released items, the question on bacteria breaking down sugar without oxygen was answered correctly by about 46% of Virginia students.",
  study:"Anaerobic respiration (fermentation) releases energy from glucose without oxygen, yields far less energy than aerobic respiration, and produces carbon dioxide and alcohol (yeast) or lactic acid (muscle).",
  canvas:[["Module 3 Energy and Matter","https://pwcs.instructure.com/courses/425639/modules#module_3662076"]],
- site:[["The Energy Patch, Module 2, step 4: turn the oxygen off and see what stops","../../biology/tools/organelles-energy.html"]],
- maps:[]},
+ site:[["The Energy Patch, Module 2, step 4: turn the oxygen off and see what stops","../../biology/tools/organelles-energy.html"]]},
 
 {n:29, unit:3, sol:"BIO.2e", topic:"Aerobic yields far more energy",
  stem:"Two identical muscle cells each break down one molecule of glucose. One has plenty of oxygen; the other has none. How do their results compare?",
@@ -1112,8 +1069,7 @@ const BANK = [
  va:"The aerobic-versus-anaerobic comparison sits behind the lowest-scoring 2026 released item on this standard (about 46% statewide).",
  study:"Aerobic respiration (with oxygen, in mitochondria) releases far more energy per glucose than anaerobic respiration (fermentation).",
  canvas:[["Module 3 Energy and Matter","https://pwcs.instructure.com/courses/425639/modules#module_3662076"]],
- site:[["The Energy Patch, Module 2, step 4: turn the oxygen off and watch the ATP stop","../../biology/tools/organelles-energy.html"]],
- maps:[]},
+ site:[["The Energy Patch, Module 2, step 4: turn the oxygen off and watch the ATP stop","../../biology/tools/organelles-energy.html"]]},
 
 
 // ───── Unit 4 · Nucleic Acids & Protein Synthesis ─────
@@ -1132,8 +1088,7 @@ const BANK = [
  va:"On the 2026 released items, only about 34% of Virginia students correctly named the molecule that carries an amino acid to the ribosome.",
  study:"Translation: mRNA carries the code, the ribosome reads it three bases at a time, and tRNA brings the matching amino acid for each codon.",
  canvas:[["Module 4 DNA, RNA, & Protein Synthesis","https://pwcs.instructure.com/courses/425639/modules#module_3662075"]],
- site:[["AlphaFold and the fifty-year protein problem","../../biology/alphafold-fifty-year-protein-problem.html"]],
- maps:[]},
+ site:[["AlphaFold and the fifty-year protein problem","../../biology/alphafold-fifty-year-protein-problem.html"]]},
 
 {n:31, unit:4, sol:"BIO.2d", topic:"Reading a codon chart",
  stem:"Use the codon table to read this messenger RNA strand: AUG UUU GGC UAA. How many amino acids does it code for, and in what order?",
@@ -1151,8 +1106,7 @@ const BANK = [
  va:null,
  study:"Codons are read three mRNA bases at a time; AUG starts, UAA/UAG/UGA stop. A base change may change the amino acid or, if the new codon codes for the same one, change nothing.",
  canvas:[["Module 4 DNA, RNA, & Protein Synthesis","https://pwcs.instructure.com/courses/425639/modules#module_3662075"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:32, unit:4, sol:"BIO.5a", topic:"Base pairing percentages",
  stem:"In a sample of double-stranded DNA, 30% of the bases are adenine. What percent are guanine?",
@@ -1169,8 +1123,7 @@ const BANK = [
  va:"About 49% of Virginia students answered the 2026 released item on base percentages correctly.",
  study:"Base pairing: A with T, G with C. In double-stranded DNA the percent of A equals T and G equals C, and all four sum to 100%.",
  canvas:[["Module 4 DNA, RNA, & Protein Synthesis","https://pwcs.instructure.com/courses/425639/modules#module_3662075"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:33, unit:4, sol:"BIO.2d · BIO.5a", topic:"Where transcription and translation happen",
  stem:"In a cell with a nucleus, where does each step of making a protein take place?",
@@ -1187,8 +1140,7 @@ const BANK = [
  va:null,
  study:"Transcription: DNA → mRNA, in the nucleus. Translation: mRNA → protein, at the ribosome. RNA uses uracil in place of thymine.",
  canvas:[["Module 4 DNA, RNA, & Protein Synthesis","https://pwcs.instructure.com/courses/425639/modules#module_3662075"]],
- site:[["mRNA vaccines: sixty years of failure first","../../biology/mrna-vaccine-sixty-years-failure.html"]],
- maps:[]},
+ site:[["mRNA vaccines: sixty years of failure first","../../biology/mrna-vaccine-sixty-years-failure.html"]]},
 
 {n:34, unit:4, sol:"BIO.5e", topic:"Match the biotechnology tool to its use",
  stem:"A lab has a tiny DNA sample from a single hair, far too little to test. Which technique would the lab use first to make millions of copies of it?",
@@ -1205,8 +1157,7 @@ const BANK = [
  va:"On the 2026 released items, matching synthetic-biology tools to their uses was answered correctly by about 52% of Virginia students.",
  study:"PCR copies DNA, gel electrophoresis sorts fragments by size, restriction enzymes cut at specific sites, plasmids and ligase insert genes, CRISPR edits. Know one use for each.",
  canvas:[["Module 4 DNA, RNA, & Protein Synthesis","https://pwcs.instructure.com/courses/425639/modules#module_3662075"]],
- site:[],
- maps:[]},
+ site:[]},
 
 
 // ───── Unit 5 · Cell Growth, Division & Specialization ─────
@@ -1225,8 +1176,7 @@ const BANK = [
  va:"This kind of question, a chemical stopping the cycle and the student naming the blocked process, was one of the hardest items on Virginia's 2026 release: about 31% correct statewide.",
  study:"The cell cycle: G1 growth, S DNA replication, G2 growth and preparation, then mitosis and cytokinesis. Know what each phase does so you can say what a block in it would stop.",
  canvas:[["Module 5 Cell Growth, Division & Specialization","https://pwcs.instructure.com/courses/425639/modules#module_3662074"]],
- site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 1 (Bio Tool #33), which stage a blocked step stops","../../biology/tools/cell-division-patch.html"]],
- maps:[]},
+ site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 1 (Bio Tool #33), which stage a blocked step stops","../../biology/tools/cell-division-patch.html"]]},
 
 {n:36, unit:5, sol:"BIO.3c", topic:"Order of the cell cycle",
  stem:"A cell has just finished splitting into two daughter cells. Which sequence of events comes next for one of those daughters, in order?",
@@ -1243,8 +1193,7 @@ const BANK = [
  va:"Putting the cell cycle phases in order scored about 37% statewide on the 2026 released items.",
  study:"Interphase (G1, S, G2) then mitosis then cytokinesis. Say what each phase accomplishes, not just its letter.",
  canvas:[["Module 5 Cell Growth, Division & Specialization","https://pwcs.instructure.com/courses/425639/modules#module_3662074"]],
- site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 1 (Bio Tool #33), the cycle in order","../../biology/tools/cell-division-patch.html"]],
- maps:[]},
+ site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 1 (Bio Tool #33), the cycle in order","../../biology/tools/cell-division-patch.html"]]},
 
 {n:37, unit:5, sol:"BIO.3c · BIO.1c", topic:"Reading cell-count data",
  stem:"A student counts 200 cells in an onion root tip and records the phase each one is in. What does the data show about how cells spend their time?",
@@ -1262,8 +1211,7 @@ const BANK = [
  va:null,
  study:"In a snapshot of many cells, the number in each phase is proportional to how long that phase lasts. Interphase dominates.",
  canvas:[["Module 5 Cell Growth, Division & Specialization","https://pwcs.instructure.com/courses/425639/modules#module_3662074"]],
- site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 1 (Bio Tool #33), the clock ring built from these counts","../../biology/tools/cell-division-patch.html"]],
- maps:[]},
+ site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 1 (Bio Tool #33), the clock ring built from these counts","../../biology/tools/cell-division-patch.html"]]},
 
 {n:38, unit:5, sol:"BIO.3e", topic:"A specialized cell's shape fits its job",
  stem:"A mature red blood cell has no nucleus and is shaped like a flattened disc with a dip in the middle. How does this fit its job of carrying oxygen?",
@@ -1280,8 +1228,7 @@ const BANK = [
  va:null,
  study:"Specialized cells have shapes and contents that fit their jobs. All started with the same DNA; different genes are switched on.",
  canvas:[["Module 5 Cell Growth, Division & Specialization","https://pwcs.instructure.com/courses/425639/modules#module_3662074"]],
- site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 3 (Bio Tool #33), one cell becomes many kinds","../../biology/tools/cell-division-patch.html"]],
- maps:[]},
+ site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Module 3 (Bio Tool #33), one cell becomes many kinds","../../biology/tools/cell-division-patch.html"]]},
 
 {n:39, unit:5, sol:"BIO.5d", topic:"Meiosis halves the chromosome number",
  stem:"A skin cell from a dog contains 78 chromosomes. How many chromosomes are in one of the dog's sperm cells, and why?",
@@ -1298,8 +1245,7 @@ const BANK = [
  va:null,
  study:"Mitosis: two identical body cells, full chromosome number. Meiosis: four gametes with half the number, each different. Fertilization restores the full set.",
  canvas:[["Module 5 Cell Growth, Division & Specialization","https://pwcs.instructure.com/courses/425639/modules#module_3662074"]],
- site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Modules 2 and 3 (Bio Tool #33), meiosis halves and fertilization restores","../../biology/tools/cell-division-patch.html"]],
- maps:[]},
+ site:[["Cell Division: The Meiosis, Mitosis, and Chromosome Patch, Modules 2 and 3 (Bio Tool #33), meiosis halves and fertilization restores","../../biology/tools/cell-division-patch.html"]]},
 
 
 // ───── Unit 6 · Genetics & Heredity ─────
@@ -1318,8 +1264,7 @@ const BANK = [
  va:"Genetics questions on the 2026 release ranged from about 32% to 91% correct statewide, and the hardest asked students to apply the mechanism rather than recall a word. A Punnett square is the mechanism.",
  study:"Punnett squares for one trait: genotype ratio 1 : 2 : 1, phenotype ratio 3 : 1 for two heterozygotes. Dominant shows with one copy; recessive needs two.",
  canvas:[["Module 6 Genetics","https://pwcs.instructure.com/courses/425639/modules#module_3662073"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:41, unit:6, sol:"BIO.5c", topic:"Incomplete dominance",
  stem:"In snapdragons, a red-flowered plant crossed with a white-flowered plant produces only pink flowers. If two of those pink plants are crossed, what is the expected result?",
@@ -1336,8 +1281,7 @@ const BANK = [
  va:"The lowest-scoring genetics item on the 2026 release (about 32% statewide) tested inheritance mechanisms beyond simple dominance. Incomplete and codominance are the two to know.",
  study:"Incomplete dominance: the heterozygote shows a blended phenotype (pink). Codominance: both alleles show fully (roan cattle, AB blood type).",
  canvas:[["Module 6 Genetics","https://pwcs.instructure.com/courses/425639/modules#module_3662073"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:42, unit:6, sol:"BIO.5c", topic:"Genotype from a family",
  stem:"Brown eyes (B) are dominant to blue eyes (b). Two brown-eyed parents have a blue-eyed child. Which statement must be true?",
@@ -1354,8 +1298,7 @@ const BANK = [
  va:null,
  study:"Genotype vs phenotype; homozygous vs heterozygous; carriers. Work backward from a recessive child to the parents' genotypes.",
  canvas:[["Module 6 Genetics","https://pwcs.instructure.com/courses/425639/modules#module_3662073"]],
- site:[],
- maps:[]},
+ site:[]},
 
 
 // ───── Unit 7 · Evolution ─────
@@ -1374,8 +1317,7 @@ const BANK = [
  va:"About 40% of Virginia students answered the 2026 released item on what follows a sudden environmental shift correctly. The trap is thinking individuals change; populations do.",
  study:"Natural selection: variation exists, some variants survive and reproduce more under a pressure, and the population changes over generations. Individuals do not change; the population's makeup does.",
  canvas:[["Module 7 Evolution","https://pwcs.instructure.com/courses/425639/modules#module_3662072"]],
- site:[["The Tree of Life","../../biology/tree-of-life.html"]],
- maps:[]},
+ site:[["The Tree of Life","../../biology/tree-of-life.html"]]},
 
 {n:44, unit:7, sol:"BIO.7a", topic:"Relatedness from DNA differences",
  stem:"Researchers compare the same gene in species Z and three other species and count the differences. Which species is Z's closest relative?",
@@ -1393,8 +1335,7 @@ const BANK = [
  va:null,
  study:"DNA and protein comparisons: fewer differences between two species means a more recent common ancestor. Fossils and rock layers give relative age; deeper is older.",
  canvas:[["Module 7 Evolution","https://pwcs.instructure.com/courses/425639/modules#module_3662072"]],
- site:[["The Tree of Life, switch on the DNA compare mode","../../biology/tree-of-life.html"]],
- maps:[]},
+ site:[["The Tree of Life, switch on the DNA compare mode","../../biology/tree-of-life.html"]]},
 
 {n:45, unit:7, sol:"BIO.7d", topic:"Punctuated equilibrium",
  stem:"A fossil record shows a species almost unchanged through two million years of rock, then a shift to a clearly different form within a few thousand years, then another long stretch with no change. Which pattern of evolution does this show?",
@@ -1411,8 +1352,7 @@ const BANK = [
  va:"About 48% of Virginia students correctly described punctuated equilibrium on the 2026 released items.",
  study:"Gradualism: slow, steady change. Punctuated equilibrium: long stability, then rapid change. Evidence for evolution: fossils, anatomy (homologous and vestigial structures), embryology, DNA.",
  canvas:[["Module 7 Evolution","https://pwcs.instructure.com/courses/425639/modules#module_3662072"]],
- site:[["The Tree of Life","../../biology/tree-of-life.html"]],
- maps:[]},
+ site:[["The Tree of Life","../../biology/tree-of-life.html"]]},
 
 
 // ───── Unit 8 · Classification & Biodiversity ─────
@@ -1431,8 +1371,7 @@ const BANK = [
  va:"Classifying a newly found photosynthetic organism was one of the lowest-scoring items on Virginia's 2026 release, about 32% correct statewide.",
  study:"The kingdoms compared by cell type (nucleus or not), cell number, cell wall, and how they get food (make it or take it). Practice eliminating kingdoms trait by trait.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["Six Kingdoms in a Virginia streamside","../../biology/six-kingdoms-riparian-virginia.html"],["The Tree of Life, the kingdoms layer","../../biology/tree-of-life.html"]],
- maps:[]},
+ site:[["Six Kingdoms in a Virginia streamside","../../biology/six-kingdoms-riparian-virginia.html"],["The Tree of Life, the kingdoms layer","../../biology/tree-of-life.html"]]},
 
 {n:47, unit:8, sol:"BIO.6a", topic:"Analogous structures",
  stem:"A butterfly's wing and a sparrow's wing both do the same job, flight, but they are built from completely different parts and the two animals are not close relatives. What are the wings an example of?",
@@ -1449,8 +1388,7 @@ const BANK = [
  va:"On the 2026 release, the item on two animals with a similar shape but no close relationship (a dolphin and a shark) was answered correctly by about 43% of students statewide.",
  study:"Homologous: same parts, different jobs, common ancestor. Analogous: same job, different parts, no close ancestor. Classification follows homology and DNA, not outward shape.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["The Tree of Life","../../biology/tree-of-life.html"]],
- maps:[]},
+ site:[["The Tree of Life","../../biology/tree-of-life.html"]]},
 
 {n:48, unit:8, sol:"BIO.6f", topic:"Classification changes with new evidence",
  stem:"For a century two beetle species were placed in different families because they look so different. DNA sequencing now shows they are very close relatives. What should happen to their classification?",
@@ -1467,8 +1405,7 @@ const BANK = [
  va:"About 40% of Virginia students answered the 2026 released item on what the current taxonomic system is based on correctly.",
  study:"Modern classification is based on evolutionary relationships shown by DNA and other evidence, and it changes as evidence changes. Read a cladogram: organisms sharing a branch share a more recent ancestor.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["The Tree of Life","../../biology/tree-of-life.html"]],
- maps:[]},
+ site:[["The Tree of Life","../../biology/tree-of-life.html"]]},
 
 {n:49, unit:8, sol:"BIO.6d", topic:"The three domains",
  stem:"A microorganism from a boiling hot spring has no nucleus, and its cell wall lacks the material found in the walls of ordinary bacteria. Its genes also differ from bacterial genes in ways that resemble eukaryotes. To which domain does it belong?",
@@ -1485,8 +1422,7 @@ const BANK = [
  va:null,
  study:"Three domains: Bacteria and Archaea are prokaryotes with different cell walls and genes; Eukarya have a nucleus and include protists, fungi, plants and animals.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["The Tree of Life, the kingdoms layer","../../biology/tree-of-life.html"],["Six Kingdoms in a Virginia streamside","../../biology/six-kingdoms-riparian-virginia.html"]],
- maps:[]},
+ site:[["The Tree of Life, the kingdoms layer","../../biology/tree-of-life.html"],["Six Kingdoms in a Virginia streamside","../../biology/six-kingdoms-riparian-virginia.html"]]},
 
 
 // ───── Unit 9 · Bacteria & Viruses ─────
@@ -1505,8 +1441,7 @@ const BANK = [
  va:null,
  study:"Viruses: genetic material in a protein coat, no cells, no metabolism, reproduce only inside a host. Bacteria: living cells that divide by binary fission.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["Viral vs bacterial infections","../../biology/viral-vs-bacterial-infections.html"],["Is It Alive? The CWD prion","../../biology/cer-u1-alive-cwd-prion.html"]],
- maps:[]},
+ site:[["Viral vs bacterial infections","../../biology/viral-vs-bacterial-infections.html"],["Is It Alive? The CWD prion","../../biology/cer-u1-alive-cwd-prion.html"]]},
 
 {n:51, unit:9, sol:"BIO.4b", topic:"Order of viral replication",
  stem:"Which sequence puts the steps of a virus making copies of itself in the correct order?",
@@ -1523,8 +1458,7 @@ const BANK = [
  va:"Ordering the stages of virus replication was answered correctly by about half of Virginia students on the 2026 release.",
  study:"Lytic cycle: attach, enter, copy and build, assemble, release. Lysogenic cycle: the viral genes integrate into host DNA and wait before the lytic steps.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["Viral vs bacterial infections","../../biology/viral-vs-bacterial-infections.html"]],
- maps:[]},
+ site:[["Viral vs bacterial infections","../../biology/viral-vs-bacterial-infections.html"]]},
 
 {n:52, unit:9, sol:"BIO.4e", topic:"Antibiotics act on bacteria, not viruses",
  stem:"A patient with the flu, which is caused by a virus, asks the doctor for antibiotics. Why will antibiotics not help?",
@@ -1541,8 +1475,7 @@ const BANK = [
  va:null,
  study:"Germ theory: specific microbes cause specific diseases. Vaccines prevent; antibiotics treat bacterial infections only; sanitation and pasteurization came from germ theory.",
  canvas:[["Module 8 Classification & Biodiversity","https://pwcs.instructure.com/courses/425639/modules#module_3662070"]],
- site:[["Viral vs bacterial infections","../../biology/viral-vs-bacterial-infections.html"],["Tuberculosis: antigenicity and immunogenicity","../../biology/tuberculosis-antigenicity-immunogenicity.html"]],
- maps:[]},
+ site:[["Viral vs bacterial infections","../../biology/viral-vs-bacterial-infections.html"],["Tuberculosis: antigenicity and immunogenicity","../../biology/tuberculosis-antigenicity-immunogenicity.html"]]},
 
 
 // ───── Unit 10 · Ecology ─────
@@ -1561,8 +1494,7 @@ const BANK = [
  va:"The item on what directly affects pioneer species in secondary succession was the lowest-scoring of all Virginia's 2026 released items, about 29% correct statewide.",
  study:"Primary succession begins on bare rock with lichens making soil. Secondary succession begins in existing soil after a disturbance, with fast-growing pioneers, and moves toward a climax community.",
  canvas:[["Module 9 Ecology","https://pwcs.instructure.com/courses/425639/modules#module_3662069"]],
- site:[["Pioneer species after a glacier retreats","../../biology/pioneer-species-glacial-retreat.html"]],
- maps:[]},
+ site:[["Pioneer species after a glacier retreats","../../biology/pioneer-species-glacial-retreat.html"]]},
 
 {n:54, unit:10, sol:"BIO.8d", topic:"An introduced species",
  stem:"Kudzu, a vine brought to the United States from Asia, now grows over whole stands of trees in parts of Virginia, covering them in leaves. What is the most likely effect on those forests?",
@@ -1579,8 +1511,7 @@ const BANK = [
  va:"The 2026 released item on a released pet in a local ecosystem was answered correctly by about 38% of Virginia students. Introduced species are one of the four human impacts the standard names.",
  study:"Human impacts on Virginia ecosystems: introduced and invasive species, fertilizer runoff and the Chesapeake Bay, warming waters, and habitat loss.",
  canvas:[["Module 9 Ecology","https://pwcs.instructure.com/courses/425639/modules#module_3662069"]],
- site:[["Coral bleaching in Florida","../../biology/coral-bleaching-florida.html"]],
- maps:[]},
+ site:[["Coral bleaching in Florida","../../biology/coral-bleaching-florida.html"]]},
 
 {n:55, unit:10, sol:"BIO.8b", topic:"Energy through a food chain",
  stem:"In a meadow, grass captures 10,000 units of energy from the sun. Grasshoppers eat the grass, frogs eat the grasshoppers, and hawks eat the frogs. About how much of the original energy is available to the hawks?",
@@ -1597,8 +1528,7 @@ const BANK = [
  va:null,
  study:"About 10% of energy passes to each higher level of a food chain. Matter cycles (carbon, nitrogen, water); energy flows through and is lost as heat.",
  canvas:[["Module 9 Ecology","https://pwcs.instructure.com/courses/425639/modules#module_3662069"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:56, unit:10, sol:"BIO.8b", topic:"Bacteria in the nitrogen cycle",
  stem:"Plants need nitrogen to build proteins, and the air is almost 80% nitrogen gas, yet plants cannot use nitrogen gas at all. What makes nitrogen usable to them?",
@@ -1615,8 +1545,7 @@ const BANK = [
  va:"About 47% of Virginia students answered the 2026 released item on bacteria converting nitrogen compounds correctly.",
  study:"The nitrogen cycle depends on bacteria: nitrogen fixation, conversion in the soil, uptake by plants, and return by decomposers.",
  canvas:[["Module 9 Ecology","https://pwcs.instructure.com/courses/425639/modules#module_3662069"]],
- site:[],
- maps:[]},
+ site:[]},
 
 {n:57, unit:10, sol:"BIO.8a", topic:"Carrying capacity",
  stem:"A few deer are released into a fenced preserve. Their numbers rise quickly for several years, then level off and hover around 500 animals. What does the number 500 represent?",
@@ -1633,8 +1562,7 @@ const BANK = [
  va:null,
  study:"Population growth: exponential rise, then leveling at the carrying capacity set by limiting factors (biotic and abiotic). Predators, competitors and introduced species change it.",
  canvas:[["Module 9 Ecology","https://pwcs.instructure.com/courses/425639/modules#module_3662069"]],
- site:[],
- maps:[]},
+ site:[]},
 
 ];
 

@@ -260,7 +260,7 @@ Every control has an `aria-label`. Sliders get `<output>` values and large thumb
 
 - **9th:**
   - `Bio Tool #11 · Biology I Unit 3 · SOL BIO.2e`
-  - Footer: `Unit 3, Cell Energetics · Biology I, SOL BIO.2e · PWCS LT 3.1–3.3`
+  - Footer: `Unit 3, Cell Energetics · Biology I, SOL BIO.2e · LT 3.1–3.3`
 - **DE:**
   - Module 1: `Bio Tool #11 · DE Bio 101 Unit 8 · Photosynthesis (Campbell Ch. 8)`
   - Module 2: `Bio Tool #11 · DE Bio 101 Unit 7 · Cellular Respiration and Fermentation (Campbell Ch. 7)`
@@ -1162,6 +1162,6 @@ These are listed so the builder knows they are deliberately left out.
 - **Canvas links:**
   - Adv 425639 Module 3 and Bio I 425631, where it replaces the Cell Energy Cycle Gizmo;
   - Module 2's Additional Study Materials;
-  - BFHS DE modules 3662046 and 3662047, as the last item.
+  - DE Canvas modules 3662046 and 3662047, as the last item.
 - **Bio Tool #9** gets its Ch. 7 (37 items) and Ch. 8 (42 items) sets on its own schedule, before 11/30, and links here.
 - **Deadlines:** the 9th view must be live before **Wed 10/21** (Unit 3 starts). The DE view must be live by **Mon 11/30**.

@@ -181,7 +181,7 @@ footer{font-size:.82rem;color:var(--ink-soft);margin-top:2rem;border-top:1px sol
   </section>
 
   <footer>
-    Bio Tool #20 &middot; written and maintained by Mr. Schwebach &middot; &copy; J.&nbsp;R. Schwebach, licensed <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. The Copilot and Google Scholar buttons open those sites in a new tab. Copilot is the AI tool PWCS approves for high school students; use it with your PWCS account and your teacher&rsquo;s permission, and leave your name and anything personal out of what you send.
+    Bio Tool #20 &middot; written and maintained by Mr. Schwebach &middot; &copy; J.&nbsp;R. Schwebach, licensed <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC&nbsp;BY-NC&nbsp;4.0</a>. The Copilot and Google Scholar buttons open those sites in a new tab. Use the AI tool your school approves, signed in with your school account and with your teacher&rsquo;s permission. In my class that is Copilot. Leave your name and anything personal out of what you send.
   </footer>
 </div>
 <div class="dock" id="dock" aria-label="Save and load">
@@ -366,13 +366,13 @@ function promptNode(p){
   promptPres.push(pre);
   var copy=el("button",{type:"button","class":"primary",text:"Copy prompt"});
   copy.addEventListener("click",function(){copyText(PROMPTS[p.key](),"Prompt copied. Open Copilot and paste it into the message box.");});
-  var cop=el("a",{"class":"btn",href:COPILOT,target:"_blank",rel:"noopener",text:"Open Copilot (PWCS account)"});
+  var cop=el("a",{"class":"btn",href:COPILOT,target:"_blank",rel:"noopener",text:"Open Copilot (school account)"});
   cop.addEventListener("click",function(){copyText(PROMPTS[p.key](),"Prompt copied. Paste it into Copilot\u2019s message box.");});
   return el("div",{"class":"prompt"},[
     el("div",{"class":"ptitle",text:p.title}),
     pre,
     el("div",{"class":"btnrow"},[copy,cop]),
-    el("p",{"class":"fine",text:"The prompt fills in from what you typed above. Tap Copy prompt, open Copilot signed in with your PWCS account, paste into the message box and send. Then write one line in your AI log (Part 7)."})
+    el("p",{"class":"fine",text:"The prompt fills in from what you typed above. Tap Copy prompt, open Copilot signed in with your school account, paste into the message box and send. Then write one line in your AI log (Part 7)."})
   ]);
 }
 function scholarNode(){
